@@ -582,4 +582,11 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">દેખાવ</string>
     <string name="startHomeTab">શરૂઆતમાં ખુલતું ટેબ</string>
+    <string name="script_indopak">ઈન્ડોપાક</string>
+    <string name="script_uthmani_hafs">ઉથમાની હાફ્સ</string>
+    <string name="script_kfqpc_v1">કિંગ ફહદ કોમ્પ્લેક્સ V1</string>
+    <string name="script_kfqpc_v2">કિંગ ફહદ કોમ્પ્લેક્સ V2</string>
+    <string name="script_kfqpc_v4">કિંગ ફહદ કોમ્પ્લેક્સ V4 (Tajweed)</string>
+    <string name="script_variant_indopak_15">ઈન્ડોપાક ૧૫ લીટીઓ</string>
+    <string name="script_variant_indopak_16">ઈન્ડોપાક ૧૬ લીટીઓ</string>
 </resources>

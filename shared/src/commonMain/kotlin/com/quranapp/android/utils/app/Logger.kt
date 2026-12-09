@@ -2,6 +2,7 @@ package com.quranapp.android.utils.app
 
 import com.quranapp.android.preferences.AppPreferences
 import com.quranapp.android.utils.miscellenous.DateUtils
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
 import okio.FileSystem
 import okio.Path
@@ -52,7 +53,7 @@ object Logger {
     }
 
     fun saveError(error: Throwable?, place: String) {
-        if (error == null) return
+        if (error == null || error is CancellationException) return
 
         error.printStackTrace()
 

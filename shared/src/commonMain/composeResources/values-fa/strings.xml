@@ -579,4 +579,11 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">ظاهر</string>
     <string name="startHomeTab">زبانه شروع هنگام اجرا</string>
+    <string name="script_indopak">هند پاک</string>
+    <string name="script_uthmani_hafs">عثمانی حفص</string>
+    <string name="script_kfqpc_v1">کینگ فهد کمپلکس V1</string>
+    <string name="script_kfqpc_v2">کینگ فهد کمپلکس V2</string>
+    <string name="script_kfqpc_v4">کینگ فهد کمپلکس V4 (Tajweed)</string>
+    <string name="script_variant_indopak_15">هند پاک ۱۵ خط</string>
+    <string name="script_variant_indopak_16">هند پاک ۱۶ خط</string>
 </resources>

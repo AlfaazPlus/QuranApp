@@ -606,4 +606,11 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">المظهر</string>
     <string name="startHomeTab">علامة التبويب عند التشغيل</string>
+    <string name="script_indopak">نستعليق</string>
+    <string name="script_uthmani_hafs">العثماني حفص</string>
+    <string name="script_kfqpc_v1">مجمع الملك فهد V1</string>
+    <string name="script_kfqpc_v2">مجمع الملك فهد V2</string>
+    <string name="script_kfqpc_v4">مجمع الملك فهد V4 (Tajweed)</string>
+    <string name="script_variant_indopak_15">إندوباك 15 سطراً</string>
+    <string name="script_variant_indopak_16">إندوباك 16 سطراً</string>
 </resources>

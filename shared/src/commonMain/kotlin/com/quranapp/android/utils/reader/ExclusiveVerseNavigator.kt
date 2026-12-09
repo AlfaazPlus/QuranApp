@@ -1,12 +1,11 @@
 package com.quranapp.android.utils.reader
 
-import com.quranapp.android.models.ReferenceVerseModel
 import com.quranapp.android.generated.resources.Res
-import com.quranapp.android.generated.resources.strMsgDuaFor
 import com.quranapp.android.generated.resources.strMsgReferenceFoundPlaces
 import com.quranapp.android.generated.resources.strMsgReferenceInQuran
 import com.quranapp.android.models.ExclusiveVerse
 import com.quranapp.android.models.ExclusiveVersesDataset
+import com.quranapp.android.models.ReferenceVerseModel
 import com.quranapp.android.navigation.AppRoute
 import com.quranapp.android.navigation.AppRoutes
 import com.quranapp.android.platform.Platform
@@ -34,18 +33,13 @@ object ExclusiveVerseNavigator {
             return
         }
 
-        val excluded = verse.id in arrayOf(1, 2)
-        val nameTitle = if (!excluded) {
-            getString(Res.string.strMsgDuaFor, verse.title)
-        } else {
-            getString(
-                Res.string.strMsgReferenceInQuran,
-                "\"${verse.title}\"",
-            )
-        }
+        val nameTitle = getString(
+            Res.string.strMsgReferenceInQuran,
+            "\"${verse.title}\"",
+        )
         val description = getString(
             Res.string.strMsgReferenceFoundPlaces,
-            if (excluded) nameTitle else "\"$nameTitle\"",
+            nameTitle,
             verse.verses.size,
         )
 

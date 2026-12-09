@@ -582,4 +582,11 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">ظاہری شکل</string>
     <string name="startHomeTab">شروع ہونے پر ابتدائی ٹیب</string>
+    <string name="script_indopak">انڈو پاک</string>
+    <string name="script_uthmani_hafs">عثمانی حفص</string>
+    <string name="script_kfqpc_v1">کنگ فہد کمپلیکس V1</string>
+    <string name="script_kfqpc_v2">کنگ فہد کمپلیکس V2</string>
+    <string name="script_kfqpc_v4">کنگ فہد کمپلیکس V4 (Tajweed)</string>
+    <string name="script_variant_indopak_15">انڈو پاک 15 سطریں</string>
+    <string name="script_variant_indopak_16">انڈو پاک 16 سطریں</string>
 </resources>

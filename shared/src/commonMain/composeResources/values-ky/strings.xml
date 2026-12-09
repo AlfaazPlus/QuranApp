@@ -572,4 +572,11 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">Көрүнүш</string>
     <string name="startHomeTab">Ишке киргендеги баштапкы өтмөк</string>
+    <string name="script_indopak">ИндоПак</string>
+    <string name="script_uthmani_hafs">Усмани Хафс</string>
+    <string name="script_kfqpc_v1">King Fahd Complex V1</string>
+    <string name="script_kfqpc_v2">King Fahd Complex V2</string>
+    <string name="script_kfqpc_v4">King Fahd Complex V4 (Tajweed)</string>
+    <string name="script_variant_indopak_15">Индопак 15 сап</string>
+    <string name="script_variant_indopak_16">Индопак 16 сап</string>
 </resources>

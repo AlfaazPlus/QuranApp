@@ -582,4 +582,11 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">Erscheinungsbild</string>
     <string name="startHomeTab">Start-Tab beim Start</string>
+    <string name="script_indopak">IndoPak</string>
+    <string name="script_uthmani_hafs">Uthmani Hafs</string>
+    <string name="script_kfqpc_v1">King Fahd Complex V1</string>
+    <string name="script_kfqpc_v2">King Fahd Complex V2</string>
+    <string name="script_kfqpc_v4">King Fahd Complex V4 (Tajweed)</string>
+    <string name="script_variant_indopak_15">Indopak 15 Zeilen</string>
+    <string name="script_variant_indopak_16">Indopak 16 Zeilen</string>
 </resources>

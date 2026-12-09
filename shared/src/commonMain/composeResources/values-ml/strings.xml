@@ -577,4 +577,11 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">രൂപം</string>
     <string name="startHomeTab">തുറക്കുമ്പോൾ കാണേണ്ട ടാബ്</string>
+    <string name="script_indopak">ഇൻഡോപാക്</string>
+    <string name="script_uthmani_hafs">ഓട്ടോമൻ ഹാഫുകൾ</string>
+    <string name="script_kfqpc_v1">കിംഗ് ഫഹദ് കോംപ്ലക്സ് V1</string>
+    <string name="script_kfqpc_v2">കിംഗ് ഫഹദ് കോംപ്ലക്സ് V2</string>
+    <string name="script_kfqpc_v4">കിംഗ് ഫഹദ് കോംപ്ലക്സ് V4 (Tajweed)</string>
+    <string name="script_variant_indopak_15">ഇൻഡോപാക് 15 വരികൾ</string>
+    <string name="script_variant_indopak_16">ഇൻഡോപാക് 16 വരികൾ</string>
 </resources>

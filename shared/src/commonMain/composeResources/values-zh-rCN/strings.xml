@@ -566,4 +566,11 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">外观</string>
     <string name="startHomeTab">启动时的初始标签页</string>
+    <string name="script_indopak">印巴体</string>
+    <string name="script_uthmani_hafs">奥斯曼哈夫斯体</string>
+    <string name="script_kfqpc_v1">King Fahd Complex V1</string>
+    <string name="script_kfqpc_v2">King Fahd Complex V2</string>
+    <string name="script_kfqpc_v4">King Fahd Complex V4 (Tajweed)</string>
+    <string name="script_variant_indopak_15">印巴体 15 行</string>
+    <string name="script_variant_indopak_16">印巴体 16 行</string>
 </resources>
