@@ -20,6 +20,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -87,6 +88,8 @@ import com.quranapp.android.generated.resources.dr_icon_edit
 import com.quranapp.android.generated.resources.dr_icon_menu
 import com.quranapp.android.generated.resources.dr_icon_open
 import com.quranapp.android.generated.resources.ic_book_open_text
+import com.quranapp.android.generated.resources.ic_pause
+import com.quranapp.android.generated.resources.ic_play
 import com.quranapp.android.generated.resources.moreOptions
 import com.quranapp.android.generated.resources.msg_collection_deleted
 import com.quranapp.android.generated.resources.msg_delete_collection
@@ -96,6 +99,8 @@ import com.quranapp.android.generated.resources.remove_from_collection
 import com.quranapp.android.generated.resources.strLabelCancel
 import com.quranapp.android.generated.resources.strLabelDelete
 import com.quranapp.android.generated.resources.strLabelEdit
+import com.quranapp.android.generated.resources.strLabelPause
+import com.quranapp.android.generated.resources.strLabelPlay
 import com.quranapp.android.generated.resources.strLabelRead
 import com.quranapp.android.generated.resources.strLabelRemove
 import com.quranapp.android.generated.resources.strTitleAddNote
@@ -111,6 +116,8 @@ import com.quranapp.android.preferences.ReaderPreferences
 import com.quranapp.android.components.reader.ReaderLayoutItem
 import com.quranapp.android.components.reader.ReaderPreparedData
 import com.quranapp.android.theme.alpha
+import com.quranapp.android.utils.mediaplayer.RecitationPlaybackMode
+import com.quranapp.android.utils.mediaplayer.VerseSetSource
 import com.quranapp.android.utils.miscellenous.Keys
 import com.quranapp.android.utils.reader.ComposeUiConfig
 import com.quranapp.android.utils.reader.LocalVerseActions
@@ -271,6 +278,10 @@ private fun CollectionDetailContent(
     var showMoreMenu by remember { mutableStateOf(false) }
     var showDeleteAlert by remember { mutableStateOf(false) }
     val recState = LocalRecitation.current
+    val playbackMode by recState.controller.playbackModeState.collectAsStateWithLifecycle()
+    val collectionSource = remember(collectionId) { VerseSetSource.Collection(collectionId) }
+    val isCollectionActive = playbackMode == RecitationPlaybackMode.VerseSet(collectionSource)
+    val isCollectionPlaying = isCollectionActive && recState.isAnyPlayingState.value
     val playerVisibilityState = rememberMiniPlayerVisibilityState(
         visibility = MiniPlayerVisibility.HIDDEN_BY_DEFAULT,
     )
@@ -356,7 +367,19 @@ private fun CollectionDetailContent(
                     .padding(padding),
                 contentPadding = PaddingValues(bottom = 128.dp)
             ) {
-                item(key = "hero-${detail.collection.id}") { Hero(detail) }
+                item(key = "hero-${detail.collection.id}") {
+                    Hero(
+                        detail = detail,
+                        isPlaying = isCollectionPlaying,
+                        onPlayToggle = {
+                            if (isCollectionActive) {
+                                recState.controller.playPause()
+                            } else {
+                                recState.controller.startSet(collectionSource)
+                            }
+                        },
+                    )
+                }
 
                 if (items.loadState.refresh is LoadState.Loading && items.itemCount == 0) {
                     item(key = "initial-loader") {
@@ -382,10 +405,9 @@ private fun CollectionDetailContent(
                             item = item,
                             prepared = preparedItems[item.id],
                             onPlayVerse = { verse ->
-                                recState.controller.playControlRange(
+                                recState.controller.playControlSet(
+                                    source = collectionSource,
                                     verse = verse,
-                                    fromVerse = verse.verseNo,
-                                    toVerse = verse.verseNo,
                                 )
                             },
                         )
@@ -451,7 +473,11 @@ private fun CollectionItemsEmptyState() {
 }
 
 @Composable
-private fun Hero(detail: CollectionWithCount) {
+private fun Hero(
+    detail: CollectionWithCount,
+    isPlaying: Boolean,
+    onPlayToggle: () -> Unit,
+) {
     val collection = detail.collection
     val color = collectionColor(collection.color)
 
@@ -484,7 +510,7 @@ private fun Hero(detail: CollectionWithCount) {
                     )
                 }
 
-                Column() {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = collection.name,
                         style = typography.headlineSmall,
@@ -499,6 +525,23 @@ private fun Hero(detail: CollectionWithCount) {
                         ),
                         style = typography.bodyMedium,
                     )
+                }
+
+                if (detail.verseCount > 0) {
+                    FilledTonalIconButton(
+                        onClick = onPlayToggle,
+                        modifier = Modifier.size(44.dp),
+                    ) {
+                        Icon(
+                            painter = painterResource(
+                                if (isPlaying) Res.drawable.ic_pause else Res.drawable.ic_play
+                            ),
+                            contentDescription = stringResource(
+                                if (isPlaying) Res.string.strLabelPause else Res.string.strLabelPlay
+                            ),
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
                 }
             }
 

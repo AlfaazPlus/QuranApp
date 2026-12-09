@@ -30,8 +30,24 @@ interface RecitationController {
 
     fun playControl(verse: ChapterVersePair)
     fun start(verse: ChapterVersePair? = null)
-    fun startRange(chapterNo: Int, fromVerse: Int, toVerse: Int, startVerse: Int = fromVerse)
-    fun playControlRange(verse: ChapterVersePair, fromVerse: Int, toVerse: Int)
+    fun startRange(chapterNo: Int, fromVerse: Int, toVerse: Int, startVerse: Int = fromVerse) {
+        val source = registerRangeSource(chapterNo, fromVerse, toVerse) ?: return
+        startSet(
+            source = source,
+            startVerse = ChapterVersePair(chapterNo, startVerse),
+        )
+    }
+
+    fun playControlRange(verse: ChapterVersePair, fromVerse: Int, toVerse: Int) {
+        val source = registerRangeSource(verse.chapterNo, fromVerse, toVerse) ?: return
+        playControlSet(
+            source = source,
+            verse = verse,
+        )
+    }
+
+    fun startSet(source: VerseSetSource, startVerse: ChapterVersePair? = null)
+    fun playControlSet(source: VerseSetSource, verse: ChapterVersePair)
     fun clearMode()
     fun playPause()
     fun pause()
@@ -49,6 +65,23 @@ interface RecitationController {
     fun setAudioOption(option: AudioOption)
     fun setVerseGroupSize(size: Int)
     fun setReciter(id: String, kind: RecitationAudioKind)
+
+    private fun registerRangeSource(
+        chapterNo: Int,
+        fromVerse: Int,
+        toVerse: Int,
+    ): VerseSetSource.Registered? {
+        if (chapterNo <= 0 || fromVerse <= 0 || toVerse < fromVerse) return null
+
+        val packed = IntArray(toVerse - fromVerse + 1) { offset ->
+            VerseSetQueue.packVerse(chapterNo, fromVerse + offset)
+        }
+
+        return PlaybackQueueStore.registerPacked(
+            key = "range:$chapterNo:$fromVerse:$toVerse",
+            packedVerses = packed,
+        )
+    }
 
     companion object {
         fun get(): RecitationController = Platform.audio.controller

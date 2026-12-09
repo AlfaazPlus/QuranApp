@@ -39,14 +39,27 @@ data class AudioResolutionRequest(
     val settings: PlayerSettings,
 )
 
+/**
+ * Action taken when the active playback scope finishes (end of chapter in
+ * [RecitationPlaybackMode.Continuous], or end of the set in [RecitationPlaybackMode.VerseSet]).
+ */
 @Serializable
 enum class AudioEndBehaviour(val value: String) {
+    /** Stop playback at the end of the current chapter or verse set. */
     @SerialName("stop_playback")
     STOP_PLAYBACK("stop_playback"),
 
+    /**
+     * Continue to the next chapter in [RecitationPlaybackMode.Continuous], or exit
+     * [RecitationPlaybackMode.VerseSet] and continue from the verse after the set's last verse.
+     */
     @SerialName("next_chapter")
     NEXT_CHAPTER("next_chapter"),
 
+    /**
+     * Repeat the current chapter from verse 1 in [RecitationPlaybackMode.Continuous], or
+     * repeat the active [RecitationPlaybackMode.VerseSet] from its first verse.
+     */
     @SerialName("repeat_chapter")
     REPEAT_CHAPTER("repeat_chapter");
 

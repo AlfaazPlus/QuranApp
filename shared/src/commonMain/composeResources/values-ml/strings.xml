@@ -333,8 +333,8 @@
     <string name="dailyReminderMsg">ദിവസേനയുള്ള അറിയിപ്പുകൾ നേടുക.</string>
     <string name="strMsgNoVerseTiming">ഓരോ വചനവും തരംതിരിക്കാതെ മുഴുവൻ അധ്യായവും കേൾപ്പിക്കുന്നു</string>
     <string name="strMsgDuaFor" formatted="false">Dua for %1$s</string>
-    <string name="strMsgDuaOf" formatted="false">Dua of %1$s</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">Dua of %1$s in Quran</string>
+    <string name="strMsgDuaOf" formatted="false">%1$s-ന്റെ ദുആ</string>
+    <string name="strMsgPropheticDuaInQuran" formatted="false">ഖുർആനിലെ %1$s-ന്റെ ദുആ</string>
     <string name="msgExtractingFonts">ഫോണ്ടുകൾ വേർതിരിക്കുന്നു</string>
     <string name="textPreparingAudio">ഓഡിയോ തയ്യാറാക്കുന്നു…</string>
     <string name="appLogs">ആപ്പ് ലോഗുകൾ</string>

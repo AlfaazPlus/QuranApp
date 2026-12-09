@@ -141,7 +141,7 @@ fun BasePlayerCommand.validated(): BasePlayerCommand? =
             copy(
                 verse = verse?.takeIf { it.isValid },
                 mode = when (val currentMode = mode) {
-                    is RecitationPlaybackMode.Range ->
+                    is RecitationPlaybackMode.VerseSet ->
                         currentMode.takeIf { it.isValid }
                             ?: RecitationPlaybackMode.Continuous
 

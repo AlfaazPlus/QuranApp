@@ -136,9 +136,9 @@ class RecitationService : MediaLibraryService() {
     private var repeatRemainingPlaysForCurrentItem: Int = 0
     private var repeatScheduleGeneration: Long = 0L
 
-    private var activeRange: RecitationPlaybackMode.Range? = null
+    private var activeVerseSet: VerseSetQueue? = null
     private var isRangeClipPlanLoaded: Boolean = false
-    private val isBoundedMode: Boolean get() = activeRange != null
+    private val isBoundedMode: Boolean get() = activeVerseSet != null
 
     val _state: MutableStateFlow<RecitationServiceState> get() = sharedState
     val state: StateFlow<RecitationServiceState> get() = sharedState
@@ -423,7 +423,7 @@ class RecitationService : MediaLibraryService() {
     }
 
     private fun clearMode() {
-        activeRange = null
+        activeVerseSet = null
         sharedPlaybackMode.value = RecitationPlaybackMode.Continuous
 
         if (state.value.playbackScope != PlaybackScopeType.CONTINUOUS) {
@@ -455,17 +455,11 @@ class RecitationService : MediaLibraryService() {
     }
 
     fun restartVerse() {
-        val range = activeRange
-
-        if (range != null) {
+        val verseSet = activeVerseSet
+        if (verseSet != null) {
             scoped {
-                val cv = state.value.currentVerse
-
-                if (cv.chapterNo == range.chapterNo && cv.verseNo in range.fromVerse..range.toVerse) {
-                    playRangeVerse(range, cv.verseNo)
-                }
+                playVerseSetRun(verseSet, isSameRun = true)
             }
-
             return
         }
 
@@ -476,18 +470,20 @@ class RecitationService : MediaLibraryService() {
 
     fun recitePreviousVerse() {
         scoped {
-            val range = activeRange
-            val current = state.value.currentVerse
-            if (range != null && current.chapterNo == range.chapterNo) {
-                val prevVerse = current.verseNo - 1
-                if (prevVerse in range.fromVerse..range.toVerse) {
-                    playRangeVerse(range, prevVerse)
+            val verseSet = activeVerseSet
+            if (verseSet != null) {
+                val prevChapter = verseSet.currentChapter()
+                if (verseSet.moveToPrevious()) {
+                    playVerseSetRun(
+                        queue = verseSet,
+                        isSameRun = verseSet.currentChapter() == prevChapter,
+                    )
                     return@scoped
                 }
             }
 
             val prev = state.value.getPreviousVerse(repository()) ?: return@scoped
-            if (range != null) {
+            if (isBoundedMode) {
                 clearMode()
             }
             playChapter(prev.chapterNo, prev.verseNo)
@@ -496,20 +492,24 @@ class RecitationService : MediaLibraryService() {
 
     fun reciteNextVerse() {
         scoped {
-            val range = activeRange
-            val current = state.value.currentVerse
-            if (range != null && current.chapterNo == range.chapterNo) {
-                val nextVerse = current.verseNo + 1
-                if (nextVerse in range.fromVerse..range.toVerse) {
-                    playRangeVerse(range, nextVerse)
+            val verseSet = activeVerseSet
+            if (verseSet != null) {
+                val prevChapter = verseSet.currentChapter()
+                if (verseSet.moveToNext()) {
+                    playVerseSetRun(
+                        queue = verseSet,
+                        isSameRun = verseSet.currentChapter() == prevChapter,
+                    )
                     return@scoped
                 }
             }
 
             val next = state.value.getNextVerse(repository()) ?: return@scoped
-            if (range != null) {
+
+            if (isBoundedMode) {
                 clearMode()
             }
+
             playChapter(next.chapterNo, next.verseNo)
         }
     }
@@ -544,53 +544,60 @@ class RecitationService : MediaLibraryService() {
                 playChapter(target.chapterNo, target.verseNo)
             }
 
-            is RecitationPlaybackMode.Range -> {
-                val repo = repository()
-                val resolvedRange = PlaybackQueueHelper.resolveVerseRange(
-                    chapterNo = mode.chapterNo,
-                    fromVerse = mode.fromVerse,
-                    toVerse = mode.toVerse,
-                ) { chapterNo -> repo.getChapterVerseCount(chapterNo) }
-
-                if (resolvedRange.isEmpty()) return
-
-                val startVerse = PlaybackQueueHelper.clampStartVerse(
-                    range = resolvedRange,
-                    startVerse = verse?.takeIf { it.chapterNo == mode.chapterNo }?.verseNo,
-                )
-                playRangeVerse(mode, startVerse)
+            is RecitationPlaybackMode.VerseSet -> {
+                startVerseSet(verse, mode)
             }
         }
     }
 
-    private suspend fun playRangeVerse(
-        range: RecitationPlaybackMode.Range,
-        startVerse: Int,
+    private suspend fun startVerseSet(
+        verse: ChapterVersePair?,
+        mode: RecitationPlaybackMode.VerseSet,
     ) {
-        val requestId = ++latestPlaybackRequestId
-        val isSameRange = activeRange == range
+        val previousQueue = activeVerseSet
+        val queue = VerseSetQueue.resolve(
+            mode = mode,
+            startVerse = verse,
+            quranRepo = repository(),
+            userRepo = DatabaseProvider.getUserRepository(),
+        ) ?: return
 
-        activeRange = range
-        sharedPlaybackMode.value = range
-        if (state.value.playbackScope != PlaybackScopeType.RANGE) {
-            updateState { copy(playbackScope = PlaybackScopeType.RANGE) }
+        val wasSameRun = previousQueue != null &&
+                previousQueue.isSameRun(queue) &&
+                state.value.currentVerse.chapterNo == queue.currentChapter()
+
+        activeVerseSet = queue
+        sharedPlaybackMode.value = mode
+        if (state.value.playbackScope != PlaybackScopeType.SET) {
+            updateState { copy(playbackScope = PlaybackScopeType.SET) }
         }
 
-        if (isSameRange && trySeekToVerseInLoadedChapter(range.chapterNo, startVerse)) {
+        playVerseSetRun(queue, isSameRun = wasSameRun)
+    }
+
+    private suspend fun playVerseSetRun(
+        queue: VerseSetQueue,
+        isSameRun: Boolean,
+    ) {
+        val requestId = ++latestPlaybackRequestId
+        val chapterNo = queue.currentChapter()
+        val startVerse = queue.currentVerseNo()
+
+        if (isSameRun && trySeekToVerseInLoadedChapter(chapterNo, startVerse)) {
             if (requestId == latestPlaybackRequestId) {
                 setResolving(null)
             }
             return
         }
 
-        val boundedVerses = (range.fromVerse..range.toVerse).toList()
+        val runVerses = queue.currentRunVerses()
 
-        awaitChapterResolution(requestId, range.chapterNo) { result ->
+        awaitChapterResolution(requestId, chapterNo) { result ->
             startChapterPlayback(
                 result = result,
-                chapterNo = range.chapterNo,
+                chapterNo = chapterNo,
                 startVerse = startVerse,
-                boundedVersesInChapter = boundedVerses,
+                boundedVersesInChapter = runVerses,
             )
         }
     }
@@ -608,7 +615,7 @@ class RecitationService : MediaLibraryService() {
 
         val requestId = ++latestPlaybackRequestId
 
-        if (trySeekToVerseInLoadedChapter(chapterNo, fromVerse)) {
+        if (!isRangeClipPlanLoaded && trySeekToVerseInLoadedChapter(chapterNo, fromVerse)) {
             if (requestId == latestPlaybackRequestId) {
                 setResolving(null)
             }
@@ -717,14 +724,12 @@ class RecitationService : MediaLibraryService() {
             this@RecitationService.player.playbackState == Player.STATE_IDLE
         ) return false
 
-        val timingMeta = singleTrackTimingMetadata ?: return false
-        if (timingMeta.chapterNo != chapterNo) return false
-
         val plan = _verseClipPlan.value
         val canSeek = if (plan != null && !plan.isEmpty) {
             plan.hasVerse(verseNo)
         } else {
-            timingMeta.getVerseTiming(verseNo) != null
+            val timingMeta = singleTrackTimingMetadata ?: return false
+            timingMeta.chapterNo == chapterNo && timingMeta.getVerseTiming(verseNo) != null
         }
         if (!canSeek) return false
 
@@ -738,7 +743,7 @@ class RecitationService : MediaLibraryService() {
         result: ResolvedAudioResult.Resoved,
         chapterNo: Int,
         startVerse: Int,
-        boundedVersesInChapter: List<Int>? = null,
+        boundedVersesInChapter: IntArray? = null,
     ): MediaSession.MediaItemsWithStartPosition? {
         val plan = buildVerseClipPlan(
             chapterNo = chapterNo,
@@ -747,7 +752,7 @@ class RecitationService : MediaLibraryService() {
         )
 
         val fallbackTrack = if (plan == null) result.quran ?: result.translation else null
-        if (plan == null && fallbackTrack == null) return null
+        if (plan == null && (fallbackTrack == null || activeVerseSet != null)) return null
 
         _verseClipPlan.value = plan
         isRangeClipPlanLoaded = plan != null && boundedVersesInChapter != null
@@ -793,11 +798,13 @@ class RecitationService : MediaLibraryService() {
         result: ResolvedAudioResult.Resoved,
         chapterNo: Int,
         startVerse: Int,
-        boundedVersesInChapter: List<Int>? = null,
+        boundedVersesInChapter: IntArray? = null,
     ) {
         val queue = prepareChapterQueue(result, chapterNo, startVerse, boundedVersesInChapter)
         if (queue == null) {
-            emitEvent(ErrorEvent("No audio for this chapter"))
+            if (activeVerseSet == null || (result.quran == null && result.translation == null)) {
+                emitEvent(ErrorEvent("No audio for this chapter"))
+            }
             return
         }
 
@@ -877,7 +884,7 @@ class RecitationService : MediaLibraryService() {
     private suspend fun buildVerseClipPlan(
         chapterNo: Int,
         result: ResolvedAudioResult.Resoved,
-        boundedVerses: List<Int>? = null,
+        boundedVerses: IntArray? = null,
     ): VerseClipPlan? {
         val tracks = resolveTrackSources(result) ?: return null
 
@@ -889,7 +896,7 @@ class RecitationService : MediaLibraryService() {
 
         val verses = boundedVerses ?: run {
             val verseCount = repository().getChapterVerseCount(chapterNo)
-            (1..verseCount).toList()
+            IntArray(verseCount) { it + 1 }
         }
 
         if (verses.isEmpty()) return null
@@ -1128,17 +1135,17 @@ class RecitationService : MediaLibraryService() {
         val chapterNo = current.chapterNo
         val verseNo = current.verseNo
 
-        if (player.isPlaying) {
+        val shouldResumePlaying = player.isPlaying
+
+        if (shouldResumePlaying) {
             player.pause()
         }
 
-        val shouldResumePlaying = player.isPlaying
-
         val requestId = ++latestPlaybackRequestId
 
-        val boundedVerses = activeRange
-            ?.takeIf { it.chapterNo == chapterNo }
-            ?.let { (it.fromVerse..it.toVerse).toList() }
+        val boundedVerses = activeVerseSet
+            ?.takeIf { it.isInCurrentRun(chapterNo) }
+            ?.currentRunVerses()
 
         awaitChapterResolution(requestId, chapterNo) {
             startChapterPlayback(
@@ -1284,7 +1291,7 @@ class RecitationService : MediaLibraryService() {
      * Parses the mediaId ("kind:chapterNo:verseNo") to update the current verse.
      * Only meaningful for clip-plan playlists where each item is a verse.
      */
-    private fun checkVerseChanged() {
+    private fun checkVerseChanged(isAutoTransition: Boolean = false) {
         val mediaId = player.exoPlayer.currentMediaItem?.mediaId ?: return
         val firstColon = mediaId.indexOf(':')
         if (firstColon <= 0 || firstColon >= mediaId.lastIndex) return
@@ -1311,7 +1318,14 @@ class RecitationService : MediaLibraryService() {
 
         val resolved = ChapterVersePair(chapter, verse)
         if (resolved != state.value.currentVerse) {
+            if (isAutoTransition && isRangeClipPlanLoaded && activeVerseSet == null) {
+                player.pause()
+                handlePlaybackEnded()
+                return
+            }
+
             sharedWordIndex.value = -1
+            activeVerseSet?.syncToVerse(chapter, verse)
 
             updateState {
                 copy(currentVerse = resolved)
@@ -1326,23 +1340,29 @@ class RecitationService : MediaLibraryService() {
     }
 
     private fun handlePlaybackEnded() {
-        if (isBoundedMode) {
+        val verseSet = activeVerseSet
+        if (verseSet != null) {
+            if (verseSet.advanceToNextRun()) {
+                scoped {
+                    playVerseSetRun(verseSet, isSameRun = false)
+                }
+                return
+            }
+
+            handleChapterPlaybackEnded()
             return
         }
 
         if (isRangeClipPlanLoaded) {
-            isRangeClipPlanLoaded = false
             scoped {
                 val cv = state.value.currentVerse
-
                 if (cv.isValid && cv.verseNo < repository().getChapterVerseCount(cv.chapterNo)) {
-                    reciteNextVerse()
+                    playChapter(cv.chapterNo, cv.verseNo + 1)
                     return@scoped
                 }
 
                 handleChapterPlaybackEnded()
             }
-
             return
         }
 
@@ -1361,6 +1381,13 @@ class RecitationService : MediaLibraryService() {
             }
 
             AudioEndBehaviour.REPEAT_CHAPTER -> scoped {
+                val verseSet = activeVerseSet
+                if (verseSet != null) {
+                    val wasInFirstRun = verseSet.resetToStart()
+                    playVerseSetRun(verseSet, isSameRun = wasInFirstRun)
+                    return@scoped
+                }
+
                 val currentChapterNo = state.value.currentVerse.chapterNo
 
                 if (repository().isVerseValid4Chapter(currentChapterNo, 1)) {
@@ -1381,7 +1408,7 @@ class RecitationService : MediaLibraryService() {
                 invalidateRepeatSchedule()
             }
 
-            checkVerseChanged()
+            checkVerseChanged(isAutoTransition = reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO)
 
             if (player.isPlaying) {
                 startVerseTracking()
@@ -1393,7 +1420,7 @@ class RecitationService : MediaLibraryService() {
             newPosition: Player.PositionInfo,
             reason: Int,
         ) {
-            if (reason == Player.DISCONTINUITY_REASON_AUTO_TRANSITION || reason == Player.DISCONTINUITY_REASON_SEEK) {
+            if (reason == Player.DISCONTINUITY_REASON_SEEK) {
                 checkVerseChanged()
 
                 if (player.isPlaying) {

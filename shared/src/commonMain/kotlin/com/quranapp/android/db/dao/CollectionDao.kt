@@ -111,6 +111,15 @@ interface CollectionDao {
     )
     fun getItemsPaginated(collectionId: Long): PagingSource<Int, CollectionItemEntity>
 
+    @Query(
+        """
+        SELECT * FROM user_collection_items
+        WHERE collection_id = :collectionId
+        ORDER BY added_at DESC, id DESC
+        """
+    )
+    suspend fun getItemsInDisplayOrder(collectionId: Long): List<CollectionItemEntity>
+
     @Query("SELECT MAX(sort_index) FROM user_collection_items WHERE collection_id = :collectionId")
     suspend fun maxItemSort(collectionId: Long): Int?
 

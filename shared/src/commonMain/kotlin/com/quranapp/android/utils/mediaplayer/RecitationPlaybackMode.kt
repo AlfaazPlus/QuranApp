@@ -8,8 +8,8 @@ enum class PlaybackScopeType(val value: String) {
     @SerialName("continuous")
     CONTINUOUS("continuous"),
 
-    @SerialName("range")
-    RANGE("range");
+    @SerialName("set")
+    SET("set");
 
     companion object {
         fun fromValue(value: String): PlaybackScopeType =
@@ -18,26 +18,41 @@ enum class PlaybackScopeType(val value: String) {
 }
 
 @Serializable
+sealed interface VerseSetSource {
+    val isValid: Boolean
+
+    @Serializable
+    @SerialName("collection")
+    data class Collection(val collectionId: Long) : VerseSetSource {
+        override val isValid: Boolean
+            get() = collectionId > 0L
+    }
+
+    @Serializable
+    @SerialName("registered")
+    data class Registered(val key: String) : VerseSetSource {
+        override val isValid: Boolean
+            get() = key.isNotBlank()
+    }
+}
+
+@Serializable
 sealed class RecitationPlaybackMode {
     val scopeType: PlaybackScopeType
         get() = when (this) {
             is Continuous -> PlaybackScopeType.CONTINUOUS
-            is Range -> PlaybackScopeType.RANGE
+            is VerseSet -> PlaybackScopeType.SET
         }
 
     @Serializable
     data object Continuous : RecitationPlaybackMode()
 
     @Serializable
-    data class Range(
-        val chapterNo: Int,
-        val fromVerse: Int,
-        val toVerse: Int,
+    data class VerseSet(
+        val source: VerseSetSource,
     ) : RecitationPlaybackMode() {
         val isValid: Boolean
-            get() = chapterNo > 0 &&
-                    fromVerse > 0 &&
-                    toVerse >= fromVerse
+            get() = source.isValid
     }
 }
 

@@ -256,6 +256,10 @@ class UserRepository(
         return collectionDao.getCollection(id)
     }
 
+    suspend fun getCollectionItemsList(collectionId: Long): List<CollectionItemEntity> {
+        return collectionDao.getItemsInDisplayOrder(collectionId)
+    }
+
     fun observeCollection(id: Long): Flow<CollectionWithCount?> {
         return collectionDao.observeWithCount(id)
     }

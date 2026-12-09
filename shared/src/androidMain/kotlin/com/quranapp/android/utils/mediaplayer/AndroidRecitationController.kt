@@ -232,27 +232,24 @@ class AndroidRecitationController private constructor(private val appContext: Co
         )
     }
 
-    override fun startRange(
-        chapterNo: Int,
-        fromVerse: Int,
-        toVerse: Int,
-        startVerse: Int,
+    override fun startSet(
+        source: VerseSetSource,
+        startVerse: ChapterVersePair?,
     ) {
         ensureConnectedAndSend(
             StartCommand(
-                verse = ChapterVersePair(chapterNo, startVerse),
-                mode = RecitationPlaybackMode.Range(chapterNo, fromVerse, toVerse),
+                verse = startVerse,
+                mode = RecitationPlaybackMode.VerseSet(source),
             )
         )
     }
 
-    override fun playControlRange(
+    override fun playControlSet(
+        source: VerseSetSource,
         verse: ChapterVersePair,
-        fromVerse: Int,
-        toVerse: Int,
     ) {
         val controller = mediaController
-        val targetMode = RecitationPlaybackMode.Range(verse.chapterNo, fromVerse, toVerse)
+        val targetMode = RecitationPlaybackMode.VerseSet(source)
 
         if (
             controller == null ||
@@ -260,12 +257,7 @@ class AndroidRecitationController private constructor(private val appContext: Co
             !state.value.currentVerse.doesEqual(verse.chapterNo, verse.verseNo) ||
             playbackModeState.value != targetMode
         ) {
-            startRange(
-                chapterNo = verse.chapterNo,
-                fromVerse = fromVerse,
-                toVerse = toVerse,
-                startVerse = verse.verseNo,
-            )
+            startSet(source = source, startVerse = verse)
             return
         }
 

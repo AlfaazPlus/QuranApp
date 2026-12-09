@@ -538,7 +538,7 @@ private fun BoxScope.FloatingBar(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                rulesMap.forEach { (color, label) ->
+                rulesMap.forEach { [color, label] ->
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)

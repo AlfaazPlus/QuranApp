@@ -1,5 +1,6 @@
 package com.quranapp.android.utils.mediaplayer
 
+import com.quranapp.android.models.ChapterVersePair
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -34,5 +35,38 @@ class PlayerCommandTest {
             assertNull(command.validated())
             assertNull(decodePlayerCommand(command.encode()))
         }
+    }
+
+    @Test
+    fun `StartCommand serializes and validates VerseSet modes`() {
+        val collectionCmd = StartCommand(
+            verse = ChapterVersePair(2, 255),
+            mode = RecitationPlaybackMode.VerseSet(VerseSetSource.Collection(7L)),
+        )
+        assertEquals(collectionCmd, decodePlayerCommand(collectionCmd.encode()))
+
+        val registeredCmd = StartCommand(
+            verse = null,
+            mode = RecitationPlaybackMode.VerseSet(VerseSetSource.Registered("ref:sample")),
+        )
+        assertEquals(registeredCmd, decodePlayerCommand(registeredCmd.encode()))
+
+        val invalidSetCmd = StartCommand(
+            verse = ChapterVersePair(1, 1),
+            mode = RecitationPlaybackMode.VerseSet(VerseSetSource.Collection(0L)),
+        )
+        assertEquals(
+            StartCommand(verse = ChapterVersePair(1, 1), mode = RecitationPlaybackMode.Continuous),
+            decodePlayerCommand(invalidSetCmd.encode()),
+        )
+
+        val invalidRegisteredCmd = StartCommand(
+            verse = ChapterVersePair(1, 1),
+            mode = RecitationPlaybackMode.VerseSet(VerseSetSource.Registered("  ")),
+        )
+        assertEquals(
+            StartCommand(verse = ChapterVersePair(1, 1), mode = RecitationPlaybackMode.Continuous),
+            decodePlayerCommand(invalidRegisteredCmd.encode()),
+        )
     }
 }
