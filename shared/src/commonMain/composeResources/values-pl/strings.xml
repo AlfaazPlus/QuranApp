@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="strTitleAppVersion">Wersja aplikacji</string>
     <string name="strMsgShareApp" formatted="false">QuranApp to bezpłatna aplikacja o otwartym kodzie źródłowym, która umożliwia czytanie i poznawanie Szlachetnego Koranu wraz z tłumaczeniami. Ma estetyczny i przejrzysty interfejs oraz oferuje wiele funkcji, takich jak tafsir, recytacja i przypomnienia. \n\nPOBIERZ TERAZ:\n%1$s</string>
@@ -323,7 +323,7 @@
     <string name="msgArabicTextToggle">Wyłączenie tej funkcji ukryje arabski tekst wersetów w całej aplikacji.</string>
     <string name="labelExport">Eksportuj</string>
     <string name="labelImport">Importuj</string>
-    <string name="warnImportSettings">UWAGA: Importowanie ustawień spowoduje zastąpienie obecnych ustawień.</string>
+    <string name="warnImportSettings">Importowanie ustawień spowoduje zastąpienie obecnych ustawień.</string>
     <string name="msgExportSuccess">Wyeksportowano pomyślnie</string>
     <string name="desc_votd_widget">Otrzymuj nowy werset każdego dnia</string>
     <string name="autoScroll">Automatyczne przewijanie</string>
