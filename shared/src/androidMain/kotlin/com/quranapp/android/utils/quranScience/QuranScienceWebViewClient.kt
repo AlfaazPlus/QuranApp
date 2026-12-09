@@ -1,0 +1,144 @@
+package com.quranapp.android.utils.quranScience
+
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebView
+import com.quranapp.android.html.AppWebViewClient
+import com.quranapp.android.locale.appPlatformLocale
+import com.quranapp.android.navigation.AppRoute
+import com.quranapp.android.platform.Platform
+import com.quranapp.android.platform.toInputStream
+import com.quranapp.android.theme.ThemeUtils
+import com.quranapp.android.utils.reader.FontResolver
+import com.quranapp.android.utils.reader.factory.ReaderFactory
+import java.io.ByteArrayInputStream
+import java.io.InputStream
+import java.net.URLConnection
+
+open class QuranScienceWebViewClient(
+    @Volatile private var atlasPngCache: Map<String, ByteArray> = emptyMap(),
+    @Volatile private var quranArabicScriptCode: String,
+    @Volatile private var onOpenReference: (chapterNo: Int, fromVerse: Int, toVerse: Int) -> Unit,
+) : AppWebViewClient() {
+
+    fun update(
+        quranArabicScriptCode: String,
+        onOpenReference: (chapterNo: Int, fromVerse: Int, toVerse: Int) -> Unit,
+        atlasPngCache: Map<String, ByteArray> = this.atlasPngCache,
+    ) {
+        this.quranArabicScriptCode = quranArabicScriptCode
+        this.onOpenReference = onOpenReference
+        this.atlasPngCache = atlasPngCache
+    }
+
+    override fun shouldInterceptRequest(
+        view: WebView,
+        request: WebResourceRequest
+    ): WebResourceResponse? {
+        try {
+            val webResourceResponse = handleRequest(view, request)
+            if (webResourceResponse != null) {
+                return webResourceResponse
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        return super.shouldInterceptRequest(view, request)
+    }
+
+    private fun handleRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+        val uri = request.url
+        val host = uri.host ?: return null
+        val ctx = view.context
+        val uriStr = uri.toString().lowercase(appPlatformLocale())
+
+        when (host) {
+            "assets-file" -> return interceptAssetsFileRequest(request)
+
+            "assets-atlas" -> {
+                val headers = request.requestHeaders.toMutableMap()
+                val key = uri.toString()
+                val bytes = atlasPngCache[key] ?: return null
+
+                headers["Access-Control-Allow-Origin"] = "*"
+
+                return WebResourceResponse(
+                    "image/png",
+                    null,
+                    200,
+                    "OK",
+                    headers,
+                    ByteArrayInputStream(bytes)
+                )
+            }
+
+            "assets-font" -> {
+                if (!uriStr.contains("quran-arabic")) return null
+
+                val headers = request.requestHeaders.toMutableMap()
+                val pageNo = extractQuranArabicPageNo(uri)
+
+                val data: InputStream? = FontResolver
+                    .openQuranArabicFont(
+                        quranArabicScriptCode,
+                        pageNo,
+                        ThemeUtils.isDarkTheme(),
+                    )
+                    ?.toInputStream()
+                    ?: return null
+
+                headers["Access-Control-Allow-Origin"] = "*"
+
+                return WebResourceResponse(
+                    URLConnection.guessContentTypeFromName(uri.path),
+                    "utf-8",
+                    200,
+                    "OK",
+                    headers,
+                    data
+                )
+            }
+        }
+
+        return null
+    }
+
+    override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+        val uri = request.url
+        val host = uri.host ?: return true
+
+        val pathSegments = uri.pathSegments
+
+        if (pathSegments.size == 2 && host.contains("quranapp.verse")) {
+            val chapterNo = pathSegments[0].toInt()
+            val verses = pathSegments[1].split("-")
+            val fromVerse = verses[0].toInt()
+            var toVerse = fromVerse
+            if (verses.size > 1) {
+                toVerse = verses[1].toInt()
+            }
+
+            if (host == "quranapp.verse.ref") {
+                onOpenReference(chapterNo, fromVerse, toVerse)
+            } else if (host == "quranapp.verse.reader") {
+                Platform.navigator.navigate(
+                    AppRoute.Reader(
+                        ReaderFactory.verseRange(chapterNo, fromVerse, toVerse)
+                    )
+                )
+            }
+        }
+
+        return true
+    }
+}
+
+private fun extractQuranArabicPageNo(uri: android.net.Uri): Int {
+    val last = uri.lastPathSegment ?: return 1
+
+    return if (last.startsWith("page_")) {
+        last.removePrefix("page_").toIntOrNull() ?: 1
+    } else {
+        1
+    }
+}
