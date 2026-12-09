@@ -92,6 +92,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
+import java.util.concurrent.atomic.AtomicBoolean
 
 private data class RecitationWidgetRefreshTrigger(
     val service: RecitationServiceState,
@@ -368,7 +369,7 @@ private suspend fun buildRecitationPlayerWidgetState(
         playbackState.resolvingChapterNo != null || playbackState.isBuffering
     }
 
-    val (chapterName, reciterName) = withContext(Dispatchers.IO) {
+    val [chapterName, reciterName] = withContext(Dispatchers.IO) {
         coroutineScope {
             val chapterDeferred = async {
                 repository.getChapterName(verse.chapterNo).ifBlank { verse.chapterNo.toString() }
@@ -425,12 +426,15 @@ fun updateAllRecitationPlayerWidgets(context: Context) {
 }
 
 private val recitationPlayerWidgetScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+private val recitationPlayerObserverStarted = AtomicBoolean(false)
 
 fun startRecitationPlayerWidgetObserver(context: Context) {
-    val app = context.applicationContext
+    if (!recitationPlayerObserverStarted.compareAndSet(false, true)) return
+
+    val app = context.applicationContext ?: context
 
     recitationPlayerWidgetScope.launch {
-        val controller = AndroidRecitationController.getInstance(context)
+        val controller = AndroidRecitationController.getInstance(app)
         combine(
             RecitationService.sharedState,
             controller.isPlayingState,

@@ -108,8 +108,8 @@ kotlin {
             implementation(libs.compose.multiplatform.ui.backhandler)
             api(libs.datastore.preferences.core)
             implementation(libs.datastore.core.okio)
-            implementation("com.apollographql.apollo:apollo-api:5.2.0")
-            implementation("io.github.optimumcode:json-schema-validator:0.5.5")
+            implementation(libs.apolloApi)
+            implementation(libs.jsonSchemaValidator)
         }
 
         androidMain.dependencies {

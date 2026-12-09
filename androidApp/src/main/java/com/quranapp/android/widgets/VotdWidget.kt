@@ -96,6 +96,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -310,10 +311,13 @@ fun updateAllVotdWidgets(context: Context) {
 }
 
 private val votdWidgetPrefsScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+private val votdObserverStarted = AtomicBoolean(false)
 
 @OptIn(FlowPreview::class)
 fun startVotdWidgetPreferenceObserver(context: Context) {
-    val app = context.applicationContext
+    if (!votdObserverStarted.compareAndSet(false, true)) return
+
+    val app = context.applicationContext ?: context
 
     votdWidgetPrefsScope.launch {
         combine(

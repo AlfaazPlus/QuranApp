@@ -41,7 +41,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -64,9 +63,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
-import coil3.compose.LocalPlatformContext
-import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.quranapp.android.api.resolveInventoryUrl
 import com.quranapp.android.models.ReferenceThumbnail
 import com.quranapp.android.models.ReferenceVerseModel
@@ -197,7 +193,7 @@ private fun ReferenceScreenContent(
     val type by rememberUpdatedState(typography)
     val density = LocalDensity.current
 
-    val rows = remember { mutableStateListOf<ReferenceRow>() }
+    var rows by remember { mutableStateOf<List<ReferenceRow>>(emptyList()) }
     var loading by remember { mutableStateOf(true) }
     var chapterNames by remember { mutableStateOf<Map<Int, String>>(emptyMap()) }
 
@@ -245,8 +241,7 @@ private fun ReferenceScreenContent(
     LaunchedEffect(refModel, selectedChapterChip, translationSlugs) {
         loading = true
 
-        rows.clear()
-        rows.add(ReferenceRow.Description(refModel.title, refModel.desc, refModel.thumbnail))
+        rows = listOf(ReferenceRow.Description(refModel.title, refModel.desc, refModel.thumbnail))
 
         chapterNames = withContext(Dispatchers.IO) {
             vm.repository.getChapterNames(refModel.chapters.toList())
@@ -274,7 +269,7 @@ private fun ReferenceScreenContent(
             chapterNamesByNo = chapterNames,
             onChunkBuilt = { chunkRows ->
                 if (chunkRows.isNotEmpty()) {
-                    rows.addAll(chunkRows)
+                    rows = rows + chunkRows
                     loading = false
                 }
             },
@@ -612,7 +607,6 @@ private fun ReferenceSidebarItem(
 
 @Composable
 private fun ReferenceDescription(row: ReferenceRow.Description) {
-    val platformContext = LocalPlatformContext.current
     val downloadSource = AppPreferences.observeResourceDownloadProxy()
 
     val gradient = Brush.verticalGradient(
@@ -622,20 +616,12 @@ private fun ReferenceDescription(row: ReferenceRow.Description) {
         ),
     )
 
-    val heroImageModel = remember(platformContext, row.thumbnail, downloadSource) {
-        val heroImageData =
-            when (row.thumbnail) {
-                is ReferenceThumbnail.RemoteUrl -> resolveInventoryUrl(row.thumbnail.url)
-                is ReferenceThumbnail.ResourceId -> row.thumbnail.id
-                else -> null
-            }
-
-        if (heroImageData == null) return@remember null
-
-        ImageRequest.Builder(platformContext)
-            .data(heroImageData)
-            .crossfade(true)
-            .build()
+    val heroImageData = remember(row.thumbnail, downloadSource) {
+        when (row.thumbnail) {
+            is ReferenceThumbnail.RemoteUrl -> resolveInventoryUrl(row.thumbnail.url)
+            is ReferenceThumbnail.ResourceId -> row.thumbnail.id
+            else -> null
+        }
     }
 
     Column(
@@ -645,10 +631,10 @@ private fun ReferenceDescription(row: ReferenceRow.Description) {
             .padding(start = 16.dp, end = 16.dp, top = 20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        if (heroImageModel != null) {
+        if (heroImageData != null) {
             Surface(shape = shapes.medium) {
                 AsyncImage(
-                    model = heroImageModel,
+                    model = heroImageData,
                     contentDescription = row.title,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
@@ -820,7 +806,7 @@ private suspend fun buildReferenceRows(
             }.awaitAll()
         }
 
-        for ((req, prepared) in builtWindow) {
+        for ([req, prepared] in builtWindow) {
             val verseUis =
                 prepared?.items?.filterIsInstance<ReaderLayoutItem.VerseUI>().orEmpty()
             val textStyles = prepared?.textStyles.orEmpty()
@@ -836,7 +822,7 @@ private suspend fun buildReferenceRows(
                 )
             }
 
-            for ((idx, verseUi) in verseUis.withIndex()) {
+            for ([idx, verseUi] in verseUis.withIndex()) {
                 val showDivider = if (req.isLastChunk) idx != verseUis.lastIndex else true
                 chunkRows.add(
                     ReferenceRow.VerseRow(

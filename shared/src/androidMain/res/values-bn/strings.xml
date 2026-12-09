@@ -1,7 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="strTitleFootnote">পাদটীকাগুলো দেখুন</string>
-    <string name="strTitleFootnotes">পাদটীকাগুলো দেখুন</string>
     <string name="strTitleVOTD">আজকের আয়াত</string>
     <string name="strHintSearch">অনুসন্ধান করুন</string>
     <string name="desc_votd_widget">প্রতিদিন একটি নতুন আয়াত পান</string>

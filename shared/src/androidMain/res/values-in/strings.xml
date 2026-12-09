@@ -1,7 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="strTitleFootnote">Catatan Kaki</string>
-    <string name="strTitleFootnotes">Catatan Kaki</string>
     <string name="strTitleVOTD">Ayat Hari Ini</string>
     <string name="strHintSearch">Pencarian</string>
     <string name="desc_votd_widget">Dapatkan ayat baru setiap hari</string>

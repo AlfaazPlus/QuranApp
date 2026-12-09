@@ -1,7 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="strTitleFootnote">Примечание</string>
-    <string name="strTitleFootnotes">Примечания</string>
     <string name="strTitleVOTD">Аят Дня</string>
     <string name="strHintSearch">Поиск</string>
     <string name="desc_votd_widget">Получать новое стихотворение каждый день</string>

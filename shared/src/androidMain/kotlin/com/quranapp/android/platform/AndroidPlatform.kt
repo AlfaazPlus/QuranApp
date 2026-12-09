@@ -7,6 +7,8 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.widget.Toast
 import androidx.core.net.toUri
 import com.quranapp.android.db.QURAN_DATABASE_NAME
@@ -32,7 +34,19 @@ import okio.buffer
 import okio.source
 import java.io.File
 import java.lang.ref.WeakReference
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.zip.ZipFile
+
+private val androidPlatformInstalled = AtomicBoolean(false)
+private val mainHandler = Handler(Looper.getMainLooper())
+
+private fun runOnMainThread(block: () -> Unit) {
+    if (Looper.myLooper() == Looper.getMainLooper()) {
+        block()
+    } else {
+        mainHandler.post(block)
+    }
+}
 
 fun installAndroidFileSystem(context: Context) {
     // Called from Application.attachBaseContext, where applicationContext is still null.
@@ -41,8 +55,10 @@ fun installAndroidFileSystem(context: Context) {
 }
 
 fun installAndroidPlatform(context: Context) {
-    val app = context.applicationContext
+    val app = context.applicationContext ?: context
     ComposeResourceFiles.install(app)
+
+    if (!androidPlatformInstalled.compareAndSet(false, true)) return
 
     Platform.install(
         assets = AndroidAppAssets(app),
@@ -77,14 +93,16 @@ private class AndroidAppMessages(
     }
 
     private fun showToast(text: String, duration: Int) {
-        try {
-            toast?.get()?.cancel()
-        } catch (_: Exception) {
-        }
+        runOnMainThread {
+            try {
+                toast?.get()?.cancel()
+            } catch (_: Exception) {
+            }
 
-        val next = Toast.makeText(context, text, duration)
-        toast = WeakReference(next)
-        next.show()
+            val next = Toast.makeText(context, text, duration)
+            toast = WeakReference(next)
+            next.show()
+        }
     }
 }
 
@@ -282,7 +300,9 @@ private class AndroidAppLinks(
         try {
             context.startActivity(intent)
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(context, "Failed to open.", Toast.LENGTH_SHORT).show()
+            runOnMainThread {
+                Toast.makeText(context, "Failed to open.", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 }

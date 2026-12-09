@@ -5,6 +5,7 @@ import android.content.pm.ApplicationInfo
 import com.quranapp.android.shared.BuildConfig
 
 object AndroidAppContext {
+    @Volatile
     private lateinit var appContext: Context
 
     fun init(context: Context) {

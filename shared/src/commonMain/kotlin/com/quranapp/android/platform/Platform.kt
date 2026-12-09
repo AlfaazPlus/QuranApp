@@ -7,6 +7,7 @@ import com.quranapp.android.platform.notification.NotificationManager
 import com.quranapp.android.platform.shortcut.ShortcutManager
 import com.quranapp.android.task.TaskManager
 import com.quranapp.platform.AppImageLoader
+import kotlin.concurrent.Volatile
 import kotlinx.coroutines.flow.StateFlow
 import okio.Path
 import okio.Source
@@ -84,30 +85,55 @@ interface SystemServices {
 }
 
 object Platform {
+    @Volatile
     lateinit var assets: AppAssets
         private set
+
+    @Volatile
     lateinit var files: AppFileSystem
         private set
+
+    @Volatile
     lateinit var externalFiles: ExternalFiles
         private set
+
+    @Volatile
     lateinit var fonts: FontLoader
         private set
+
+    @Volatile
     lateinit var audio: MediaPlayer
         private set
+
+    @Volatile
     lateinit var links: AppLinks
         private set
+
+    @Volatile
     lateinit var messages: AppMessages
         private set
+
+    @Volatile
     lateinit var networkMonitor: NetworkMonitor
         private set
+
+    @Volatile
     lateinit var system: SystemServices
         private set
+
+    @Volatile
     lateinit var environment: SystemEnvironment
         private set
+
+    @Volatile
     lateinit var navigator: AppNavigator
         private set
+
+    @Volatile
     lateinit var verseRenderer: VerseRenderer
         private set
+
+    @Volatile
     lateinit var imageExporter: ShareImageExporter
         private set
 

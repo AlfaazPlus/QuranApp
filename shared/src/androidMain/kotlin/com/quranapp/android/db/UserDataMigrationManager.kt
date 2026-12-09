@@ -12,8 +12,9 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
 class UserDataMigrationManager(
-    private val context: Context,
+    context: Context,
 ) {
+    private val appContext = context.applicationContext ?: context
 
     companion object {
         private const val PREF_NAME = "user_data_migration"
@@ -23,7 +24,7 @@ class UserDataMigrationManager(
 
     private fun migrateBookmarksIfNeeded() {
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-            val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+            val prefs = appContext.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
             val alreadyMigrated = prefs.getBoolean(KEY_BOOKMARKS_MIGRATED, false)
 
             if (alreadyMigrated) {
@@ -64,7 +65,7 @@ class UserDataMigrationManager(
 
     private fun migrateReadHistoryIfNeeded() {
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-            val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+            val prefs = appContext.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
 
             if (prefs.getBoolean(KEY_READ_HISTORY_MIGRATED, false)) {
                 Logger.d("ReadHistory - already migrated!")
@@ -73,7 +74,7 @@ class UserDataMigrationManager(
 
             Logger.d("ReadHistory - running migration")
             val userDatabase = DatabaseProvider.getUserDatabase()
-            ReadHistoryMigration.migrateIfNeeded(context, userDatabase)
+            ReadHistoryMigration.migrateIfNeeded(appContext, userDatabase)
 
             prefs.edit(commit = true) {
                 putBoolean(KEY_READ_HISTORY_MIGRATED, true)

@@ -6,15 +6,6 @@
     <color name="colorBGPage">#151515</color>
 
     <color name="colorText">@color/white</color>
-    <color name="colorText2">#B0B0B0</color>
-    <color name="colorText3">#858585</color>
 
     <color name="colorIcon">#A5A5A5</color>
-    <color name="colorDivider">#202020</color>
-    <color name="colorDividerContrast">#3E3E3E</color>
-    <color name="colorDividerVariable">#FF303030</color>
-
-    <!--    <color name="colorBGReaderHeader">#FF151515</color>-->
-    <color name="colorBGReaderChapterSerial">#FF333333</color>
-
 </resources>

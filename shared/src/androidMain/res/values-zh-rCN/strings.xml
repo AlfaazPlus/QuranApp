@@ -1,7 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="strTitleFootnote">脚注</string>
-    <string name="strTitleFootnotes">脚注</string>
     <string name="strTitleVOTD">每日经文</string>
     <string name="strHintSearch">搜索</string>
     <string name="desc_votd_widget">每天获得一句经文</string>

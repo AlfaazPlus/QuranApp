@@ -1,6 +1,7 @@
 package com.quranapp.android.components.quranicTopics
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,9 +34,6 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import coil3.compose.AsyncImage
-import coil3.compose.LocalPlatformContext
-import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.quranapp.android.api.resolveInventoryUrl
 import com.quranapp.android.components.reader.dialogs.QuickReference
 import com.quranapp.android.components.reader.dialogs.QuickReferenceData
@@ -53,6 +51,7 @@ import com.quranapp.android.utils.app.Logger
 import com.quranapp.android.utils.reader.factory.ReaderFactory
 import com.quranapp.android.viewmodel.TopicNode
 import com.quranapp.android.viewmodel.TopicsTree
+import org.jetbrains.compose.resources.painterResource
 
 @Composable
 internal fun TopicHeroCard(
@@ -62,20 +61,13 @@ internal fun TopicHeroCard(
     breadcrumbs: List<TopicNode>,
     visibleRelatedCount: Int,
 ) {
-    val platformContext = LocalPlatformContext.current
     val downloadSource = AppPreferences.observeResourceDownloadProxy()
     var quickRefData by remember { mutableStateOf<QuickReferenceData?>(null) }
 
-    val heroImageData = remember(topic.imageUrl, downloadSource) {
-        topic.imageUrl?.let(::resolveInventoryUrl) ?: Res.drawable.quran_wallpaper
+    val heroImageUrl = remember(topic.imageUrl, downloadSource) {
+        topic.imageUrl?.let(::resolveInventoryUrl)
     }
-
-    val heroImageModel = remember(heroImageData, platformContext) {
-        ImageRequest.Builder(platformContext)
-            .data(heroImageData)
-            .crossfade(true)
-            .build()
-    }
+    val fallbackPainter = painterResource(Res.drawable.quran_wallpaper)
 
     val kindLabel = topic.kindLabel()
     val typeLabel = topic.type.readableType()
@@ -122,14 +114,28 @@ internal fun TopicHeroCard(
                 modifier = Modifier.padding(12.dp),
                 shape = shapes.medium,
             ) {
-                AsyncImage(
-                    model = heroImageModel,
-                    contentDescription = topic.title,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(210.dp),
-                )
+                val imageModifier = Modifier
+                    .fillMaxWidth()
+                    .height(210.dp)
+
+                if (heroImageUrl != null) {
+                    AsyncImage(
+                        model = heroImageUrl,
+                        contentDescription = topic.title,
+                        contentScale = ContentScale.Crop,
+                        placeholder = fallbackPainter,
+                        error = fallbackPainter,
+                        fallback = fallbackPainter,
+                        modifier = imageModifier,
+                    )
+                } else {
+                    Image(
+                        painter = fallbackPainter,
+                        contentDescription = topic.title,
+                        contentScale = ContentScale.Crop,
+                        modifier = imageModifier,
+                    )
+                }
             }
 
             Column(

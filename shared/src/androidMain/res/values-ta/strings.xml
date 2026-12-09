@@ -1,7 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="strTitleFootnote">அடிக்குறிப்பு</string>
-    <string name="strTitleFootnotes">அடிக்குறிப்புகள்</string>
     <string name="strTitleVOTD">அன்றைய உரையாடல்</string>
     <string name="strHintSearch">தேடல்</string>
     <string name="desc_votd_widget">தினமும் ஒரு புதிய வசனத்தைப் பெறுக</string>

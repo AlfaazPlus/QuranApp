@@ -1,7 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="strTitleFootnote">Talababa</string>
-    <string name="strTitleFootnotes">Mga Talababa</string>
     <string name="strTitleVOTD">Taludtod ng Araw</string>
     <string name="strHintSearch">Hanapin</string>
     <string name="desc_votd_widget">Kumuha ng bagong taludtod araw-araw</string>

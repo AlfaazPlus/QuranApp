@@ -7,12 +7,12 @@ import android.graphics.PorterDuffColorFilter
 import android.graphics.Rect
 import android.os.Handler
 import android.os.Looper
+import android.util.LruCache
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.createBitmap
 import java.io.ByteArrayOutputStream
 import java.util.WeakHashMap
-import java.util.concurrent.ConcurrentHashMap
 import android.graphics.Bitmap as AndroidBitmap
 
 actual typealias AtlasBitmap = AndroidBitmap
@@ -57,17 +57,25 @@ internal actual fun AtlasBitmap.recycleAtlas() {
 }
 
 internal actual class PlacementCache actual constructor() {
-    private val map = ConcurrentHashMap<String, List<AtlasGlyphPlacement>>()
+    private val cache = LruCache<String, List<AtlasGlyphPlacement>>(MAX_ENTRIES)
 
-    actual fun get(key: String): List<AtlasGlyphPlacement>? = map[key]
+    actual fun get(key: String): List<AtlasGlyphPlacement>? = cache.get(key)
 
-    actual fun contains(key: String): Boolean = map.containsKey(key)
+    actual fun contains(key: String): Boolean = cache.get(key) != null
 
     actual fun getOrInsert(
         key: String,
         value: List<AtlasGlyphPlacement>,
     ): List<AtlasGlyphPlacement> {
-        return map.putIfAbsent(key, value) ?: value
+        synchronized(cache) {
+            cache.get(key)?.let { return it }
+            cache.put(key, value)
+            return value
+        }
+    }
+
+    private companion object {
+        const val MAX_ENTRIES = 4096
     }
 }
 

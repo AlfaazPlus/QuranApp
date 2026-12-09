@@ -170,9 +170,12 @@ internal fun RelationshipType.readableLabel(): String =
         RelationshipType.NONE -> "Connection"
     }
 
+private val HTML_TAG_REGEX = Regex("<[^>]+>")
+private val WHITESPACE_REGEX = Regex("\\s+")
+
 internal fun String.asPreviewText(): String =
-    replace(Regex("<[^>]+>"), " ")
-        .replace(Regex("\\s+"), " ")
+    replace(HTML_TAG_REGEX, " ")
+        .replace(WHITESPACE_REGEX, " ")
         .trim()
 
 internal fun TopicNode.explorationHint(

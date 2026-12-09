@@ -43,6 +43,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
 
+private val REF_AR_REGEX = Regex("\\{\\{REF_AR=(\\d+):(\\d+)\\}\\}")
+
 @Composable
 fun ScienceContentScreen(
     item: QuranScienceItem?,
@@ -168,8 +170,7 @@ private suspend fun renderScienceDocument(
     var document = topicHtml
     document = base.replace("{{CONTENT}}", document)
 
-    val regexAr = Regex("\\{\\{REF_AR=(\\d+):(\\d+)\\}\\}")
-    val verseRefs = regexAr.findAll(document).map {
+    val verseRefs = REF_AR_REGEX.findAll(document).map {
         it.groupValues[1].toInt() to it.groupValues[2].toInt()
     }.distinct().toList()
 
@@ -198,7 +199,7 @@ private suspend fun renderScienceDocument(
         ),
     )
 
-    document = regexAr.replace(document) { matchResult ->
+    document = REF_AR_REGEX.replace(document) { matchResult ->
         val chapterNo = matchResult.groupValues[1].toInt()
         val verseNo = matchResult.groupValues[2].toInt()
         verseWeb.verseCardHtmlByRef[chapterNo to verseNo].orEmpty()

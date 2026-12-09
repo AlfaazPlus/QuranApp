@@ -1,7 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="strTitleFootnote">फुटनोट</string>
-    <string name="strTitleFootnotes">फुटनोट</string>
     <string name="strTitleVOTD">आज की आयत</string>
     <string name="strHintSearch">खोजें</string>
     <string name="desc_votd_widget">हर दिन एक नया आयात प्राप्त करें</string>

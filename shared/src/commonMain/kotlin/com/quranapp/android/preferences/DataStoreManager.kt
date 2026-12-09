@@ -9,6 +9,8 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.quranapp.android.platform.platformSynchronized
+import kotlin.concurrent.Volatile
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -44,25 +46,35 @@ class PrefResult(private val map: Map<PrefKey<*>, Any?>) {
 
 object DataStoreManager {
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
+    private val initLock = Any()
     private val cachedPreferences = MutableStateFlow<Preferences?>(null)
+    @Volatile
     private lateinit var preferences: DataStore<Preferences>
+    private var collectorStarted = false
 
     fun init(storageDirectory: Path) {
-        if (!::preferences.isInitialized) {
-            val path = storageDirectory / "datastore" / "$DATASTORE_NAME.preferences_pb"
-            preferences = PreferenceDataStoreFactory.createWithPath(
-                scope = scope,
-                produceFile = { path },
-            )
+        val dataStore = platformSynchronized(initLock) {
+            if (!::preferences.isInitialized) {
+                val path = storageDirectory / "datastore" / "$DATASTORE_NAME.preferences_pb"
+                preferences = PreferenceDataStoreFactory.createWithPath(
+                    scope = scope,
+                    produceFile = { path },
+                )
+            }
+            preferences
         }
 
         if (cachedPreferences.value == null) {
-            runBlocking {
-                cachedPreferences.value = preferences.data.first()
-            }
+            val initial = runBlocking { dataStore.data.first() }
+            cachedPreferences.compareAndSet(null, initial)
+        }
 
-            scope.launch {
-                preferences.data.collect { cachedPreferences.value = it }
+        platformSynchronized(initLock) {
+            if (!collectorStarted) {
+                collectorStarted = true
+                scope.launch {
+                    dataStore.data.collect { cachedPreferences.value = it }
+                }
             }
         }
     }

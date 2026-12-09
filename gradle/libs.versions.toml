@@ -38,6 +38,8 @@ accompanist = "0.37.3"
 glance = "1.2.0"
 coil = "3.6.3"
 ksp = "2.3.6"
+apolloApi = "5.2.0"
+jsonSchemaValidator = "0.5.5"
 
 
 [libraries]
@@ -122,6 +124,9 @@ glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = 
 coil-core = { module = "io.coil-kt.coil3:coil-core", version.ref = "coil" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
+
+apolloApi = { module = "com.apollographql.apollo:apollo-api", version.ref = "apolloApi" }
+jsonSchemaValidator = { module = "io.github.optimumcode:json-schema-validator", version.ref = "jsonSchemaValidator" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "gradle" }

@@ -24,6 +24,7 @@ import java.util.concurrent.ConcurrentHashMap
  * Font files are extracted once into the app cache and parsed typefaces are cached in memory by [FontResource].
  */
 object ComposeResourceFiles {
+    @Volatile
     private lateinit var appContext: Context
     private val fontFiles = ConcurrentHashMap<FontResource, File>()
     private val typefaces = ConcurrentHashMap<FontResource, Typeface>()
