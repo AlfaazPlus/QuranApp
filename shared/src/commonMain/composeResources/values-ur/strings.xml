@@ -579,4 +579,7 @@
     <string name="tajweed_ghunna">اخفاء اور غنہ</string>
     <string name="tajweed_qalqala">قلقلہ</string>
     <string name="tajweed_tafkhim">تفخیم</string>
+    <string name="byteProgress" formatted="false">%1$s / %2$s</string>
+    <string name="appearance">ظاہری شکل</string>
+    <string name="startHomeTab">شروع ہونے پر ابتدائی ٹیب</string>
 </resources>

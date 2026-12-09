@@ -563,4 +563,7 @@
     <string name="tajweed_ghunna">伊克法和古纳</string>
     <string name="tajweed_qalqala">卡尔卡拉</string>
     <string name="tajweed_tafkhim">塔夫金</string>
+    <string name="byteProgress" formatted="false">%1$s / %2$s</string>
+    <string name="appearance">外观</string>
+    <string name="startHomeTab">启动时的初始标签页</string>
 </resources>

@@ -562,7 +562,7 @@
         <item quantity="one">%1$d place</item>
         <item quantity="other">%1$d places</item>
     </plurals>
-    <string name="app_name">QuranApp</string>
+    <string name="app_name" translatable="false">QuranApp</string>
     <string name="tajweed_silent_letter">Silent letter</string>
     <string name="tajweed_normal_madd">Normal madd (2)</string>
     <string name="tajweed_separated_madd">Separated madd (2/4/6)</string>

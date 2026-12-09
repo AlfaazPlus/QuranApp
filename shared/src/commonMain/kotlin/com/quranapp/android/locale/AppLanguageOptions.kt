@@ -23,6 +23,7 @@ val appLanguageOptions: List<AppLanguageOption> = listOf(
     AppLanguageOption("it", "Italiano"),
     AppLanguageOption("ky", "Кыргызча"),
     AppLanguageOption("ml", "മലയാളം"),
+    AppLanguageOption("pl", "Polski"),
     AppLanguageOption("pt", "Português"),
     AppLanguageOption("ru", "Русский"),
     AppLanguageOption("sd", "سنڌي"),

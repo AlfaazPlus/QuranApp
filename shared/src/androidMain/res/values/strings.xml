@@ -6,5 +6,5 @@
     <string name="recitationPlayer">Recitation Player</string>
     <string name="desc_recitation_player_widget">Control Quran recitation from your home screen</string>
 
-    <string name="app_name">QuranApp</string>
+    <string name="app_name" translatable="false">QuranApp</string>
 </resources>

@@ -576,4 +576,7 @@
     <string name="tajweed_ghunna">İhfa ve Ghunna</string>
     <string name="tajweed_qalqala">Kalkala</string>
     <string name="tajweed_tafkhim">Tefhim</string>
+    <string name="byteProgress" formatted="false">%1$s / %2$s</string>
+    <string name="appearance">Görünüm</string>
+    <string name="startHomeTab">Başlangıç sekmesi</string>
 </resources>

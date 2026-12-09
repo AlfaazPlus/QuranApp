@@ -577,4 +577,7 @@
     <string name="tajweed_ghunna">Ghunna/ikhfa’</string>
     <string name="tajweed_qalqala">Qalqala (echo)</string>
     <string name="tajweed_tafkhim">Tafkhim (heavy)</string>
+    <string name="byteProgress" formatted="false">%1$s / %2$s</string>
+    <string name="appearance">दिखावट</string>
+    <string name="startHomeTab">लॉन्च पर शुरुआती टैब</string>
 </resources>

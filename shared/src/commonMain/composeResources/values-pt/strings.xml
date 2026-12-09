@@ -585,4 +585,7 @@
     <string name="tajweed_ghunna">Ghunna/ikhfa\'</string>
     <string name="tajweed_qalqala">Qalqala (eco)</string>
     <string name="tajweed_tafkhim">Tafkhim (pesado)</string>
+    <string name="byteProgress" formatted="false">%1$s / %2$s</string>
+    <string name="appearance">Aparência</string>
+    <string name="startHomeTab">Aba inicial ao abrir</string>
 </resources>

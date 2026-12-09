@@ -569,4 +569,7 @@
     <string name="tajweed_ghunna">ইখফা ও ঘুন্না</string>
     <string name="tajweed_qalqala">কলকালা</string>
     <string name="tajweed_tafkhim">তাফখিম</string>
+    <string name="byteProgress" formatted="false">%1$s / %2$s</string>
+    <string name="appearance">চেহারা</string>
+    <string name="startHomeTab">চালু করার সময় শুরুর ট্যাব</string>
 </resources>

@@ -603,4 +603,7 @@
     <string name="tajweed_ghunna">غنة / إخفاء</string>
     <string name="tajweed_qalqala">قلقلة</string>
     <string name="tajweed_tafkhim">تفخيم الصوت</string>
+    <string name="byteProgress" formatted="false">%1$s / %2$s</string>
+    <string name="appearance">المظهر</string>
+    <string name="startHomeTab">علامة التبويب عند التشغيل</string>
 </resources>

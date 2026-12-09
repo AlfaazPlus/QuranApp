@@ -591,4 +591,7 @@
     <string name="tajweed_ghunna">Ихфа и Гунна</string>
     <string name="tajweed_qalqala">Калькала</string>
     <string name="tajweed_tafkhim">Тафхим</string>
+    <string name="byteProgress" formatted="false">%1$s / %2$s</string>
+    <string name="appearance">Внешний вид</string>
+    <string name="startHomeTab">Начальная вкладка при запуске</string>
 </resources>

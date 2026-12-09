@@ -565,4 +565,7 @@
     <string name="tajweed_ghunna">Ikhfa/Ghunnah\'</string>
     <string name="tajweed_qalqala">Qalqalah</string>
     <string name="tajweed_tafkhim">Tafkhim</string>
+    <string name="byteProgress" formatted="false">%1$s / %2$s</string>
+    <string name="appearance">Tampilan</string>
+    <string name="startHomeTab">Tab awal saat dibuka</string>
 </resources>
