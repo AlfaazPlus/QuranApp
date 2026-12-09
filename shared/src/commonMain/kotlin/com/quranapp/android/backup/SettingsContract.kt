@@ -2,6 +2,7 @@ package com.quranapp.android.backup
 
 import com.quranapp.android.locale.LOCALE_DEFAULT
 import com.quranapp.android.locale.NumeralSystem
+import com.quranapp.android.navigation.HomeTab
 import com.quranapp.android.platform.AppThemeMode
 import com.quranapp.android.reader.ReaderMode
 import com.quranapp.android.reader.ReadingLayout
@@ -46,6 +47,7 @@ data class SettingsRead(
 object SettingsContract {
     const val LOCALE = "app.locale"
     const val NUMERAL_SYSTEM = "app.numeralSystemId"
+    const val START_HOME_TAB = "app.startHomeTab"
     const val DEVELOPER_MODE = "app.developerMode"
     const val THEME = "appearance.themeId"
     const val THEME_COLOR = "appearance.colorId"
@@ -89,6 +91,12 @@ object SettingsContract {
             SettingKind.TEXT,
             true,
             allowed = NumeralSystem.entries.map { it.storageKey }.toSet(),
+        ),
+        SettingSpec(
+            START_HOME_TAB,
+            SettingKind.TEXT,
+            true,
+            allowed = HomeTab.entries.map { it.key }.toSet(),
         ),
         SettingSpec(DEVELOPER_MODE, SettingKind.BOOLEAN, true),
         SettingSpec(DAILY_REMINDER, SettingKind.BOOLEAN, true),

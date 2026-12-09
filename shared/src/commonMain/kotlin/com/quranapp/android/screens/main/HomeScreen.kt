@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.components.MainAppBar
+import com.quranapp.android.components.mainBottomNavigationOuterHeight
 import com.quranapp.android.components.homepage.AppUpdateBanner
 import com.quranapp.android.components.homepage.AutoBackupDeletedBanner
 import com.quranapp.android.components.homepage.HomeResourceUpdatesBanner
@@ -40,7 +41,8 @@ fun HomeScreen() {
                 .background(colorScheme.background)
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = 64.dp)
-                .padding(bottom = MINI_PLAYER_HEIGHT),
+                .padding(bottom = MINI_PLAYER_HEIGHT)
+                .padding(bottom = mainBottomNavigationOuterHeight()),
         ) {
             AppUpdateBanner()
             AutoBackupDeletedBanner()

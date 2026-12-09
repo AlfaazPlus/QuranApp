@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.quranapp.android.locale.LOCALE_DEFAULT
+import com.quranapp.android.navigation.HomeTab
 import com.quranapp.android.utils.app.ResourceDownloadProxy
 
 object AppPreferences {
@@ -17,6 +18,10 @@ object AppPreferences {
     val KEY_NUMERAL_SYSTEM = PrefKey(stringPreferencesKey("app_numeral_system"), "")
     val KEY_LEGACY_APP_CONFIGS_MIGRATED =
         PrefKey(booleanPreferencesKey("app_configs.legacy_migrated_v1"), false)
+    val KEY_START_HOME_TAB = PrefKey(
+        stringPreferencesKey("app.start_home_tab"),
+        HomeTab.DEFAULT.key,
+    )
 
     fun getLastCrashLogFilename(): String? {
         return DataStoreManager.read(KEY_LAST_CRASH_LOG_FILENAME).takeIf { it.isNotEmpty() }
@@ -75,5 +80,18 @@ object AppPreferences {
     fun observeResourceDownloadProxy(): ResourceDownloadProxy {
         return DataStoreManager.observe(KEY_DOWNLOAD_PROXY)
             .let { ResourceDownloadProxy.fromValue(it) }
+    }
+
+    fun getStartHomeTab(): HomeTab {
+        return HomeTab.fromKey(DataStoreManager.read(KEY_START_HOME_TAB))
+    }
+
+    suspend fun setStartHomeTab(tab: HomeTab) {
+        DataStoreManager.write(KEY_START_HOME_TAB, tab.key)
+    }
+
+    @Composable
+    fun observeStartHomeTab(): HomeTab {
+        return HomeTab.fromKey(DataStoreManager.observe(KEY_START_HOME_TAB))
     }
 }

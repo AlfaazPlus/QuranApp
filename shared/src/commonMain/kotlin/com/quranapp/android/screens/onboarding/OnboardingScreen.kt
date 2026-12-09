@@ -55,14 +55,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_arrow_left
 import com.quranapp.android.generated.resources.dr_icon_language
@@ -106,7 +107,7 @@ private val onboardingItems = listOf(
     Res.string.strTitleSelectTafsir to Res.string.onboardDescTafsir,
 )
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class)
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun OnboardingScreen(onComplete: () -> Unit) {
     val scope = rememberCoroutineScope()
@@ -122,7 +123,10 @@ fun OnboardingScreen(onComplete: () -> Unit) {
         snapshotFlow { pagerState.settledPage }.collectLatest { savedPage = it }
     }
 
-    BackHandler(enabled = pagerState.currentPage > 0) {
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = pagerState.currentPage > 0,
+    ) {
         scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) }
     }
 

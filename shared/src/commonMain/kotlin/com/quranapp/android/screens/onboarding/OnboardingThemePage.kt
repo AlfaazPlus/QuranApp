@@ -77,7 +77,7 @@ fun OnboardingThemePage() {
                 .verticalScroll(scrollState)
                 .padding(8.dp),
         ) {
-            items.forEach { (mode, title, description) ->
+            items.forEach { [mode, title, description] ->
                 RadioItem(
                     title = title,
                     subtitle = description,

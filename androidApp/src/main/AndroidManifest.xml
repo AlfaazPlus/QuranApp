@@ -157,7 +157,6 @@
                     android:resource="@xml/searchable" />
         </activity>
 
-        <activity android:name=".activities.ActivityReaderIndexPage" />
         <activity
                 android:name=".activities.ActivityReader"
                 android:exported="true"

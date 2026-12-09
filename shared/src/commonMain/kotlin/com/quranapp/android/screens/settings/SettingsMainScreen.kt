@@ -47,11 +47,11 @@ import com.quranapp.android.generated.resources.strLabelSelectedCount
 import com.quranapp.android.generated.resources.strLabelSystemDefault
 import com.quranapp.android.generated.resources.strTitleAppLanguage
 import com.quranapp.android.generated.resources.strTitleAppSettings
+import com.quranapp.android.generated.resources.appearance
 import com.quranapp.android.generated.resources.strTitleReaderSettings
 import com.quranapp.android.generated.resources.strTitleScripts
 import com.quranapp.android.generated.resources.strTitleSettings
 import com.quranapp.android.generated.resources.strTitleTafsir
-import com.quranapp.android.generated.resources.strTitleTheme
 import com.quranapp.android.generated.resources.strTitleTranslations
 import com.quranapp.android.generated.resources.strTitleVOTD
 import com.quranapp.android.generated.resources.textSizes
@@ -133,10 +133,10 @@ fun SettingsMainScreen(
                 ) { navController.navigate(SettingRoutes.LANGUAGE) }
 
                 SettingsItem(
-                    title = Res.string.strTitleTheme,
+                    title = Res.string.appearance,
                     subtitle = ThemeUtils.resolveThemeModeLabel(ThemeUtils.observeThemeMode()),
                     icon = Res.drawable.dr_icon_theme,
-                ) { navController.navigate(SettingRoutes.THEME) }
+                ) { navController.navigate(SettingRoutes.APPEARANCE) }
 
                 SettingsItem(
                     title = Res.string.strTitleVOTD,

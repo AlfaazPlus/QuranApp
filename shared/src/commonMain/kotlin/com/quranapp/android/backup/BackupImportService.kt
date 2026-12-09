@@ -3,6 +3,7 @@ package com.quranapp.android.backup
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.db.entities.user.BookmarkEntity
 import com.quranapp.android.locale.appLocale
+import com.quranapp.android.navigation.HomeTab
 import com.quranapp.android.platform.AppThemeMode
 import com.quranapp.android.platform.Platform
 import com.quranapp.android.preferences.AppPreferences
@@ -121,6 +122,8 @@ class BackupImportService() {
             JsonPrimitive(AppPreferences.getResourceDownloadProxy().value)
         values[SettingsContract.DEVELOPER_MODE] =
             JsonPrimitive(AppPreferences.getDeveloperModeEnabled())
+        values[SettingsContract.START_HOME_TAB] =
+            JsonPrimitive(AppPreferences.getStartHomeTab().key)
         values[SettingsContract.AUTO_SCROLL_SPEED] =
             JsonPrimitive(ReaderPreferences.getAutoScrollSpeed())
         values[SettingsContract.ARABIC_ENABLED] =
@@ -198,6 +201,12 @@ class BackupImportService() {
 
             SettingsContract.NUMERAL_SYSTEM -> {
                 AppPreferences.setNumeralSystem((setting.value as SettingValue.Text).value)
+            }
+
+            SettingsContract.START_HOME_TAB -> {
+                AppPreferences.setStartHomeTab(
+                    HomeTab.fromKey((setting.value as SettingValue.Text).value),
+                )
             }
 
             SettingsContract.DAILY_REMINDER -> {

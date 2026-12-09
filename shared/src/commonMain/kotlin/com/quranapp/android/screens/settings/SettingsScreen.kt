@@ -62,7 +62,7 @@ fun SettingsScreen(
                     )
                 }
                 route(SettingRoutes.LANGUAGE) { LanguageSelectionScreen() }
-                route(SettingRoutes.THEME) { SettingsThemeScreen() }
+                route(SettingRoutes.APPEARANCE) { SettingsAppearanceScreen() }
                 route(SettingRoutes.TRANSLATIONS) { TranslationSelectionScreen() }
                 route(SettingRoutes.TRANSLATIONS_DOWNLOAD) { TranslationDownloadScreen() }
                 route(SettingRoutes.TAFSIR) { TafsirSelectionScreen() }

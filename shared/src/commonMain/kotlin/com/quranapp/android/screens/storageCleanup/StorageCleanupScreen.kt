@@ -9,9 +9,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.backhandler.BackHandler
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import com.quranapp.android.components.common.AppBar
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.strTitleRecitations
@@ -30,15 +31,15 @@ enum class StorageCleanupPane(val titleRes: StringResource) {
     Tafsir(Res.string.strTitleTafsir),
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun StorageCleanupScreen() {
     var pane by remember { mutableStateOf(StorageCleanupPane.Hub) }
 
-    if (pane != StorageCleanupPane.Hub) {
-        BackHandler {
-            pane = StorageCleanupPane.Hub
-        }
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = pane != StorageCleanupPane.Hub,
+    ) {
+        pane = StorageCleanupPane.Hub
     }
 
     Scaffold(

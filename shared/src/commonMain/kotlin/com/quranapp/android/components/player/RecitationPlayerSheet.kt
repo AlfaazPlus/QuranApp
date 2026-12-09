@@ -1,11 +1,9 @@
 package com.quranapp.android.components.player
 
-import androidx.compose.ui.ExperimentalComposeUiApi
-import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -41,6 +39,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import com.quranapp.android.extensions.appViewModel
 import com.quranapp.android.platform.Platform
 import com.quranapp.android.utils.mediaplayer.RecitationController
@@ -104,7 +105,6 @@ fun rememberMiniPlayerVisibilityState(
     }
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun RecitationPlayerSheet(
     modifier: Modifier = Modifier,
@@ -143,18 +143,21 @@ fun RecitationPlayerSheet(
         if (!isVisible) expanded = false
     }
 
-    BackHandler(enabled = expanded && isVisible) {
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = expanded && isVisible,
+    ) {
         expanded = false
     }
 
     val miniPlayerTotalHeight = MINI_PLAYER_HEIGHT
 
-    val targetBottomInset = if (expanded) 0.dp else collapsedBottomInset
-    val animatedBottomInset by animateDpAsState(
-        targetValue = targetBottomInset,
-        animationSpec = PlayerMotionSpring,
+    val expandInsetFraction by animateFloatAsState(
+        targetValue = if (expanded) 0f else 1f,
+        animationSpec = spring(dampingRatio = 0.82f, stiffness = Spring.StiffnessLow),
         label = "playerBottomInset",
     )
+    val animatedBottomInset = collapsedBottomInset * expandInsetFraction
 
     val hideOnScrollOffset =
         if (expanded) {

@@ -31,9 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.Placeholder
@@ -44,6 +42,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.quranapp.android.components.common.AppBar
 import com.quranapp.android.components.common.MessageCard
@@ -95,7 +96,6 @@ private sealed interface BookmarkDeleteTarget {
     data class Selected(val ids: Set<Long>) : BookmarkDeleteTarget
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun BookmarksScreen(vm: BookmarksViewModel = appViewModel()) {
     val scope = rememberCoroutineScope()
@@ -109,7 +109,10 @@ fun BookmarksScreen(vm: BookmarksViewModel = appViewModel()) {
 
     val selecting = selectedIds.isNotEmpty()
 
-    BackHandler(enabled = selecting) {
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = selecting,
+    ) {
         selectedIds = emptySet()
     }
 

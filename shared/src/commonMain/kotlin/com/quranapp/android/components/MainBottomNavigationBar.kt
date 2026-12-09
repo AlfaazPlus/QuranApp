@@ -1,6 +1,7 @@
 package com.quranapp.android.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,16 +23,12 @@ import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavDestination.Companion.hierarchy
-import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.currentBackStackEntryAsState
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_home
 import com.quranapp.android.generated.resources.ic_library
@@ -39,10 +36,7 @@ import com.quranapp.android.generated.resources.library
 import com.quranapp.android.generated.resources.quran_kareem
 import com.quranapp.android.generated.resources.strLabelNavHome
 import com.quranapp.android.generated.resources.strTitleQuran
-import com.quranapp.android.navigation.AppRoute
-import com.quranapp.android.navigation.AppRoutes
-import com.quranapp.android.navigation.MainRoutes
-import com.quranapp.android.platform.Platform
+import com.quranapp.android.navigation.HomeTab
 import com.quranapp.android.theme.alpha
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
@@ -58,22 +52,13 @@ fun mainBottomNavigationOuterHeight(): Dp {
 }
 
 @Composable
-fun MainBottomNavigationBar(navController: NavHostController) {
-    val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentDestination = navBackStackEntry?.destination
-
-    val handleClick = { route: String ->
-        navController.navigate(route) {
-            popUpTo(navController.graph.findStartDestination().id) {
-                saveState = true
-            }
-            launchSingleTop = true
-            restoreState = true
-        }
-    }
-
+fun MainBottomNavigationBar(
+    currentTab: HomeTab,
+    onSelectTab: (HomeTab) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .background(colorScheme.surfaceContainer)
             .windowInsetsPadding(WindowInsets.navigationBars)
@@ -88,19 +73,26 @@ fun MainBottomNavigationBar(navController: NavHostController) {
             BottomItem(
                 Res.string.strLabelNavHome,
                 Res.drawable.dr_icon_home,
-                currentDestination?.hierarchy?.any { it.route == MainRoutes.HOME } == true,
+                currentTab == HomeTab.HOME,
             ) {
-                handleClick(MainRoutes.HOME)
+                onSelectTab(HomeTab.HOME)
             }
+
+            val isQuranSelected = currentTab == HomeTab.QURAN
 
             Box(
                 modifier = Modifier
                     .height(52.dp)
                     .width(140.dp)
                     .clip(CircleShape)
-                    .background(colorScheme.primary)
+                    .background(if (isQuranSelected) colorScheme.primary else Color.Transparent)
+                    .border(
+                        1.dp,
+                        if (isQuranSelected) Color.Transparent else colorScheme.outlineVariant,
+                        CircleShape
+                    )
                     .clickable {
-                        Platform.navigator.navigate(AppRoute.Screen(AppRoutes.READER_INDEX))
+                        onSelectTab(HomeTab.QURAN)
                     }
                     .padding(4.dp),
                 contentAlignment = Alignment.Center
@@ -108,15 +100,16 @@ fun MainBottomNavigationBar(navController: NavHostController) {
                 Icon(
                     painterResource(Res.drawable.quran_kareem),
                     contentDescription = stringResource(Res.string.strTitleQuran),
-                    tint = colorScheme.onPrimary
+                    tint = if (isQuranSelected) colorScheme.onPrimary
+                    else colorScheme.onSurface.alpha(0.75f)
                 )
             }
 
             BottomItem(
                 Res.string.library, Res.drawable.ic_library,
-                currentDestination?.hierarchy?.any { it.route == MainRoutes.LIBRARY } == true, // fixme
+                currentTab == HomeTab.LIBRARY,
             ) {
-                handleClick(MainRoutes.LIBRARY)
+                onSelectTab(HomeTab.LIBRARY)
             }
         }
     }

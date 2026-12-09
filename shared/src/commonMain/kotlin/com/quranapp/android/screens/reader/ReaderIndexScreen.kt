@@ -14,9 +14,11 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -44,6 +46,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -54,6 +57,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -63,12 +67,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -78,6 +84,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.quranapp.android.components.IndexMenuButton
 import com.quranapp.android.components.common.CenteredSecondaryScrollableTabRow
 import com.quranapp.android.components.common.Chip
 import com.quranapp.android.components.common.Loader
@@ -87,6 +94,8 @@ import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
 import com.quranapp.android.components.common.dialogs.BottomSheet
 import com.quranapp.android.components.reader.navigator.ChapterCard
 import com.quranapp.android.components.reader.navigator.FilterField
+import com.quranapp.android.components.player.MINI_PLAYER_HEIGHT
+import com.quranapp.android.components.player.rememberMiniPlayerVisibilityState
 import com.quranapp.android.components.reader.navigator.HizbCard
 import com.quranapp.android.components.reader.navigator.JuzCard
 import com.quranapp.android.db.relations.NavigationUnit
@@ -99,7 +108,6 @@ import com.quranapp.android.generated.resources.chapterFilterLengthMedium
 import com.quranapp.android.generated.resources.chapterFilterLengthShort
 import com.quranapp.android.generated.resources.chapterFilters
 import com.quranapp.android.generated.resources.clearFilters
-import com.quranapp.android.generated.resources.dr_icon_chevron_left
 import com.quranapp.android.generated.resources.dr_icon_filter
 import com.quranapp.android.generated.resources.dr_icon_search
 import com.quranapp.android.generated.resources.dr_icon_sort
@@ -113,7 +121,6 @@ import com.quranapp.android.generated.resources.strHintSearch
 import com.quranapp.android.generated.resources.strHintSearchBy
 import com.quranapp.android.generated.resources.strHintSearchChapter
 import com.quranapp.android.generated.resources.strHintSearchHizb
-import com.quranapp.android.generated.resources.strLabelBack
 import com.quranapp.android.generated.resources.strLabelCancel
 import com.quranapp.android.generated.resources.strLabelDone
 import com.quranapp.android.generated.resources.strLabelRemove
@@ -131,7 +138,6 @@ import com.quranapp.android.generated.resources.withoutSajda
 import com.quranapp.android.navigation.AppRoute
 import com.quranapp.android.navigation.AppRoutes
 import com.quranapp.android.platform.Platform
-import com.quranapp.android.platform.rememberBackInvoker
 import com.quranapp.android.theme.tightTextStyle
 import com.quranapp.android.utils.reader.ReaderChapterIndexFilters
 import com.quranapp.android.utils.reader.ReaderChapterLengthFilter
@@ -144,8 +150,6 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-private val ReaderIndexExpandedHeaderHeight = 220.dp
-private val ReaderIndexCollapsedHeaderHeight = 84.dp
 private val ReaderIndexTabHeight = 48.dp
 
 private enum class ReaderIndexTab {
@@ -157,7 +161,9 @@ private enum class ReaderIndexTab {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ReaderIndexScreen() {
+fun ReaderIndexScreen(
+    bottomBarInset: Dp = 0.dp,
+) {
     val density = LocalDensity.current
     val viewModel = appViewModel<ReaderIndexViewModel>()
 
@@ -184,21 +190,22 @@ fun ReaderIndexScreen() {
 
     val scope = rememberCoroutineScope()
 
-    val topAppBarState = rememberTopAppBarState(
-        initialHeightOffsetLimit = with(density) {
-            -(ReaderIndexExpandedHeaderHeight - ReaderIndexCollapsedHeaderHeight).toPx()
-        }
-    )
+    val topAppBarState = rememberTopAppBarState()
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
         state = topAppBarState,
         snapAnimationSpec = null
     )
 
     val selectedTab = tabs[pagerState.currentPage]
+    val playerVisibilityState = rememberMiniPlayerVisibilityState()
+    val fabBottomPadding = bottomBarInset + if (playerVisibilityState.isVisible) MINI_PLAYER_HEIGHT else 0.dp
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         containerColor = colorScheme.background,
+        contentWindowInsets = ScaffoldDefaults.contentWindowInsets.only(
+            WindowInsetsSides.Top + WindowInsetsSides.Horizontal,
+        ),
         topBar = {
             ReaderIndexTopBar(scrollBehavior)
         },
@@ -218,7 +225,7 @@ fun ReaderIndexScreen() {
                         }
                     }
                 },
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(bottom = fabBottomPadding),
             )
         }
     ) { paddingValues ->
@@ -300,14 +307,18 @@ fun ReaderIndexScreen() {
 private fun ReaderIndexTopBar(
     scrollBehavior: TopAppBarScrollBehavior
 ) {
-    val invokeBack = rememberBackInvoker()
+    val density = LocalDensity.current
     val collapsedFraction = scrollBehavior.state.collapsedFraction
 
-    val appBarHeight = lerp(
-        start = ReaderIndexExpandedHeaderHeight,
-        stop = ReaderIndexCollapsedHeaderHeight,
-        fraction = collapsedFraction
-    )
+    var expandedHeightPx by remember { mutableIntStateOf(0) }
+    var collapsedHeightPx by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(expandedHeightPx, collapsedHeightPx) {
+        if (expandedHeightPx > 0 && collapsedHeightPx > 0) {
+            scrollBehavior.state.heightOffsetLimit =
+                -(expandedHeightPx - collapsedHeightPx).coerceAtLeast(0).toFloat()
+        }
+    }
 
     val padding = lerp(
         start = 24.dp,
@@ -321,42 +332,42 @@ private fun ReaderIndexTopBar(
         fraction = collapsedFraction
     )
 
+    val heightModifier = if (expandedHeightPx > 0 && collapsedHeightPx > 0) {
+        val expandedHeight = with(density) { expandedHeightPx.toDp() }
+        val collapsedHeight = with(density) { collapsedHeightPx.toDp() }
+        Modifier.height(lerp(expandedHeight, collapsedHeight, collapsedFraction))
+    } else {
+        Modifier
+    }
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(appBarHeight)
             .background(colorScheme.surfaceContainer)
-            .windowInsetsPadding(WindowInsets.statusBars),
+            .windowInsetsPadding(WindowInsets.statusBars)
+            .then(heightModifier)
+            .clipToBounds(),
     ) {
         ReaderIndexHeader(
             padding = padding,
-            iconBottomSpacing = iconBottomSpacing
+            iconBottomSpacing = iconBottomSpacing,
+            modifier = Modifier.onSizeChanged { size ->
+                if (collapsedFraction == 0f) {
+                    expandedHeightPx = size.height
+                }
+            },
         )
         Row(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
+                .onSizeChanged { size ->
+                    collapsedHeightPx = size.height
+                }
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            IconButton(
-                onClick = { invokeBack() },
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(CircleShape)
-            ) {
-                Icon(
-                    painter = painterResource(Res.drawable.dr_icon_chevron_left),
-                    contentDescription = stringResource(Res.string.strLabelBack),
-                    tint = colorScheme.onSurface
-                )
-            }
-
-            Spacer(
-                modifier = Modifier.weight(1f)
-            )
-
             IconButton(
                 onClick = {
                     Platform.navigator.navigate(AppRoute.Screen(AppRoutes.SEARCH))
@@ -371,6 +382,12 @@ private fun ReaderIndexTopBar(
                     tint = colorScheme.onSurface
                 )
             }
+
+            Spacer(
+                modifier = Modifier.weight(1f)
+            )
+
+            IndexMenuButton()
         }
     }
 }
@@ -378,10 +395,11 @@ private fun ReaderIndexTopBar(
 @Composable
 private fun ReaderIndexHeader(
     padding: Dp,
-    iconBottomSpacing: Dp
+    iconBottomSpacing: Dp,
+    modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(vertical = padding),
         horizontalAlignment = Alignment.CenterHorizontally

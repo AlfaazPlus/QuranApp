@@ -272,6 +272,25 @@ class BackupContractTest {
         }
     }
 
+    @Test
+    fun startHomeTabAcceptsValidKeysAndRejectsInvalidValues() {
+        val valid = SettingsContract.read(
+            buildJsonObject {
+                put("app", buildJsonObject { put("startHomeTab", "quran") })
+            },
+        )
+        assertTrue(valid.issues.isEmpty())
+        assertEquals("quran", text(valid, SettingsContract.START_HOME_TAB))
+
+        val invalid = SettingsContract.read(
+            buildJsonObject {
+                put("app", buildJsonObject { put("startHomeTab", "unknown") })
+            },
+        )
+        assertTrue(invalid.accepted.isEmpty())
+        assertTrue(invalid.issues.contains(SettingsContract.START_HOME_TAB))
+    }
+
     private fun text(read: SettingsRead, path: String): String {
         return (read.accepted.first { it.path == path }.value as SettingValue.Text).value
     }

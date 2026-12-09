@@ -571,4 +571,6 @@
     <string name="tajweed_ghunna">Ghunna/ikhfa’</string>
     <string name="tajweed_qalqala">Qalqala (echo)</string>
     <string name="tajweed_tafkhim">Tafkhim (heavy)</string>
+    <string name="appearance">Appearance</string>
+    <string name="startHomeTab">Start tab at launch</string>
 </resources>

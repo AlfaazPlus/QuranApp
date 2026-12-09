@@ -5,7 +5,7 @@ import com.quranapp.android.utils.miscellenous.Keys
 object SettingRoutes {
     val MAIN = SingleArgRoute("settings.main", Keys.SHOW_READER_SETTINGS_ONLY)
     const val LANGUAGE = "settings.language"
-    const val THEME = "settings.theme"
+    const val APPEARANCE = "settings.appearance"
     const val TRANSLATIONS = "settings.translations"
     const val TRANSLATIONS_DOWNLOAD = "settings.translations.download"
     const val TAFSIR = "settings.tafsir"

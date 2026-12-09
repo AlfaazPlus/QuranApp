@@ -32,7 +32,6 @@ fun resolveActivityClassname(screen: String): String = when (screen) {
     AppRoutes.EXPORT_IMPORT -> "ActivityExportImport"
     AppRoutes.STORAGE_CLEANUP -> "ActivityStorageCleanup"
     AppRoutes.READ_HISTORY -> "ActivityReadHistory"
-    AppRoutes.READER_INDEX -> "ActivityReaderIndexPage"
     AppRoutes.CHAP_INFO -> "ActivityChapInfo"
     AppRoutes.TAFSIR -> "ActivityTafsir"
     AppRoutes.SHARE_AS_IMAGE -> "ActivityShareAsImage"

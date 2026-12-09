@@ -1,8 +1,5 @@
 package com.quranapp.android.components.common
 
-import androidx.compose.ui.ExperimentalComposeUiApi
-import androidx.compose.ui.backhandler.BackHandler
-import com.quranapp.android.platform.rememberBackInvoker
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -43,7 +40,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import com.quranapp.android.components.common.dialogs.SimpleTooltip
+import com.quranapp.android.platform.rememberBackInvoker
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_arrow_left
 import com.quranapp.android.generated.resources.dr_icon_close
@@ -55,7 +56,7 @@ import com.quranapp.android.generated.resources.strLabelNavSearch
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppBar(
     title: String? = null,
@@ -81,10 +82,11 @@ fun AppBar(
     }
 
     val searchEnabled = onSearch != null
-    if (searchEnabled) {
-        BackHandler(enabled = searchExpanded) {
-            searchExpanded = false
-        }
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = searchEnabled && searchExpanded,
+    ) {
+        searchExpanded = false
     }
 
     TopAppBar(

@@ -192,6 +192,14 @@
                 "arabext"
               ]
             },
+            "startHomeTab": {
+              "type": "string",
+              "enum": [
+                "home",
+                "quran",
+                "library"
+              ]
+            },
             "developerMode": {
               "type": "boolean"
             }
