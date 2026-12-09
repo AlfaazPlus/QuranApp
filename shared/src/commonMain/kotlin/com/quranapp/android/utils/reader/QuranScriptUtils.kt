@@ -1,5 +1,6 @@
 package com.quranapp.android.utils.reader
 
+import androidx.compose.runtime.Composable
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.preview_dk_indopak
 import com.quranapp.android.generated.resources.preview_kfqpc_v1
@@ -7,16 +8,22 @@ import com.quranapp.android.generated.resources.preview_kfqpc_v2
 import com.quranapp.android.generated.resources.preview_kfqpc_v4_tajweed
 import com.quranapp.android.generated.resources.preview_kfqpc_v4_tajweed_dark
 import com.quranapp.android.generated.resources.preview_uthmani_hafs
+import com.quranapp.android.generated.resources.script_indopak
+import com.quranapp.android.generated.resources.script_kfqpc_v1
+import com.quranapp.android.generated.resources.script_kfqpc_v2
+import com.quranapp.android.generated.resources.script_kfqpc_v4
+import com.quranapp.android.generated.resources.script_uthmani_hafs
+import com.quranapp.android.generated.resources.script_variant_indopak_15
+import com.quranapp.android.generated.resources.script_variant_indopak_16
 import com.quranapp.android.generated.resources.uthmanic_hafs
-import com.quranapp.android.locale.appFallbackLanguageCodes
 import com.quranapp.android.utils.app.AppFiles
 import com.quranapp.android.utils.miscellenous.toFormatted
-import com.quranapp.android.utils.reader.QuranScriptUtils.SCRIPT_NAMES
-import com.quranapp.android.utils.reader.QuranScriptUtils.VARIANT_NAMES
 import okio.FileSystem
 import okio.Path
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.FontResource
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
 object QuranScriptUtils {
     private const val FONTS_DIR_NAME = "script_fonts"
@@ -40,90 +47,6 @@ object QuranScriptUtils {
     const val SCRIPT_KFQPC_V4 = QuranScripts.KFQPC_V4
 
     const val SCRIPT_DEFAULT = QuranScripts.DEFAULT
-
-    fun SCRIPT_NAMES(scriptCode: String): Map<String, String> {
-        return when (scriptCode) {
-            SCRIPT_NASTALEEQ_INDOPAK,
-            SCRIPT_DK_INDOPAK -> mapOf(
-                "en" to "IndoPak",
-                "ar" to "نستعليق",
-                "bn" to "ইন্দোপাক",
-                "ckb" to "هیندوپاک",
-                "de" to "IndoPak",
-                "es" to "IndoPak",
-                "fa" to "هند پاک",
-                "fr" to "IndoPak",
-                "gu" to "ઈન્ડોપાક",
-                "hi" to "इंडो पाक",
-                "in" to "IndoPak",
-                "it" to "IndoPak",
-                "ml" to "ഇൻഡോപാക്",
-                "pt" to "IndoPak",
-                "tr" to "Hint Paketi",
-                "ur" to "انڈو پاک",
-            )
-
-            SCRIPT_UTHMANI -> mapOf(
-                "en" to "Uthmani Hafs",
-                "ar" to "العثماني حفص",
-                "bn" to "উসমানী হাফস",
-                "ckb" to "حەفسی عوسمانی",
-                "de" to "Uthmani Hafs",
-                "es" to "Uthmani Hafs",
-                "fa" to "عثمانی حفص",
-                "fr" to "Uthmani Hafs",
-                "gu" to "ઉથમાની હાફ્સ",
-                "hi" to "उशमानी हफ्स",
-                "in" to "Utsmani Hafs",
-                "it" to "Uthmani Hafs",
-                "ml" to "ഓട്ടോമൻ ഹാഫുകൾ",
-                "pt" to "Uthmani Hafs",
-                "tr" to "Osmanca Hafs",
-                "ur" to "عثمانی حفص",
-            )
-
-            SCRIPT_KFQPC_V1,
-            SCRIPT_KFQPC_V2,
-            SCRIPT_KFQPC_V4 -> {
-                val suffix = when {
-                    scriptCode == SCRIPT_KFQPC_V1 -> "V1"
-                    scriptCode == SCRIPT_KFQPC_V2 -> "V2"
-                    scriptCode == SCRIPT_KFQPC_V4 -> "V4 (Tajweed)"
-                    else -> ""
-                }
-
-                mapOf(
-                    "en" to "King Fahd Complex $suffix",
-                    "ar" to "مجمع الملك فهد الإصدار $suffix",
-                    "bn" to "কিং ফাহাদ কমপ্লেক্স $suffix",
-                    "ckb" to "لێکدراوی پاشا فەهد v$suffix",
-                    "de" to "König Fahd Komplex $suffix",
-                    "es" to "Rey Fahd Complex $suffix",
-                    "fa" to "مجتمع شاه فهد $suffix",
-                    "fr" to "Complexe Roi Fahad $suffix",
-                    "gu" to "કિંગ ફહદ કોમ્પ્લેક્સ $suffix",
-                    "hi" to "राजा फहद कॉम्प्लेक्स $suffix",
-                    "in" to "Kompleks Raja Fahad $suffix",
-                    "it" to "Complesso di Re Fahad $suffix",
-                    "ml" to "കിംഗ് ഫഹദ് സമുച്ചയം $suffix",
-                    "pt" to "Complexo King Fahad $suffix",
-                    "tr" to "Kral Fehd Kompleksi $suffix",
-                    "ur" to "کنگ فہد کمپلیکس $suffix",
-                )
-            }
-
-            else -> emptyMap()
-        }
-    }
-
-    val VARIANT_NAMES: Map<QuranScriptVariant, Map<String, String>> = mapOf(
-        QuranScriptVariant.INDOPAK_15 to mapOf(
-            "en" to "Indopak 15 lines"
-        ),
-        QuranScriptVariant.INDOPAK_16 to mapOf(
-            "en" to "Indopak 16 lines"
-        )
-    )
 
     fun availableScripts() = mapOf(
         SCRIPT_UTHMANI to listOf(),
@@ -209,13 +132,20 @@ fun String.mushafShowsRuledPageDecoration(): Boolean = when (this) {
     else -> false
 }
 
-fun String.getQuranScriptName(): String {
-    val mapToQuery = SCRIPT_NAMES(this)
+fun String.getQuranScriptNameRes(): StringResource? = when (this) {
+    QuranScriptUtils.SCRIPT_NASTALEEQ_INDOPAK,
+    QuranScriptUtils.SCRIPT_DK_INDOPAK -> Res.string.script_indopak
 
-    return appFallbackLanguageCodes()
-        .firstNotNullOfOrNull { mapToQuery[it] }
-        ?: ""
+    QuranScriptUtils.SCRIPT_UTHMANI -> Res.string.script_uthmani_hafs
+    QuranScriptUtils.SCRIPT_KFQPC_V1 -> Res.string.script_kfqpc_v1
+    QuranScriptUtils.SCRIPT_KFQPC_V2 -> Res.string.script_kfqpc_v2
+    QuranScriptUtils.SCRIPT_KFQPC_V4 -> Res.string.script_kfqpc_v4
+    else -> null
 }
+
+@Composable
+fun String.getQuranScriptName(): String =
+    getQuranScriptNameRes()?.let { stringResource(it) } ?: ""
 
 fun String.getQuranScriptVerseTextSizeSmallSp(): Float = when (this) {
     QuranScriptUtils.SCRIPT_NASTALEEQ_INDOPAK,
@@ -290,13 +220,14 @@ fun String.toQuranMushafId(
     else -> 0
 }
 
-fun QuranScriptVariant.getQuranScriptVariantName(): String {
-    val mapToQuery = VARIANT_NAMES[this] ?: return ""
-
-    return appFallbackLanguageCodes()
-        .firstNotNullOfOrNull { mapToQuery[it] }
-        ?: ""
+fun QuranScriptVariant.getQuranScriptVariantNameRes(): StringResource = when (this) {
+    QuranScriptVariant.INDOPAK_15 -> Res.string.script_variant_indopak_15
+    QuranScriptVariant.INDOPAK_16 -> Res.string.script_variant_indopak_16
 }
+
+@Composable
+fun QuranScriptVariant.getQuranScriptVariantName(): String =
+    stringResource(getQuranScriptVariantNameRes())
 
 fun Int.toKFQPCFontFilename(isDark: Boolean): String {
     val format = if (isDark) "qpc_page_%03d_dark.ttf" else "qpc_page_%03d.ttf"

@@ -579,4 +579,11 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">ڕووکار</string>
     <string name="startHomeTab">تابی سەرەتا لە کاتی کردنەوە</string>
+    <string name="script_indopak">هیندوپاک</string>
+    <string name="script_uthmani_hafs">حەفسی عوسمانی</string>
+    <string name="script_kfqpc_v1">کینگ فەهد کۆمپلێکس V1</string>
+    <string name="script_kfqpc_v2">کینگ فەهد کۆمپلێکس V2</string>
+    <string name="script_kfqpc_v4">کینگ فەهد کۆمپلێکس V4 (Tajweed)</string>
+    <string name="script_variant_indopak_15">هیندوپاک ١٥ دێڕ</string>
+    <string name="script_variant_indopak_16">هیندوپاک ١٦ دێڕ</string>
 </resources>

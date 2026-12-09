@@ -15,7 +15,7 @@ import com.quranapp.android.task.TaskWorker
 import com.quranapp.android.utils.app.AppFiles
 import com.quranapp.android.utils.app.Logger
 import com.quranapp.android.utils.reader.QuranScriptUtils
-import com.quranapp.android.utils.reader.getQuranScriptName
+import com.quranapp.android.utils.reader.getQuranScriptNameRes
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -171,7 +171,7 @@ class ScriptFontsDownloadWorker() : TaskWorker {
         return ForegroundTaskInfo(
             notificationId = scriptKey.hashCode(),
             title = getString(Res.string.msgDownloadingFonts),
-            body = scriptKey.getQuranScriptName(),
+            body = scriptKey.getQuranScriptNameRes()?.let { getString(it) } ?: "",
             subText = subText,
             indeterminate = progress == null || isExtracting,
             progressCurrent = progress ?: 0,

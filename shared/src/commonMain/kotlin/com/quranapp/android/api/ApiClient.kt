@@ -68,14 +68,14 @@ object ApiClient {
         tafsirKeys: String,
         verseKey: String,
     ): TafsirResponseModel = getJson(
-        "${ApiConfig.ALFAAZPLUS_API_ROOT_URL}/quran/tafsirs/by_verse?keys=${tafsirKeys.encodeURLParameter()}&verse_key=${verseKey.encodeURLParameter()}",
+        "${ApiConfig.ALFAAZPLUS_API_ROOT_URL}/quran/tafsirs/by_verse?ids=${tafsirKeys.encodeURLParameter()}&verse_key=${verseKey.encodeURLParameter()}",
     )
 
     suspend fun getTafsirsByChapter(
         tafsirKey: String,
         surahRange: String,
     ): TafsirResponseModel = getJson(
-        "${ApiConfig.ALFAAZPLUS_API_ROOT_URL}/quran/tafsirs/by_surah?key=${tafsirKey.encodeURLParameter()}&surahs=${surahRange.encodeURLParameter()}",
+        "${ApiConfig.ALFAAZPLUS_API_ROOT_URL}/quran/tafsirs/by_surah?id=${tafsirKey.encodeURLParameter()}&surahs=${surahRange.encodeURLParameter()}",
     )
 
     fun ghRepoUrl(path: String): String {

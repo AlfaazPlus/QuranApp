@@ -572,4 +572,11 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">தோற்றம்</string>
     <string name="startHomeTab">தொடக்கத்தில் திறக்கும் தாவல்</string>
+    <string name="script_indopak">இந்தோபாக்</string>
+    <string name="script_uthmani_hafs">உஸ்மானி ஹஃப்ஸ்</string>
+    <string name="script_kfqpc_v1">கிங் ஃபஹத் காம்ப்ளக்ஸ் V1</string>
+    <string name="script_kfqpc_v2">கிங் ஃபஹத் காம்ப்ளக்ஸ் V2</string>
+    <string name="script_kfqpc_v4">கிங் ஃபஹத் காம்ப்ளக்ஸ் V4 (Tajweed)</string>
+    <string name="script_variant_indopak_15">இந்தோபாக் 15 வரிகள்</string>
+    <string name="script_variant_indopak_16">இந்தோபாக் 16 வரிகள்</string>
 </resources>

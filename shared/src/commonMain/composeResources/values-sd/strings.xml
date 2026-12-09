@@ -572,4 +572,11 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">ڏيک</string>
     <string name="startHomeTab">شروع ٿيڻ وقت شروعاتي ٽيب</string>
+    <string name="script_indopak">انڊو پاڪ</string>
+    <string name="script_uthmani_hafs">عثماني حفص</string>
+    <string name="script_kfqpc_v1">ڪنگ فهد ڪمپليڪس V1</string>
+    <string name="script_kfqpc_v2">ڪنگ فهد ڪمپليڪس V2</string>
+    <string name="script_kfqpc_v4">ڪنگ فهد ڪمپليڪس V4 (Tajweed)</string>
+    <string name="script_variant_indopak_15">انڊو پاڪ 15 سٽون</string>
+    <string name="script_variant_indopak_16">انڊو پاڪ 16 سٽون</string>
 </resources>

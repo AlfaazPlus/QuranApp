@@ -207,12 +207,7 @@ private fun ExclusiveVerseListItem(
 @Composable
 private fun DuaListItem(verse: ExclusiveVerse) {
     val scope = rememberCoroutineScope()
-    val excluded = verse.id in arrayOf(1, 2)
-    val duaName = if (!excluded) {
-        stringResource(Res.string.strMsgDuaFor, verse.title)
-    } else {
-        verse.title
-    }
+    val duaName = verse.title
     val count = verse.verses.size
     val placesLine = if (verse.id == 1) {
         null
