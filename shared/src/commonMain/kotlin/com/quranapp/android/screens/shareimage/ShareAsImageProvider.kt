@@ -100,7 +100,7 @@ fun ShareAsImageProvider(
 ) {
     val scope = rememberCoroutineScope()
     val translRepo = remember { DatabaseProvider.getTranslationRepository() }
-    val downloadProxy = AppPreferences.observeResourceDownloadProxy()
+    val downloadProxy = AppPreferences.observeEffectiveResourceDownloadProxy()
 
     var templates by remember { mutableStateOf<List<VerseTemplate>>(emptyList()) }
     var isTemplatesLoading by remember { mutableStateOf(true) }

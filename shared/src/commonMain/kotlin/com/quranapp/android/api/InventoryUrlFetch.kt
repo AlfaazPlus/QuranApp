@@ -12,7 +12,11 @@ import okio.Path
  */
 fun resolveInventoryUrl(url: String): String {
     return if (url.startsWith("ghraw://")) {
-        DownloadSourceUtils.getDownloadSourceRoot() + url.removePrefix("ghraw://").trimStart('/')
+        val relative = url.removePrefix("ghraw://").trimStart('/')
+        SmartProxySwitcher.resolveUrl(
+            MirrorTarget.Root(relative),
+            DownloadSourceUtils.getEffectiveConcreteProxy(),
+        )
     } else {
         url
     }

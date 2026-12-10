@@ -608,7 +608,7 @@ private fun ReferenceSidebarItem(
 
 @Composable
 private fun ReferenceDescription(row: ReferenceRow.Description) {
-    val downloadSource = AppPreferences.observeResourceDownloadProxy()
+    val downloadSource = AppPreferences.observeEffectiveResourceDownloadProxy()
 
     val gradient = Brush.verticalGradient(
         colors = listOf(

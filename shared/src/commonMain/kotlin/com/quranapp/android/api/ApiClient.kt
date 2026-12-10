@@ -10,6 +10,7 @@ import com.quranapp.android.utils.app.APP_VERSION_CODE
 import com.quranapp.android.utils.app.Logger
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
+import io.ktor.client.plugins.timeout
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.prepareGet
@@ -88,28 +89,42 @@ object ApiClient {
     }
 
     private suspend fun getText(url: String): String {
-        Logger.d(url)
-        val response = client.get(url) {
-            header("X-QuranApp-Version", APP_VERSION_CODE)
+        return SmartProxySwitcher.executeText(url) { resolvedUrl ->
+            Logger.d(resolvedUrl)
+            val response = client.get(resolvedUrl) {
+                header("X-QuranApp-Version", APP_VERSION_CODE)
+            }
+            if (!response.status.isSuccess()) {
+                throw ProxyHttpException(response.status.value)
+            }
+            response.bodyAsText()
         }
-        if (!response.status.isSuccess()) error("HTTP ${response.status.value}")
-        return response.bodyAsText()
     }
 
     suspend fun <T> withStream(url: String, block: suspend (HttpBody) -> T): T {
-        Logger.d(url)
+        return SmartProxySwitcher.executeStream(url) { resolvedUrl ->
+            Logger.d(resolvedUrl)
 
-        return client.prepareGet(url) {
-            header("X-QuranApp-Version", APP_VERSION_CODE)
-        }.execute { response ->
-            val body = HttpBody(
-                code = response.status.value,
-                contentLength = response.contentLength(),
-                channel = response.bodyAsChannel(),
-                response = response,
-            )
+            client.prepareGet(resolvedUrl) {
+                header("X-QuranApp-Version", APP_VERSION_CODE)
+                timeout {
+                    connectTimeoutMillis = 7_000L
+                }
+            }.execute { response ->
+                val body = HttpBody(
+                    code = response.status.value,
+                    contentLength = response.contentLength(),
+                    channel = response.bodyAsChannel(),
+                    response = response,
+                )
 
-            block(body)
+                if (!body.isSuccessful && body.code != 404) {
+                    body.cancel()
+                    throw ProxyHttpException(body.code)
+                }
+
+                block(body)
+            }
         }
     }
 

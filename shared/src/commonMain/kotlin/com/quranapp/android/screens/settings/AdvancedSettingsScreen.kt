@@ -50,11 +50,15 @@ fun AdvancedSettingsScreen() {
                 .verticalScroll(rememberScrollState())
                 .padding(start = 12.dp, end = 12.dp, top = 16.dp, bottom = 150.dp),
         ) {
+            val primaryProxy = AppPreferences.observeResourceDownloadProxy()
+            val activeProxy = AppPreferences.observeActiveResourceDownloadProxy()
+
             SettingsItem(
                 title = Res.string.titleResourceDownloadSource,
                 icon = Res.drawable.dr_icon_download,
-                subtitleStr = DownloadSourceUtils.getDownloadSourceName(
-                    AppPreferences.observeResourceDownloadProxy(),
+                subtitleStr = DownloadSourceUtils.getDownloadSourceSummary(
+                    primary = primaryProxy,
+                    active = activeProxy,
                 ),
             ) {
                 showResourceDownloadSrcSheet = true

@@ -61,7 +61,7 @@ internal fun TopicHeroCard(
     breadcrumbs: List<TopicNode>,
     visibleRelatedCount: Int,
 ) {
-    val downloadSource = AppPreferences.observeResourceDownloadProxy()
+    val downloadSource = AppPreferences.observeEffectiveResourceDownloadProxy()
     var quickRefData by remember { mutableStateOf<QuickReferenceData?>(null) }
 
     val heroImageUrl = remember(topic.imageUrl, downloadSource) {

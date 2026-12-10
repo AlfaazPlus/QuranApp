@@ -12,7 +12,15 @@ object AppPreferences {
     val KEY_DEVELOPER_MODE = PrefKey(booleanPreferencesKey("developer_mode"), false)
     val KEY_DOWNLOAD_PROXY = PrefKey(
         stringPreferencesKey("resource_download_proxy"),
-        ResourceDownloadProxy.DEFAULT.name,
+        ResourceDownloadProxy.DEFAULT.value,
+    )
+    val KEY_ACTIVE_DOWNLOAD_PROXY = PrefKey(
+        stringPreferencesKey("resource_download_active_proxy"),
+        "",
+    )
+    val KEY_PROXY_FALLBACK_REASON = PrefKey(
+        stringPreferencesKey("resource_download_proxy_fallback_reason"),
+        "",
     )
     val KEY_APP_LANGUAGE = PrefKey(stringPreferencesKey("app_language"), LOCALE_DEFAULT)
     val KEY_NUMERAL_SYSTEM = PrefKey(stringPreferencesKey("app_numeral_system"), "")
@@ -51,6 +59,23 @@ object AppPreferences {
         DataStoreManager.write(KEY_DOWNLOAD_PROXY, src.value)
     }
 
+    fun getActiveResourceDownloadProxy(): ResourceDownloadProxy? {
+        return DataStoreManager.read(KEY_ACTIVE_DOWNLOAD_PROXY)
+            .let { ResourceDownloadProxy.fromConcreteValue(it) }
+    }
+
+    suspend fun setActiveResourceDownloadProxy(src: ResourceDownloadProxy?) {
+        DataStoreManager.write(KEY_ACTIVE_DOWNLOAD_PROXY, src?.value.orEmpty())
+    }
+
+    fun getProxyFallbackReason(): String? {
+        return DataStoreManager.read(KEY_PROXY_FALLBACK_REASON).takeIf { it.isNotEmpty() }
+    }
+
+    suspend fun setProxyFallbackReason(reason: String?) {
+        DataStoreManager.write(KEY_PROXY_FALLBACK_REASON, reason.orEmpty())
+    }
+
     fun getLocale(): String {
         return DataStoreManager.read(KEY_APP_LANGUAGE)
     }
@@ -80,6 +105,24 @@ object AppPreferences {
     fun observeResourceDownloadProxy(): ResourceDownloadProxy {
         return DataStoreManager.observe(KEY_DOWNLOAD_PROXY)
             .let { ResourceDownloadProxy.fromValue(it) }
+    }
+
+    @Composable
+    fun observeActiveResourceDownloadProxy(): ResourceDownloadProxy? {
+        return DataStoreManager.observe(KEY_ACTIVE_DOWNLOAD_PROXY)
+            .let { ResourceDownloadProxy.fromConcreteValue(it) }
+    }
+
+    @Composable
+    fun observeProxyFallbackReason(): String? {
+        return DataStoreManager.observe(KEY_PROXY_FALLBACK_REASON).takeIf { it.isNotEmpty() }
+    }
+
+    @Composable
+    fun observeEffectiveResourceDownloadProxy(): ResourceDownloadProxy {
+        val primary = observeResourceDownloadProxy()
+        val active = observeActiveResourceDownloadProxy()
+        return active ?: primary.takeIf { it.isConcrete } ?: ResourceDownloadProxy.ALFAAZ_PLUS
     }
 
     fun getStartHomeTab(): HomeTab {

@@ -96,7 +96,7 @@ private fun TemplateThumb(
 ) {
     val platformContext = LocalPlatformContext.current
     val density = LocalDensity.current
-    val downloadProxy = AppPreferences.observeResourceDownloadProxy()
+    val downloadProxy = AppPreferences.observeEffectiveResourceDownloadProxy()
     val thumbPx = with(density) { 112.dp.roundToPx() }.coerceIn(96, 256)
 
     val imageData =
