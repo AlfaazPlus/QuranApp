@@ -40,6 +40,7 @@ class TranslationVersionManager private constructor() {
         val author: String,
         val displayName: String,
         val downloadPath: String,
+        val downloadUrl: String = "",
         val version: Long,
     ) {
         fun toBookInfoModel(): TranslationBookInfoModel {
@@ -50,6 +51,7 @@ class TranslationVersionManager private constructor() {
                 this.authorName = this@RemoteTranslationEntry.author
                 this.displayName = this@RemoteTranslationEntry.displayName
                 this.downloadPath = this@RemoteTranslationEntry.downloadPath
+                this.downloadUrl = this@RemoteTranslationEntry.downloadUrl
                 this.version = this@RemoteTranslationEntry.version
                 this.lastUpdated = this@RemoteTranslationEntry.version
             }
@@ -74,11 +76,11 @@ class TranslationVersionManager private constructor() {
                     DatabaseProvider.getTranslationRepository().let { repo ->
                         val downloaded = repo.getDownloadedBooks()
 
-                        for ((slug, bookInfo) in downloaded) {
+                        for ([slug, bookInfo] in downloaded) {
                             if (TranslUtils.isPrebuilt(slug)) continue
 
                             val remote = remoteMap[slug] ?: continue
-                            if (remote.downloadPath.isBlank()) continue
+                            if (remote.downloadUrl.isBlank() && remote.downloadPath.isBlank()) continue
 
                             val storedVersionRaw = stored[slug]?.version
                             val localVersion = normalizeLocalVersion(
@@ -192,6 +194,7 @@ class TranslationVersionManager private constructor() {
                             author = obj["author"]?.jsonPrimitive?.contentOrNull ?: "",
                             displayName = obj["displayName"]?.jsonPrimitive?.contentOrNull ?: "",
                             downloadPath = obj["downloadPath"]?.jsonPrimitive?.contentOrNull ?: "",
+                            downloadUrl = obj["downloadUrl"]?.jsonPrimitive?.contentOrNull ?: "",
                             version = version,
                         ),
                     )

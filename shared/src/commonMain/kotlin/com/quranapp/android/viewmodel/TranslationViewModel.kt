@@ -89,7 +89,7 @@ class TranslationViewModel() : AppViewModel() {
         }
 
         viewModelScope.launch {
-            TranslationDownloadManager.observeDownloadsAsFlow().collect { (slug, status) ->
+            TranslationDownloadManager.observeDownloadsAsFlow().collect { [slug, status] ->
                 val isUpdating = _uiState.value.updatingSlugs.contains(slug)
                 if (!isUpdating) return@collect
 
@@ -239,7 +239,7 @@ class TranslationViewModel() : AppViewModel() {
                         factory.getBook(slug)
                     }
 
-            if (remoteInfo.downloadPath.isBlank()) return@launch
+            if (remoteInfo.downloadUrl.isBlank() && remoteInfo.downloadPath.isBlank()) return@launch
 
             _uiState.update {
                 it.copy(updatingSlugs = it.updatingSlugs + slug)

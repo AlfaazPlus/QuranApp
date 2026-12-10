@@ -202,6 +202,7 @@ class TranslationDownloadViewModel() : AppViewModel() {
             ?: 1L
         bookInfo.lastUpdated = bookInfo.version
         bookInfo.downloadPath = translObject["downloadPath"]?.jsonPrimitive?.contentOrNull ?: ""
+        bookInfo.downloadUrl = translObject["downloadUrl"]?.jsonPrimitive?.contentOrNull ?: ""
         return TranslModel(bookInfo)
     }
 

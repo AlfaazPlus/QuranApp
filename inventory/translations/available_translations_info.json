@@ -8,6 +8,7 @@
         "langCode": "en",
         "langName": "English",
         "downloadPath": "inventory/translations/en/en_hilali-khan.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/en/en_hilali-khan.json.gz",
         "version": 2
       },
       "en_pickthall": {
@@ -17,6 +18,7 @@
         "langCode": "en",
         "langName": "English",
         "downloadPath": "inventory/translations/en/en_pickthall.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/en/en_pickthall.json.gz",
         "version": 1
       },
       "en_yusuf-ali": {
@@ -26,6 +28,7 @@
         "langCode": "en",
         "langName": "English",
         "downloadPath": "inventory/translations/en/en_yusuf-ali.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/en/en_yusuf-ali.json.gz",
         "version": 1
       },
       "en_irving": {
@@ -35,6 +38,7 @@
         "langCode": "en",
         "langName": "English",
         "downloadPath": "inventory/translations/en/en_irving.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/en/en_irving.json.gz",
         "version": 1
       },
       "en_taqi-usmani": {
@@ -44,6 +48,7 @@
         "langCode": "en",
         "langName": "English",
         "downloadPath": "inventory/translations/en/en_taqi-usmani.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/en/en_taqi-usmani.json.gz",
         "version": 1
       },
       "en_mahmoud-ghali": {
@@ -53,6 +58,7 @@
         "langCode": "en",
         "langName": "English",
         "downloadPath": "inventory/translations/en/en_mahmoud-ghali.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/en/en_mahmoud-ghali.json.gz",
         "version": 1
       },
       "en_transliteration": {
@@ -62,6 +68,7 @@
         "langCode": "en",
         "langName": "English",
         "downloadPath": "inventory/translations/en/en_transliteration.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/en/en_transliteration.json.gz",
         "version": 1
       },
       "en_maududi": {
@@ -71,6 +78,7 @@
         "langCode": "en",
         "langName": "English",
         "downloadPath": "inventory/translations/en/en_maududi.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/en/en_maududi.json.gz",
         "version": 1
       },
       "en_abdul-haleem": {
@@ -80,6 +88,7 @@
         "langCode": "en",
         "langName": "English",
         "downloadPath": "inventory/translations/en/en_abdul-haleem.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/en/en_abdul-haleem.json.gz",
         "version": 1
       }
     },
@@ -91,6 +100,7 @@
         "langCode": "bn",
         "langName": "বাংলা",
         "downloadPath": "inventory/translations/bn/bn_mujibur-rahman.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/bn/bn_mujibur-rahman.json.gz",
         "version": 1
       }
     },
@@ -102,6 +112,7 @@
         "langCode": "de",
         "langName": "Deutsch",
         "downloadPath": "inventory/translations/de/de_abu-reda-muhammad.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/de/de_abu-reda-muhammad.json.gz",
         "version": 1
       },
       "de_bubenheim": {
@@ -111,6 +122,7 @@
         "langCode": "de",
         "langName": "Deutsch",
         "downloadPath": "inventory/translations/de/de_bubenheim.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/de/de_bubenheim.json.gz",
         "version": 2
       }
     },
@@ -122,6 +134,7 @@
         "langCode": "es",
         "langName": "Español",
         "downloadPath": "inventory/translations/es/es_isa_garcia.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/es/es_isa_garcia.json.gz",
         "version": 2
       },
       "es_noor_international": {
@@ -131,6 +144,7 @@
         "langCode": "es",
         "langName": "Español",
         "downloadPath": "inventory/translations/es/es_noor_international.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/es/es_noor_international.json.gz",
         "version": 1
       }
     },
@@ -142,6 +156,7 @@
         "langCode": "fa",
         "langName": "فارسی",
         "downloadPath": "inventory/translations/fa/fa_islamhouse.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/fa/fa_islamhouse.json.gz",
         "version": 1
       },
       "fa_taji-kal-dari": {
@@ -151,6 +166,7 @@
         "langCode": "fa",
         "langName": "فارسی",
         "downloadPath": "inventory/translations/fa/fa_taji-kal-dari.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/fa/fa_taji-kal-dari.json.gz",
         "version": 1
       },
       "fa_fooladvand": {
@@ -160,6 +176,7 @@
         "langCode": "fa",
         "langName": "فارسی",
         "downloadPath": "inventory/translations/fa/fa_fooladvand.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/fa/fa_fooladvand.json.gz",
         "version": 1
       },
       "fa_ghomshei": {
@@ -169,6 +186,7 @@
         "langCode": "fa",
         "langName": "فارسی",
         "downloadPath": "inventory/translations/fa/fa_ghomshei.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/fa/fa_ghomshei.json.gz",
         "version": 1
       }
     },
@@ -180,6 +198,7 @@
         "langCode": "fr",
         "langName": "Français",
         "downloadPath": "inventory/translations/fr/fr_hamidullah.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/fr/fr_hamidullah.json.gz",
         "version": 1
       },
       "fr_rashid": {
@@ -189,6 +208,7 @@
         "langCode": "fr",
         "langName": "Français",
         "downloadPath": "inventory/translations/fr/fr_rashid.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/fr/fr_rashid.json.gz",
         "version": 2
       }
     },
@@ -200,6 +220,7 @@
         "langCode": "gu",
         "langName": "ગુજરાતી",
         "downloadPath": "inventory/translations/gu/gu_omari.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/gu/gu_omari.json.gz",
         "version": 1
       }
     },
@@ -211,6 +232,7 @@
         "langCode": "ha",
         "langName": "Hausa",
         "downloadPath": "inventory/translations/ha/ha_gummi.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/ha/ha_gummi.json.gz",
         "version": 1
       }
     },
@@ -222,6 +244,7 @@
         "langCode": "hi",
         "langName": "हिंदी",
         "downloadPath": "inventory/translations/hi/hi_azizul-haque.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/hi/hi_azizul-haque.json.gz",
         "version": 1
       }
     },
@@ -233,6 +256,7 @@
         "langCode": "in",
         "langName": "Bahasa Indonesia",
         "downloadPath": "inventory/translations/in/in_quran-complex.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/in/in_quran-complex.json.gz",
         "version": 1
       },
       "in_ministry": {
@@ -242,6 +266,7 @@
         "langCode": "in",
         "langName": "Bahasa Indonesia",
         "downloadPath": "inventory/translations/in/in_ministry.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/in/in_ministry.json.gz",
         "version": 1
       }
     },
@@ -253,6 +278,7 @@
         "langCode": "it",
         "langName": "Italiano",
         "downloadPath": "inventory/translations/it/it_rowwad.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/it/it_rowwad.json.gz",
         "version": 1
       },
       "it_piccardo": {
@@ -262,6 +288,7 @@
         "langCode": "it",
         "langName": "Italiano",
         "downloadPath": "inventory/translations/it/it_piccardo.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/it/it_piccardo.json.gz",
         "version": 1
       }
     },
@@ -273,6 +300,7 @@
         "langCode": "ku",
         "langName": "کوردی",
         "downloadPath": "inventory/translations/ku/ku_bamoki.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/ku/ku_bamoki.json.gz",
         "version": 1
       }
     },
@@ -284,6 +312,7 @@
         "langCode": "ml",
         "langName": "മലയാളം",
         "downloadPath": "inventory/translations/ml/ml_hamid-kanhi.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/ml/ml_hamid-kanhi.json.gz",
         "version": 1
       },
       "ml_karakunnu": {
@@ -293,6 +322,7 @@
         "langCode": "ml",
         "langName": "മലയാളം",
         "downloadPath": "inventory/translations/ml/ml_karakunnu.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/ml/ml_karakunnu.json.gz",
         "version": 1
       }
     },
@@ -304,6 +334,7 @@
         "langCode": "pl",
         "langName": "polski",
         "downloadPath": "inventory/translations/pl/pl_bielawski.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/pl/pl_bielawski.json.gz",
         "version": 1
       }
     },
@@ -315,6 +346,7 @@
         "langCode": "ru",
         "langName": "русский",
         "downloadPath": "inventory/translations/ru/ru_abu-adel.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/ru/ru_abu-adel.json.gz",
         "version": 1
       },
       "ru_ministry-of-awqaf": {
@@ -324,6 +356,7 @@
         "langCode": "ru",
         "langName": "русский",
         "downloadPath": "inventory/translations/ru/ru_ministry-of-awqaf.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/ru/ru_ministry-of-awqaf.json.gz",
         "version": 1
       },
       "ru_elmir-kuliev": {
@@ -333,6 +366,7 @@
         "langCode": "ru",
         "langName": "русский",
         "downloadPath": "inventory/translations/ru/ru_elmir-kuliev.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/ru/ru_elmir-kuliev.json.gz",
         "version": 1
       }
     },
@@ -344,6 +378,7 @@
         "langCode": "ky",
         "langName": "Кыргызча",
         "downloadPath": "inventory/translations/ky/ky_sadybakas_doolov.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/ky/ky_sadybakas_doolov.json.gz",
         "version": 1
       },
       "ky_shamsudin-hakimov": {
@@ -353,6 +388,7 @@
         "langCode": "ky",
         "langName": "Кыргызча",
         "downloadPath": "inventory/translations/ky/ky_shamsudin-hakimov.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/ky/ky_shamsudin-hakimov.json.gz",
         "version": 1
       }
     },
@@ -364,6 +400,7 @@
         "langCode": "sd",
         "langName": "سِنڌِي",
         "downloadPath": "inventory/translations/sd/sd_taj-mehmood-amroti.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/sd/sd_taj-mehmood-amroti.json.gz",
         "version": 1
       }
     },
@@ -375,6 +412,7 @@
         "langCode": "sq",
         "langName": "Shqip",
         "downloadPath": "inventory/translations/sq/sq_nahi.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/sq/sq_nahi.json.gz",
         "version": 1
       }
     },
@@ -386,6 +424,7 @@
         "langCode": "ta",
         "langName": "தமிழ்",
         "downloadPath": "inventory/translations/ta/ta_omar-sharif.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/ta/ta_omar-sharif.json.gz",
         "version": 1
       },
       "ta_baqavi": {
@@ -395,6 +434,7 @@
         "langCode": "ta",
         "langName": "தமிழ்",
         "downloadPath": "inventory/translations/ta/ta_baqavi.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/ta/ta_baqavi.json.gz",
         "version": 1
       }
     },
@@ -406,6 +446,7 @@
         "langCode": "tg",
         "langName": "Тоҷикӣ",
         "downloadPath": "inventory/translations/tg/tg_khawaja.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/tg/tg_khawaja.json.gz",
         "version": 1
       },
       "tg_rowwad": {
@@ -415,6 +456,7 @@
         "langCode": "tg",
         "langName": "Тоҷикӣ",
         "downloadPath": "inventory/translations/tg/tg_rowwad.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/tg/tg_rowwad.json.gz",
         "version": 1
       },
       "tg_tajik": {
@@ -424,6 +466,7 @@
         "langCode": "tg",
         "langName": "Тоҷикӣ",
         "downloadPath": "inventory/translations/tg/tg_tajik.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/tg/tg_tajik.json.gz",
         "version": 1
       }
     },
@@ -435,6 +478,7 @@
         "langCode": "tr",
         "langName": "Türkçe",
         "downloadPath": "inventory/translations/tr/tr_diyanet.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/tr/tr_diyanet.json.gz",
         "version": 1
       },
       "tr_elmalili": {
@@ -444,6 +488,7 @@
         "langCode": "tr",
         "langName": "Türkçe",
         "downloadPath": "inventory/translations/tr/tr_elmalili.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/tr/tr_elmalili.json.gz",
         "version": 1
       },
       "tr_rowwad": {
@@ -453,6 +498,7 @@
         "langCode": "tr",
         "langName": "Türkçe",
         "downloadPath": "inventory/translations/tr/tr_rowwad.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/tr/tr_rowwad.json.gz",
         "version": 1
       },
       "tr_mokhtasar": {
@@ -462,6 +508,7 @@
         "langCode": "tr",
         "langName": "Türkçe",
         "downloadPath": "inventory/translations/tr/tr_mokhtasar.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/tr/tr_mokhtasar.json.gz",
         "version": 1
       }
     },
@@ -473,6 +520,7 @@
         "langCode": "ur",
         "langName": "اردو",
         "downloadPath": "inventory/translations/ur/ur_israr-ahmad.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/ur/ur_israr-ahmad.json.gz",
         "version": 1
       },
       "ur_jalandhari": {
@@ -482,6 +530,7 @@
         "langCode": "ur",
         "langName": "اردو",
         "downloadPath": "inventory/translations/ur/ur_jalandhari.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/ur/ur_jalandhari.json.gz",
         "hasAudio": true,
         "version": 1
       },
@@ -492,6 +541,7 @@
         "langCode": "ur",
         "langName": "اردو",
         "downloadPath": "inventory/translations/ur/ur_maududi.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/ur/ur_maududi.json.gz",
         "version": 1
       }
     },
@@ -503,6 +553,7 @@
         "langCode": "uk",
         "langName": "українська",
         "downloadPath": "inventory/translations/uk/uk_mikhailo.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/uk/uk_mikhailo.json.gz",
         "version": 1
       }
     },
@@ -514,6 +565,7 @@
         "langCode": "uz",
         "langName": "Ўзбекча",
         "downloadPath": "inventory/translations/uz/uz_mansour.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/uz/uz_mansour.json.gz",
         "version": 1
       },
       "uz_sadiq": {
@@ -523,6 +575,7 @@
         "langCode": "uz",
         "langName": "Ўзбекча",
         "downloadPath": "inventory/translations/uz/uz_sadiq.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/uz/uz_sadiq.json.gz",
         "version": 1
       }
     },
@@ -534,6 +587,7 @@
         "langCode": "yo",
         "langName": "Yoruba",
         "downloadPath": "inventory/translations/yo/yo_mikail.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/yo/yo_mikail.json.gz",
         "version": 1
       }
     },
@@ -545,6 +599,7 @@
         "langCode": "zh",
         "langName": "简体中文",
         "downloadPath": "inventory/translations/zh/zh_majian.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/zh/zh_majian.json.gz",
         "version": 1
       }
     }

@@ -2,6 +2,7 @@ package com.quranapp.android.utils.workers
 
 import com.quranapp.android.api.ApiClient
 import com.quranapp.android.api.models.translation.TranslationBookInfoModel
+import com.quranapp.android.api.resolveInventoryUrl
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.textDownloading
@@ -15,6 +16,7 @@ import com.quranapp.android.task.TaskResult
 import com.quranapp.android.task.TaskWorker
 import com.quranapp.android.utils.app.AppFiles
 import com.quranapp.android.utils.app.Logger
+import com.quranapp.android.utils.miscellenous.isGzip
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -65,11 +67,13 @@ class TranslationDownloadWorker() : TaskWorker {
         bookInfo: TranslationBookInfoModel
     ) = withContext(Dispatchers.IO) {
         val tmpFile =
-            Platform.files.cacheDirectory / "${bookInfo.slug}.${System.currentTimeMillis()}.json"
+            Platform.files.cacheDirectory / "${bookInfo.slug}.${System.currentTimeMillis()}.tmp"
+
+        val url = resolveTranslationDownloadUrl(bookInfo)
 
         try {
             ApiClient.downloadTo(
-                url = ApiClient.ghRepoUrl(bookInfo.downloadPath),
+                url = url,
                 path = tmpFile,
                 onFailed = {
                     throw IllegalStateException("HTTP ${it.code}")
@@ -97,8 +101,14 @@ class TranslationDownloadWorker() : TaskWorker {
 
             if (context.isCancelled) throw CancellationException("Translation download cancelled")
 
+            val content = if (tmpFile.isGzip()) {
+                AppFiles.readTextGzipped(tmpFile)
+            } else {
+                AppFiles.readText(tmpFile)
+            }
+
             DatabaseProvider.getTranslationRepository()
-                .store(bookInfo, AppFiles.readText(tmpFile))
+                .store(bookInfo, content)
 
             SearchIndexScheduler.enqueueSlug(bookInfo.slug)
         } finally {
@@ -121,4 +131,10 @@ class TranslationDownloadWorker() : TaskWorker {
             contentRoute = contentRoute,
         )
     }
+}
+
+internal fun resolveTranslationDownloadUrl(bookInfo: TranslationBookInfoModel): String {
+    return bookInfo.downloadUrl.takeIf { it.isNotBlank() }
+        ?.let(::resolveInventoryUrl)
+        ?: ApiClient.ghRepoUrl(bookInfo.downloadPath)
 }

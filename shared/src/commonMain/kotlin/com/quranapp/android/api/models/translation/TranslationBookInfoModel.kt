@@ -22,6 +22,7 @@ class TranslationBookInfoModel(val slug: String) {
     var lastUpdated: Long = -1
     var version: Long = -1
     var downloadPath = ""
+    var downloadUrl = ""
 
     val isUrdu get() = langCode == "ur"
 
