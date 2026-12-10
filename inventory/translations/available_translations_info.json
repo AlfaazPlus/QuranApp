@@ -152,6 +152,24 @@
         "langName": "فارسی",
         "downloadPath": "inventory/translations/fa/fa_taji-kal-dari.json",
         "version": 1
+      },
+      "fa_fooladvand": {
+        "book": "محمد مهدی فولادوند",
+        "author": "محمد مهدی فولادوند",
+        "displayName": "فولادوند",
+        "langCode": "fa",
+        "langName": "فارسی",
+        "downloadPath": "inventory/translations/fa/fa_fooladvand.json",
+        "version": 1
+      },
+      "fa_ghomshei": {
+        "book": "مهدی الهی قمشه‌ای",
+        "author": "مهدی الهی قمشه‌ای",
+        "displayName": "الهی قمشه‌ای",
+        "langCode": "fa",
+        "langName": "فارسی",
+        "downloadPath": "inventory/translations/fa/fa_ghomshei.json",
+        "version": 1
       }
     },
     "fr": {
@@ -485,6 +503,26 @@
         "langCode": "uk",
         "langName": "українська",
         "downloadPath": "inventory/translations/uk/uk_mikhailo.json",
+        "version": 1
+      }
+    },
+    "uz": {
+      "uz_mansour": {
+        "book": "Алоуддин Мансур",
+        "author": "Алоуддин Мансур",
+        "displayName": "Алоуддин Мансур",
+        "langCode": "uz",
+        "langName": "Ўзбекча",
+        "downloadPath": "inventory/translations/uz/uz_mansour.json",
+        "version": 1
+      },
+      "uz_sadiq": {
+        "book": "Шайх Муҳаммад Содиқ Муҳаммад Юсуф",
+        "author": "Шайх Муҳаммад Содиқ Муҳаммад Юсуф",
+        "displayName": "Муҳаммад Содиқ Муҳаммад Юсуф",
+        "langCode": "uz",
+        "langName": "Ўзбекча",
+        "downloadPath": "inventory/translations/uz/uz_sadiq.json",
         "version": 1
       }
     },
