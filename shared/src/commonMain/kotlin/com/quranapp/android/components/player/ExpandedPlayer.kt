@@ -212,8 +212,10 @@ fun ExpandedPlayer(
                             AppRoute.Reader(
                                 ReaderFactory.verse(
                                     verse.chapterNo,
-                                    verse.verseNo
-                                )
+                                    verse.verseNo,
+                                ) {
+                                    enableVerseSync = true
+                                }
                             )
                         )
                     }

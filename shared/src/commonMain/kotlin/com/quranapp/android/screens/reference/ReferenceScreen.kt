@@ -412,8 +412,9 @@ private fun ReferenceScreenContent(
                                                         chapterNo,
                                                         range.first,
                                                         range.last,
-                                                        slugs = translationSlugs,
-                                                    )
+                                                    ) {
+                                                        slugs = translationSlugs
+                                                    }
 
                                                     Platform.navigator.navigate(
                                                         AppRoute.Reader(

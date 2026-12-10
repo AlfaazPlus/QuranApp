@@ -294,6 +294,8 @@ class ReaderViewModel() : ReaderProviderViewModel() {
                 lastPersistedReadHistory = null
             }
 
+            playerVerseSync.value = params.enableVerseSync
+
             val initialVerse = params.data.initialVerse
             if (initialVerse != null) {
                 requestVerseNavigation(initialVerse.chapterNo, initialVerse.verseNo)
@@ -355,7 +357,7 @@ class ReaderViewModel() : ReaderProviderViewModel() {
             lastPersistedReadHistory = null
         }
 
-        playerVerseSync.value = true
+        playerVerseSync.value = params.enableVerseSync
 
         // A mode change caused by init must not be treated as a user-driven mode switch, because
         // handleModeTransition() would navigate using a stale lastKnownVerse.
@@ -472,7 +474,7 @@ class ReaderViewModel() : ReaderProviderViewModel() {
             repository.getFirstAyahIdOnPage(mushafId, pageNo)
         } ?: return null
 
-        val (chapterNo, verseNo) = QuranMeta.getVerseNoFromAyahId(ayahId)
+        val [chapterNo, verseNo] = QuranMeta.getVerseNoFromAyahId(ayahId)
         return ChapterVersePair(chapterNo, verseNo)
     }
 
@@ -496,7 +498,7 @@ class ReaderViewModel() : ReaderProviderViewModel() {
             ?: withContext(Dispatchers.IO) {
                 repository.getFirstAyahIdOnPage(mushafId, data.pageNo)
             }?.let {
-                QuranMeta.getVerseNoFromAyahId(it).let { (chapter, verse) ->
+                QuranMeta.getVerseNoFromAyahId(it).let { [chapter, verse] ->
                     ChapterVersePair(chapter, verse)
                 }
             }
@@ -1055,7 +1057,7 @@ class ReaderViewModel() : ReaderProviderViewModel() {
 
         val ayahId = repository.getFirstAyahIdOnPage(oldMushafId, currentPage) ?: return null
 
-        val (chapterNo, verseNo) = QuranMeta.getVerseNoFromAyahId(ayahId)
+        val [chapterNo, verseNo] = QuranMeta.getVerseNoFromAyahId(ayahId)
 
         return ChapterVersePair(chapterNo, verseNo)
     }

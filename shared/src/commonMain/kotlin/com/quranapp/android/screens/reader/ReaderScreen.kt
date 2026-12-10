@@ -170,7 +170,9 @@ fun ReaderScreen(
         readerVm.initReaderIfNeeded(params)
     }
 
-    ReaderProvider {
+    ReaderProvider(
+        onVersePlay = { playerVerseSyncPref = true },
+    ) {
         val verseActions = LocalVerseActions.current
 
         LaunchedEffect(lifecycleOwner, colors, type, density) {
@@ -277,10 +279,10 @@ fun ReaderScreen(
                 playerVisibilityState = playerVisibilityState,
                 isSyncing = syncIndicatorLocked,
                 onSyncRequest = { forceJump ->
-                    val willSync = !playerVerseSyncPref
+                    val willSync = if (forceJump) true else !syncIndicatorLocked
                     playerVerseSyncPref = willSync
 
-                    if (willSync || forceJump) {
+                    if (willSync) {
                         scope.launch { readerVm.syncToPlayingVerse() }
                     }
                 },

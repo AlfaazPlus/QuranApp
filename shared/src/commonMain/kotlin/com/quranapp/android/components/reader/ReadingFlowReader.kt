@@ -58,7 +58,6 @@ import com.quranapp.android.utils.reader.atlas.getForWord
 import com.quranapp.android.utils.reader.getQuranTextStyle
 import com.quranapp.android.utils.reader.quranTextStyleParams
 import com.quranapp.android.viewmodel.ReaderViewModel
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onStart
@@ -208,66 +207,15 @@ fun ReaderLayoutReadingFlow(
         verseBringIntoViewTarget = null
     }
 
-    val playerState = LocalRecitation.current
     val autoScrollSpeed by readerVm.autoScrollSpeed
-    var playerVerseSync by readerVm.playerVerseSync
 
-    LaunchedEffect(autoScrollSpeed, playerVerseSync, pageCount, playerState) {
-        if (autoScrollSpeed != null || !playerVerseSync || pageCount <= 0) {
-            return@LaunchedEffect
-        }
-
-        snapshotFlow {
-            playerState.isAnyPlayingState.value to playerState.playingVerseState.value
-        }
-            .distinctUntilChanged()
-            .collectLatest { (isPlaying, playingVerse) ->
-                if (!isPlaying || !playingVerse.isValid) {
-                    return@collectLatest
-                }
-
-                val targetPage =
-                    readerVm.resolvePageNo(playingVerse.chapterNo, playingVerse.verseNo)
-                        ?: return@collectLatest
-                if (targetPage !in 1..pageCount) return@collectLatest
-
-                readerVm.requestVerseNavigation(
-                    playingVerse.chapterNo,
-                    playingVerse.verseNo,
-                    highlightAfterNavigation = false,
-                )
-            }
-    }
-
-    LaunchedEffect(pageCount, playerState) {
-        if (pageCount <= 0) {
-            onSyncStateChanged(false)
-            return@LaunchedEffect
-        }
-
-        snapshotFlow { playerState.playingVerseState.value }
-            .distinctUntilChanged()
-            .collectLatest { playingVerse ->
-                if (!playingVerse.isValid) {
-                    onSyncStateChanged(false)
-                    return@collectLatest
-                }
-
-                val expectedPage =
-                    readerVm.resolvePageNo(playingVerse.chapterNo, playingVerse.verseNo)
-
-                if (expectedPage == null || expectedPage !in 1..pageCount) {
-                    onSyncStateChanged(false)
-                    return@collectLatest
-                }
-
-                snapshotFlow { listState.firstVisibleItemIndex + 1 }
-                    .distinctUntilChanged()
-                    .collect { current ->
-                        onSyncStateChanged(current == expectedPage)
-                    }
-            }
-    }
+    PageVerseSyncEffect(
+        readerVm = readerVm,
+        pageCount = pageCount,
+        autoScrollEnabled = autoScrollSpeed != null,
+        currentPageNo = { listState.firstVisibleItemIndex + 1 },
+        onSyncStateChanged = onSyncStateChanged,
+    )
 
     TextStyleProvider(emptyMap()) {
         LazyColumn(
@@ -502,7 +450,7 @@ private fun ReadingFlowWords(
             horizontalArrangement = Arrangement.Start,
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            for ((index, word) in words.withIndex()) {
+            for ([index, word] in words.withIndex()) {
                 ReadingFlowWordCell(
                     word = word,
                     atlasPlacements = atlasPlacements.getForWord(word),

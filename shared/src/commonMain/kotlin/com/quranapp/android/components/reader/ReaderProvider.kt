@@ -94,8 +94,11 @@ val LocalWbwState = staticCompositionLocalOf<LocalWbwStateData> {
     error("LocalWbwState not provided")
 }
 
+val LocalOnVersePlay = staticCompositionLocalOf<(() -> Unit)?> { null }
+
 @Composable
 fun ReaderProvider(
+    onVersePlay: (() -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
     val viewModel = appViewModel<ReaderProviderViewModel>()
@@ -141,7 +144,7 @@ fun ReaderProvider(
     }
 
     fun playWord(word: AyahWordEntity) {
-        val (chapterNo, verseNo) = QuranMeta.getVerseNoFromAyahId(word.ayahId)
+        val [chapterNo, verseNo] = QuranMeta.getVerseNoFromAyahId(word.ayahId)
 
         coroutineScope.launch {
             val key = "$chapterNo:$verseNo:${word.wordIndex}"
@@ -217,6 +220,7 @@ fun ReaderProvider(
                 })
         },
         LocalRecitation provides localRecitationState,
+        LocalOnVersePlay provides onVersePlay,
         LocalWbwState provides LocalWbwStateData(
             isWbwRtl = isWbwRtl,
             isWbwAudioLoading = { chapterNo, verseNo, wordIndex ->

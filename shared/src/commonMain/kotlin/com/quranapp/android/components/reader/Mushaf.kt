@@ -70,7 +70,6 @@ import com.quranapp.android.utils.reader.atlas.AtlasGlyphPlacement
 import com.quranapp.android.utils.reader.atlas.getForWord
 import com.quranapp.android.utils.reader.mushafShowsRuledPageDecoration
 import com.quranapp.android.viewmodel.ReaderViewModel
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onStart
@@ -241,65 +240,12 @@ fun ReaderLayoutPageMode(
         verseTarget = targetVerse to clampedPage
     }
 
-    val playerState = LocalRecitation.current
-    var playerVerseSync by readerVm.playerVerseSync
-
-    LaunchedEffect(playerVerseSync, pageCount, playerState) {
-        if (!playerVerseSync || pageCount <= 0) {
-            return@LaunchedEffect
-        }
-
-        snapshotFlow {
-            playerState.isAnyPlayingState.value to playerState.playingVerseState.value
-        }
-            .distinctUntilChanged()
-            .collectLatest { (isPlayingMushaf, playingVerseMushaf) ->
-                if (!isPlayingMushaf || !playingVerseMushaf.isValid) {
-                    return@collectLatest
-                }
-
-                val targetPage =
-                    readerVm.resolvePageNo(playingVerseMushaf.chapterNo, playingVerseMushaf.verseNo)
-                        ?: return@collectLatest
-                if (targetPage !in 1..pageCount) return@collectLatest
-
-                readerVm.requestVerseNavigation(
-                    playingVerseMushaf.chapterNo,
-                    playingVerseMushaf.verseNo,
-                    highlightAfterNavigation = false,
-                )
-            }
-    }
-
-    LaunchedEffect(pageCount, playerState) {
-        if (pageCount <= 0) {
-            onSyncStateChanged(false)
-            return@LaunchedEffect
-        }
-
-        snapshotFlow { playerState.playingVerseState.value }
-            .distinctUntilChanged()
-            .collectLatest { playingVerseMushaf ->
-                if (!playingVerseMushaf.isValid) {
-                    onSyncStateChanged(false)
-                    return@collectLatest
-                }
-
-                val expectedPage =
-                    readerVm.resolvePageNo(playingVerseMushaf.chapterNo, playingVerseMushaf.verseNo)
-
-                if (expectedPage == null || expectedPage !in 1..pageCount) {
-                    onSyncStateChanged(false)
-                    return@collectLatest
-                }
-
-                snapshotFlow { pagerState.settledPage + 1 }
-                    .distinctUntilChanged()
-                    .collect { current ->
-                        onSyncStateChanged(current == expectedPage)
-                    }
-            }
-    }
+    PageVerseSyncEffect(
+        readerVm = readerVm,
+        pageCount = pageCount,
+        currentPageNo = { pagerState.settledPage + 1 },
+        onSyncStateChanged = onSyncStateChanged,
+    )
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         Box(
@@ -722,7 +668,7 @@ private fun MushafWordsRow(
         horizontalArrangement = horizontalArrangement,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        for ((index, word) in words.withIndex()) {
+        for ([index, word] in words.withIndex()) {
             val targetWordModifier = if (
                 targetVerse != null &&
                 word.ayahId == targetAyahId &&

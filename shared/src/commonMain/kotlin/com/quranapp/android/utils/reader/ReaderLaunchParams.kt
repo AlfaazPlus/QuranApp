@@ -50,6 +50,7 @@ data class ReaderLaunchParams(
     val readerMode: ReaderMode? = null,
     val slugs: Set<String>? = null,
     val mainHistoryId: Long? = null,
+    val enableVerseSync: Boolean = false,
 ) {
     fun toInitSignature(): String {
         val slugsPart = slugs?.toList()?.sorted()?.joinToString(",") ?: "-"
@@ -77,6 +78,7 @@ data class ReaderLaunchParams(
         internal const val KEY_READER_MODE = "reader.mode"
         internal const val KEY_TRANSL_SLUGS = "reader.translation_slugs"
         internal const val KEY_MAIN_HISTORY_ID = "reader.main_history_id"
+        internal const val KEY_ENABLE_VERSE_SYNC = "reader.enable_verse_sync"
 
         /** Exposed for external intent builders (deep links, app intents). */
         const val EXTERNAL_KEY_READER_MODE = KEY_READER_MODE

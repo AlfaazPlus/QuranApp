@@ -297,7 +297,9 @@ class RecitationService : MediaLibraryService() {
     private fun buildReaderPendingIntent(verse: ChapterVersePair): PendingIntent {
         val launchIntent = AppRoute.Reader(
             if (verse.isValid) {
-                ReaderFactory.verse(verse.chapterNo, verse.verseNo)
+                ReaderFactory.verse(verse.chapterNo, verse.verseNo) {
+                    enableVerseSync = true
+                }
             } else {
                 ReaderFactory.chapter(1)
             }

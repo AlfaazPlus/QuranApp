@@ -10,62 +10,78 @@ import com.quranapp.android.utils.reader.ReadType
 import com.quranapp.android.utils.reader.ReaderIntentData
 import com.quranapp.android.utils.reader.ReaderLaunchParams
 
+class ReaderLaunchBuilder internal constructor(
+    private val data: ReaderIntentData,
+) {
+    var readerMode: ReaderMode? = null
+    var slugs: Set<String>? = null
+    var mainHistoryId: Long? = null
+    var enableVerseSync: Boolean = false
+
+    internal fun build(): ReaderLaunchParams = ReaderLaunchParams(
+        data = data,
+        readerMode = readerMode,
+        slugs = slugs,
+        mainHistoryId = mainHistoryId,
+        enableVerseSync = enableVerseSync,
+    )
+}
+
 object ReaderFactory {
+    private inline fun build(
+        data: ReaderIntentData,
+        configure: ReaderLaunchBuilder.() -> Unit = {},
+    ): ReaderLaunchParams = ReaderLaunchBuilder(data).apply(configure).build()
+
     fun empty(): ReaderLaunchParams =
         chapter(chapterNo = 1)
 
     fun chapter(
         chapterNo: Int,
         initialVerse: ChapterVersePair? = null,
-        slugs: Set<String>? = null,
-        readerMode: ReaderMode? = null,
-    ): ReaderLaunchParams = ReaderLaunchParams(
-        data = ReaderIntentData.FullChapter(chapterNo, initialVerse),
-        readerMode = readerMode,
-        slugs = slugs,
+        configure: ReaderLaunchBuilder.() -> Unit = {},
+    ): ReaderLaunchParams = build(
+        ReaderIntentData.FullChapter(chapterNo, initialVerse),
+        configure,
     )
 
     fun verse(
         chapterNo: Int,
         verseNo: Int,
-        slugs: Set<String>? = null,
-        readerMode: ReaderMode? = null,
+        configure: ReaderLaunchBuilder.() -> Unit = {},
     ): ReaderLaunchParams = chapter(
         chapterNo = chapterNo,
         initialVerse = ChapterVersePair(chapterNo, verseNo),
-        slugs = slugs,
-        readerMode = readerMode,
+        configure = configure,
     )
 
     fun verseRange(
         chapterNo: Int,
         fromVerse: Int,
         toVerse: Int? = null,
-        slugs: Set<String>? = null,
-        readerMode: ReaderMode? = null,
+        configure: ReaderLaunchBuilder.() -> Unit = {},
     ): ReaderLaunchParams = chapter(
         chapterNo = chapterNo,
         initialVerse = ChapterVersePair(chapterNo, fromVerse),
-        slugs = slugs,
-        readerMode = readerMode,
+        configure = configure,
     )
 
     fun juz(
         juzNo: Int,
         initialVerse: ChapterVersePair? = null,
-        readerMode: ReaderMode? = null,
-    ): ReaderLaunchParams = ReaderLaunchParams(
-        data = ReaderIntentData.FullJuz(juzNo, initialVerse),
-        readerMode = readerMode,
+        configure: ReaderLaunchBuilder.() -> Unit = {},
+    ): ReaderLaunchParams = build(
+        ReaderIntentData.FullJuz(juzNo, initialVerse),
+        configure,
     )
 
     fun hizb(
         hizbNo: Int,
         initialVerse: ChapterVersePair? = null,
-        readerMode: ReaderMode? = null,
-    ): ReaderLaunchParams = ReaderLaunchParams(
-        data = ReaderIntentData.FullHizb(hizbNo, initialVerse),
-        readerMode = readerMode,
+        configure: ReaderLaunchBuilder.() -> Unit = {},
+    ): ReaderLaunchParams = build(
+        ReaderIntentData.FullHizb(hizbNo, initialVerse),
+        configure,
     )
 
     fun mushafPage(
@@ -73,34 +89,36 @@ object ReaderFactory {
         mushafVariant: QuranScriptVariant?,
         pageNo: Int,
         initialVerse: ChapterVersePair? = null,
-        readerMode: ReaderMode = ReaderMode.Reading,
-    ): ReaderLaunchParams = ReaderLaunchParams(
-        data = ReaderIntentData.MushafPage(
+        configure: ReaderLaunchBuilder.() -> Unit = {},
+    ): ReaderLaunchParams = build(
+        ReaderIntentData.MushafPage(
             mushafCode = mushafCode,
             mushafVariant = mushafVariant,
             pageNo = pageNo,
             initialVerse = initialVerse,
         ),
-        readerMode = readerMode,
-    )
+    ) {
+        readerMode = ReaderMode.Reading
+        configure()
+    }
 
     suspend fun mushafPage(
         pageNo: Int,
         initialVerse: ChapterVersePair? = null,
-        readerMode: ReaderMode = ReaderMode.Reading,
+        configure: ReaderLaunchBuilder.() -> Unit = {},
     ): ReaderLaunchParams = mushafPage(
         mushafCode = ReaderPreferences.getQuranScript(),
         mushafVariant = ReaderPreferences.getQuranScriptVariant(),
         pageNo = pageNo,
         initialVerse = initialVerse,
-        readerMode = readerMode,
+        configure = configure,
     )
 
     fun forLastVerses(
         readType: ReadType,
         verse: ChapterVersePair,
         divisionNo: Int? = null,
-        readerMode: ReaderMode? = null,
+        configure: ReaderLaunchBuilder.() -> Unit = {},
     ): ReaderLaunchParams? {
         val data = when (readType) {
             ReadType.Chapter -> {
@@ -119,35 +137,38 @@ object ReaderFactory {
             }
         }
 
-        return ReaderLaunchParams(data = data, readerMode = readerMode)
+        return build(data, configure)
     }
 
     fun fromHistory(entity: ReadHistoryEntity): ReaderLaunchParams? {
         val readType = ReadType.fromValue(entity.readType)
-        val readerMode = ReaderMode.fromValue(entity.readerMode)
+        val mode = ReaderMode.fromValue(entity.readerMode)
         val pageNo = entity.pageNo
-        val mainHistoryId = if (entity.isMain && entity.id > 0L) entity.id else null
+        val verse = ChapterVersePair(entity.chapterNo, entity.fromVerseNo)
+        val historyId = if (entity.isMain && entity.id > 0L) entity.id else null
 
-        if ((readerMode == ReaderMode.Reading || readerMode == ReaderMode.Translation) &&
+        val configureHistory: ReaderLaunchBuilder.() -> Unit = {
+            readerMode = mode
+            mainHistoryId = historyId
+        }
+
+        if ((mode == ReaderMode.Reading || mode == ReaderMode.Translation) &&
             pageNo != null && pageNo > 0 && entity.mushafCode != null
         ) {
-            return ReaderLaunchParams(
-                data = ReaderIntentData.MushafPage(
-                    mushafCode = entity.mushafCode,
-                    mushafVariant = QuranScriptVariant.fromValue(entity.mushafVariant),
-                    pageNo = pageNo,
-                    initialVerse = ChapterVersePair(entity.chapterNo, entity.fromVerseNo),
-                ),
-                readerMode = readerMode,
-                mainHistoryId = mainHistoryId,
+            return mushafPage(
+                mushafCode = entity.mushafCode,
+                mushafVariant = QuranScriptVariant.fromValue(entity.mushafVariant),
+                pageNo = pageNo,
+                initialVerse = verse,
+                configure = configureHistory,
             )
         }
 
         return forLastVerses(
             readType = readType,
-            verse = ChapterVersePair(entity.chapterNo, entity.fromVerseNo),
+            verse = verse,
             divisionNo = entity.divisionNo,
-            readerMode = readerMode,
-        )?.copy(mainHistoryId = mainHistoryId)
+            configure = configureHistory,
+        )
     }
 }

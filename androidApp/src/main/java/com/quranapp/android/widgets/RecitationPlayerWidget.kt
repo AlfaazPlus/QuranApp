@@ -386,7 +386,9 @@ private suspend fun buildRecitationPlayerWidgetState(
     }
 
     val openReaderIntent =
-        ReaderFactory.verse(verse.chapterNo, verse.verseNo).toIntent().apply {
+        ReaderFactory.verse(verse.chapterNo, verse.verseNo) {
+            enableVerseSync = true
+        }.toIntent().apply {
             setClass(context, ActivityReader::class.java)
         }
 

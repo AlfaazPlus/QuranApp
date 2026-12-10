@@ -47,7 +47,6 @@ fun QuranAtlasText(
 ) {
     val density = LocalDensity.current
     val signal = remember(bundle) { bundle.drawSignal() }
-    val atlasReady = signal.epoch
     val tint = remember(color) { ColorFilter.tint(color, BlendMode.SrcIn) }
 
     val layout = remember(placements, bundle, fontSize, lineHeight, density) {
@@ -72,6 +71,8 @@ fun QuranAtlasText(
 
         val prepared = ArrayList<DrawnGlyph>(placements.size)
         var currentX = 0f
+        var minX = Float.POSITIVE_INFINITY
+        var maxX = Float.NEGATIVE_INFINITY
         var minY = Float.POSITIVE_INFINITY
         var maxY = Float.NEGATIVE_INFINITY
 
@@ -102,16 +103,31 @@ fun QuranAtlasText(
                 )
             )
 
+            val right = x + glyph.w * glyphScale
             val bottom = y + glyph.h * glyphScale
+            minX = min(minX, x)
+            maxX = max(maxX, right)
             minY = min(minY, y)
             maxY = max(maxY, bottom)
             currentX += p.xAdvanceFu.toFloat() * fontScale
         }
 
-        val (tightMinY, tightHeightPx) = if (prepared.isEmpty()) {
+        val [tightMinX, tightWidthPx] = if (prepared.isEmpty()) {
+            0f to totalWidthPx
+        } else {
+            minX to (maxX - minX).coerceAtLeast(1f).toDouble()
+        }
+
+        val [tightMinY, tightHeightPx] = if (prepared.isEmpty()) {
             0f to fallbackHeightPx
         } else {
             minY to (maxY - minY).coerceAtLeast(1f)
+        }
+
+        val boxWidthPx = if (prepared.isEmpty()) {
+            totalWidthPx
+        } else {
+            max(totalWidthPx, tightWidthPx)
         }
 
         val lineHeightPx = with(density) {
@@ -124,12 +140,15 @@ fun QuranAtlasText(
             else -> tightHeightPx
         }
 
+        val horizontalInsetPx = ((boxWidthPx - tightWidthPx) / 2f).coerceAtLeast(0.0)
         val verticalInsetPx = ((boxHeightPx - tightHeightPx) / 2f).coerceAtLeast(0f)
 
         object {
-            val totalWidthPx = totalWidthPx
+            val boxWidthPx = boxWidthPx
             val boxHeightPx = boxHeightPx
+            val horizontalInsetPx = horizontalInsetPx
             val verticalInsetPx = verticalInsetPx
+            val tightMinX = tightMinX
             val tightMinY = tightMinY
             val prepared = prepared
         }
@@ -137,14 +156,15 @@ fun QuranAtlasText(
 
     Canvas(
         modifier = modifier
-            .width(with(density) { layout.totalWidthPx.roundToInt().toDp() })
+            .width(with(density) { layout.boxWidthPx.roundToInt().toDp() })
             .height(with(density) { layout.boxHeightPx.toDp() })
     ) {
-        if (atlasReady < 0 || layout.prepared.isEmpty()) return@Canvas
+        if (signal.epoch < 0 || layout.prepared.isEmpty()) return@Canvas
 
         val onlyPage = bundle.onlyTextureIndex
         val sharedPage = if (onlyPage != null) bundle.cachedBitmap(onlyPage) else null
         val sharedImage = sharedPage?.let(signal::imageOf)
+        val shiftX = (layout.horizontalInsetPx - layout.tightMinX).roundToInt()
         val shiftY = (layout.verticalInsetPx - layout.tightMinY).roundToInt()
         val glyphs = layout.prepared
 
@@ -175,7 +195,7 @@ fun QuranAtlasText(
                 image = image,
                 srcOffset = IntOffset(glyph.srcL, glyph.srcT),
                 srcSize = IntSize(srcW, srcH),
-                dstOffset = IntOffset(glyph.dstL, glyph.dstT + shiftY),
+                dstOffset = IntOffset(glyph.dstL + shiftX, glyph.dstT + shiftY),
                 dstSize = IntSize(glyph.dstR - glyph.dstL, glyph.dstB - glyph.dstT),
                 filterQuality = FilterQuality.Medium,
                 colorFilter = tint,

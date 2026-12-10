@@ -217,6 +217,7 @@ fun PlayControlButton(
     onPlayClick: (() -> Unit)? = null,
 ) {
     val label = stringResource(Res.string.strTitleVerseRecitation)
+    val onVersePlay = LocalOnVersePlay.current
 
     SimpleTooltip(
         text = label,
@@ -233,6 +234,7 @@ fun PlayControlButton(
                     if (onPlayClick != null) {
                         onPlayClick()
                     } else {
+                        onVersePlay?.invoke()
                         controller.playControl(ChapterVersePair(verse))
                     }
                 },

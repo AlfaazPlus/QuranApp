@@ -34,10 +34,12 @@ fun ReaderLaunchParams.toIntent(): Intent = Intent().apply {
     readerMode?.let { putExtra(ReaderLaunchParams.KEY_READER_MODE, it.value) }
     slugs?.let { putExtra(ReaderLaunchParams.KEY_TRANSL_SLUGS, it.toTypedArray()) }
     mainHistoryId?.let { putExtra(ReaderLaunchParams.KEY_MAIN_HISTORY_ID, it) }
+    if (enableVerseSync) putExtra(ReaderLaunchParams.KEY_ENABLE_VERSE_SYNC, true)
 }
 
 fun ReaderLaunchParams.Companion.fromIntent(intent: Intent): ReaderLaunchParams {
     val mainHistoryId = intent.getLongExtra(KEY_MAIN_HISTORY_ID, -1L).takeIf { it > 0L }
+    val enableVerseSync = intent.getBooleanExtra(KEY_ENABLE_VERSE_SYNC, false)
     val mushafCode = intent.getStringExtra(KEY_MUSHAF_CODE)
     val mushafVariant = QuranScriptVariant.fromValue(intent.getStringExtra(KEY_MUSHAF_VARIANT))
     val restorePage = intent.getIntExtra(KEY_RESTORE_PAGE, -1)
@@ -53,6 +55,7 @@ fun ReaderLaunchParams.Companion.fromIntent(intent: Intent): ReaderLaunchParams 
             readerMode = intent.readReaderMode(),
             slugs = intent.getStringArrayExtra(KEY_TRANSL_SLUGS)?.toSet(),
             mainHistoryId = mainHistoryId,
+            enableVerseSync = enableVerseSync,
         )
     }
 
@@ -73,6 +76,7 @@ fun ReaderLaunchParams.Companion.fromIntent(intent: Intent): ReaderLaunchParams 
         readerMode = intent.readReaderMode(),
         slugs = intent.getStringArrayExtra(KEY_TRANSL_SLUGS)?.toSet(),
         mainHistoryId = mainHistoryId,
+        enableVerseSync = enableVerseSync,
     )
 }
 

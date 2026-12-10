@@ -41,6 +41,12 @@ internal class AtlasDrawSignal : AtlasPageListener {
         if (index >= 0) bump()
     }
 
+    override fun onEvicted(pixels: AtlasPixels) {
+        mainPoster.post {
+            images.remove(pixels.platformBitmap())
+        }
+    }
+
     override fun onCleared() {
         clearPending.store(true)
         bump()
