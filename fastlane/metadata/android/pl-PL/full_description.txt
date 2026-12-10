@@ -1,0 +1,111 @@
+QuranApp to nastawiona na prywatność i gotowa do pracy offline aplikacja mobilna do czytania, słuchania i studiowania Świętego Koranu o każdej porze i w dowolnym miejscu. Jej łatwa w nawigacji i przejrzysta szata graficzna pomaga użytkownikom z łatwością czytać i poznawać Koran. Aplikacja oferuje 51 tłumaczeń w 25 językach, aby ludzie posługujący się różnymi językami i pochodzący z różnych regionów mogli zrozumieć przesłanie Koranu.
+
+~~~~~~~
+
+<h3>Funkcje aplikacji QuranApp</h3>
+
+Poniższe funkcje są powodem, dla którego warto korzystać z QuranApp.
+
+<b>🛡️ Prywatność</b>
+
+- Otwarte źródło
+- Wolna od reklam i zakupów w aplikacji
+- Brak wymaganych uprawnień telefonu
+- Wolna od analityki i śledzenia
+- Dane osobowe nie są zbierane ani udostępniane
+
+<b>📙 Tłumaczenia</b>
+
+- 51 tłumaczeń w 25 językach
+- Czytaj wiele tłumaczeń jednocześnie
+- Podgląd przypisów bez opuszczania wersetu
+- Podgląd przywołanych wersetów w danym miejscu
+- Dostępne offline po pobraniu
+
+<b>🎙️ Recytacje</b>
+
+- 21 recytacji
+- 11 ścieżek audio z tłumaczeniem
+  - Tylko Koran
+  - Tylko tłumaczenie
+  - Koran i tłumaczenie razem
+- Niestandardowe powtarzanie
+- Automatyczne przewijanie podążające za bieżącym wersetem
+- Regulowana prędkość odtwarzania
+- Tryb reflektora
+- Odtwarzanie w tle
+- Dostępne offline po pobraniu
+
+<b>📖️ Tafsir</b>
+
+- 10 tafsirów w 6 językach
+- Dostępne offline po pobraniu
+
+<b>🔤 Słowo po słowie</b>
+
+- Dostępne w 14 językach
+- Znaczenia słów i transkrypcja
+- Audio ze słowami
+
+<b>🎨 Czcionki</b>
+
+- Wiele skryptów arabskich
+  - Usmani Hafs
+  - Indopak
+  - KFQPC (v1, v2 i v4)
+- Regulowany rozmiar tekstu arabskiego
+- Regulowany rozmiar tekstu tłumaczenia
+
+<b>⚙ Układ</b>
+
+- Czytanie werset po wersecie
+- Układ Muszaf z regulowaną liczbą wierszy na stronę
+- Czytanie według rozdziału, dżuzu lub hizbu
+
+<b>➡️ Nawigacja</b>
+
+- Przejdź bezpośrednio do dowolnego wersetu, rozdziału, dżuzu, hizbu lub strony
+
+<b>❤️ Z Koranu</b>
+
+- Dua z Koranu
+- Wersety o rozwiązaniach
+- Prorocy wspomniani w Koranie
+- Etykieta w Koranie
+- Wielkie grzechy wspomniane w Koranie
+- Koran i nauka
+
+<b>🧭 Tematy</b>
+
+- Eksplorator ontologii
+- Tematy według zagadnień
+
+<b>🔍 Wyszukiwanie</b>
+
+- Wyszukiwanie zaawansowane w tłumaczeniach
+- Wyszukiwanie arabskiego tekstu Koranu
+- Wyszukiwanie głosowe
+- Historia wyszukiwania
+- Otwórz dowolne tłumaczenie bezpośrednio z wyników
+- Różne strategie dopasowania
+
+<b>📝 Zakładki</b>
+
+- Zapisuj wersety do przeczytania później
+- Zapisuj pojedynczy werset lub zakres wersetów
+- Dodawaj notatki do zakładek
+- Eksportuj i importuj zakładki
+
+<b>📂 Kolekcje</b>
+
+- Twórz osobiste kolekcje wersetów
+- Dodawaj notatki do zebranych wersetów
+
+<b>🔥 Dodatkowe funkcje</b>
+
+- Codzienne przypomnienie o wersecie
+- Elastyczne opcje udostępniania
+- Jasny i ciemny motyw, z 7 kolorami Material i dynamicznym kolorem
+- Dostępna w 23 językach
+
+<i>🐞 Aby zgłosić błąd lub poprosić o nową funkcję, odwiedź repozytorium na GitHubie pod adresem: <a href='https://github.com/AlfaazPlus/QuranApp'>Github</a>.</i>

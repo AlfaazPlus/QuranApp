@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="honorificMuhammad">(S.A.W)</string>
+    <string name="honorificProphet">(A.S)</string>
+    <string name="prophetSaleh">Salihu</string>
+    <string name="prophetLut">Luɗu</string>
+    <string name="prophetDhulkifl">Zul Kifli</string>
+    <string name="prophetIdrees">Idris</string>
+    <string name="prophetIsmail">Isma'il</string>
+    <string name="strTitleAppVersion">Sigar Manhaja</string>
+    <string name="strMsgShareApp" formatted="false">QuranApp manhaja ce ta kyauta sannan a buɗe take, kowa zai iya bada gudunmawa. Karanta Alkur'ani mai girma da fassara zuwa yare daban daban. Wannan manhajar tanada zubi me kyau sannan tana ɗauke da abubuwa kamar tafsiri, karatukan malamai, alam dsr.\n\nSAUKESHI YANZU:\n%1$s</string>
+    <string name="strTitleDownloadSunnahApp">Sauke SunnahApp</string>
+    <string name="strLabelClose">Rufe</string>
+    <string name="clear">Goge</string>
+    <string name="strLabelGotIt">Na fahimta</string>
+    <string name="strLabelCancel">Soke</string>
+    <string name="strLabelApply">Sakashi</string>
+    <string name="strLabelRemove">Cireshi</string>
+    <string name="strLabelDelete">Gogeshi</string>
+    <string name="strLabelDownloaded">An Saukeshi</string>
+    <string name="strTitleDeleteTafsir">A Goge Tafsirin?</string>
+    <string name="strMsgDeleteTafsir" formatted="false">Shin ka tabbata kana so. goge “%1$s”? Wannan zai goge abubuwan daka sauke daga wayarka.</string>
+    <string name="strLabelRemoveAll">Ciresu gaba ɗaya</string>
+    <string name="strLabelCopy">Kwafi</string>
+    <string name="strLabelBack">Baya</string>
+    <string name="strLabelTop">Sama</string>
+    <string name="strLabelRetry">Sake gwadawa</string>
+    <string name="strLabelEdit">Gyara</string>
+    <string name="strLabelDone">Na gama</string>
+    <string name="strLabelOpen">Buɗe</string>
+    <string name="strLabelOpenInReader">Buɗe littafi</string>
+    <string name="strLabelRead">Karanta »</string>
+    <string name="strLabelViewAll">Buɗesu</string>
+    <string name="strLabelAll">Duka</string>
+    <string name="strLabelSkip">Wuce</string>
+    <string name="strLabelNext">Yi gaba</string>
+    <string name="strLabelPrevious">Koma baya</string>
+    <string name="strLabelStart">Fara</string>
+    <string name="labelDownload">Sauke</string>
+    <string name="strLabelUpdate">Sabunta</string>
+    <string name="create">Ƙirƙira</string>
+    <string name="strLabelManage">Sarrafa</string>
+    <string name="strLabelOn">A kunne</string>
+    <string name="strLabelOff">A kashe</string>
+    <string name="strLabelThemeDark">Baƙi</string>
+    <string name="strLabelThemeLight">Fari</string>
+    <string name="strLabelSystemDefault">Saitin waya</string>
+    <string name="strLabelPreviousVerse">Aya ta baya</string>
+    <string name="strLabelNextVerse">Aya ta gaba</string>
+    <string name="labelPreviousTafsir">Tafsiri na baya</string>
+    <string name="labelNextTafsir">Tafsiri na gaba</string>
+    <string name="nextChapter">Surah ta gaba</string>
+    <string name="previousChapter">Surah ta baya</string>
+    <string name="nextJuz">Juzu'i na gaba</string>
+    <string name="previousJuz">Juzu'i na baya</string>
+    <string name="nextHizb">Izu na gaba</string>
+    <string name="previousHizb">Izu na baya</string>
+    <string name="strLabelSurah" formatted="false">Surah ta %1$s</string>
+    <string name="strLabelPageNo" formatted="false">Feji na %1$d</string>
+    <string name="strLabelJuzNo" formatted="false">Juzu'i na %1$d</string>
+    <string name="endOfPageNo" formatted="false">Ƙarshen feji na %1$d</string>
+    <string name="endOfRubNo" formatted="false">Ƙarshen rubu'i na %1$d</string>
+    <string name="strLabelVerseNo" formatted="false">Aya ta %1$d</string>
+    <string name="strLabelVerses" formatted="false">Aya ta %1$d–%2$d</string>
+    <string name="strLabelVerseNoWithColon" formatted="false">Aya: %1$d</string>
+    <string name="strLabelVersesWithColon" formatted="false">Ayoyi : %1$d–%2$d</string>
+    <string name="strLabelVerseWithChapNo" formatted="false">Aya ta %1$d:%2$d</string>
+    <string name="strLabelVerseWithChapNameAndNo" formatted="false">Surah ta %1$s %2$d: Aya ta %3$d</string>
+    <string name="strLabelVerseWithChapNameWithBar" formatted="false">Surah ta %1$s │ Aya ta %2$d</string>
+    <string name="strLabelFeatureQuranMiniInfo" formatted="false">Surah ta %1$d │ Ayoyi na %2$d–%3$d</string>
+    <string name="strTitleHolyQuran">Alkur'ani mai girma</string>
+    <string name="strTitleQuran">Ƙur'ani</string>
+    <string name="strTitleMakki">Makkiyah</string>
+    <string name="strTitleMadani">Madaniyyah</string>
+    <string name="strTitleFootnote">Hashiya</string>
+    <string name="strTitleFootnotes">Hashiyoyi</string>
+    <string name="noFootnotesForThisVerse">Babu hashiya akan wannan ayar.</string>
+    <string name="strTitleReaderChapters">Surori</string>
+    <string name="strTitleReaderJuz">Juzu'i</string>
+    <string name="strTitleReaderHizb">Izu</string>
+    <string name="labelHizbNo" formatted="false">Izu na %1$d</string>
+    <string name="strTitleVerseOptions">Zaɓin aya</string>
+    <string name="strTitleVerseRecitation">Karatun Aya</string>
+    <string name="strTitleReaderVerseInformation" formatted="false">Surah ta %1$s : %2$d</string>
+    <string name="strTitleGotoVerseNo" formatted="false">Tsallaka zuwa aya ta %1$d</string>
+    <string name="strTitleReadVerseRange" formatted="false">Karanta ayoyi na %1$d - %2$d</string>
+    <string name="strTitleReadTafsirOfVerse" formatted="false">Karanta tafsirin aya ta %1$d</string>
+    <string name="tafsirForVerse" formatted="false">Tafsirin aya ta %1$d:%2$d</string>
+    <string name="textSizes">Girman rubutu</string>
+    <string name="strTitleReaderTextSizeArabic">Girman rubutun larabci</string>
+    <string name="strTitleReaderTextSizeTransl">Girman rubutun tarjama</string>
+    <string name="titleReaderTextSizeTafsir">Girman rubutun tafsiri</string>
+    <string name="strTitleSettings">Saiti</string>
+    <string name="strTitleBookmark">Alama</string>
+    <string name="strTitleSendFeedback">Tura ƙorafi</string>
+    <string name="strTitleHelpSupport">Taimako</string>
+    <string name="strTitleAboutUs">Game damu</string>
+    <string name="strTitleBookmarks">Alamomi</string>
+    <string name="strTitleShareApp">Tura manhajar</string>
+    <string name="strTitleAddNote">Saka waƙafi</string>
+    <string name="update_note">Sabunta waƙafi</string>
+    <string name="strTitleNote">Waƙafi</string>
+    <string name="sajda">Ayoyin sujjada</string>
+    <string name="filterSectionLength">Tsayin surah</string>
+    <string name="any">Kowanne</string>
+    <string name="withSajda">Me ayar sujjada</string>
+    <string name="withoutSajda">Mara ayar sujjada</string>
+    <string name="chapterFilterLengthShort">Gajeriya (ƙasa da ayoyi 50)</string>
+    <string name="chapterFilterLengthMedium">Matsakaiciya (ayoyi 50 zuwa 150)</string>
+    <string name="chapterFilterLengthLong">Doguwa (ayoyi sama da 150)</string>
+    <string name="clearFilters">Cire 'filters'</string>
+    <string name="strTitleTafsir">Tafsiri</string>
+    <string name="strTitleSelectTafsir">Zaɓi tafsiri</string>
+    <string name="strTitleAboutSurah">Game da surar</string>
+    <string name="strTitleTranslations">Fassarori</string>
+    <string name="strTitleDownloadTranslations">Sauke</string>
+    <string name="strTitleRecitations">Karatuka</string>
+    <string name="strTitleSelectReciter">Zaɓi makaranci</string>
+    <string name="strMsgReciterDownloadHint">Sauke sautin karatu domin saurara anan gaba batare da yanar gizo ba sannan don sauraro mai inganci.</string>
+    <string name="downloadRecitations">Sauke karatuttuka</string>
+    <string name="recitationDownloadChaptersProgress" formatted="false">Surori %1$d / %2$d</string>
+    <string name="recitationDownloadAllComplete">An sauke surorin gabaɗaya</string>
+    <string name="recitationDownloadConfirmTitle">Sauke karatuttukan</string>
+    <string name="recitationDownloadConfirmMessage">Sauke surorin Alkur'ani gabaɗaya na wannan makarancin? Yin hakan zai ci 'space' sannan zai sha maka 'data'.</string>
+    <string name="updateAvailable">Da akwai 'update'</string>
+    <string name="recitationDownloadUpdateConfirmTitle">Sabunta karatuttakan</string>
+    <string name="recitationDownloadUpdateConfirmMessage">Da akwai sabon karatu na wannan makarancin. Sabuntawa zai goge tsohon karatun da aka sauke ya musanyashi da sabo.</string>
+    <string name="recitationDownloadBannerUpdateAvailable">Karatukan da aka sauke da akwai sabbin su.</string>
+    <string name="recitationDownloadSomeFailed">Wasu daga cikin surorin ba a sauke su ba. Danna 'Sake gwadawa' domin saka su a jerin layi.</string>
+    <string name="recitationDownloadWaitForOtherReciter">Ana sauke karatun wani makarancin a halin yanzu. Ka jira ya gama ko ka dakatar dashi domin fara sauke wani sabon karatun.</string>
+    <string name="recitationBulkDownloadNotifProgress" formatted="false">An sauke Surori %1$d / %2$d</string>
+    <string name="recitationBulkEnqueueNotifTitle">Ana shirye shiryen fara sauke karatun</string>
+    <string name="recitationBulkEnqueueNotifText" formatted="false">%1$s — akan layi %2$d acikin %3$d</string>
+    <string name="audioOption">Zaɓin sauti</string>
+    <string name="playbackSpeed">Saurin karatu</string>
+    <string name="playbackCount">Adadin maimaici</string>
+    <string name="audioOnlyArabic">Saurari Ƙur'ani kaɗai</string>
+    <string name="audioOnlyTranslation">Saurari fassara kaɗai</string>
+    <string name="audioBothArabicTranslation">Saurari Ƙur'ani da fassara</string>
+</resources>
