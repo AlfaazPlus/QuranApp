@@ -253,8 +253,8 @@
     <string name="strMsgUpdateAvailable4Dialog">DOSTĘPNA AKTUALIZACJA!\nZaktualizuj aplikację.</string>
     <string name="strMsgUpdateAvailable2Continue">WYMAGANA AKTUALIZACJA!\nZaktualizuj aplikację, aby kontynuować.</string>
     <string name="strLabelAllChapters">Wszystkie sury</string>
-    <string name="strMsgDuaFor" formatted="false">Du\'a za %1$s</string>
-    <string name="strMsgDuaOf" formatted="false">Du\'a %1$s</string>
+    <string name="strMsgDuaFor" formatted="false">Du'a o %1$s</string>
+    <string name="strMsgDuaOf" formatted="false">Du'a %1$s</string>
     <string name="strMsgReferenceInQuran" formatted="false">%1$s w Koranie</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">Znaleziono %2$d miejsc w Koranie zawierających wersety związane z: %1$s.</string>
     <string name="strMsgPropheticDuaInQuran" formatted="false">Du\'a od %1$s w Koranie</string>
@@ -550,9 +550,45 @@
     <string name="startHomeTab">Zakładka startowa przy uruchomieniu</string>
     <string name="script_indopak">IndoPak</string>
     <string name="script_uthmani_hafs">Uthmani Hafs</string>
-    <string name="script_kfqpc_v1">King Fahd Complex V1</string>
-    <string name="script_kfqpc_v2">King Fahd Complex V2</string>
-    <string name="script_kfqpc_v4">King Fahd Complex V4 (Tajweed)</string>
+    <string name="script_kfqpc_v1">Kompleks Króla Fahda V1</string>
+    <string name="script_kfqpc_v2">Kompleks Króla Fahda V2</string>
+    <string name="script_kfqpc_v4">Kompleks Króla Fahda V4 (Tadżwid)</string>
     <string name="script_variant_indopak_15">Indopak 15 linii</string>
     <string name="script_variant_indopak_16">Indopak 16 linii</string>
+    <plurals name="verse_count">
+        <item quantity="one">%1$d werset</item>
+        <item quantity="few">%1$d wersety</item>
+        <item quantity="many">%1$d wersetów</item>
+        <item quantity="other">%1$d verses</item>
+    </plurals>
+    <plurals name="updated_minutes">
+        <item quantity="one">Zaktualizowano %1$d minutę temu</item>
+        <item quantity="few">Zaktualizowano %1$d minuty temu</item>
+        <item quantity="many">Zaktualizowano %1$d minut temu</item>
+        <item quantity="other">Updated %1$d minutes ago</item>
+    </plurals>
+    <plurals name="updated_hours">
+        <item quantity="one">Zaktualizowano %1$d godzinę temu</item>
+        <item quantity="few">Zaktualizowano %1$d godziny temu</item>
+        <item quantity="many">Zaktualizowano %1$d godzin temu</item>
+        <item quantity="other">Updated %1$d hours ago</item>
+    </plurals>
+    <plurals name="updated_days">
+        <item quantity="one">Zaktualizowano %1$d dzień temu</item>
+        <item quantity="few">Zaktualizowano %1$d dni temu</item>
+        <item quantity="many">Zaktualizowano %1$d dni temu</item>
+        <item quantity="other">Updated %1$d days ago</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d element</item>
+        <item quantity="few">%1$d elementy</item>
+        <item quantity="many">%1$d elementów</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <plurals name="place_count">
+        <item quantity="one">%1$d miejsce</item>
+        <item quantity="few">%1$d miejsca</item>
+        <item quantity="many">%1$d miejsc</item>
+        <item quantity="other">%1$d places</item>
+    </plurals>
 </resources>
