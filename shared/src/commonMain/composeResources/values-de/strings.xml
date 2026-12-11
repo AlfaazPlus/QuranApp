@@ -441,7 +441,7 @@
     <string name="textPreparingAudio">Audio wird vorbereitet…</string>
     <string name="noResults">Keine Ergebnisse</string>
     <string name="labelTransliteration">Transkription</string>
-    <string name="strMsgSearchHistoryDeleteAll">Gesamter Suchverlauf wird gelöscht</string>
+    <string name="strMsgSearchHistoryDeleteAll">Gesamter Suchverlauf wird gelöscht.</string>
     <string name="wordByWord">Wort für Wort</string>
     <string name="selectWbwLanguage">Sprache auswählen</string>
     <string name="wbwShowTranslation">Übersetzung anzeigen</string>
@@ -571,14 +571,14 @@
     <string name="translation_only">Nur Übersetzung</string>
     <string name="arabic_and_translation">Arabisch und Übersetzung</string>
     <string name="shareImageFitRejected">Dieser Vers ist für die gewählte Vorlage zu lang. Zeig weniger Inhalt oder wähl eine andere Vorlage.</string>
-    <string name="tajweed_silent_letter">Silent letter</string>
-    <string name="tajweed_normal_madd">Normal madd (2)</string>
-    <string name="tajweed_separated_madd">Separated madd (2/4/6)</string>
-    <string name="tajweed_connected_madd">Connected madd (4/5)</string>
-    <string name="tajweed_necessary_madd">Necessary madd (6)</string>
-    <string name="tajweed_ghunna">Ghunna/ikhfa’</string>
-    <string name="tajweed_qalqala">Qalqala (echo)</string>
-    <string name="tajweed_tafkhim">Tafkhim (heavy)</string>
+    <string name="tajweed_silent_letter">Stummer Buchstabe (nicht ausgesprochen)</string>
+    <string name="tajweed_normal_madd">Normales Madd (2 Zählzeiten)</string>
+    <string name="tajweed_separated_madd">Getrenntes Madd (2/4/6 Zählzeiten)</string>
+    <string name="tajweed_connected_madd">Verbundenes Madd (4/5 Zählzeiten)</string>
+    <string name="tajweed_necessary_madd">Notwendiges Madd (6 Zählzeiten)</string>
+    <string name="tajweed_ghunna">Ghunna/Ichfa (Nasalierung/Verdeckung)</string>
+    <string name="tajweed_qalqala">Qalqala (Echo/Zurückspringen)</string>
+    <string name="tajweed_tafkhim">Tafkhim (schwer/„dick" ausgesprochen)</string>
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">Erscheinungsbild</string>
     <string name="startHomeTab">Start-Tab beim Start</string>
