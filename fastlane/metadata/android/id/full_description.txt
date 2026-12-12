@@ -1,4 +1,4 @@
-QuranApp adalah aplikasi seluler privat yang siap digunakan offline untuk membaca, mendengarkan, dan mempelajari Al-Qur’an di mana saja dan kapan saja. Desainnya yang bersih dan mudah dinavigasi membantu pengguna membaca serta menjelajahi Al-Qur’an dengan mudah. Aplikasi ini memiliki 51 terjemahan dalam 25 bahasa agar orang dari berbagai bahasa dan wilayah dapat memahami tujuan Al-Qur’an.
+QuranApp adalah aplikasi seluler privat yang dapat digunakan secara offline untuk membaca, mendengarkan, dan mempelajari Al-Quran di mana saja dan kapan saja. Desainnya yang bersih dan mudah dinavigasi membantu pengguna membaca serta menjelajahi Al-Quran dengan mudah. Aplikasi ini memiliki 51 terjemahan dalam 25 bahasa agar orang dari berbagai bahasa dan wilayah dapat memahami tujuan Al-Quran.
 
 ~~~~~~~
 
@@ -26,9 +26,9 @@ Fitur-fitur berikut adalah alasan Anda sebaiknya menggunakan QuranApp.
 
 - 21 bacaan
 - 11 trek audio terjemahan
-  - Hanya Al-Qur’an
+  - Hanya Al-Quran
   - Hanya terjemahan
-  - Al-Qur’an dan terjemahan bersama
+  - Al-Quran dan terjemahan bersama
 - Pengulangan khusus
 - Gulir otomatis yang mengikuti ayat saat ini
 - Kecepatan putar yang dapat disesuaikan
@@ -66,14 +66,14 @@ Fitur-fitur berikut adalah alasan Anda sebaiknya menggunakan QuranApp.
 
 - Loncat langsung ke ayat, surah, juz, hizb, atau halaman mana pun
 
-<b>❤️ Dari Al-Qur’an</b>
+<b>❤️ Dari Al-Quran</b>
 
-- Doa dari Al-Qur’an
+- Doa dari Al-Quran
 - Ayat tentang solusi
-- Nabi yang disebutkan dalam Al-Qur’an
-- Adab dalam Al-Qur’an
-- Dosa besar yang disebutkan dalam Al-Qur’an
-- Al-Qur’an dan sains
+- Nabi yang disebutkan dalam Al-Quran
+- Adab dalam Al-Quran
+- Dosa besar yang disebutkan dalam Al-Quran
+- Al-Quran dan sains
 
 <b>🧭 Topik</b>
 
@@ -83,7 +83,7 @@ Fitur-fitur berikut adalah alasan Anda sebaiknya menggunakan QuranApp.
 <b>🔍 Pencarian</b>
 
 - Pencarian lanjutan di seluruh terjemahan
-- Cari teks Arab Al-Qur’an
+- Cari teks Arab Al-Quran
 - Pencarian suara
 - Riwayat pencarian
 - Buka terjemahan apa pun langsung dari hasil

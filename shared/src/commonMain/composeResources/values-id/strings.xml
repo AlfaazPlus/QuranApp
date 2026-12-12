@@ -13,9 +13,9 @@
     <string name="prophetIdrees">Idris</string>
     <string name="prophetIliyas">Ilyas</string>
     <string name="prophetIsa">Isa</string>
-    <string name="prophetIshaq">Ishaq</string>
+    <string name="prophetIshaq">Ishak</string>
     <string name="prophetIsmail">Ismail</string>
-    <string name="prophetLut">Lut</string>
+    <string name="prophetLut">Luth</string>
     <string name="prophetMuhammad">Muhammad</string>
     <string name="prophetMusa">Musa</string>
     <string name="prophetNuh">Nuh</string>
@@ -381,7 +381,7 @@
     <string name="theme_default">Standar</string>
     <string name="translationHelp">Bahasa Anda tidak ada? Bantu terjemahkan atau kembangkan dan buat aplikasi ini mudah diakses untuk lebih banyak orang!</string>
     <string name="playbackCount">Jumlah pemutaran</string>
-    <string name="recitationDownloadWaitForOtherReciter">Sedang mengunduh murattal Qari lain. Tunggu hingga selesai atau batalkan sebelum memulai unduhan baru</string>
+    <string name="recitationDownloadWaitForOtherReciter">Sedang mengunduh murattal Qari lain. Tunggu hingga selesai atau batalkan sebelum memulai unduhan baru.</string>
     <string name="modeVerseByVerse">Mode ayat per ayat</string>
     <string name="donate">Donasi kepada kami</string>
     <string name="about_this_page">Tentang halaman ini</string>

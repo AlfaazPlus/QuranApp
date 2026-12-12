@@ -137,4 +137,132 @@
     <string name="audioOnlyArabic">Saurari Ƙur'ani kaɗai</string>
     <string name="audioOnlyTranslation">Saurari fassara kaɗai</string>
     <string name="audioBothArabicTranslation">Saurari Ƙur'ani da fassara</string>
+    <string name="titleRecitationGroupSize">Rukunin girman ayoyi</string>
+    <string name="msgRecitationGroupSize">Zaɓi adadin ayoyin da kake so ka saurara kafin ya fara fassara. Misali: idan ka zaɓi 3, zaka saurari ayoyi guda 3 tareda fassarar su.</string>
+    <string name="strTitleBookmarkDeleteThis">Cire wannan alamar?</string>
+    <string name="strTitleBookmarkDeleteAll">Cire dukkan alamomi?</string>
+    <string name="strTitleBookmarkDeleteCount" formatted="false">Cire alamomi guda %1$d ?</string>
+    <string name="strTitleTranslDelete">Goge fassara?</string>
+    <string name="strTitleShareVerse">Yaɗa ayar</string>
+    <string name="shareAsImage">Ƙirƙire hoto</string>
+    <string name="customize">Sauya fasali</string>
+    <string name="templates">Samfuri</string>
+    <string name="image_saved">An ajiye hoton</string>
+    <string name="image_save_failed">An kasa ajiye hoton</string>
+    <string name="image_share_failed">An kasa yaɗa hoton</string>
+    <string name="content">Fihirisa</string>
+    <string name="arabic_only">Larabci kaɗai</string>
+    <string name="translation_only">Fassara kaɗai</string>
+    <string name="arabic_and_translation">Larabci da fassara</string>
+    <string name="shareImageFitRejected">Wannan ayar tayiwa wannan samfurin girma. Nuna wani sashi daga ciki ko ka sauya samfuri.</string>
+    <string name="strTitleFeaturedQuran">Shahararrun Ayoyi</string>
+    <string name="strTitleVOTD">Ayar rana</string>
+    <string name="strTitleProphets">Annabawa</string>
+    <string name="strTitleFeaturedDuas">Addu'o'in cikin Alkur'ani</string>
+    <string name="titleSolutionVerses">Waraka cikin Alkur'ani</string>
+    <string name="titleEtiquetteVerses">Halayya me kyau cikin Alkur'ani</string>
+    <string name="strTitleFeaturedProphets">Annabawa cikin Alkur'ani</string>
+    <string name="strTitleMajorSins">Manyan zunubai cikin Alkur'ani</string>
+    <string name="strTitleFailed">Beyiba</string>
+    <string name="strTitleSuccess">Yayi</string>
+    <string name="strChapInfoSeeMore">Duba ƙarin bayani ›</string>
+    <string name="strTitleChapInfoChapterNo">Lambar Surah</string>
+    <string name="strTitleChapInfoJuzNo">.Lambar Juzu'i</string>
+    <string name="verses">Ayoyi</string>
+    <string name="strTitleChapInfoPages">Shafi</string>
+    <string name="strTitleChapInfoRevOrder">Jerin saukarwa</string>
+    <string name="strTitleChapInfoRevType">Inda aka saukar</string>
+    <string name="strMsgChapInfoFailedLoad">An gaza samun bayani akan surar. Ka sake gwadawa anan gaba.</string>
+    <string name="strTitleAppSettings">Saiti Manhajar</string>
+    <string name="strTitleReaderSettings">Saitin Littafi</string>
+    <string name="titleOtherSettings">Ragowar Saituna</string>
+    <string name="strTitleAppLanguage">Yaren Manhajar</string>
+    <string name="strTitleTheme">Kalar fage</string>
+    <string name="strTitleNoInternet">Babu yanar gizo</string>
+    <string name="strLabelPlay">Kunna</string>
+    <string name="strLabelPause">Tsayar</string>
+    <string name="strLabelBookmark">Alama</string>
+    <string name="strLabelRemoveBookmark">Cire Alama</string>
+    <string name="strLabelShare">Yaɗa</string>
+    <string name="strLabelReport">Rahoto</string>
+    <string name="continue_reading">Cigaba da karatu</string>
+    <string name="continue_reading_2">Cigaba da karatu »</string>
+    <string name="modeVerseByVerse">Tsarin aya bayan aya</string>
+    <string name="modeMushaf">Tsarin Mus'hafi</string>
+    <string name="readingLayoutPage">Shafin Mus'hafi</string>
+    <string name="readingLayoutFlow">Murza</string>
+    <string name="strLabelOrder">Tsari</string>
+    <string name="strLabelSelectedCount" formatted="false">An zaɓi %1$d</string>
+    <string name="strLabelMoreTranslations" formatted="false">Wasu fassarorin +%1$d</string>
+    <string name="strLabelSelectVerse">Zaɓi ayoyi</string>
+    <string name="strLabelCurrentVerse">Ayar yanzu</string>
+    <string name="strLabelVerseRange">Iyakar aya</string>
+    <string name="strLabelSelectTranslations">Zaɓi fassarori</string>
+    <string name="strLabelSelectTranslation">Zaɓi fassara</string>
+    <string name="strLabelWhatsappStyling">Salon Whatsapp</string>
+    <string name="strLabelIncludeArabic">Saka Larabci</string>
+    <string name="strLabelIncludeFootnotes">Saka hashiya</string>
+    <string name="includeBookmarkNote">Saka alama idan da akwai</string>
+    <string name="strLabelLater">Sai anjima</string>
+    <string name="titleGlobalSearch">Binciken ƙwaƙwaf</string>
+    <string name="searchIndexingInProgress">Ana kan bincike. Rahoto yana iya kasancewa ba a cike ba har sai komai ya kammala.</string>
+    <string name="search_match">Me kama</string>
+    <string name="search_match_any_words">Kowacce kalma</string>
+    <string name="search_match_any_words_desc">Nema sakamakon da yake ɗauke da ɗaya daga cikin kalmar da ake nema ko sama da haka.</string>
+    <string name="search_match_all_words">Gaba ɗaya kalmomin</string>
+    <string name="search_match_all_words_desc">Nemo sakamakon da yake ɗauke da dukkan kalmomi.</string>
+    <string name="search_match_exact_phrase">Ainihin kalmomin</string>
+    <string name="search_match_exact_phrase_desc">Nemo kalmomi a jeren da suke, kamar 'Ranar lahira'</string>
+    <string name="strHintSearch">Nemo</string>
+    <string name="strHintSearchQuran">Rubuta kalma kamar, 'Rayuwa'</string>
+    <string name="strHintSearchProphet">Nemo Annabi</string>
+    <string name="strHintSearchChapter">Nemo Surah</string>
+    <string name="strHintSearchBy">Nemo Juzu'i ko Surah</string>
+    <string name="strHintSearchHizb">Nemo Izifi ko Surah</string>
+    <string name="strHintSearchPage">Nemo shafi</string>
+    <string name="strHintFromVerse">Daga aya ta</string>
+    <string name="strHintToVerse">Zuwa aya ta</string>
+    <string name="strHintBookmarkViewerNote">Rubuta ƙarin bayani akan wannan alamar anan…</string>
+    <string name="noNoteProvided">Babu wani rubutu da akayi…</string>
+    <string name="strMsgThemeDark">Baƙar kalar fage tana rage shan caji.</string>
+    <string name="strMsgThemeDefault">Bi saitin kan wayarka.</string>
+    <string name="dailyReminderMsg">Saurari tunatarwa kullum.</string>
+    <string name="strMsgInvalidChapterNo" formatted="false">babu Surah me wannan lambar %1$d</string>
+    <string name="strMsgInvalidJuzNo" formatted="false">Babu Juzu'i me wannan lambar %1$d</string>
+    <string name="strMsgBookmarkAdded">An saka alama akan ayar</string>
+    <string name="strMsgBookmarkAddFailed">An kasa saka alama akan ayar</string>
+    <string name="strMsgBookmarkAddedAlready">An riga an saka alama akan wannan ayar</string>
+    <string name="strMsgBookmarkRemoved">An cire alamar da take kan wannan ayar</string>
+    <string name="strMsgBookmarkRemoveFailed">An kasa cire alamar da take kan wannan ayar</string>
+    <string name="strMsgBookmarkNoItems">Babu alama</string>
+    <string name="strMsgBookmarkDeleteSelected">.Alamomin da ka zaɓa za a cire su</string>
+    <string name="strMsgBookmarkDeleteAll">.Za a cire alamomin gabaɗaya</string>
+    <string name="strTitleReadHistory">Karanta tarihi</string>
+    <string name="strMsgReadShowupHere">.Tarihi abunda ka karanta zai fito anan</string>
+    <string name="strMsgReadHistoryNoItems">Babu tarihi</string>
+    <string name="strMsgReadHistoryDeleteAll">Tarihin abubuwan da ka karanta za a cire su gabaɗaya.</string>
+    <string name="strMsgBookmarkDate" formatted="false">%1$s a %2$s</string>
+    <string name="strMsgBookmarkDateToday" formatted="false">Yau kana %1$s</string>
+    <string name="strMsgHistoryRemove">Cire wannan tarihin?</string>
+    <string name="strMsgHistoryRemoved" formatted="false">An cire “%1$s” daga tarihi</string>
+    <string name="strMsgSearchMultResultsFound" formatted="false">Gabaɗaya sakamakon da aka samu %1$s: %2$d</string>
+    <string name="strMsgSearchOneResultFoundIn" formatted="false">Sakamako ɗaya kacal aka samu a %1$s</string>
+    <string name="strMsgSearchNoResultsFoundIn" formatted="false">Ba a sami sakamako ba a %1$s. Ka duba 'filters' ko kayi duba akan wata fassarar.</string>
+    <string name="strMsgSearchNoResultsFound">Ba a sami sakamako ba. Ka duba 'filters' ko kayi duba akan wata fassarar.</string>
+    <string name="strMsgSearchNoResultsFoundAbsolute">Ba a sami sakamako ba. Ka duba 'filters'.</string>
+    <string name="strMsgSearchWordPart">Duba ɓangaren kalma</string>
+    <string name="strMsgSearchWordPartExample">Misali: \\'wata\\' a cikin \\'watanni\\'</string>
+    <string name="strMsgShareRange" formatted="false">Saka iyaka tsakanin %1$d–%2$d</string>
+    <string name="strMsgEnterValidRange">Ka saka iyaka me ma'ana</string>
+    <string name="strMsgTranslFailedToDownload" formatted="false">An gaza sauke “%1$s”.</string>
+    <string name="strMsgTranslDownloaded" formatted="false">An sauke: “%1$s”.</string>
+    <string name="strMsgTranslNoneSelected">Ba a zaɓi fassara ba. Jeka cikin saituna domin zaɓar fassara.</string>
+    <string name="strMsgTranslSelectionLimit" formatted="false">Fassara %1$d zaka iya zaɓa a lokaci ɗaya. Cire wasu daga cikin zaɓinka domin samun damar zaɓar wasu. Hakan ya kasance domin kauce laƙaƙi.</string>
+    <string name="strDescAddToBookmarks">Sanya alama</string>
+    <string name="strDescGoBack">Koma baya</string>
+    <string name="strDescClose">Rufe</string>
+    <string name="strDescVerseNoWithChapter" formatted="false">Surah ta %1$s, lambar aya %2$d.</string>
+    <string name="strMsgNoInternet">.Duba yanayin 'network' ɗinka</string>
+    <string name="strMsgNoInternetLong">Babu yanar gizo. Ka tabbata ka kunna 'data' ko Wi-Fi sannan ka sake gwadawa.</string>
+    <string name="strMsgSomethingWrong">Akwai matsala!</string>
 </resources>
