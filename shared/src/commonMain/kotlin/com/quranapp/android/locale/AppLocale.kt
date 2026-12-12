@@ -41,6 +41,8 @@ data class AppLocale(
             "iw" -> "he"
             "yi" -> "ji"
             "ji" -> "yi"
+            "fil" -> "tl"
+            "tl" -> "fil"
             else -> null
         }
 

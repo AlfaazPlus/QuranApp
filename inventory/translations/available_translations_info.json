@@ -190,6 +190,18 @@
         "version": 1
       }
     },
+    "fil": {
+      "fil_rowwad": {
+        "book": "Rowwad Translation Center",
+        "author": "Rowwad Translation Center",
+        "displayName": "Rowwad Translation Center",
+        "langCode": "fil",
+        "langName": "Filipino",
+        "downloadPath": "inventory/translations/fil/fil_rowwad.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/fil/fil_rowwad.json.gz",
+        "version": 1
+      }
+    },
     "fr": {
       "fr_hamidullah": {
         "book": "Muhammad Hamidullah",
@@ -335,6 +347,18 @@
         "langName": "polski",
         "downloadPath": "inventory/translations/pl/pl_bielawski.json",
         "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/pl/pl_bielawski.json.gz",
+        "version": 1
+      }
+    },
+    "pt": {
+      "pt_nasr": {
+        "book": "Dr. Helmi Nasr",
+        "author": "Dr. Helmi Nasr",
+        "displayName": "Dr. Helmi Nasr",
+        "langCode": "pt",
+        "langName": "Português",
+        "downloadPath": "inventory/translations/pt/pt_nasr.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/pt/pt_nasr.json.gz",
         "version": 1
       }
     },
