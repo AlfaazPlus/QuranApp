@@ -440,6 +440,28 @@
         "version": 1
       }
     },
+    "sw": {
+      "sw_barawani": {
+        "book": "Ali Muhsin Al-Barwani",
+        "author": "Ali Muhsin Al-Barwani",
+        "displayName": "Al-Barwani",
+        "langCode": "sw",
+        "langName": "Kiswahili",
+        "downloadPath": "inventory/translations/sw/sw_barawani.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/sw/sw_barawani.json.gz",
+        "version": 1
+      },
+      "sw_rowwad": {
+        "book": "Rowwad Translation Center",
+        "author": "Rowwad Translation Center",
+        "displayName": "Rowwad Translation Center",
+        "langCode": "sw",
+        "langName": "Kiswahili",
+        "downloadPath": "inventory/translations/sw/sw_rowwad.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/sw/sw_rowwad.json.gz",
+        "version": 1
+      }
+    },
     "ta": {
       "ta_omar-sharif": {
         "book": "ஷேக் உமர் ஷெரீப் பின் அப்துல் சலாம்",
