@@ -30,6 +30,8 @@ import kotlin.time.TimeSource
 
 class ProxyHttpException(val code: Int) : Exception("HTTP $code")
 
+class ProxyTransportException(cause: Throwable) : Exception(cause.message, cause)
+
 sealed interface ProxyProbeResult {
     data object Idle : ProxyProbeResult
     data object Testing : ProxyProbeResult
@@ -573,7 +575,8 @@ class SmartProxyEngine(
             return when (error) {
                 is HttpNotFoundException -> false
                 is ProxyHttpException -> error.code != 404
-                else -> true
+                is ProxyTransportException -> true
+                else -> false
             }
         }
 

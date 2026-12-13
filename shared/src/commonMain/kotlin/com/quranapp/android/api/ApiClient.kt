@@ -20,6 +20,7 @@ import io.ktor.http.contentLength
 import io.ktor.http.encodeURLParameter
 import io.ktor.http.isSuccess
 import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.coroutines.CancellationException
 import okio.Path
 
 @OptIn(ExperimentalSerializationApi::class)
@@ -91,13 +92,18 @@ object ApiClient {
     private suspend fun getText(url: String): String {
         return SmartProxySwitcher.executeText(url) { resolvedUrl ->
             Logger.d(resolvedUrl)
-            val response = client.get(resolvedUrl) {
-                header("X-QuranApp-Version", APP_VERSION_CODE)
+            try {
+                val response = client.get(resolvedUrl) {
+                    header("X-QuranApp-Version", APP_VERSION_CODE)
+                }
+                if (!response.status.isSuccess()) {
+                    throw ProxyHttpException(response.status.value)
+                }
+                response.bodyAsText()
+            } catch (e: Throwable) {
+                if (e is CancellationException || e is ProxyHttpException) throw e
+                throw ProxyTransportException(e)
             }
-            if (!response.status.isSuccess()) {
-                throw ProxyHttpException(response.status.value)
-            }
-            response.bodyAsText()
         }
     }
 
@@ -105,25 +111,38 @@ object ApiClient {
         return SmartProxySwitcher.executeStream(url) { resolvedUrl ->
             Logger.d(resolvedUrl)
 
-            client.prepareGet(resolvedUrl) {
-                header("X-QuranApp-Version", APP_VERSION_CODE)
-                timeout {
-                    connectTimeoutMillis = 7_000L
-                }
-            }.execute { response ->
-                val body = HttpBody(
-                    code = response.status.value,
-                    contentLength = response.contentLength(),
-                    channel = response.bodyAsChannel(),
-                    response = response,
-                )
+            var consumerFailure: Throwable? = null
+            try {
+                client.prepareGet(resolvedUrl) {
+                    header("X-QuranApp-Version", APP_VERSION_CODE)
+                    timeout {
+                        connectTimeoutMillis = 7_000L
+                    }
+                }.execute { response ->
+                    val body = HttpBody(
+                        code = response.status.value,
+                        contentLength = response.contentLength(),
+                        channel = response.bodyAsChannel(),
+                        response = response,
+                    )
 
-                if (!body.isSuccessful && body.code != 404) {
-                    body.cancel()
-                    throw ProxyHttpException(body.code)
-                }
+                    if (!body.isSuccessful && body.code != 404) {
+                        body.cancel()
+                        throw ProxyHttpException(body.code)
+                    }
 
-                block(body)
+                    try {
+                        block(body)
+                    } catch (e: Throwable) {
+                        consumerFailure = e
+                        throw e
+                    }
+                }
+            } catch (e: Throwable) {
+                if (e is CancellationException || e is ProxyHttpException ||
+                    e is ProxyTransportException || consumerFailure === e
+                ) throw e
+                throw ProxyTransportException(e)
             }
         }
     }

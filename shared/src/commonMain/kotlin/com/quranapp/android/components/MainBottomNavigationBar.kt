@@ -2,7 +2,7 @@ package com.quranapp.android.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,10 +23,16 @@ import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.generated.resources.Res
@@ -37,6 +43,8 @@ import com.quranapp.android.generated.resources.quran_kareem
 import com.quranapp.android.generated.resources.strLabelNavHome
 import com.quranapp.android.generated.resources.strTitleQuran
 import com.quranapp.android.navigation.HomeTab
+import com.quranapp.android.preferences.AppPreferences
+import com.quranapp.android.screens.settings.StartHomeTabSheet
 import com.quranapp.android.theme.alpha
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
@@ -57,6 +65,20 @@ fun MainBottomNavigationBar(
     onSelectTab: (HomeTab) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val defaultTab = AppPreferences.observeStartHomeTab()
+    var showStartTabSheet by remember { mutableStateOf(false) }
+    val haptic = LocalHapticFeedback.current
+    val onLongPress: () -> Unit = {
+        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+        showStartTabSheet = true
+    }
+
+    StartHomeTabSheet(
+        isOpen = showStartTabSheet,
+        currentTab = defaultTab,
+        onDismiss = { showStartTabSheet = false },
+    )
+
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -71,12 +93,12 @@ fun MainBottomNavigationBar(
         ) {
 
             BottomItem(
-                Res.string.strLabelNavHome,
-                Res.drawable.dr_icon_home,
-                currentTab == HomeTab.HOME,
-            ) {
-                onSelectTab(HomeTab.HOME)
-            }
+                title = Res.string.strLabelNavHome,
+                icon = Res.drawable.dr_icon_home,
+                isActive = currentTab == HomeTab.HOME,
+                onClick = { onSelectTab(HomeTab.HOME) },
+                onLongClick = onLongPress,
+            )
 
             val isQuranSelected = currentTab == HomeTab.QURAN
 
@@ -91,9 +113,10 @@ fun MainBottomNavigationBar(
                         if (isQuranSelected) Color.Transparent else colorScheme.outlineVariant,
                         CircleShape
                     )
-                    .clickable {
-                        onSelectTab(HomeTab.QURAN)
-                    }
+                    .combinedClickable(
+                        onClick = { onSelectTab(HomeTab.QURAN) },
+                        onLongClick = onLongPress,
+                    )
                     .padding(4.dp),
                 contentAlignment = Alignment.Center
             ) {
@@ -106,11 +129,12 @@ fun MainBottomNavigationBar(
             }
 
             BottomItem(
-                Res.string.library, Res.drawable.ic_library,
-                currentTab == HomeTab.LIBRARY,
-            ) {
-                onSelectTab(HomeTab.LIBRARY)
-            }
+                title = Res.string.library,
+                icon = Res.drawable.ic_library,
+                isActive = currentTab == HomeTab.LIBRARY,
+                onClick = { onSelectTab(HomeTab.LIBRARY) },
+                onLongClick = onLongPress,
+            )
         }
     }
 }
@@ -120,7 +144,8 @@ private fun RowScope.BottomItem(
     title: StringResource,
     icon: DrawableResource,
     isActive: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
 ) {
     val tint = if (isActive) colorScheme.primary else colorScheme.onSurface.alpha(0.75f)
 
@@ -129,9 +154,12 @@ private fun RowScope.BottomItem(
             .weight(1f)
             .fillMaxHeight()
             .clip(CircleShape)
-            .clickable { onClick() },
+            .combinedClickable(
+                onClick = onClick,
+                onLongClick = onLongClick,
+            ),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
     ) {
         Icon(
             painterResource(icon),

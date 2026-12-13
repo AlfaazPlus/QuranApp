@@ -26,11 +26,21 @@ class HttpBody(
 
     fun header(name: String): String? = response.headers[name]
 
-    suspend fun readAvailable(buffer: ByteArray): Int =
+    suspend fun readAvailable(buffer: ByteArray): Int = try {
         channel.readAvailable(buffer)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Throwable) {
+        throw ProxyTransportException(e)
+    }
 
-    suspend fun readRemaining(): ByteArray =
+    suspend fun readRemaining(): ByteArray = try {
         channel.readBuffer().readByteArray()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Throwable) {
+        throw ProxyTransportException(e)
+    }
 
     fun cancel() {
         channel.cancel(CancellationException("Response closed"))

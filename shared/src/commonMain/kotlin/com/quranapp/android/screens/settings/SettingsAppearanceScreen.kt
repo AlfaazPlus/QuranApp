@@ -174,7 +174,7 @@ fun SettingsAppearanceScreen() {
 }
 
 @Composable
-private fun StartHomeTabSheet(
+internal fun StartHomeTabSheet(
     isOpen: Boolean,
     currentTab: HomeTab,
     onDismiss: () -> Unit,
