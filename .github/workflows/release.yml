@@ -69,14 +69,22 @@ jobs:
           OUTPUT="${OUT}/apk/release"
           MAPPING="${OUT}/mapping/release/mapping.txt"
 
-          APK="${OUTPUT}/androidApp-release.apk"
-          RELEASE_APK="${OUTPUT}/QuranApp-${GITHUB_REF_NAME}.apk"
+          VERSION_NAME=$(sed -n 's/^quranapp.versionName=//p' gradle.properties | tr -d '\r')
+          RELEASE_APK="${OUTPUT}/QuranApp-${VERSION_NAME}.apk"
           CHECKSUM="${OUTPUT}/SHA256SUMS.txt"
 
-          test -f "$APK"
-          test -f "$MAPPING"
+          if [ -z "$VERSION_NAME" ]; then
+            echo "::error::Missing quranapp.versionName in gradle.properties"
+            exit 1
+          fi
 
-          cp "$APK" "$RELEASE_APK"
+          if [ "$VERSION_NAME" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::versionName ${VERSION_NAME} does not match tag ${GITHUB_REF_NAME}"
+            exit 1
+          fi
+
+          test -f "$RELEASE_APK"
+          test -f "$MAPPING"
 
           sha256sum "$RELEASE_APK" > "$CHECKSUM"
 

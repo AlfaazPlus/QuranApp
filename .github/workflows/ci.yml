@@ -43,7 +43,11 @@ jobs:
       - name: Find generated APK
         id: find_apk
         run: |
-          APK_PATH=$(find androidApp/build/outputs/apk/debug -name "*.apk" | head -n 1)
+          APK_PATH=$(find androidApp/build/outputs/apk/debug -name "QuranApp-*.apk" | head -n 1)
+          if [ -z "$APK_PATH" ] || [ ! -f "$APK_PATH" ]; then
+            echo "::error::Debug APK was not generated"
+            exit 1
+          fi
           echo "APK_PATH=$APK_PATH" >> $GITHUB_ENV
           echo "apk-path=$APK_PATH" >> $GITHUB_OUTPUT
 

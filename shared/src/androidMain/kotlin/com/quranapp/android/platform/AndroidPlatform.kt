@@ -317,7 +317,8 @@ class AndroidNetworkMonitor(
     private val _isConnected = MutableStateFlow(checkConnection())
 
     override val isConnectedFlow: StateFlow<Boolean> = _isConnected
-    override val isConnected: Boolean get() = isConnectedFlow.value
+    override val isConnected: Boolean
+        get() = checkConnection()
 
     private fun checkConnection(): Boolean {
         val network = connectivityManager.activeNetwork
@@ -327,11 +328,14 @@ class AndroidNetworkMonitor(
             connectivityManager.getNetworkCapabilities(network)
                 ?: return false
 
-        return capabilities.hasCapability(
-            NetworkCapabilities.NET_CAPABILITY_INTERNET
-        ) && capabilities.hasCapability(
-            NetworkCapabilities.NET_CAPABILITY_VALIDATED
-        )
+        if (capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL)) {
+            return false
+        }
+
+        // INTERNET means the network is configured for internet access.
+        // VALIDATED can stay false while that access still works, including
+        // while the system probe is pending or cannot reach its check URL.
+        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 
     private val callback = object : ConnectivityManager.NetworkCallback() {
@@ -361,9 +365,8 @@ class AndroidSystemServices(private val app: Context) : SystemServices {
         AndroidTaskManager(app)
     }
 
-    override val notificationManager by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
-        AndroidNotificationManager(app)
-    }
+    // Should not be lazy as it creates the notification channels
+    override val notificationManager = AndroidNotificationManager(app)
 
     override val shortcutManager by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
         AndroidShortcutManager(app)

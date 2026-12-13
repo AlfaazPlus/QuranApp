@@ -1,6 +1,8 @@
 package com.quranapp.android.task
 
 import android.content.Context
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import androidx.work.Constraints
 import androidx.work.Data
 import androidx.work.NetworkType
@@ -249,7 +251,29 @@ private fun TaskBackoffPolicy.toWm(): androidx.work.BackoffPolicy = when (this) 
 
 private fun TaskConstraints.toWmConstraints(): Constraints {
     return Constraints.Builder()
-        .setRequiredNetworkType(if (networkRequired) NetworkType.CONNECTED else NetworkType.NOT_REQUIRED)
+        .apply {
+            if (networkRequired) {
+                // CONNECTED also requires VALIDATED, which can stay false while internet works.
+                // NetworkRequest constraints are applied only on API 28+.
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+                    setRequiredNetworkRequest(
+                        NetworkRequest.Builder()
+                            .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                            .removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
+                            .removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_RESTRICTED)
+                            .build(), NetworkType.CONNECTED
+                    )
+                } else if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                    // API 26-27 CONNECTED waits for VALIDATED. NOT_ROAMING waits for a
+                    // connection and does not require validation.
+                    setRequiredNetworkType(NetworkType.NOT_ROAMING)
+                } else {
+                    setRequiredNetworkType(NetworkType.CONNECTED)
+                }
+            } else {
+                setRequiredNetworkType(NetworkType.NOT_REQUIRED)
+            }
+        }
         .setRequiresCharging(chargingRequired)
         .setRequiresStorageNotLow(storageNotLow)
         .setRequiresBatteryNotLow(batteryNotLow)

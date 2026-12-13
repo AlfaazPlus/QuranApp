@@ -1,5 +1,7 @@
 package com.quranapp.android.task
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -13,6 +15,8 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.quranapp.android.navigation.toIntent
+import com.quranapp.android.platform.Platform
+import com.quranapp.android.platform.notification.AndroidNotificationManager
 import com.quranapp.android.platform.notification.NotificationChannels
 import com.quranapp.android.shared.R
 import kotlinx.coroutines.CoroutineScope
@@ -54,15 +58,20 @@ internal class AndroidTaskWorkerAdapter(
 
     override suspend fun getForegroundInfo(): ForegroundInfo {
         val defaultInfo = ForegroundTaskInfo(
-            notificationId = id.hashCode(),
+            notificationId = id.hashCode().let { if (it == 0) 1 else it },
             title = "Working…",
             indeterminate = true,
             showProgress = false,
             channelId = NotificationChannels.CHANNEL_ID_DEFAULT,
         )
 
-        return ForegroundNotificationProvider.instance?.buildForegroundInfo(defaultInfo) as? ForegroundInfo
-            ?: defaultForegroundInfo(appContext, defaultInfo, id)
+        ensureNotificationChannel(appContext, defaultInfo.channelId)
+
+        val foregroundInfo =
+            ForegroundNotificationProvider.instance?.buildForegroundInfo(defaultInfo) as? ForegroundInfo
+                ?: defaultForegroundInfo(appContext, defaultInfo, id)
+
+        return prepareForegroundInfo(appContext, foregroundInfo)
     }
 
     // ── Context implementation ────────────────────────────────────────────────
@@ -80,11 +89,15 @@ internal class AndroidTaskWorkerAdapter(
         }
 
         override suspend fun setForeground(info: ForegroundTaskInfo) {
+            ensureNotificationChannel(appContext, info.channelId)
+
             val foregroundInfo =
                 ForegroundNotificationProvider.instance?.buildForegroundInfo(info) as? ForegroundInfo
                     ?: defaultForegroundInfo(appContext, info, id)
 
-            this@AndroidTaskWorkerAdapter.setForeground(foregroundInfo)
+            this@AndroidTaskWorkerAdapter.setForeground(
+                prepareForegroundInfo(appContext, foregroundInfo),
+            )
         }
     }
 
@@ -94,6 +107,8 @@ internal class AndroidTaskWorkerAdapter(
             info: ForegroundTaskInfo,
             workId: java.util.UUID,
         ): ForegroundInfo {
+            val notificationId = if (info.notificationId == 0) 1 else info.notificationId
+
             val builder = NotificationCompat.Builder(appContext, info.channelId).apply {
                 setSmallIcon(R.drawable.dr_logo)
                 setContentTitle(info.title)
@@ -118,7 +133,7 @@ internal class AndroidTaskWorkerAdapter(
                     }
                     val pendingIntent = PendingIntent.getActivity(
                         appContext,
-                        info.notificationId,
+                        notificationId,
                         launchIntent,
                         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
                     )
@@ -134,12 +149,53 @@ internal class AndroidTaskWorkerAdapter(
             val notification = builder.build()
             return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 ForegroundInfo(
-                    info.notificationId,
+                    notificationId,
                     notification,
                     ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
                 )
             } else {
-                ForegroundInfo(info.notificationId, notification)
+                ForegroundInfo(notificationId, notification)
+            }
+        }
+
+        private fun prepareForegroundInfo(
+            appContext: Context,
+            info: ForegroundInfo,
+        ): ForegroundInfo {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                ensureNotificationChannel(appContext, info.notification.channelId)
+            }
+
+            if (info.notificationId != 0) return info
+
+            return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                ForegroundInfo(1, info.notification, info.foregroundServiceType)
+            } else {
+                ForegroundInfo(1, info.notification)
+            }
+        }
+
+        private fun ensureNotificationChannel(appContext: Context, channelId: String?) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || channelId == null) return
+
+            val manager = appContext.getSystemService(NotificationManager::class.java) ?: return
+            if (manager.getNotificationChannel(channelId) != null) return
+
+            val existing = Platform.system.notificationManager as? AndroidNotificationManager
+            if (existing != null) {
+                existing.createDefaultChannels()
+            } else {
+                AndroidNotificationManager(appContext).createDefaultChannels()
+            }
+
+            if (manager.getNotificationChannel(channelId) == null) {
+                manager.createNotificationChannel(
+                    NotificationChannel(
+                        channelId,
+                        channelId,
+                        NotificationManager.IMPORTANCE_LOW,
+                    ),
+                )
             }
         }
     }
