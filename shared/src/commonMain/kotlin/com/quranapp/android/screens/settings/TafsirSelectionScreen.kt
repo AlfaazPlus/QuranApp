@@ -1,5 +1,9 @@
 package com.quranapp.android.screens.settings
 
+import com.quranapp.android.utils.app.FeatureBadgeManager
+import com.quranapp.android.utils.app.FeatureNode
+import com.quranapp.android.utils.app.MarkFeatureSeen
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -80,6 +84,7 @@ import com.quranapp.android.generated.resources.ic_upload
 import com.quranapp.android.generated.resources.item_count
 import com.quranapp.android.generated.resources.labelDownload
 import com.quranapp.android.generated.resources.noContinueDownload
+import com.quranapp.android.generated.resources.strHintSearch
 import com.quranapp.android.generated.resources.strLabelCancel
 import com.quranapp.android.generated.resources.strLabelDelete
 import com.quranapp.android.generated.resources.strLabelDownloaded
@@ -105,15 +110,44 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun TafsirSelectionScreen() {
+    MarkFeatureSeen(FeatureNode.NEW_TAFSIRS)
     val viewModel = appViewModel<TafsirViewModel>()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val isDeveloperModeEnabled = AppPreferences.observeDeveloperModeEnabled()
     var importSheetOpen by rememberSaveable { mutableStateOf(false) }
+    var searchQuery by remember { mutableStateOf("") }
+
+    val visibleGroups = remember(uiState.tafsirGroups, searchQuery) {
+        val query = searchQuery.trim()
+        if (query.isEmpty()) {
+            uiState.tafsirGroups
+        } else {
+            uiState.tafsirGroups.mapNotNull { group ->
+                val filteredTafsirs = group.tafsirs.filter { tafsir ->
+                    tafsir.name.contains(query, ignoreCase = true) ||
+                        tafsir.author.contains(query, ignoreCase = true) ||
+                        group.langName.contains(query, ignoreCase = true)
+                }
+                if (filteredTafsirs.isEmpty()) {
+                    null
+                } else {
+                    TafsirGroupModel(group.langCode).apply {
+                        langName = group.langName
+                        tafsirs = filteredTafsirs
+                        isExpanded = true
+                    }
+                }
+            }
+        }
+    }
 
     Scaffold(
         topBar = {
             AppBar(
                 stringResource(Res.string.strTitleTafsir),
+                searchPlaceholder = stringResource(Res.string.strHintSearch),
+                searchQuery = searchQuery,
+                onSearchQueryChange = { searchQuery = it },
                 actions = {
                     if (isDeveloperModeEnabled) {
                         SimpleTooltip(text = "Import") {
@@ -147,7 +181,7 @@ fun TafsirSelectionScreen() {
                 )
 
                 else -> TafsirContent(
-                    groups = uiState.tafsirGroups,
+                    groups = visibleGroups,
                     selectedKey = uiState.selectedTafsirKey,
                     downloadStates = uiState.downloadStates,
                     downloadedTafsirKeys = uiState.downloadedTafsirKeys

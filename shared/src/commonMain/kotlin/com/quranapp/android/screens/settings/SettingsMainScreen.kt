@@ -8,6 +8,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -67,6 +68,8 @@ import com.quranapp.android.preferences.ReaderPreferences
 import com.quranapp.android.preferences.VersePreferences
 import com.quranapp.android.theme.ThemeUtils
 import com.quranapp.android.theme.observeThemeMode
+import com.quranapp.android.utils.app.FeatureBadgeManager
+import com.quranapp.android.utils.app.FeatureNode
 import com.quranapp.android.utils.reader.ReaderTextSizeUtils
 import com.quranapp.android.utils.reader.getQuranScriptName
 import com.quranapp.android.utils.reader.getQuranScriptVariantName
@@ -81,6 +84,7 @@ fun SettingsMainScreen(
     val navController = LocalSettingsNavController.current
     val coroutineScope = rememberCoroutineScope()
     val appLocale = LocalAppLocale.current
+    val badgeState by FeatureBadgeManager.state.collectAsState()
 
     var showDailyReminderSheet by rememberSaveable { mutableStateOf(false) }
     var showTextSizesSheet by rememberSaveable { mutableStateOf(false) }
@@ -130,12 +134,14 @@ fun SettingsMainScreen(
                     title = Res.string.strTitleAppLanguage,
                     subtitleStr = selectedLanguage,
                     icon = Res.drawable.dr_icon_language,
+                    showBadge = badgeState.shouldShow(FeatureNode.APP_LANGUAGE),
                 ) { navController.navigate(SettingRoutes.LANGUAGE) }
 
                 SettingsItem(
                     title = Res.string.appearance,
                     subtitle = ThemeUtils.resolveThemeModeLabel(ThemeUtils.observeThemeMode()),
                     icon = Res.drawable.dr_icon_theme,
+                    showBadge = badgeState.shouldShow(FeatureNode.APPEARANCE),
                 ) { navController.navigate(SettingRoutes.APPEARANCE) }
 
                 SettingsItem(
@@ -180,7 +186,8 @@ fun SettingsMainScreen(
             SettingsItem(
                 title = Res.string.strTitleTafsir,
                 icon = Res.drawable.ic_book_open_text,
-                subtitleStr = selectedTafsirName
+                subtitleStr = selectedTafsirName,
+                showBadge = badgeState.shouldShow(FeatureNode.TAFSIRS),
             ) {
                 navController.navigate(SettingRoutes.TAFSIR)
             }

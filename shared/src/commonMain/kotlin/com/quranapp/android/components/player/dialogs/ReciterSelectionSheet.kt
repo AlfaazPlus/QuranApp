@@ -24,7 +24,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -35,6 +38,7 @@ import com.quranapp.android.components.common.IconButton
 import com.quranapp.android.components.common.Loader
 import com.quranapp.android.components.common.RadioItem
 import com.quranapp.android.components.common.dialogs.BottomSheetBare
+import com.quranapp.android.components.reader.navigator.FilterField
 import com.quranapp.android.extensions.appViewModel
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.downloadRecitations
@@ -42,6 +46,7 @@ import com.quranapp.android.generated.resources.dr_icon_download
 import com.quranapp.android.generated.resources.dr_icon_refresh
 import com.quranapp.android.generated.resources.ic_mic
 import com.quranapp.android.generated.resources.labelTranslation
+import com.quranapp.android.generated.resources.strHintSearch
 import com.quranapp.android.generated.resources.strMsgReciterDownloadHint
 import com.quranapp.android.generated.resources.strTitleQuran
 import com.quranapp.android.generated.resources.strTitleSelectReciter
@@ -76,6 +81,7 @@ fun ReciterSelectorSheet(
     )
     val reciterListState = rememberLazyListState()
     val translationListState = rememberLazyListState()
+    var searchQuery by remember { mutableStateOf("") }
 
     BottomSheetBare(
         isOpen = isOpen,
@@ -134,6 +140,15 @@ fun ReciterSelectorSheet(
                 }
             }
 
+            FilterField(
+                value = searchQuery,
+                onValueChange = { searchQuery = it },
+                hint = stringResource(Res.string.strHintSearch),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+
             AlertCard(
                 modifier = Modifier.padding(16.dp),
             ) {
@@ -169,12 +184,14 @@ fun ReciterSelectorSheet(
                         viewModel = viewModel,
                         controller = controller,
                         listState = reciterListState,
+                        searchQuery = searchQuery,
                     )
                 } else {
                     TranslationReciters(
                         viewModel = viewModel,
                         controller = controller,
                         listState = translationListState,
+                        searchQuery = searchQuery,
                     )
                 }
             }
@@ -187,6 +204,7 @@ private fun QuranReciters(
     viewModel: ReciterSelectorViewModel,
     controller: RecitationController,
     listState: LazyListState,
+    searchQuery: String,
 ) {
     val coroutineScope = rememberCoroutineScope()
     val selectedQuranReciter = RecitationPreferences.observeReciterId()
@@ -205,7 +223,18 @@ private fun QuranReciters(
         return Loader(fill = true)
     }
 
-    val reciters = quranReciters!!
+    val reciters = remember(quranReciters, searchQuery) {
+        val list = quranReciters!!
+        val query = searchQuery.trim()
+        if (query.isEmpty()) {
+            list
+        } else {
+            list.filter { reciter ->
+                reciter.matchesQuery(query) ||
+                    reciter.getStyleName()?.contains(query, ignoreCase = true) == true
+            }
+        }
+    }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -243,6 +272,7 @@ private fun TranslationReciters(
     viewModel: ReciterSelectorViewModel,
     controller: RecitationController,
     listState: LazyListState,
+    searchQuery: String,
 ) {
     val coroutineScope = rememberCoroutineScope()
     val selectedTranslationReciter = RecitationPreferences.observeTranslationReciterId()
@@ -261,7 +291,19 @@ private fun TranslationReciters(
         return Loader(fill = true)
     }
 
-    val reciters = translationReciters!!
+    val reciters = remember(translationReciters, searchQuery) {
+        val list = translationReciters!!
+        val query = searchQuery.trim()
+        if (query.isEmpty()) {
+            list
+        } else {
+            list.filter { reciter ->
+                reciter.matchesQuery(query) ||
+                    reciter.langName.contains(query, ignoreCase = true) ||
+                    reciter.book?.contains(query, ignoreCase = true) == true
+            }
+        }
+    }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),

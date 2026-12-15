@@ -16,11 +16,15 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.typography
+import androidx.compose.material3.Badge
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Badge
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,6 +48,9 @@ import com.quranapp.android.locale.LOCALE_DEFAULT
 import com.quranapp.android.locale.LocalAppLocale
 import com.quranapp.android.locale.NumeralSystem
 import com.quranapp.android.locale.appLanguageOptions
+import com.quranapp.android.utils.app.FeatureBadgeManager
+import com.quranapp.android.utils.app.FeatureNode
+import com.quranapp.android.utils.app.MarkFeatureSeen
 import com.quranapp.android.locale.appLocaleForLanguageChange
 import com.quranapp.android.locale.languageCodeOf
 import com.quranapp.android.locale.languageDisplayName
@@ -120,6 +127,10 @@ fun LanguageSelectionScreen() {
 
     val selectedTag = committed.first
     val selectedNumeral = committed.second
+
+    val badgeState by FeatureBadgeManager.state.collectAsState()
+
+    MarkFeatureSeen(FeatureNode.NEW_APP_LANGUAGES)
 
     Scaffold(
         modifier = Modifier
@@ -208,6 +219,7 @@ fun LanguageSelectionScreen() {
 private fun LanguageItem(
     language: LanguageModel,
     isSelected: Boolean,
+    showNewBadge: Boolean = false,
     onSelect: () -> Unit
 ) {
     Row(
@@ -250,6 +262,10 @@ private fun LanguageItem(
                 )
             }
         }
+
+        if (showNewBadge) {
+            Badge(containerColor = colorScheme.primary)
+        }
     }
 }
 
@@ -263,7 +279,7 @@ fun NumeralSystemChipRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        numeralItems.forEach { (system, name) ->
+        numeralItems.forEach { [system, name] ->
             Chip(
                 selected = selected == system,
                 label = { Text(name) },

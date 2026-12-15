@@ -16,6 +16,7 @@ import com.quranapp.android.preferences.migrateLegacySharedPreferences
 import com.quranapp.android.search.SearchIndexScheduler
 import com.quranapp.android.theme.ThemeUtils
 import com.quranapp.android.utils.app.DownloadSourceUtils
+import com.quranapp.android.utils.app.FeatureBadgeManager
 import com.quranapp.android.utils.exceptions.CustomExceptionHandler
 import com.quranapp.android.utils.mediaplayer.RecitationModelManager
 import com.quranapp.android.utils.mediaplayer.WbwAudioRepository
@@ -52,6 +53,9 @@ class QuranApp : Application() {
 
         DataStoreManager.init(filesDir.toOkioPath())
         migrateLegacySharedPreferences(this)
+        val pkgInfo = runCatching { packageManager.getPackageInfo(packageName, 0) }.getOrNull()
+        val isUpgradeInstall = pkgInfo != null && pkgInfo.lastUpdateTime > pkgInfo.firstInstallTime + 60_000L
+        FeatureBadgeManager.init(isUpgradeInstall = isUpgradeInstall)
         ReaderPreferences.onTafsirSelected = { TafsirManager.setSavedTafsirKey(it) }
         refreshAppLocale()
         DownloadSourceUtils.resetDownloadSourceBaseUrl()

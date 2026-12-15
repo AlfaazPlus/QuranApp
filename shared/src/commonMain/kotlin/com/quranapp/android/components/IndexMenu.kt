@@ -22,6 +22,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -34,6 +36,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
@@ -74,6 +77,8 @@ import com.quranapp.android.navigation.AppRoute
 import com.quranapp.android.navigation.AppRoutes
 import com.quranapp.android.platform.Platform
 import com.quranapp.android.theme.alpha
+import com.quranapp.android.utils.app.FeatureBadgeManager
+import com.quranapp.android.utils.app.FeatureNode
 import com.quranapp.android.utils.app.UrlsManager
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.DrawableResource
@@ -92,6 +97,7 @@ private data class IndexMenuItem(
 
     val iconTint: Color? = null,
     val textColor: Color? = null,
+    val featureNode: FeatureNode? = null,
     val onClick: () -> Unit,
 )
 
@@ -105,6 +111,7 @@ private fun getItems(onDonate: () -> Unit): List<IndexMenuItemGroup> {
                 IndexMenuItem(
                     Res.drawable.dr_icon_settings,
                     Res.string.strTitleSettings,
+                    featureNode = FeatureNode.SETTINGS,
                     onClick = {
                         Platform.navigator.navigate(AppRoute.Screen(AppRoutes.SETTINGS))
                     }
@@ -186,6 +193,8 @@ fun IndexMenuButton() {
     val sheetMaxWidth = windowSize.width * .95f
     val sheetWidthDiff = (windowSize.width - sheetMaxWidth) / 2
 
+    val badgeState by FeatureBadgeManager.state.collectAsState()
+
     SimpleTooltip(text = stringResource(Res.string.strTitleMenu)) {
         IconButton(
             modifier = Modifier.size(40.dp),
@@ -193,13 +202,21 @@ fun IndexMenuButton() {
                 showMenu = true
             }
         ) {
-            Icon(
-                painter = painterResource(
-                    Res.drawable.dr_icon_hamburger
-                ),
-                contentDescription = stringResource(Res.string.strTitleMenu),
-                tint = colorScheme.onSurface
-            )
+            BadgedBox(
+                badge = {
+                    if (badgeState.shouldShow(FeatureNode.INDEX_MENU)) {
+                        Badge(containerColor = colorScheme.primary)
+                    }
+                }
+            ) {
+                Icon(
+                    painter = painterResource(
+                        Res.drawable.dr_icon_hamburger
+                    ),
+                    contentDescription = stringResource(Res.string.strTitleMenu),
+                    tint = colorScheme.onSurface
+                )
+            }
         }
     }
 
@@ -321,6 +338,9 @@ private fun IndexMenuItemRow(
     item: IndexMenuItem,
     onClose: () -> Unit
 ) {
+    val badgeState by FeatureBadgeManager.state.collectAsState()
+    val showBadge = item.featureNode != null && badgeState.shouldShow(item.featureNode)
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -342,9 +362,14 @@ private fun IndexMenuItemRow(
 
         Text(
             text = stringResource(item.title),
+            modifier = Modifier.weight(1f),
             color = item.textColor ?: colorScheme.onSurface,
             fontWeight = FontWeight.Medium,
             maxLines = 1
         )
+
+        if (showBadge) {
+            Badge(containerColor = colorScheme.primary)
+        }
     }
 }

@@ -37,6 +37,11 @@ open class RecitationModelBase {
             ?: this.reciter
     }
 
+    fun matchesQuery(query: String): Boolean {
+        return reciter.contains(query, ignoreCase = true) ||
+            translations.values.any { it.contains(query, ignoreCase = true) }
+    }
+
     override fun equals(other: Any?): Boolean {
         if (other !is RecitationModelBase) {
             return false

@@ -1,9 +1,14 @@
 package com.quranapp.android.components.settings
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Badge
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.components.common.ListItem
@@ -22,6 +27,7 @@ fun SettingsItem(
     subtitleStr: String? = null,
     icon: DrawableResource? = null,
     iconImage: (@Composable () -> Unit)? = null,
+    showBadge: Boolean = false,
     onClick: () -> Unit
 ) {
     ListItem(
@@ -34,7 +40,17 @@ fun SettingsItem(
             else if (iconImage != null) iconImage()
         },
         trailing = {
-            SettingsItemArrow()
+            if (showBadge) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Badge(containerColor = MaterialTheme.colorScheme.primary)
+                    SettingsItemArrow()
+                }
+            } else {
+                SettingsItemArrow()
+            }
         },
         title = title,
         subtitle = subtitle,

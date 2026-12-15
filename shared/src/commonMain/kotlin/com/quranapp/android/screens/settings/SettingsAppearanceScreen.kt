@@ -13,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -61,6 +62,8 @@ import com.quranapp.android.theme.observeDarkTheme
 import com.quranapp.android.theme.observeIsDynamicColor
 import com.quranapp.android.theme.observeThemeColor
 import com.quranapp.android.theme.observeThemeMode
+import com.quranapp.android.utils.app.FeatureBadgeManager
+import com.quranapp.android.utils.app.FeatureNode
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
@@ -94,6 +97,7 @@ fun SettingsAppearanceScreen() {
 
     var showThemeBottomSheet by rememberSaveable { mutableStateOf(false) }
     var showStartTabSheet by rememberSaveable { mutableStateOf(false) }
+    val badgeState by FeatureBadgeManager.state.collectAsState()
 
     Scaffold(
         topBar = { AppBar(title = stringResource(Res.string.appearance)) },
@@ -160,7 +164,11 @@ fun SettingsAppearanceScreen() {
                 title = Res.string.startHomeTab,
                 subtitle = startHomeTab.label,
                 icon = Res.drawable.dr_icon_home,
-            ) { showStartTabSheet = true }
+                showBadge = badgeState.shouldShow(FeatureNode.HOME_START_TAB),
+            ) {
+                FeatureBadgeManager.markSeen(FeatureNode.HOME_START_TAB)
+                showStartTabSheet = true
+            }
         }
 
         ThemeSelectorSheet(showThemeBottomSheet) { showThemeBottomSheet = false }

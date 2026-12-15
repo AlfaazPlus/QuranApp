@@ -2,7 +2,9 @@ package com.quranapp.android.preferences
 
 import androidx.compose.runtime.Composable
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.quranapp.android.locale.LOCALE_DEFAULT
 import com.quranapp.android.navigation.HomeTab
 import com.quranapp.android.utils.app.ResourceDownloadProxy
@@ -30,6 +32,10 @@ object AppPreferences {
         stringPreferencesKey("app.start_home_tab"),
         HomeTab.DEFAULT.key,
     )
+    val KEY_LAST_SEEN_APP_VERSION = PrefKey(intPreferencesKey("app.last_seen_version"), -1)
+    val KEY_DISMISSED_FEATURES = PrefKey(stringSetPreferencesKey("app.dismissed_features"), emptySet())
+    val KEY_DISMISSED_DYNAMIC_FEATURES =
+        PrefKey(stringSetPreferencesKey("app.dismissed_dynamic_features"), emptySet())
 
     fun getLastCrashLogFilename(): String? {
         return DataStoreManager.read(KEY_LAST_CRASH_LOG_FILENAME).takeIf { it.isNotEmpty() }

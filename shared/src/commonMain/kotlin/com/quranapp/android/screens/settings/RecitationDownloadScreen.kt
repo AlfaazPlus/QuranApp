@@ -84,6 +84,7 @@ import com.quranapp.android.generated.resources.recitationDownloadConfirmMessage
 import com.quranapp.android.generated.resources.recitationDownloadConfirmTitle
 import com.quranapp.android.generated.resources.recitationDownloadUpdateConfirmMessage
 import com.quranapp.android.generated.resources.recitationDownloadUpdateConfirmTitle
+import com.quranapp.android.generated.resources.strHintSearch
 import com.quranapp.android.generated.resources.strHintSearchChapter
 import com.quranapp.android.generated.resources.strLabelCancel
 import com.quranapp.android.generated.resources.strLabelClose
@@ -153,10 +154,40 @@ fun RecitationDownloadScreen() {
         }
     }
 
+    var searchQuery by remember { mutableStateOf("") }
+
+    val filteredQuranReciters = remember(uiState.quranReciters, searchQuery) {
+        val query = searchQuery.trim()
+        if (query.isEmpty()) {
+            uiState.quranReciters
+        } else {
+            uiState.quranReciters.filter { reciter ->
+                reciter.matchesQuery(query) ||
+                    reciter.getStyleName()?.contains(query, ignoreCase = true) == true
+            }
+        }
+    }
+
+    val filteredTranslationReciters = remember(uiState.translationReciters, searchQuery) {
+        val query = searchQuery.trim()
+        if (query.isEmpty()) {
+            uiState.translationReciters
+        } else {
+            uiState.translationReciters.filter { reciter ->
+                reciter.matchesQuery(query) ||
+                    reciter.langName.contains(query, ignoreCase = true) ||
+                    reciter.book?.contains(query, ignoreCase = true) == true
+            }
+        }
+    }
+
     Scaffold(
         topBar = {
             AppBar(
                 stringResource(Res.string.downloadRecitations),
+                searchPlaceholder = stringResource(Res.string.strHintSearch),
+                searchQuery = searchQuery,
+                onSearchQueryChange = { searchQuery = it },
                 shadowElevation = 0.dp,
                 actions = {
                     IconButton(
@@ -181,8 +212,8 @@ fun RecitationDownloadScreen() {
                 )
 
                 else -> RecitationDownloadContent(
-                    quranReciters = uiState.quranReciters,
-                    translationReciters = uiState.translationReciters,
+                    quranReciters = filteredQuranReciters,
+                    translationReciters = filteredTranslationReciters,
                     downloadStates = uiState.downloadStates,
                     busyDownloadKey = uiState.downloadStates.entries
                         .firstOrNull { it.value.hasActiveWork }
@@ -480,7 +511,7 @@ private fun <T : RecitationModelBase> ReciterList(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 48.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        item(key = "message") {
+        item(key = "message", contentType = "message") {
             AlertCard {
                 Text(
                     text = stringResource(Res.string.strMsgReciterDownloadHint),
@@ -489,7 +520,7 @@ private fun <T : RecitationModelBase> ReciterList(
             }
         }
 
-        items(reciters, key = { it.id }) { reciter ->
+        items(reciters, key = { it.id }, contentType = { "reciter" }) { reciter ->
             val key = RecitationDownloadViewModel.stateKey(audioKind, reciter.id)
             val state = downloadStates[key] ?: RecitationBatchDownloadState(
                 downloadedCount = 0,
@@ -553,7 +584,6 @@ private fun ReciterDownloadCard(
         Column(
             Modifier
                 .padding(horizontal = 12.dp, vertical = 12.dp)
-                .animateContentSize()
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
