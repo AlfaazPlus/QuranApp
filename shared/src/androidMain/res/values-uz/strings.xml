@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="strTitleVOTD">Kun oyati</string>
+    <string name="strHintSearch">Qidirish</string>
+    <string name="desc_votd_widget">Har kuni yangi oyat oling</string>
+    <string name="recitationPlayer">Tilovat pleyeri</string>
+    <string name="desc_recitation_player_widget">Qur\'on tilovatini bosh ekrandan boshqaring</string>
+</resources>

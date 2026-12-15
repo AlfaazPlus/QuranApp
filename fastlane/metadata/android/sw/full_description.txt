@@ -1,0 +1,111 @@
+QuranApp ni programu ya simu ya faragha na inayofanya kazi nje ya mtandao kwa ajili ya kusoma, kusikiliza, na kujifunza Qur'ani Tukufu wakati wowote na mahali popote. Muundo wake safi na rahisi kutumia huwasaidia watumiaji kusoma na kuchunguza Qur'ani kwa urahisi. Programu hii ina tafsiri 51 katika lugha 25 ili watu wa lugha na maeneo mbalimbali waweze kuelewa ujumbe wa Qur'ani.
+
+~~~~~~~
+
+<h3>Vipengele vya QuranApp</h3>
+
+Vipengele vifuatavyo ndivyo sababu za kutumia QuranApp.
+
+<b>🛡️ Faragha</b>
+
+- Chanzo huria (Open source)
+- Haina matangazo wala ununuzi ndani ya programu
+- Haihitaji ruhusa ya simu
+- Haina uchambuzi wala ufuatiliaji
+- Data binafsi haikusanywi wala kushirikiwa
+
+<b>📙 Tafsiri</b>
+
+- Tafsiri 51 katika lugha 25
+- Soma tafsiri nyingi kwa pamoja
+- Tazama tanbihi bila kuondoka kwenye aya
+- Tazama aya zilizorejelewa papo hapo
+- Inapatikana nje ya mtandao baada ya kupakua
+
+<b>🎙️ Visomo</b>
+
+- Visomo 21 vya wasomaji
+- Sauti 11 za tafsiri
+  - Qur'ani pekee
+  - Tafsiri pekee
+  - Qur'ani na tafsiri pamoja
+- Marudio maalum
+- Usogezaji otomatiki unaofuata aya inayosomeka
+- Kasi ya uchezaji inayoweza kurekebishwa
+- Hali ya mwangaza (Spotlight)
+- Uchezaji wa chinichini
+- Inapatikana nje ya mtandao baada ya kupakua
+
+<b>📖️ Tafsiri (Maelezo)</b>
+
+- Tafsiri 10 katika lugha 6
+- Inapatikana nje ya mtandao baada ya kupakua
+
+<b>🔤 Neno kwa Neno</b>
+
+- Inapatikana katika lugha 14
+- Maana za maneno na matamshi
+- Sauti ya neno
+
+<b>🎨 Fonti</b>
+
+- Hati mbalimbali za Kiarabu
+  - Uthmani Hafs
+  - Indopak
+  - KFQPC (v1, v2, na v4)
+- Ukubwa wa maandishi ya Kiarabu unaoweza kurekebishwa
+- Ukubwa wa maandishi ya tafsiri unaoweza kurekebishwa
+
+<b>⚙ Mpangilio</b>
+
+- Usomaji wa aya kwa aya
+- Mpangilio wa Mus-haf wenye mistari inayoweza kurekebishwa kwa kila ukurasa
+- Soma kwa sura, juzuu, au hizbu
+
+<b>➡️ Uelekezaji</b>
+
+- Ruka moja kwa moja hadi aya, sura, juzuu, hizbu, au ukurasa wowote
+
+<b>❤️ Kutoka Qur'ani</b>
+
+- Dua kutoka katika Qur'ani
+- Aya za suluhisho
+- Manabii waliotajwa katika Qur'ani
+- Adabu katika Qur'ani
+- Dhambi kubwa zilizotajwa katika Qur'ani
+- Qur'ani na sayansi
+
+<b>🧭 Mada</b>
+
+- Kichunguzi cha mada
+- Mada kwa muktadha
+
+<b>🔍 Utafutaji</b>
+
+- Utafutaji wa kina katika tafsiri
+- Tafuta katika maandishi ya Kiarabu ya Qur'ani
+- Utafutaji kwa sauti
+- Historia ya utafutaji
+- Fungua tafsiri yoyote moja kwa moja kutoka kwenye matokeo
+- Mbinu mbalimbali za ulinganishaji
+
+<b>📝 Alamisho</b>
+
+- Hifadhi aya kwa usomaji wa baadaye
+- Weka alamisho kwenye aya moja au mfululizo wa aya
+- Ongeza maelezo kwenye alamisho
+- Hamisha na leta alamisho
+
+<b>📂 Mikusanyiko</b>
+
+- Unda mikusanyiko yako ya aya
+- Ongeza maelezo kwenye aya zilizokusanywa
+
+<b>🔥 Vipengele vya ziada</b>
+
+- Ukumbusho wa aya ya kila siku
+- Chaguo nyumbufu za kushiriki
+- Mandhari ya mwanga na giza, yenye rangi 7 za Material na rangi inayobadilika
+- Inapatikana katika lugha nyingi
+
+<i>🐞 Ili kuripoti tatizo au kuomba kipengele kipya, tafadhali tembelea hazina ya GitHub katika <a href='https://github.com/AlfaazPlus/QuranApp'>Github</a>.</i>

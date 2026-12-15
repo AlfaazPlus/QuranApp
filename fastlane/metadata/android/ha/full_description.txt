@@ -1,0 +1,111 @@
+QuranApp manhaja ce ta wayar hannu mai sirri kuma mai aiki ba tare da yanar gizo ba don karantawa, saurare, da nazarin Alƙur'ani Mai Girma a kowane lokaci da kowane wuri. Tsarin ta mai sauƙin amfani da tsafta yana taimaka wa masu amfani su karanta da bincika Alƙur'ani cikin sauƙi. Wannan manhajar tana da fassarori 51 a cikin yaruka 25 domin mutane na yaruka da yankuna daban-daban su fahimci manufar Alƙur'ani.
+
+~~~~~~~
+
+<h3>Fasalolin QuranApp</h3>
+
+Waɗannan fasalolin su ne dalilin da ya sa ya kamata ku yi amfani da QuranApp.
+
+<b>🛡️ Sirri</b>
+
+- Buɗaɗɗiyar manhaja (Open source)
+- Babu talla ko sayayya a cikin manhaja
+- Ba ta buƙatar izinin waya
+- Babu bibiya ko tattara bayanai
+- Ba a tattara ko raba bayanan sirri
+
+<b>📙 Fassarori</b>
+
+- Fassarori 51 a cikin yaruka 25
+- Karanta fassarori da yawa a lokaci guda
+- Duba ƙarin bayani ba tare da barin ayar ba
+- Duba ayoyin da aka ambata a wurin
+- Tana samuwa ba tare da yanar gizo ba bayan saukewa
+
+<b>🎙️ Karatuttuka</b>
+
+- Karatuttukan maƙaranta 21
+- Sautukan fassara 11
+  - Alƙur'ani kawai
+  - Fassara kawai
+  - Alƙur'ani da fassara tare
+- Maimaitawa bisa zaɓi
+- Gungurawa da kanta wadda ke bin ayar da ake karantawa
+- Saurin karatu mai daidaitawa
+- Yanayin haskaka aya (Spotlight)
+- Kunna sauti a baya
+- Tana samuwa ba tare da yanar gizo ba bayan saukewa
+
+<b>📖️ Tafsiri</b>
+
+- Tafsirai 10 a cikin yaruka 6
+- Tana samuwa ba tare da yanar gizo ba bayan saukewa
+
+<b>🔤 Kalma da Kalma</b>
+
+- Tana samuwa a cikin yaruka 14
+- Ma'anonin kalmomi da fassarar lafazi
+- Sautin kalma
+
+<b>🎨 Rubutun Alƙur'ani</b>
+
+- Rubutun Larabci iri-iri
+  - Uthmani Hafs
+  - Indopak
+  - KFQPC (v1, v2, da v4)
+- Girman rubutun Larabci mai daidaitawa
+- Girman rubutun fassara mai daidaitawa
+
+<b>⚙ Tsari</b>
+
+- Karatu aya-bayan-aya
+- Tsarin Mushaf mai daidaita adadin layuka a kowane shafi
+- Karatu ta sura, juzu'i, ko izu
+
+<b>➡️ Shiga Kai Tsaye</b>
+
+- Tsallaka kai tsaye zuwa kowace aya, sura, juzu'i, izu, ko shafi
+
+<b>❤️ Daga Alƙur'ani</b>
+
+- Addu'o'i daga Alƙur'ani
+- Ayoyi kan mafita
+- Annabawan da aka ambata a cikin Alƙur'ani
+- Ɗabi'u a cikin Alƙur'ani
+- Manyan zunubai da aka ambata a cikin Alƙur'ani
+- Alƙur'ani da kimiyya
+
+<b>🧭 Batutuwa</b>
+
+- Mai binciken batutuwa
+- Batutuwa bisa jigo
+
+<b>🔍 Bincike</b>
+
+- Bincike mai zurfi a cikin fassarori
+- Bincika rubutun Larabci na Alƙur'ani
+- Bincike ta murya
+- Tarihin bincike
+- Buɗe kowace fassara kai tsaye daga sakamakon bincike
+- Hanyoyin daidaita bincike daban-daban
+
+<b>📝 Alamomin Karatu</b>
+
+- Ajiye ayoyi don karatu anjima
+- Yi alama ga aya guda ko jerin ayoyi
+- Ƙara bayanai ga alamomin karatu
+- Fitar da shigar da alamomin karatu
+
+<b>📂 Taruka</b>
+
+- Ƙirƙiri tarukan ayoyi na kanka
+- Ƙara bayanai ga ayoyin da aka tara
+
+<b>🔥 Ƙarin fasaloli</b>
+
+- Tunatarwar aya ta yau da kullum
+- Zaɓuɓɓukan raba aya masu sassauƙa
+- Yanayin haske da duhu, tare da launukan Material 7 da launi mai canzawa
+- Tana samuwa a cikin yaruka da yawa
+
+<i>🐞 Domin sanar da matsala ko neman sabon fasali, a ziyarci ma'ajiyar GitHub a <a href='https://github.com/AlfaazPlus/QuranApp'>Github</a>.</i>

@@ -265,4 +265,318 @@
     <string name="strMsgNoInternet">.Duba yanayin 'network' ɗinka</string>
     <string name="strMsgNoInternetLong">Babu yanar gizo. Ka tabbata ka kunna 'data' ko Wi-Fi sannan ka sake gwadawa.</string>
     <string name="strMsgSomethingWrong">Akwai matsala!</string>
+    <string name="prophetAdam">Adam</string>
+    <string name="prophetAlyasaa">Al-Yasa\'a</string>
+    <string name="prophetAyyub">Ayyub</string>
+    <string name="prophetDawud">Dawud</string>
+    <string name="prophetHarun">Harun</string>
+    <string name="prophetHud">Hud</string>
+    <string name="prophetIbrahim">Ibrahim</string>
+    <string name="prophetIliyas">Ilyas</string>
+    <string name="prophetIsa">Isa ɗan Maryam</string>
+    <string name="prophetIshaq">Ishaq</string>
+    <string name="prophetMuhammad">Muhammad</string>
+    <string name="prophetMusa">Musa</string>
+    <string name="prophetNuh">Nuh</string>
+    <string name="prophetShuaib">Shu\'aib</string>
+    <string name="prophetSulayman">Sulaiman</string>
+    <string name="prophetYahya">Yahya</string>
+    <string name="prophetYaqub">Yaqub</string>
+    <string name="prophetYunus">Yunus</string>
+    <string name="prophetYusuf">Yusuf</string>
+    <string name="prophetZakariyya">Zakariyya</string>
+    <string name="strLabelRukuNo" formatted="false">Ruku\'i na %1$d</string>
+    <string name="endOfRukuNo" formatted="false">Ƙarshen Ruku\'i na %1$d</string>
+    <string name="endOfManzilNo" formatted="false">Ƙarshen Manzil na %1$d</string>
+    <string name="strLabelVerseSerial" formatted="false">%1$d:%2$d</string>
+    <string name="strLabelVerseSerialWithChapter" formatted="false">%1$s %2$d:%3$d</string>
+    <string name="strTitleRateApp">Yi wa manhajar ƙima</string>
+    <string name="strTitleFilters">Matace-matace</string>
+    <string name="chapterFilters">Matacen surori</string>
+    <string name="strTitleMenu">Zaɓuɓɓuka</string>
+    <string name="strTitleScripts">Rubutun Alƙur\'ani</string>
+    <string name="labelRecommended">An ba da shawara</string>
+    <string name="strTitlePrivacyPolicy">Manufar Sirri</string>
+    <string name="strTitleChapInfoRukus">Ruku\'ai</string>
+    <string name="strLabelQuickLinks">Hanyoyi masu sauri</string>
+    <string name="strMsgNoVerseTiming">Ana kunna karatun sura gaba ɗaya ba tare da bin aya ba</string>
+    <string name="strMsgTryLater">Da fatan a sake gwadawa anjima.</string>
+    <string name="strMsgCouldNotOpenPage">Ba a iya buɗe shafin ba.</string>
+    <string name="strLabelNavHome">Gida</string>
+    <string name="strLabelNavSearch">Bincika</string>
+    <string name="library">Laburare</string>
+    <string name="strTextPleaseWait">Da fatan a jira…</string>
+    <string name="strAyatulKursi">Ayatul Kursiyyu</string>
+    <string name="strTitleInfo">Bayani!</string>
+    <string name="strTitleOops">Kash!</string>
+    <string name="strMsgUpdateAvailable">AKWAI SABON SIGA! A sabunta manhajar domin samun sabbin abubuwa.</string>
+    <string name="strMsgUpdateAvailable4Dialog">AKWAI SABON SIGA!\nDa fatan a sabunta manhajar.</string>
+    <string name="strMsgUpdateAvailable2Continue">ANA BUƘATAR SABUNTAWA!\nA sabunta manhajar kafin a ci gaba.</string>
+    <string name="strLabelAllChapters">Dukkan Surori</string>
+    <string name="strMsgDuaFor" formatted="false">Addu\'ar %1$s</string>
+    <string name="strMsgDuaOf" formatted="false">Addu\'ar %1$s</string>
+    <string name="strMsgReferenceInQuran" formatted="false">%1$s a cikin Alƙur\'ani</string>
+    <string name="strMsgReferenceFoundPlaces" formatted="false">An samo ayoyi masu alaƙa da %1$s a wurare %2$d.</string>
+    <string name="strMsgPropheticDuaInQuran" formatted="false">Addu\'ar %1$s a cikin Alƙur\'ani</string>
+    <string name="strMsgReferenceDuas">An tattaro wasu addu\'o\'i daga Alƙur\'ani.</string>
+    <string name="titleDownloadScriptResources">A sauke kayan wannan rubutun?</string>
+    <string name="msgDownloadKFQPCResources">Ana buƙatar sauke waɗannan abubuwan kafin a yi amfani da wannan rubutun:</string>
+    <string name="msgDownloadFontsSize" formatted="false">Girman abin saukewa: ~%1$dMB\nBayan saukewa, manhajar za ta yi amfani da ~%2$dMB.</string>
+    <string name="msgDownloadingFonts">Ana sauke haruffa</string>
+    <string name="msgExtractingFonts">Ana ciro haruffa</string>
+    <string name="textDownloading">Ana saukewa…</string>
+    <string name="textPreparingAudio">Ana shirya sauti…</string>
+    <string name="lastCrashLog">Bayanan matsala na ƙarshe</string>
+    <string name="appLogs">Bayanan manhaja</string>
+    <string name="crashLogs">Bayanan matsaloli</string>
+    <string name="suppressedLogs">Bayanan da aka ɓoye</string>
+    <string name="logRemoved">An goge bayanin</string>
+    <string name="createIssue">Buɗe ƙorafi</string>
+    <string name="copiedToClipboard">An kwafa zuwa allo.</string>
+    <string name="pasteCrashLogGithubIssue">An kwafi bayanin zuwa allo. Da fatan a liƙa shi a cikin ƙorafin GitHub.</string>
+    <string name="github">GitHub</string>
+    <string name="discord">Discord</string>
+    <string name="notification_permission">Izinin Sanarwa</string>
+    <string name="msgVerseReminderNotifPermission">Ana buƙatar izinin sanarwa domin kunna tunatarwar aya.</string>
+    <string name="titleStorageCleanup">Tsaftace ma\'ajiya</string>
+    <string name="titleExportData">Fitarwa da Shigarwa</string>
+    <string name="storageCleanupMessage">Samu ƙarin sarari ta hanyar goge abubuwan da aka sauke amma ba a amfani da su. Wannan ba zai goge alamomin karatu ko saituna ba.\n\nZa a iya goge waɗannan abubuwan:</string>
+    <string name="translationCanBeFreedUp" formatted="false">Za a iya goge fassarori %1$d da aka sauke.</string>
+    <string name="recitationCanBeFreedUp" formatted="false">Za a iya goge fayilolin karatu %1$d daga maƙaranta %2$d.</string>
+    <string name="scriptCanBeFreedUp" formatted="false">Za a iya goge rubutun Alƙur\'ani %1$d da haruffansu.</string>
+    <string name="tafseerCanBeFreedUp" formatted="false">Za a iya goge tafsirai %1$d da aka ajiye.</string>
+    <string name="labelFreeUpSpace">Samu sarari</string>
+    <string name="msgDeleteTranslation" formatted="false">%1$s\n%2$s\n\nZa ka buƙaci sake sauke ta.</string>
+    <string name="titleRecitationCleanup">A goge karatun?</string>
+    <string name="msgRecitationCleanup" formatted="false">Za a goge dukkan karatun %1$s da aka ajiye. Domin goge karatu sura-sura, je zuwa saituna.</string>
+    <string name="titleScriptCleanup">A goge rubutun?</string>
+    <string name="msgScriptCleanup" formatted="false">Za a goge rubutun %1$s da dukkan haruffansa da aka ajiye. Za ka buƙaci sake saukewa domin amfani da su.</string>
+    <string name="nFiles" formatted="false">fayiloli %1$d</string>
+    <string name="nScriptsAndFonts" formatted="false">rubutu %1$d da haruffa %2$d</string>
+    <string name="nothingToCleanup">Babu abin da za a tsaftace.</string>
+    <string name="noItems">Babu komai</string>
+    <string name="noResults">Babu sakamako</string>
+    <string name="verseSyncOn">Bin aya : A KUNNE</string>
+    <string name="verseSyncOff">Bin aya : A KASHE</string>
+    <string name="inPlaces" formatted="false">a %1$s</string>
+    <string name="inPlacesMore" formatted="false">a %1$s da ƙarin %2$d</string>
+    <string name="onboardDescLanguage">Zaɓi yaren da kake so a manhajar. Za ka iya canzawa a kowane lokaci.</string>
+    <string name="onboardDescTheme">Za ka iya canzawa a kowane lokaci.</string>
+    <string name="onboardDescTranslations">Za ka iya canzawa a kowane lokaci. Haka nan za ka iya sauke ƙarin fassarori daga saituna.</string>
+    <string name="onboardDescTafsir">Zaɓi tafsirin da za ka riƙa karantawa tare da ayoyi. Za ka iya saukewa da sarrafa tafsirai a saituna.</string>
+    <string name="labelArabic">Larabci</string>
+    <string name="labelTranslation">Fassara</string>
+    <string name="labelTransliteration">Fassarar lafazi</string>
+    <string name="favourites">Waɗanda aka fi so</string>
+    <string name="titleRemoveFromFavourites">Cire daga waɗanda aka fi so</string>
+    <string name="msgNoFavouriteChapters">Ƙara sura zuwa waɗanda aka fi so domin ganinta a nan.</string>
+    <string name="msgChapterAddedToFavourites">An ƙara surar zuwa waɗanda aka fi so.</string>
+    <string name="msgChapterRemovedFromFavourites">An cire surar daga waɗanda aka fi so.</string>
+    <string name="textNoLogsFound">Ba a sami bayanai ba</string>
+    <string name="strPreviewTextTransl">Da sunan Allah, Mai rahama, Mai jin ƙai</string>
+    <string name="msgClearReadHistory">Share tarihin karatu</string>
+    <string name="msgClearSearchHistory">Share tarihin bincike</string>
+    <string name="strMsgSearchHistoryDeleteAll">Za a goge dukkan tarihin bincike.</string>
+    <string name="titleResourceDownloadSource">Tushen sauke bayanai</string>
+    <string name="msgResourceDownloadSource">Yi amfani da wannan zaɓin domin sauke bayanan Alƙur\'ani daga wani tushe idan ɗayan ba ya aiki</string>
+    <string name="titleArabicTextToggle">Nuna Rubutun Larabci</string>
+    <string name="msgArabicTextToggle">Kashe wannan zai ɓoye rubutun ayoyin Larabci a ko\'ina cikin manhajar.</string>
+    <string name="titleKeepScreenOnWhileReading">Bar allo a kunne yayin karatu</string>
+    <string name="msgKeepScreenOnWhileReading">Yana hana allo mutuwa yayin da shafin karatu yake buɗe. Kashe domin adana batir.</string>
+    <string name="labelExport">Fitar</string>
+    <string name="labelImport">Shigar</string>
+    <string name="labelExportSelected" formatted="false">Fitar da zaɓaɓɓu (%1$d)</string>
+    <string name="labelImportSelected" formatted="false">Shigar da zaɓaɓɓu (%1$d)</string>
+    <string name="labelCollections">Taruka</string>
+    <string name="msgExportSettings">Saitunan kala, karatu, da sauraren Alƙur\'ani</string>
+    <string name="msgImportSettings">Yana maye gurbin saitunan kala, karatu, da sauraren Alƙur\'ani</string>
+    <string name="msgExportBookmarks">Alamomin karatunka da bayanan da ke cikinsu</string>
+    <string name="msgImportBookmarks">Yana ƙara alamomin karatu da bayanan da ke cikinsu</string>
+    <string name="msgExportCollections">Tarukanka, ayoyi, da bayanai</string>
+    <string name="msgImportCollections">Yana haɗa taruka masu suna iri ɗaya tare da adana ayoyi da bayanan da ke akwai</string>
+    <string name="warnImportSettings">Shigar da saituna zai maye gurbin saitunanka na yanzu.</string>
+    <string name="labelSelectFile">Zaɓi fayil</string>
+    <string name="titleConfirmImport">A shigar da abubuwan da aka zaɓa?</string>
+    <string name="msgExportSuccess">An fitar cikin nasara</string>
+    <string name="autoBackup">Ajiyar kai-tsaye</string>
+    <string name="autoBackupDetails">Ana adana alamomin karatunka, taruka, da saituna a cikin fayil ɗin da ka zaɓa. Ana sabunta fayil ɗin kusan sau ɗaya a rana.</string>
+    <string name="labelBackupFile">Fayil</string>
+    <string name="labelBackupSchedule">Jadawali</string>
+    <string name="autoBackupSchedule">Kusan sau ɗaya a rana</string>
+    <string name="autoBackupNoFile">Ba a zaɓi fayil ba</string>
+    <string name="viewFile">Duba fayil</string>
+    <string name="changeFile">Canza fayil</string>
+    <string name="autoBackupOpenFailed">Ba a iya buɗe fayil ɗin ba</string>
+    <string name="autoBackupSaved">An adana ajiyar</string>
+    <string name="autoBackupFailed">Ba a iya adana ajiyar ba</string>
+    <string name="autoBackupFileDeleted">An goge fayil ɗin da ka zaɓa don ajiyar kai-tsaye. Ba za a adana alamomin karatu, taruka, da saituna ba har sai ka zaɓi sabon fayil.</string>
+    <string name="importSummary" formatted="false">An kammala shigarwa. An ƙara %1$d, an sabunta %2$d, %3$d ba su canza ba, an tsallake %4$d, %5$d sun yi karo, kuma saituna %6$d ba su da tallafi.</string>
+    <string name="backupFailed">Ba a iya karanta wannan ajiyar ba.</string>
+    <string name="backupUnsupportedVersion">An yi wannan ajiyar da sabuwar sigar manhajar.</string>
+    <string name="backupTooLarge">Wannan fayil ɗin ajiya ya yi girma sosai da za a buɗe.</string>
+    <string name="desc_votd_widget">Samu sabuwar aya kowace rana</string>
+    <string name="autoScroll">Gungurawa da kanta</string>
+    <string name="startAutoScroll">Fara gungurawa da kanta</string>
+    <string name="stopAutoScroll">Dakatar da gungurawa</string>
+    <string name="autoScrollSpeed">Saita sauri</string>
+    <string name="titleCancelDownload">A soke saukewa?</string>
+    <string name="yesCancelDownload">Eh, soke</string>
+    <string name="noContinueDownload">A\'a, ci gaba</string>
+    <string name="readingTafsirMultiVerses">Ana karanta tafsiri na ayoyi da yawa:</string>
+    <string name="donate">Ba mu tallafi</string>
+    <string name="quran_and_science">Alƙur\'ani da Kimiyya</string>
+    <string name="about_this_page">Game da wannan shafin</string>
+    <string name="about_quran_science_msg">An ɗauko bayanan da ke wannan shafin daga littafin Dr. Zakir Naik mai suna “The Quran and Modern Science: Compatible or Incompatible”\n\nHotunan da aka nuna domin misali kawai ne.</string>
+    <string name="strLabelScienceReferences" formatted="false">maƙaloli %1$d</string>
+    <string name="once">Sau ɗaya</string>
+    <string name="twice">Sau biyu</string>
+    <string name="nTimes" formatted="false">Sau %1$d</string>
+    <string name="msgRepeat">Saita adadin lokutan da za a maimaita kowace aya kafin a wuce ta gaba. Yana aiki ne kawai idan an kunna “Kunna Alƙur\'ani kawai” a Zaɓuɓɓukan Sauti.</string>
+    <string name="notSupported">Ba shi da tallafi</string>
+    <string name="missingTimingData" formatted="false">Babu bayanan lokaci na %1$s — ba za a iya kunnawa ba.</string>
+    <string name="expandedPlayerModeControls">Sarrafawa</string>
+    <string name="expandedPlayerModeSpotlight">Hasakawa</string>
+    <string name="theme_default">Na asali</string>
+    <string name="theme_blue">Shuɗi</string>
+    <string name="theme_red">Ja</string>
+    <string name="theme_purple">Shunayya</string>
+    <string name="theme_violet">Biyolat</string>
+    <string name="theme_yellow">Rawaya</string>
+    <string name="theme_mono">Baki da Fari</string>
+    <string name="theme_amoled">Amoled</string>
+    <string name="theme_colors">Launukan Manhaja</string>
+    <string name="theme_mode">Yanayin Haske</string>
+    <string name="dynamic_color">Launi Mai Canzawa</string>
+    <string name="dynamic_color_description">Canza launin manhaja bisa launukan tsarin wayar</string>
+    <string name="textSizeVerseByVerseOnly">Wannan saitin ba ya aiki a yanayin mushaf.</string>
+    <string name="sortBy">Jera ta</string>
+    <string name="alphabetically">Tsarin Haruffa</string>
+    <string name="chronological">Tsarin Saukar Surori</string>
+    <string name="translationHelp">Ba ka ga yarenka ba? Taimaka wajen fassara ko inganta shi domin ya amfani mutane da yawa!</string>
+    <string name="learnMore">Ƙara koyo</string>
+    <string name="wordByWord">Kalma da Kalma</string>
+    <string name="selectWbwLanguage">Zaɓi yare</string>
+    <string name="wbwShowTranslation">Nuna fassara</string>
+    <string name="wbwShowTransliteration">Nuna fassarar lafazi</string>
+    <string name="wbwShowTransliterationMgs">Idan akwai ga yaren da aka zaɓa</string>
+    <string name="wbwRecitation">Karatu</string>
+    <string name="wbwRecitationMsg">Kunna sauti idan an taɓa kalma</string>
+    <string name="wbwTextSize">Girman rubutu</string>
+    <string name="noWbwAvailable">Sauke fakitin yare a ƙasa domin kunna fasalin kalma-da-kalma.</string>
+    <string name="deleteData">A goge bayanai?</string>
+    <string name="wordNo" formatted="false">Kalma ta %1$d</string>
+    <string name="playWord">Kunna kalma</string>
+    <string name="previousWord">Kalma ta baya</string>
+    <string name="nextWord">Kalma ta gaba</string>
+    <string name="wbwSelectLanguage">Zaɓi yaren kalma-da-kalma</string>
+    <string name="results">Sakamako</string>
+    <string name="topics">Batutuwa</string>
+    <string name="titleRecentSearches">Binciken baya-bayan nan</string>
+    <string name="searchInQuran">Bincika a Alƙur\'ani</string>
+    <string name="searchTipsTitle">Dabarun bincike</string>
+    <string name="searchTipDirectVerse">Karanta aya ko tafsiri kai tsaye</string>
+    <string name="searchTipChapter">Bincika surori</string>
+    <string name="searchTipDirectJuz">Tsallaka zuwa “Sura ta 30”, “Juzu\'i na 30” ko “Izu na 30”</string>
+    <string name="searchTipTranslation">Bincika a cikin fassarori</string>
+    <string name="searchTipArabic">Bincika a cikin rubutun Alƙur\'ani</string>
+    <string name="enterFullscreen">Cika allo</string>
+    <string name="exitFullscreen">Fita daga cika allo</string>
+    <string name="belowWord">Ƙarƙashin kalma</string>
+    <string name="inTooltip">A cikin akwatin bayani</string>
+    <string name="tajweedColors">Launukan Tajwidi</string>
+    <string name="similarVerses">Ayoyi masu kama da juna</string>
+    <string name="noSimilarVerses">Babu ayoyi masu kama da wannan ayar.</string>
+    <string name="countSimilarVerses" formatted="false">%1$s tana da ayoyi %2$d masu kama da ita</string>
+    <string name="similarVerseRowMeta" formatted="false">Daidaito %1$d%% · maki %2$d</string>
+    <string name="moreOptions">Ƙarin zaɓuɓɓuka</string>
+    <string name="whenChapterEnds">Idan sura ta ƙare</string>
+    <string name="whenChapterEndsDesc">Zaɓi abin da zai faru bayan karatun surar yanzu ya ƙare.</string>
+    <string name="stopPlayback">Dakatar da karatu</string>
+    <string name="playNextSurah">Kunna sura ta gaba</string>
+    <string name="repeatCurrentSurah">Maimaita surar yanzu</string>
+    <string name="reset">Sake saiti</string>
+    <string name="selectAll">Zaɓi duka</string>
+    <string name="filterTranslationsDisabledNote">Ba a bincike cikin fassarori yayin da binciken Larabci yake a kunne.</string>
+    <string name="filterTranslationsEmpty">Ba a sauke wata fassara ba tukuna.</string>
+    <string name="byteProgress" formatted="false">%1$s / %2$s</string>
+    <string name="wbwAudioTimingsCouldNotLoad">Ba a iya loda lokutan kalmomi ba. Duba haɗin yanar gizo ka sake gwadawa.</string>
+    <string name="wbwAudioCouldNotPlay">Ba a iya kunna sautin kalma ba.</string>
+    <string name="wbwAudioDownloadHint">Sauke sautukan kalma-da-kalma domin saurare ba tare da yanar gizo ba da kuma karatu mai santsi.</string>
+    <string name="wbwAudio">Sautin kalma-da-kalma</string>
+    <string name="wbwAudioDownloadAll">Sauke duka</string>
+    <string name="wbwAudioDownloadAllConfirm">A sauke karatun kalma-da-kalma na dukkan surori? Wannan na iya amfani da ma\'ajiya da data mai yawa.</string>
+    <string name="wbwAudioBulkWaitForChapterDownloads">Jira saukewar surori ɗaya-ɗaya su ƙare kafin a sauke duka.</string>
+    <string name="wbwAudioChapterWaitForBulk">Jira cikakken saukewar ya ƙare kafin a sauke sura guda ɗaya.</string>
+    <string name="ontologyExplorer">Mai Binciken Batutuwa</string>
+    <string name="thematicTopics">Batutuwa bisa Jigo</string>
+    <string name="englishContentOnly">Abubuwan da ke wannan shafin suna samuwa ne a Turanci kawai.</string>
+    <string name="estimatedSize" formatted="false">Ƙiyasin girma: %1$s</string>
+    <string name="msgPreparingPrebuiltAtlas">Ana shirya rubutun Alƙur\'ani a karon farko. Wannan zai ɗauki \'yan daƙiƙu.</string>
+    <string name="recitationPlayer">Mai Kunna Karatu</string>
+    <string name="desc_recitation_player_widget">Sarrafa karatun Alƙur\'ani daga allon gida</string>
+    <string name="my_collections">Tarukana</string>
+    <string name="add_to_collection">Ƙara zuwa Tari</string>
+    <string name="remove_from_collection">Cire daga Tari</string>
+    <string name="msg_remove_from_collection">Za a cire wannan ayar daga tarin. Za a goge bayanan da ke kanta ma.</string>
+    <string name="no_collections">Ba a ƙirƙiri wani tari ba tukuna.</string>
+    <string name="no_collection_items">Babu ayoyi a wannan tarin. Za ka iya tsara ayoyin da ka fi so cikin taruka domin sauƙin samu.</string>
+    <string name="create_collection">Ƙirƙiri Tari</string>
+    <string name="update_collection">Sabunta Tari</string>
+    <string name="select_color">Zaɓi Launi</string>
+    <string name="select_icon">Zaɓi Alama</string>
+    <string name="create_new_collection">Ƙirƙiri sabon tari</string>
+    <string name="collection_name">Sunan Tari</string>
+    <string name="collection_name_hint">Shigar da sunan tari</string>
+    <string name="description">Bayani</string>
+    <string name="collection_description_hint">Shigar da bayanin tari</string>
+    <string name="msg_collection_deleted">An goge tarin cikin nasara.</string>
+    <string name="delete_collection">Goge tari</string>
+    <string name="msg_delete_collection">Wannan zai goge tarin da ayoyin da aka adana a ciki. Ba zai shafi alamomin karatunka ba.</string>
+    <string name="collection_note_hint">Rubuta ƙarin bayani game da wannan ayar a nan…</string>
+    <string name="collection_updated">An sabunta taruka</string>
+    <string name="updated_just_now">An sabunta yanzu-yanzu</string>
+    <string name="advanced_settings">Saituna masu zurfi</string>
+    <string name="recent_history">Tarihin baya-bayan nan</string>
+    <string name="set_as_active">Saita a matsayin mai aiki</string>
+    <string name="tajweed_silent_letter">Harafin da ba a furta shi</string>
+    <string name="tajweed_normal_madd">Madd na yau da kullum (2)</string>
+    <string name="tajweed_separated_madd">Madd mai rabuwa (2/4/6)</string>
+    <string name="tajweed_connected_madd">Madd mai haɗuwa (4/5)</string>
+    <string name="tajweed_necessary_madd">Madd na wajibi (6)</string>
+    <string name="tajweed_ghunna">Ghunna/ikhfa’</string>
+    <string name="tajweed_qalqala">Qalqala (amo)</string>
+    <string name="tajweed_tafkhim">Tafkhim (kauri)</string>
+    <string name="appearance">Kama</string>
+    <string name="startHomeTab">Shafin farko idan an buɗe</string>
+    <string name="script_indopak">IndoPak</string>
+    <string name="script_uthmani_hafs">Uthmani Hafs</string>
+    <string name="script_kfqpc_v1">King Fahd Complex V1</string>
+    <string name="script_kfqpc_v2">King Fahd Complex V2</string>
+    <string name="script_kfqpc_v4">King Fahd Complex V4 (Tajwidi)</string>
+    <string name="script_variant_indopak_15">Indopak layi 15</string>
+    <string name="script_variant_indopak_16">Indopak layi 16</string>
+    <plurals name="verse_count">
+        <item quantity="one">aya %1$d</item>
+        <item quantity="other">ayoyi %1$d</item>
+    </plurals>
+    <plurals name="updated_minutes">
+        <item quantity="one">An sabunta minti %1$d da suka wuce</item>
+        <item quantity="other">An sabunta mintuna %1$d da suka wuce</item>
+    </plurals>
+    <plurals name="updated_hours">
+        <item quantity="one">An sabunta awa %1$d da ta wuce</item>
+        <item quantity="other">An sabunta awanni %1$d da suka wuce</item>
+    </plurals>
+    <plurals name="updated_days">
+        <item quantity="one">An sabunta kwana %1$d da ya wuce</item>
+        <item quantity="other">An sabunta kwanaki %1$d da suka wuce</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">abu %1$d</item>
+        <item quantity="other">abubuwa %1$d</item>
+    </plurals>
+    <plurals name="place_count">
+        <item quantity="one">wuri %1$d</item>
+        <item quantity="other">wurare %1$d</item>
+    </plurals>
 </resources>

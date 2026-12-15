@@ -1,0 +1,111 @@
+QuranApp — Qur’oni Karimni istalgan vaqtda va joyda o‘qish, tinglash hamda o‘rganish uchun maxfiy va oflayn ishlaydigan mobil ilova. Uning qulay va tartibli dizayni foydalanuvchilarga Qur’onni oson o‘qish va o‘rganishga yordam beradi. Ilovada turli til va mintaqalardagi insonlar Qur’on maqsadini tushunishlari uchun 25 tilda 51 ta tarjima mavjud.
+
+~~~~~~~
+
+<h3>QuranApp imkoniyatlari</h3>
+
+Quyidagi imkoniyatlar QuranApp ilovasidan foydalanishingiz uchun asosiy sababdir.
+
+<b>🛡️ Maxfiylik</b>
+
+- Ochiq kodli (Open source)
+- Reklama va ilova ichidagi xaridlarsiz
+- Telefon ruxsatlari talab qilinmaydi
+- Tahlil va kuzatuvlarsiz
+- Shaxsiy ma’lumotlar yig‘ilmaydi va ulashilmaydi
+
+<b>📙 Tarjimalar</b>
+
+- 25 tilda 51 ta tarjima
+- Bir nechta tarjimani birga o‘qish
+- Oyatdan chiqmasdan izohlarni ko‘rish
+- Havola qilingan oyatlarni joyida ko‘rish
+- Yuklab olingandan so‘ng oflayn rejimda mavjud
+
+<b>🎙️ Tilovatlar</b>
+
+- 21 ta qori tilovati
+- 11 ta tarjima audio yo‘lagi
+  - Faqat Qur’on
+  - Faqat tarjima
+  - Qur’on va tarjima birga
+- Moslashtiriladigan takrorlash
+- Joriy oyatni kuzatib boruvchi avto-aylantirish
+- Sozlanadigan ijro tezligi
+- Diqqat markazi (Spotlight) rejimi
+- Fonda ijro etish
+- Yuklab olingandan so‘ng oflayn rejimda mavjud
+
+<b>📖️ Tafsir</b>
+
+- 6 tilda 10 ta tafsir
+- Yuklab olingandan so‘ng oflayn rejimda mavjud
+
+<b>🔤 So‘zma-so‘z</b>
+
+- 14 tilda mavjud
+- So‘z ma’nolari va transliteratsiya
+- So‘z audiosi
+
+<b>🎨 Shriftlar</b>
+
+- Turli arabcha xat turlari
+  - Usmoniy Hafs
+  - Indopak
+  - KFQPC (v1, v2 va v4)
+- Sozlanadigan arabcha matn o‘lchami
+- Sozlanadigan tarjima matni o‘lchami
+
+<b>⚙ Tuzilish</b>
+
+- Oyatma-oyat o‘qish
+- Har bir sahifadagi qatorlar soni sozlanadigan Mushaf ko‘rinishi
+- Sura, juz yoki hizb bo‘yicha o‘qish
+
+<b>➡️ Navigatsiya</b>
+
+- Istalgan oyat, sura, juz, hizb yoki sahifaga to‘g‘ridan-to‘g‘ri o‘tish
+
+<b>❤️ Qur’ondan</b>
+
+- Qur’ondagi duolar
+- Yechim oyatlari
+- Qur’onda zikr qilingan payg‘ambarlar
+- Qur’ondagi odoblar
+- Qur’onda zikr qilingan katta gunohlar
+- Qur’on va ilm-fan
+
+<b>🧭 Mavzular</b>
+
+- Mavzular xaritasi
+- Mavzular bo‘yicha bo‘limlar
+
+<b>🔍 Qidiruv</b>
+
+- Tarjimalar bo‘ylab kengaytirilgan qidiruv
+- Qur’onning arabcha matnidan qidirish
+- Ovozli qidiruv
+- Qidiruv tarixi
+- Natijalardan istalgan tarjimani to‘g‘ridan-to‘g‘ri ochish
+- Turli moslik strategiyalari
+
+<b>📝 Xatcho‘plar</b>
+
+- Oyatlarni keyinroq o‘qish uchun saqlash
+- Bitta oyat yoki oyatlar oralig‘ini xatcho‘pga qo‘shish
+- Xatcho‘plarga eslatma qo‘shish
+- Xatcho‘plarni eksport va import qilish
+
+<b>📂 To‘plamlar</b>
+
+- Shaxsiy oyat to‘plamlarini yaratish
+- To‘plangan oyatlarga eslatma qo‘shish
+
+<b>🔥 Qo‘shimcha imkoniyatlar</b>
+
+- Kunlik oyat eslatmasi
+- Moslashuvchan ulashish imkoniyatlari
+- 7 ta Material rangi va dinamik rangga ega kunduzgi hamda tungi mavzular
+- Ko‘plab tillarda mavjud
+
+<i>🐞 Xatolik haqida xabar berish yoki yangi imkoniyat taklif qilish uchun GitHub’dagi <a href='https://github.com/AlfaazPlus/QuranApp'>Github</a> sahifasiga tashrif buyuring.</i>
