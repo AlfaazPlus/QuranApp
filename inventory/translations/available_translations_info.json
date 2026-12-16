@@ -113,7 +113,7 @@
         "langName": "Deutsch",
         "downloadPath": "inventory/translations/de/de_abu-reda-muhammad.json",
         "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/de/de_abu-reda-muhammad.json.gz",
-        "version": 1
+        "version": 2
       },
       "de_bubenheim": {
         "book": "Frank Bubenheim and Dr. Nadeem Elyas",
@@ -145,19 +145,19 @@
         "langName": "Español",
         "downloadPath": "inventory/translations/es/es_noor_international.json",
         "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/es/es_noor_international.json.gz",
-        "version": 1
+        "version": 2
       }
     },
     "fa": {
       "fa_islamhouse": {
-        "book": "تفسیر راستین ترجمه تیسیر کریم الرحمن",
-        "author": "محمدگل گمشادزهی",
-        "displayName": "تفسیر راستین ترجمه تیسیر کریم الرحمن",
+        "book": "مرکز ترجمه رواد",
+        "author": "مرکز ترجمه رواد",
+        "displayName": "مرکز ترجمه رواد",
         "langCode": "fa",
         "langName": "فارسی",
         "downloadPath": "inventory/translations/fa/fa_islamhouse.json",
         "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/fa/fa_islamhouse.json.gz",
-        "version": 1
+        "version": 2
       },
       "fa_taji-kal-dari": {
         "book": "حسين تاجي كله داري",
@@ -233,7 +233,7 @@
         "langName": "ગુજરાતી",
         "downloadPath": "inventory/translations/gu/gu_omari.json",
         "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/gu/gu_omari.json.gz",
-        "version": 1
+        "version": 2
       }
     },
     "ha": {
@@ -257,7 +257,7 @@
         "langName": "हिंदी",
         "downloadPath": "inventory/translations/hi/hi_azizul-haque.json",
         "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/hi/hi_azizul-haque.json.gz",
-        "version": 1
+        "version": 2
       }
     },
     "in": {
@@ -269,7 +269,7 @@
         "langName": "Bahasa Indonesia",
         "downloadPath": "inventory/translations/in/in_quran-complex.json",
         "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/in/in_quran-complex.json.gz",
-        "version": 1
+        "version": 2
       },
       "in_ministry": {
         "book": "Indonesian Islamic affairs ministry",
@@ -291,7 +291,7 @@
         "langName": "Italiano",
         "downloadPath": "inventory/translations/it/it_rowwad.json",
         "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/it/it_rowwad.json.gz",
-        "version": 1
+        "version": 2
       },
       "it_piccardo": {
         "book": "Hamza Roberto Piccardo",
@@ -371,7 +371,7 @@
         "langName": "русский",
         "downloadPath": "inventory/translations/ru/ru_abu-adel.json",
         "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/ru/ru_abu-adel.json.gz",
-        "version": 1
+        "version": 2
       },
       "ru_ministry-of-awqaf": {
         "book": "Ministry of Awqaf, Egypt",
@@ -413,7 +413,7 @@
         "langName": "Кыргызча",
         "downloadPath": "inventory/translations/ky/ky_shamsudin-hakimov.json",
         "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/ky/ky_shamsudin-hakimov.json.gz",
-        "version": 1
+        "version": 2
       }
     },
     "sd": {
@@ -471,7 +471,7 @@
         "langName": "தமிழ்",
         "downloadPath": "inventory/translations/ta/ta_omar-sharif.json",
         "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/ta/ta_omar-sharif.json.gz",
-        "version": 1
+        "version": 2
       },
       "ta_baqavi": {
         "book": "அப்துல் ஹமீத் பாகவி",
@@ -493,7 +493,7 @@
         "langName": "Тоҷикӣ",
         "downloadPath": "inventory/translations/tg/tg_khawaja.json",
         "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/tg/tg_khawaja.json.gz",
-        "version": 1
+        "version": 2
       },
       "tg_rowwad": {
         "book": "Rowwad Translation Center",
@@ -634,7 +634,7 @@
         "langName": "Yoruba",
         "downloadPath": "inventory/translations/yo/yo_mikail.json",
         "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/yo/yo_mikail.json.gz",
-        "version": 1
+        "version": 2
       }
     },
     "zh": {
@@ -646,6 +646,16 @@
         "langName": "简体中文",
         "downloadPath": "inventory/translations/zh/zh_majian.json",
         "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/zh/zh_majian.json.gz",
+        "version": 1
+      },
+      "zh_suliman": {
+        "book": "马坚和苏莱曼译本",
+        "author": "马坚和苏莱曼",
+        "displayName": "马坚和苏莱曼",
+        "langCode": "zh",
+        "langName": "简体中文",
+        "downloadPath": "inventory/translations/zh/zh_suliman.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/zh/zh_suliman.json.gz",
         "version": 1
       }
     }
