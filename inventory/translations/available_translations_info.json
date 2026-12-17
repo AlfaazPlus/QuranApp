@@ -272,9 +272,9 @@
         "version": 2
       },
       "in_ministry": {
-        "book": "Indonesian Islamic affairs ministry",
-        "author": "Indonesian Islamic affairs ministry",
-        "displayName": "Islamic affairs ministry",
+        "book": "Kementerian Agama Republik Indonesia",
+        "author": "Kementerian Agama Republik Indonesia",
+        "displayName": "Kemenag RI",
         "langCode": "in",
         "langName": "Bahasa Indonesia",
         "downloadPath": "inventory/translations/in/in_ministry.json",
