@@ -1,54 +1,73 @@
-# Contributing to the QuranApp
+# Contributing to QuranApp
 
-Thank you for considering contributing to the QuranApp! May Allah reward you for any useful contribution. We welcome and appreciate any contributions, it can be:
+Thank you for considering contributing to QuranApp! May Allah reward you for any beneficial contribution. We welcome contributions of all kinds:
 
-- Quran Translations
-- App Translations
-- Recitations
-- Bug reports
+- Quran translations and tafsirs
+- App interface translations
+- Recitations and translation audio
+- Bug reports and verse/translation error reports
 - Feature requests
 - Code contributions
 - Documentation improvements
 - Design suggestions
 
-We welcome your contribution to even this page. Also, we have aggregated some ideas for the app in [roadmap](https://github.com/AlfaazPlus/QuranApp/wiki/Roadmap) which you may start working on.
+## Before You Start
 
-## Before you start
-Please note that all new code contributions must be written in Kotlin. Only critical patches can be done in Java. Please follow the [Kotlin Coding Conventions](https://kotlinlang.org/docs/reference/coding-conventions.html) and the [Android Kotlin Style Guide](https://developer.android.com/kotlin/style-guide). You may also setup our [kotlin_code_style.xml](/kotlin_code_style.xml) in your IDE.
+- **Codebase**: QuranApp uses Kotlin and Compose Multiplatform across `shared/` and `androidApp/`. All code contributions must be written in Kotlin.
+- **Code Style**: Follow the [Kotlin Coding Conventions](https://kotlinlang.org/docs/coding-conventions.html) and the [Android Kotlin Style Guide](https://developer.android.com/kotlin/style-guide).
+- **Performance**: Keep changes lightweight and mindful of memory and frame times on low-end devices.
 
-## Getting Started
-1. Fork the repository and clone it to your local machine. 
-2. Make sure you have the necessary tools and dependencies to build the project, including Android Studio and the Android SDK. 
-3. Open the project in Android Studio and make your changes.
-4. Create a new branch for your changes. 
-5. Commit your changes with a clear and descriptive commit message. 
-6. Push your changes to your fork and submit a pull request with a proper explanation.
+## Getting Started (Code)
+
+1. Fork the repository and clone it locally.
+2. Open the project in Android Studio with the Android SDK configured.
+3. Create a new branch for your changes.
+4. Make your changes and run relevant tests (for example, `./gradlew :shared:testAndroidHostTest`) to verify nothing is broken.
+5. Commit your changes with clear, descriptive messages.
+6. Push to your fork and open a pull request explaining what changed and why.
 
 ## Quran Translations
-The quran translations used in the app are in a special format. If you would like to contribute a translation, you can find the format in one of the translations in the [inventory](/inventory/translations). You must consider the following points:
-1. The translation must be in JSON format and illegal characters like quotes, backslashes, etc. must be escaped.
-2. Every footnote reference must be enclosed in html syntax or it will not be parsed correctly. The syntax is `<fn id="[id]" index="[index]">[display_text]</fn>`. Explanation:
-    - `[id]` is the id of the footnote. It is unique to the whole translation file.
-    - `[index]` is the one-based index of the footnote in the specific verse. It is unique to the verse.
-    - Example: `<fn id="9" index="1">1</fn>`. This means that the footnote with id 9 is the first footnote in the verse.
-3. Every verse reference must be enclosed in html syntax or it will not be parsed correctly. The verse references have several syntax which are:
-    - `<reference chapter="[chapter_no]" verses="[verse_no]">[display_text]</reference>`.
-    
-       Example: `<reference chapter="1" verses="1">1:1</reference>`. This means that the reference is to chapter 1, verse 1.
-   
-    - `<reference chapter="[chapter_no]" verses="[from_verse_no]-[to_verse_no]">[display_text]</reference>`.
-    
-       Example: `<reference chapter="1" verses="1-5">1:1-5</reference>`. This means that the reference is to chapter 1, verses from 1 to 5.
-    - `<reference chapter="[chapter_no]" verses="[verse_1],[verse_2],[verse_n]">[display_text]</reference>`.
-    
-       Example: `<reference chapter="2" verses="1,5,29">2:1,5,29</reference>`. This means that the reference is to chapter 1, verses 1, 5, and 29.
+
+Quran translations use a UTF-8 JSON format found in [inventory/translations](/inventory/translations). Full schema, validation rules, and escaping details are documented in [Import a custom translation](/docs/custom-translation/README.md).
+
+Key points when preparing a translation:
+
+1. **Valid JSON & Escaping**: Escape quotes (`\"`) and backslashes (`\\`) in JSON strings, and escape literal `&` (`&amp;`) or `<` (`&lt;`) in text.
+2. **Footnotes**: Mark footnote references in verse text using `<fn index="[index]">[display_text]</fn>` (no `id` attribute is needed).
+   - `[index]` is a positive integer, unique within that verse, matching the corresponding entry in the verse's `footnotes` array.
+   - Example: `<fn index="1">1</fn>` links to footnote `1` of that verse.
+3. **Verse References**: Mark cross-references using `<reference chapter="[chapter_no]" verses="[verses]">[display_text]</reference>` (`verses` is optional):
+   - Single verse: `<reference chapter="1" verses="1">1:1</reference>`
+   - Verse range: `<reference chapter="1" verses="1-5">1:1-5</reference>`
+   - Multiple verses: `<reference chapter="2" verses="1,5,29">2:1,5,29</reference>`
+   - Mixed forms are also supported (e.g. `12,15,18-20`).
+
+## Custom Translations & Tafsirs
+
+You can import your own translation or tafsir JSON files directly into the app (useful for personal use or testing before contributing). Enable **Developer mode** in **Settings → Advanced settings**, then import from **Settings → Translations** or **Settings → Tafsirs**:
+
+- [Import a custom translation](/docs/custom-translation/README.md)
+- [Import a custom tafsir](/docs/custom-tafsir/README.md)
 
 ## Recitations
-You can provide free api links to recitations similar to [available_recitations_info_v2.json](/inventory/recitations/available_recitations_info_v2.json).
+
+To suggest or contribute a new Quran recitation or translation audio track, please [open a GitHub issue](https://github.com/AlfaazPlus/QuranApp/issues/new/choose) (or submit a pull request) with free, reliable audio source URLs and metadata matching:
+
+- [available_recitations_info_v2.json](/inventory/recitations/available_recitations_info_v2.json) for Quran recitations
+- [available_recitation_translations_info_v2.json](/inventory/recitations/available_recitation_translations_info_v2.json) for translation audio tracks
 
 ## App Translations
-If you would like to translate the app in your language, you may do so by visiting this [link](https://hosted.weblate.org/projects/QuranApp/#languages). You can add a new language or contribute to the existing languages. The following chart shows the current status of app language translations.
+
+App interface translations are hosted on Weblate. You can improve existing translations or request a new language at [Weblate](https://hosted.weblate.org/projects/QuranApp/#languages).
 
 <a href="https://hosted.weblate.org/projects/QuranApp/#languages">
 <img src="https://hosted.weblate.org/widgets/QuranApp/-/horizontal-auto.svg" alt="Translation status" />
 </a>
+
+## Reporting Issues
+
+Use the [GitHub issue templates](https://github.com/AlfaazPlus/QuranApp/issues/new/choose) to report bugs, flag verse or translation errors, request features, or ask questions.
+
+## Community
+
+Join the discussion on [Discord](https://discord.com/invite/vtutnwzxRb), [Matrix](https://matrix.to/#/#quranapp:matrix.org), or [Telegram](https://t.me/thequranapp).

@@ -55,6 +55,8 @@ height="80">](https://github.com/alfaazplus/quranapp/releases/latest)
 - Contribute
     - [Contributing](#contributing)
     - [Contributors](/CONTRIBUTORS.md)
+- [AI usage](#ai-usage)
+- [Support the project](#support-the-project)
 - [License](/LICENSE)
 </details>
 
@@ -120,6 +122,19 @@ App translations are hosted at Weblate. If you want to translate the app in your
 <a href="https://hosted.weblate.org/projects/QuranApp/#compoments">
 <img src="https://hosted.weblate.org/widgets/QuranApp/-/QuranApp/horizontal-auto.svg" alt="Translation status" />
 </a>
+
+## AI usage
+
+AI tools are occasionally used for coding assistance, writing tests, and drafting app interface translations. Code is thoroughly reviewed before release, and community improvements to translations are welcome on [Weblate](https://hosted.weblate.org/projects/QuranApp).
+
+## Support the project
+
+If you find QuranApp useful, there are several ways to support it:
+
+- Star the repository on GitHub
+- [Donate](https://donate.alfaazplus.com/) or sponsor via [GitHub Sponsors](https://github.com/sponsors/faisalcodes)
+- Rate and review on [Google Play](https://play.google.com/store/apps/details?id=com.quranapp.android) or wherever you download the app
+- Share QuranApp with others
 
 ## License
 

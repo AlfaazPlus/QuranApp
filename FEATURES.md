@@ -11,15 +11,15 @@ A private, offline-ready app for reading, listening to, and studying the Quran.
 - Personal data is neither collected nor shared
 
 ### 📙 Translations
-- 51 translations in 25 languages
+- 60 translations in 29 languages
 - Read multiple translations together
 - Preview footnotes without leaving the verse
 - Preview referenced verses in place
 - Available offline after download
 
 ### 🎙️ Recitations
-- 21 recitations
-- 11 translation audio tracks
+- 22 recitations
+- 17 translation audio tracks
   - Quran only
   - Translation only
   - Quran and translation together
@@ -31,7 +31,7 @@ A private, offline-ready app for reading, listening to, and studying the Quran.
 - Available offline after download
 
 ### 📖️ Tafsir
-- 10 tafsirs in 6 languages
+- 17 tafsirs in 11 languages
 - Available offline after download
 
 ### 🔤 Word by Word
@@ -88,5 +88,5 @@ A private, offline-ready app for reading, listening to, and studying the Quran.
 ### 🔥 Additional features
 - Daily verse reminder
 - Flexible sharing options
-- Light and dark themes, with 7 Material colors and dynamic color
-- Available in 23 languages
+- Light and dark themes, with 8 Material colors and dynamic color
+- Available in 27 languages
