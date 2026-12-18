@@ -1,7 +1,13 @@
 package com.quranapp.android.screens.settings
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -23,7 +29,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.shapes
@@ -44,6 +54,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -69,11 +80,13 @@ import com.quranapp.android.generated.resources.byteProgress
 import com.quranapp.android.generated.resources.downloadRecitations
 import com.quranapp.android.generated.resources.dr_icon_check_circle
 import com.quranapp.android.generated.resources.dr_icon_chevron_down
+import com.quranapp.android.generated.resources.dr_icon_chevron_right
 import com.quranapp.android.generated.resources.dr_icon_close
 import com.quranapp.android.generated.resources.dr_icon_delete
 import com.quranapp.android.generated.resources.dr_icon_download
 import com.quranapp.android.generated.resources.dr_icon_mic
 import com.quranapp.android.generated.resources.dr_icon_refresh
+import com.quranapp.android.generated.resources.item_count
 import com.quranapp.android.generated.resources.labelDownload
 import com.quranapp.android.generated.resources.labelTranslation
 import com.quranapp.android.generated.resources.noContinueDownload
@@ -110,6 +123,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 private sealed class RecitationPendingDialog {
@@ -163,7 +177,7 @@ fun RecitationDownloadScreen() {
         } else {
             uiState.quranReciters.filter { reciter ->
                 reciter.matchesQuery(query) ||
-                    reciter.getStyleName()?.contains(query, ignoreCase = true) == true
+                        reciter.getStyleName()?.contains(query, ignoreCase = true) == true
             }
         }
     }
@@ -175,8 +189,8 @@ fun RecitationDownloadScreen() {
         } else {
             uiState.translationReciters.filter { reciter ->
                 reciter.matchesQuery(query) ||
-                    reciter.langName.contains(query, ignoreCase = true) ||
-                    reciter.book?.contains(query, ignoreCase = true) == true
+                        reciter.langName.contains(query, ignoreCase = true) ||
+                        reciter.book?.contains(query, ignoreCase = true) == true
             }
         }
     }
@@ -214,6 +228,7 @@ fun RecitationDownloadScreen() {
                 else -> RecitationDownloadContent(
                     quranReciters = filteredQuranReciters,
                     translationReciters = filteredTranslationReciters,
+                    isSearchActive = searchQuery.isNotBlank(),
                     downloadStates = uiState.downloadStates,
                     busyDownloadKey = uiState.downloadStates.entries
                         .firstOrNull { it.value.hasActiveWork }
@@ -407,6 +422,7 @@ fun RecitationDownloadScreen() {
 private fun RecitationDownloadContent(
     quranReciters: List<RecitationQuranModel>,
     translationReciters: List<RecitationTranslationModel>,
+    isSearchActive: Boolean,
     downloadStates: Map<String, RecitationBatchDownloadState>,
     busyDownloadKey: String?,
     onDownloadRequested: (RecitationAudioKind, String, String) -> Unit,
@@ -470,10 +486,9 @@ private fun RecitationDownloadContent(
                     },
                 )
 
-                else -> ReciterList(
+                else -> TranslationReciterDownloadList(
                     reciters = translationReciters,
-                    audioKind = RecitationAudioKind.TRANSLATION,
-                    getSubtitle = { it.langName + if (it.book.isNullOrEmpty()) "" else " - ${it.book}" },
+                    isSearchActive = isSearchActive,
                     downloadStates = downloadStates,
                     busyDownloadKey = busyDownloadKey,
                     onDownload = { id, name ->
@@ -529,26 +544,207 @@ private fun <T : RecitationModelBase> ReciterList(
             val downloadBlockedByOther =
                 busyDownloadKey != null && busyDownloadKey != key
 
-            ReciterDownloadCard(
-                title = reciter.getReciterName(),
-                subtitle = getSubtitle(reciter),
-                state = state,
-                downloadBlockedByOther = downloadBlockedByOther,
-                onOpenChapters = {
-                    onOpenChapterSheet(reciter.id, reciter.getReciterName())
-                },
-                onDownload = {
-                    onDownload(reciter.id, reciter.getReciterName())
-                },
-                onCancel = {
-                    onCancel(reciter.id, reciter.getReciterName())
-                },
-                onUpdate = {
-                    onUpdate(reciter.id, reciter.getReciterName())
-                },
-            )
+            ReciterDownloadCardContainer {
+                ReciterDownloadCard(
+                    title = reciter.getReciterName(),
+                    subtitle = getSubtitle(reciter),
+                    state = state,
+                    downloadBlockedByOther = downloadBlockedByOther,
+                    onOpenChapters = {
+                        onOpenChapterSheet(reciter.id, reciter.getReciterName())
+                    },
+                    onDownload = {
+                        onDownload(reciter.id, reciter.getReciterName())
+                    },
+                    onCancel = {
+                        onCancel(reciter.id, reciter.getReciterName())
+                    },
+                    onUpdate = {
+                        onUpdate(reciter.id, reciter.getReciterName())
+                    },
+                )
+            }
         }
     }
+}
+
+@Composable
+private fun TranslationReciterDownloadList(
+    reciters: List<RecitationTranslationModel>,
+    isSearchActive: Boolean,
+    downloadStates: Map<String, RecitationBatchDownloadState>,
+    busyDownloadKey: String?,
+    onDownload: (String, String) -> Unit,
+    onCancel: (String, String) -> Unit,
+    onUpdate: (String, String) -> Unit,
+    onOpenChapterSheet: (String, String) -> Unit,
+) {
+    var expandedLangCodes by remember { mutableStateOf<Set<String>>(emptySet()) }
+    val emptyDownloadState = remember {
+        RecitationBatchDownloadState(
+            downloadedCount = 0,
+            inProgressCount = 0,
+        )
+    }
+    val groupedReciters = remember(reciters) {
+        reciters.groupBy { it.langCode }.entries.toList()
+    }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 48.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        item(key = "message", contentType = "message") {
+            AlertCard {
+                Text(
+                    text = stringResource(Res.string.strMsgReciterDownloadHint),
+                    style = typography.bodyMedium
+                )
+            }
+        }
+
+        items(groupedReciters, key = { it.key }) { (langCode, groupReciters) ->
+            val isExpanded = isSearchActive || langCode in expandedLangCodes
+            val langName = groupReciters.firstOrNull()?.langName ?: langCode
+            val chevronRotation by animateFloatAsState(
+                targetValue = if (isExpanded) 90f else 0f,
+                animationSpec = tween(250),
+                label = "chevron",
+            )
+
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(
+                        width = 1.dp,
+                        color = colorScheme.outlineVariant.copy(alpha = 0.4f),
+                        shape = RoundedCornerShape(12.dp),
+                    ),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = colorScheme.surfaceContainerLow,
+                ),
+                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+            ) {
+                Column {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                expandedLangCodes = if (langCode in expandedLangCodes) {
+                                    expandedLangCodes - langCode
+                                } else {
+                                    expandedLangCodes + langCode
+                                }
+                            }
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = langName,
+                                style = typography.labelLarge,
+                                color = colorScheme.primary,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+
+                            Spacer(modifier = Modifier.height(2.dp))
+
+                            Text(
+                                text = pluralStringResource(
+                                    Res.plurals.item_count,
+                                    groupReciters.size,
+                                    groupReciters.size,
+                                ),
+                                style = typography.bodyMedium,
+                                color = colorScheme.onSurfaceVariant,
+                            )
+                        }
+
+                        Icon(
+                            painter = painterResource(Res.drawable.dr_icon_chevron_right),
+                            contentDescription = if (isExpanded) "Collapse" else "Expand",
+                            tint = colorScheme.onSurfaceVariant,
+                            modifier = Modifier
+                                .size(20.dp)
+                                .rotate(chevronRotation),
+                        )
+                    }
+
+                    AnimatedVisibility(
+                        visible = isExpanded,
+                        enter = expandVertically(tween(250)) + fadeIn(tween(200)),
+                        exit = shrinkVertically(tween(200)) + fadeOut(tween(150)),
+                    ) {
+                        Column {
+                            HorizontalDivider(
+                                color = colorScheme.outlineVariant.copy(alpha = 0.4f),
+                                thickness = 0.5.dp,
+                            )
+
+                            groupReciters.forEachIndexed { index, reciter ->
+                                val key = RecitationDownloadViewModel.stateKey(
+                                    RecitationAudioKind.TRANSLATION,
+                                    reciter.id,
+                                )
+                                val state = downloadStates[key] ?: emptyDownloadState
+                                val downloadBlockedByOther =
+                                    busyDownloadKey != null && busyDownloadKey != key
+
+                                ReciterDownloadCard(
+                                    title = reciter.getReciterName(),
+                                    subtitle = reciter.book?.takeIf { it.isNotEmpty() },
+                                    state = state,
+                                    downloadBlockedByOther = downloadBlockedByOther,
+                                    onOpenChapters = {
+                                        onOpenChapterSheet(reciter.id, reciter.getReciterName())
+                                    },
+                                    onDownload = {
+                                        onDownload(reciter.id, reciter.getReciterName())
+                                    },
+                                    onCancel = {
+                                        onCancel(reciter.id, reciter.getReciterName())
+                                    },
+                                    onUpdate = {
+                                        onUpdate(reciter.id, reciter.getReciterName())
+                                    },
+                                )
+
+                                if (index < groupReciters.lastIndex) {
+                                    HorizontalDivider(
+                                        color = colorScheme.outlineVariant.copy(alpha = 0.4f),
+                                        thickness = 0.5.dp,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReciterDownloadCardContainer(
+    content: @Composable () -> Unit
+) {
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shapes.medium)
+            .background(colorScheme.surfaceContainerLow)
+            .border(
+                width = 1.dp,
+                color = colorScheme.outlineVariant.copy(alpha = 0.5f),
+                shape = shapes.medium,
+            ),
+    ) { content() }
 }
 
 @Composable
@@ -569,200 +765,188 @@ private fun ReciterDownloadCard(
     val isComplete = state.isComplete
     val canRequestNewDownload = !downloadBlockedByOther || hasActive
 
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(shapes.medium)
-            .background(colorScheme.surfaceContainerLow)
+    Column(
+        Modifier
             .clickable(onClick = onOpenChapters)
-            .border(
-                width = 1.dp,
-                color = colorScheme.outlineVariant.copy(alpha = 0.5f),
-                shape = shapes.medium,
-            ),
+            .padding(horizontal = 12.dp, vertical = 12.dp)
     ) {
-        Column(
-            Modifier
-                .padding(horizontal = 12.dp, vertical = 12.dp)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
+            Box(
+                modifier = Modifier
+                    .padding(end = 12.dp)
+                    .size(36.dp)
+                    .clip(CircleShape)
+                    .background(
+                        colorScheme.primary.copy(alpha = 0.2f),
+                    ),
+                contentAlignment = Alignment.Center
             ) {
-                Box(
-                    modifier = Modifier
-                        .padding(end = 12.dp)
-                        .size(36.dp)
-                        .clip(CircleShape)
-                        .background(
-                            colorScheme.primary.copy(alpha = 0.2f),
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        painter = painterResource(Res.drawable.dr_icon_mic),
-                        contentDescription = null,
-                        tint = colorScheme.primary,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
+                Icon(
+                    painter = painterResource(Res.drawable.dr_icon_mic),
+                    contentDescription = null,
+                    tint = colorScheme.primary,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
 
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(end = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text(
+                    text = title,
+                    style = typography.labelLarge,
+                    color = colorScheme.onSurface,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+
+                if (!subtitle.isNullOrBlank()) {
                     Text(
-                        text = title,
-                        style = typography.labelLarge,
-                        color = colorScheme.onSurface,
-                        fontWeight = FontWeight.Bold,
+                        text = subtitle,
+                        style = typography.bodyMedium,
+                        color = colorScheme.onSurface.alpha(0.75f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
+                }
 
-                    if (!subtitle.isNullOrBlank()) {
+                when {
+                    state.needsAudioUpdate -> {
                         Text(
-                            text = subtitle,
-                            style = typography.bodyMedium,
-                            color = colorScheme.onSurface.alpha(0.75f),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+                            text = stringResource(Res.string.updateAvailable),
+                            style = typography.labelMedium,
+                            color = colorScheme.tertiary,
+                            fontWeight = FontWeight.SemiBold,
                         )
                     }
 
-                    when {
-                        state.needsAudioUpdate -> {
-                            Text(
-                                text = stringResource(Res.string.updateAvailable),
-                                style = typography.labelMedium,
-                                color = colorScheme.tertiary,
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                        }
-
-                        isComplete -> {
-                            Text(
-                                text = stringResource(Res.string.recitationDownloadAllComplete),
-                                style = typography.labelMedium,
-                                color = colorScheme.primary,
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                        }
-
-                        hasActive -> {
-                            Text(
-                                text = stringResource(
-                                    Res.string.recitationDownloadChaptersProgress,
-                                    state.downloadedCount,
-                                    total,
-                                ),
-                                style = typography.labelMedium,
-                                color = colorScheme.primary,
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                        }
-
-                        else -> {
-                            Text(
-                                text = stringResource(
-                                    Res.string.recitationDownloadChaptersProgress,
-                                    state.downloadedCount,
-                                    total,
-                                ),
-                                style = typography.labelMedium,
-                                color = colorScheme.onSurfaceVariant,
-                            )
-                        }
+                    isComplete -> {
+                        Text(
+                            text = stringResource(Res.string.recitationDownloadAllComplete),
+                            style = typography.labelMedium,
+                            color = colorScheme.primary,
+                            fontWeight = FontWeight.SemiBold,
+                        )
                     }
-                }
 
-                Icon(
-                    painter = painterResource(Res.drawable.dr_icon_chevron_down),
-                    contentDescription = null,
-                    tint = colorScheme.onSurface.copy(alpha = 0.6f),
-                    modifier = Modifier
-                        .padding(end = 4.dp)
-                        .size(18.dp)
-                )
+                    hasActive -> {
+                        Text(
+                            text = stringResource(
+                                Res.string.recitationDownloadChaptersProgress,
+                                state.downloadedCount,
+                                total,
+                            ),
+                            style = typography.labelMedium,
+                            color = colorScheme.primary,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
 
-                Box(
-                    modifier = Modifier.size(40.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    when {
-                        state.needsAudioUpdate -> {
-                            IconButton(
-                                painter = painterResource(Res.drawable.dr_icon_refresh),
-                                contentDescription = stringResource(Res.string.strLabelUpdate),
-                                onClick = onUpdate,
-                            )
-                        }
-
-                        isComplete -> {
-                            Icon(
-                                painter = painterResource(Res.drawable.dr_icon_check_circle),
-                                contentDescription = stringResource(Res.string.recitationDownloadAllComplete),
-                                tint = colorScheme.primary,
-                                modifier = Modifier.size(24.dp),
-                            )
-                        }
-
-                        hasActive -> {
-                            Box(contentAlignment = Alignment.Center) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier.size(28.dp),
-                                    strokeWidth = 2.dp,
-                                    color = colorScheme.primary,
-                                    trackColor = colorScheme.surfaceVariant,
-                                )
-
-                                IconButton(
-                                    painter = painterResource(Res.drawable.dr_icon_close),
-                                    contentDescription = stringResource(Res.string.strLabelCancel),
-                                    onClick = onCancel,
-                                )
-                            }
-                        }
-
-                        else -> {
-                            IconButton(
-                                painter = painterResource(Res.drawable.dr_icon_download),
-                                contentDescription = stringResource(Res.string.labelDownload),
-                                onClick = onDownload,
-                                enabled = canRequestNewDownload,
-                            )
-                        }
+                    else -> {
+                        Text(
+                            text = stringResource(
+                                Res.string.recitationDownloadChaptersProgress,
+                                state.downloadedCount,
+                                total,
+                            ),
+                            style = typography.labelMedium,
+                            color = colorScheme.onSurfaceVariant,
+                        )
                     }
                 }
             }
 
-            if (hasActive || (!isComplete && state.downloadedCount > 0)) {
-                Spacer(modifier = Modifier.height(10.dp))
+            Icon(
+                painter = painterResource(Res.drawable.dr_icon_chevron_down),
+                contentDescription = null,
+                tint = colorScheme.onSurface.copy(alpha = 0.6f),
+                modifier = Modifier
+                    .padding(end = 4.dp)
+                    .size(18.dp)
+            )
 
+            Box(
+                modifier = Modifier.size(40.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                when {
+                    state.needsAudioUpdate -> {
+                        IconButton(
+                            painter = painterResource(Res.drawable.dr_icon_refresh),
+                            contentDescription = stringResource(Res.string.strLabelUpdate),
+                            onClick = onUpdate,
+                        )
+                    }
+
+                    isComplete -> {
+                        Icon(
+                            painter = painterResource(Res.drawable.dr_icon_check_circle),
+                            contentDescription = stringResource(Res.string.recitationDownloadAllComplete),
+                            tint = colorScheme.primary,
+                            modifier = Modifier.size(24.dp),
+                        )
+                    }
+
+                    hasActive -> {
+                        Box(contentAlignment = Alignment.Center) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(28.dp),
+                                strokeWidth = 2.dp,
+                                color = colorScheme.primary,
+                                trackColor = colorScheme.surfaceVariant,
+                            )
+
+                            IconButton(
+                                painter = painterResource(Res.drawable.dr_icon_close),
+                                contentDescription = stringResource(Res.string.strLabelCancel),
+                                onClick = onCancel,
+                            )
+                        }
+                    }
+
+                    else -> {
+                        IconButton(
+                            painter = painterResource(Res.drawable.dr_icon_download),
+                            contentDescription = stringResource(Res.string.labelDownload),
+                            onClick = onDownload,
+                            enabled = canRequestNewDownload,
+                        )
+                    }
+                }
+            }
+        }
+
+        if (hasActive || (!isComplete && state.downloadedCount > 0)) {
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(4.dp)
+                    .clip(CircleShape)
+                    .background(colorScheme.surfaceVariant)
+            ) {
                 Box(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .height(4.dp)
+                        .fillMaxHeight()
+                        .fillMaxWidth(progress)
                         .clip(CircleShape)
-                        .background(colorScheme.surfaceVariant)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxHeight()
-                            .fillMaxWidth(progress)
-                            .clip(CircleShape)
-                            .background(
-                                brush = Brush.horizontalGradient(
-                                    colors = listOf(
-                                        colorScheme.primary,
-                                        colorScheme.tertiary
-                                    )
+                        .background(
+                            brush = Brush.horizontalGradient(
+                                colors = listOf(
+                                    colorScheme.primary,
+                                    colorScheme.tertiary
                                 )
                             )
-                    )
-                }
+                        )
+                )
             }
         }
     }

@@ -308,15 +308,20 @@ private class AndroidAppLinks(
 }
 
 class AndroidNetworkMonitor(
-    context: Context
+    private val context: Context
 ) : NetworkMonitor {
-    private val connectivityManager =
-        context.getSystemService(Context.CONNECTIVITY_SERVICE)
-                as ConnectivityManager
+    private val connectivityManager: ConnectivityManager by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+    }
 
-    private val _isConnected = MutableStateFlow(checkConnection())
+    private val _isConnected: MutableStateFlow<Boolean> by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        MutableStateFlow(checkConnection()).also {
+            connectivityManager.registerDefaultNetworkCallback(callback)
+        }
+    }
 
-    override val isConnectedFlow: StateFlow<Boolean> = _isConnected
+    override val isConnectedFlow: StateFlow<Boolean>
+        get() = _isConnected
     override val isConnected: Boolean
         get() = checkConnection()
 
@@ -354,10 +359,6 @@ class AndroidNetworkMonitor(
             _isConnected.value = checkConnection()
         }
     }
-
-    init {
-        connectivityManager.registerDefaultNetworkCallback(callback)
-    }
 }
 
 class AndroidSystemServices(private val app: Context) : SystemServices {
@@ -365,8 +366,9 @@ class AndroidSystemServices(private val app: Context) : SystemServices {
         AndroidTaskManager(app)
     }
 
-    // Should not be lazy as it creates the notification channels
-    override val notificationManager = AndroidNotificationManager(app)
+    override val notificationManager by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        AndroidNotificationManager(app)
+    }
 
     override val shortcutManager by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
         AndroidShortcutManager(app)

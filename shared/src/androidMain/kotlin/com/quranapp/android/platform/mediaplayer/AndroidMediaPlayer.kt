@@ -43,10 +43,13 @@ class AndroidMediaPlayer(
     private val appContext: Context,
 ) : MediaPlayer {
 
-    override val controller: RecitationController =
+    override val controller: RecitationController by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
         AndroidRecitationController.getInstance(appContext)
+    }
 
-    override val cache: MediaCacheManager = AndroidMediaCacheManager(appContext)
+    override val cache: MediaCacheManager by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        AndroidMediaCacheManager(appContext)
+    }
 
     override fun createPlayer(config: AudioPlayerConfig): AudioPlayer {
         return AndroidAudioPlayer(appContext, config)

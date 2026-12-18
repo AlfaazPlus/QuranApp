@@ -19,6 +19,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.quranapp.android.QuranApp;
 import com.quranapp.android.activities.MainActivity;
 
 public abstract class BaseActivity extends AppCompatActivity {
@@ -47,6 +48,7 @@ public abstract class BaseActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
+        QuranApp.ensureUiPreferencesReady(this);
         super.onCreate(savedInstanceState);
 
         EdgeToEdge.enable(this);

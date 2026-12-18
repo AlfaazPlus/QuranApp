@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.quranapp.android.platform.platformSynchronized
 import kotlin.concurrent.Volatile
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -50,9 +51,20 @@ object DataStoreManager {
     private val cachedPreferences = MutableStateFlow<Preferences?>(null)
     @Volatile
     private lateinit var preferences: DataStore<Preferences>
+    @Volatile
+    private var initialLoadDeferred: CompletableDeferred<Preferences>? = null
     private var collectorStarted = false
 
     fun init(storageDirectory: Path) {
+        initAsync(storageDirectory)
+        awaitLoaded()
+    }
+
+    /**
+     * Creates the DataStore and starts loading initial preferences on [Dispatchers.IO]
+     * without blocking the calling thread.
+     */
+    fun initAsync(storageDirectory: Path) {
         val dataStore = platformSynchronized(initLock) {
             if (!::preferences.isInitialized) {
                 val path = storageDirectory / "datastore" / "$DATASTORE_NAME.preferences_pb"
@@ -61,22 +73,55 @@ object DataStoreManager {
                     produceFile = { path },
                 )
             }
+
             preferences
         }
 
-        if (cachedPreferences.value == null) {
-            val initial = runBlocking { dataStore.data.first() }
-            cachedPreferences.compareAndSet(null, initial)
+        val deferred = platformSynchronized(initLock) {
+            if (cachedPreferences.value != null) return@platformSynchronized null
+
+            initialLoadDeferred ?: CompletableDeferred<Preferences>().also {
+                initialLoadDeferred = it
+            }
         }
 
         platformSynchronized(initLock) {
             if (!collectorStarted) {
                 collectorStarted = true
+
                 scope.launch {
-                    dataStore.data.collect { cachedPreferences.value = it }
+                    try {
+                        dataStore.data.collect { prefs ->
+                            cachedPreferences.value = prefs
+                            deferred?.complete(prefs)
+                        }
+                    } catch (error: Throwable) {
+                        deferred?.completeExceptionally(error)
+                        throw error
+                    }
                 }
             }
         }
+    }
+
+    /**
+     * Blocks only if the initial DataStore read has not completed yet.
+     */
+    fun awaitLoaded() {
+        if (cachedPreferences.value != null) return
+        val deferred = initialLoadDeferred ?: return
+        val loaded = runBlocking { deferred.await() }
+        cachedPreferences.compareAndSet(null, loaded)
+    }
+
+    /**
+     * Suspends until the initial DataStore read has completed.
+     */
+    suspend fun awaitLoadedAsync() {
+        if (cachedPreferences.value != null) return
+        val deferred = initialLoadDeferred ?: return
+        val loaded = deferred.await()
+        cachedPreferences.compareAndSet(null, loaded)
     }
 
     private val dataFlow by lazy {

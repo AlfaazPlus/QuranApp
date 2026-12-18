@@ -9,44 +9,110 @@ import com.quranapp.android.repository.QuranRepository
 import com.quranapp.android.repository.TopicsRepository
 import com.quranapp.android.repository.TranslationRepository
 import com.quranapp.android.repository.UserRepository
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okio.FileSystem
 import okio.Path
 import okio.buffer
+import kotlin.concurrent.Volatile
 
 object DatabaseProvider {
     private const val USER_DB = "user_db"
     private const val EXTERNAL_DB = "quranapp_external"
     private const val SEARCH_DB = "SearchIndex.db"
 
-    private val initLock = Mutex()
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val coreInitLock = Mutex()
+    private val searchInitLock = Mutex()
+    private val topicsInitLock = Mutex()
     private val fs = FileSystem.SYSTEM
 
-    private data class Instances(
+    private data class CoreInstances(
         val userDatabase: UserDatabase,
         val quranDatabase: QuranDatabase,
         val externalDatabase: ExternalQuranDatabase,
-        val searchDatabase: SearchIndexDatabase,
-        val topicsDatabase: TopicsDatabase,
 
         val userRepository: UserRepository,
         val translationRepository: TranslationRepository,
         val quranRepository: QuranRepository,
-        val topicsRepository: TopicsRepository,
     )
 
-    private var instances: Instances? = null
+    @Volatile
+    private var builders: DatabaseBuilders? = null
+
+    @Volatile
+    private var coreInstances: CoreInstances? = null
+
+    @Volatile
+    private var corePrewarmJob: CompletableDeferred<CoreInstances>? = null
+
+    @Volatile
+    private var searchDatabase: SearchIndexDatabase? = null
+
+    @Volatile
+    private var topicsDatabase: TopicsDatabase? = null
+
+    @Volatile
+    private var topicsRepository: TopicsRepository? = null
 
     /**
-     * Called exactly once during application startup.
-     * Safe to call more than once.
+     * Stores database builders without performing any disk or SQLite work.
+     */
+    fun configure(builders: DatabaseBuilders) {
+        if (this.builders == null) {
+            this.builders = builders
+        }
+    }
+
+    /**
+     * Starts initializing core databases on [Dispatchers.IO] without blocking the caller.
+     * Secondary databases ([SearchIndexDatabase], [TopicsDatabase]) are initialized lazily on demand.
+     */
+    fun prewarmCoreAsync(builders: DatabaseBuilders) {
+        configure(builders)
+        if (coreInstances != null) return
+
+        val deferred = corePrewarmJob ?: CompletableDeferred<CoreInstances>().also { candidate ->
+            if (corePrewarmJob == null) {
+                corePrewarmJob = candidate
+                scope.launch {
+                    try {
+                        candidate.complete(ensureCoreInitialized())
+                    } catch (error: Throwable) {
+                        candidate.completeExceptionally(error)
+                    }
+                }
+            }
+        }
+        // Keep reference active; callers awaiting core will join `deferred`.
+        @Suppress("UNUSED_EXPRESSION")
+        deferred
+    }
+
+    /**
+     * Suspends until core databases are initialized. Safe to call more than once.
      */
     suspend fun initialize(builders: DatabaseBuilders) {
-        initLock.withLock {
-            if (instances != null) return
+        configure(builders)
+        ensureCoreInitialized()
+    }
+
+    private suspend fun ensureCoreInitialized(): CoreInstances {
+        coreInstances?.let { return it }
+
+        return coreInitLock.withLock {
+            coreInstances?.let { return@withLock it }
+
+            val configured = checkNotNull(builders) {
+                "DatabaseProvider.configure() or initialize() must be called before accessing repositories."
+            }
 
             val newInstances = withContext(Dispatchers.IO) {
                 installBundledDatabase(
@@ -55,16 +121,10 @@ object DatabaseProvider {
                     QURAN_DATABASE_VERSION,
                 )
 
-                installBundledDatabase(
-                    TOPICS_DATABASE_NAME,
-                    "db/topics.db",
-                    TOPICS_DATABASE_VERSION,
-                )
-
                 val opened = mutableListOf<RoomDatabase>()
 
                 try {
-                    val userDb = builders.user
+                    val userDb = configured.user
                         .setDriver(BundledSQLiteDriver())
                         .setQueryCoroutineContext(Dispatchers.IO)
                         .addMigrations(
@@ -77,14 +137,14 @@ object DatabaseProvider {
                         .build()
                         .also { opened.add(it) }
 
-                    val quranDb = builders.quran
+                    val quranDb = configured.quran
                         .setDriver(BundledSQLiteDriver())
                         .setQueryCoroutineContext(Dispatchers.IO)
                         .fallbackToDestructiveMigration(true)
                         .build()
                         .also { opened.add(it) }
 
-                    val externalDb = builders.externalQuran
+                    val externalDb = configured.externalQuran
                         .setDriver(BundledSQLiteDriver())
                         .setQueryCoroutineContext(Dispatchers.IO)
                         .addMigrations(
@@ -97,39 +157,18 @@ object DatabaseProvider {
                         .build()
                         .also { opened.add(it) }
 
-                    val searchDb = builders.searchIndex
-                        .setDriver(BundledSQLiteDriver())
-                        .setQueryCoroutineContext(Dispatchers.IO)
-                        .fallbackToDestructiveMigration(true)
-                        .build()
-                        .also { opened.add(it) }
+                    val translationRepository = TranslationRepository(externalDb)
 
-                    val topicsDb = builders.topics
-                        .setDriver(BundledSQLiteDriver())
-                        .setQueryCoroutineContext(Dispatchers.IO)
-                        .fallbackToDestructiveMigration(true)
-                        .build()
-                        .also { opened.add(it) }
-
-                    val translationRepository =
-                        TranslationRepository(externalDb)
-
-                    Instances(
+                    CoreInstances(
                         userDatabase = userDb,
                         quranDatabase = quranDb,
                         externalDatabase = externalDb,
-                        searchDatabase = searchDb,
-                        topicsDatabase = topicsDb,
-
                         userRepository = UserRepository(userDb),
                         translationRepository = translationRepository,
                         quranRepository = QuranRepository(
                             quranDb,
                             externalDb,
                         ),
-                        topicsRepository = TopicsRepository(topicsDb) {
-                            translationRepository
-                        },
                     )
                 } catch (error: Throwable) {
                     opened.asReversed().forEach {
@@ -139,38 +178,98 @@ object DatabaseProvider {
                 }
             }
 
-            // Publish everything together only after successful initialization.
-            instances = newInstances
+            coreInstances = newInstances
+            corePrewarmJob?.complete(newInstances)
+            newInstances
         }
     }
 
-    private fun requireInstances(): Instances =
-        checkNotNull(instances) {
-            "DatabaseProvider.initialize() must be called before accessing repositories."
+    private fun requireCore(): CoreInstances {
+        coreInstances?.let { return it }
+        return runBlocking(Dispatchers.IO) {
+            corePrewarmJob?.await() ?: ensureCoreInitialized()
         }
+    }
+
+    private suspend fun ensureSearchDatabase(): SearchIndexDatabase {
+        searchDatabase?.let { return it }
+
+        return searchInitLock.withLock {
+            searchDatabase?.let { return@withLock it }
+
+            val configured = checkNotNull(builders) {
+                "DatabaseProvider.configure() or initialize() must be called before accessing SearchIndexDatabase."
+            }
+
+            withContext(Dispatchers.IO) {
+                configured.searchIndex
+                    .setDriver(BundledSQLiteDriver())
+                    .setQueryCoroutineContext(Dispatchers.IO)
+                    .fallbackToDestructiveMigration(true)
+                    .build()
+            }.also { searchDatabase = it }
+        }
+    }
+
+    private suspend fun ensureTopicsDatabase(): TopicsDatabase {
+        topicsDatabase?.let { return it }
+
+        return topicsInitLock.withLock {
+            topicsDatabase?.let { return@withLock it }
+
+            val configured = checkNotNull(builders) {
+                "DatabaseProvider.configure() or initialize() must be called before accessing TopicsDatabase."
+            }
+
+            withContext(Dispatchers.IO) {
+                installBundledDatabase(
+                    TOPICS_DATABASE_NAME,
+                    "db/topics.db",
+                    TOPICS_DATABASE_VERSION,
+                )
+
+                configured.topics
+                    .setDriver(BundledSQLiteDriver())
+                    .setQueryCoroutineContext(Dispatchers.IO)
+                    .fallbackToDestructiveMigration(true)
+                    .build()
+            }.also { topicsDatabase = it }
+        }
+    }
 
     // Synchronous accessors
 
-    fun getUserDatabase() = requireInstances().userDatabase
+    fun getUserDatabase() = requireCore().userDatabase
 
-    fun getUserRepository() = requireInstances().userRepository
+    fun getUserRepository() = requireCore().userRepository
 
-    fun getQuranDatabase() = requireInstances().quranDatabase
+    fun getQuranDatabase() = requireCore().quranDatabase
 
-    fun getExternalQuranDatabase() = requireInstances().externalDatabase
+    fun getExternalQuranDatabase() = requireCore().externalDatabase
 
-    fun getSearchIndexDatabase() = requireInstances().searchDatabase
+    fun getTranslationRepository() = requireCore().translationRepository
 
-    fun getTopicsDatabase() = requireInstances().topicsDatabase
+    fun getQuranRepository() = requireCore().quranRepository
 
-    fun getTranslationRepository() = requireInstances().translationRepository
+    fun getSearchIndexDatabase(): SearchIndexDatabase {
+        searchDatabase?.let { return it }
+        return runBlocking(Dispatchers.IO) { ensureSearchDatabase() }
+    }
 
-    fun getQuranRepository() = requireInstances().quranRepository
+    fun getTopicsDatabase(): TopicsDatabase {
+        topicsDatabase?.let { return it }
+        return runBlocking(Dispatchers.IO) { ensureTopicsDatabase() }
+    }
 
-    fun getTopicsRepository() = requireInstances().topicsRepository
+    fun getTopicsRepository(): TopicsRepository {
+        topicsRepository?.let { return it }
+        val db = getTopicsDatabase()
+        return topicsRepository ?: TopicsRepository(db) {
+            getTranslationRepository()
+        }.also { topicsRepository = it }
+    }
 
     // Bundled database management
-
     private suspend fun installBundledDatabase(
         name: String,
         assetPath: String,

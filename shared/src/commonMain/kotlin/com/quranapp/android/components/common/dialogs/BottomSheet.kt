@@ -36,9 +36,7 @@ fun BottomSheetBare(
     header: (@Composable () -> Unit)? = null,
     dragHandle: @Composable (() -> Unit)? = { BottomSheetDefaults.DragHandle() },
     contentWindowInsets: @Composable () -> WindowInsets = {
-        WindowInsets.safeDrawing.only(
-            WindowInsetsSides.Bottom
-        )
+        BottomSheetDefaults.modalWindowInsets
     },
     sheetGesturesEnabled: Boolean = true,
     dismissible: Boolean = true,
@@ -77,9 +75,7 @@ fun BottomSheet(
     actions: (@Composable RowScope.() -> Unit)? = null,
     dragHandle: @Composable (() -> Unit)? = { BottomSheetDefaults.DragHandle() },
     contentWindowInsets: @Composable () -> WindowInsets = {
-        WindowInsets.safeDrawing.only(
-            WindowInsetsSides.Bottom
-        )
+        BottomSheetDefaults.modalWindowInsets
     },
     sheetGesturesEnabled: Boolean = true,
     dismissible: Boolean = true,

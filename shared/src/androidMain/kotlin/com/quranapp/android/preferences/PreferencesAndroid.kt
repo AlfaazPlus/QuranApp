@@ -42,7 +42,7 @@ private const val LEGACY_SP_TAFSIR = "sp_reader_tafsir"
 private val KEY_FAVOURITE_CHAPTERS_MIGRATED =
     PrefKey(booleanPreferencesKey("favourite_chapters.legacy_migrated_v1"), false)
 
-fun migrateLegacySharedPreferences(context: Context) {
+suspend fun migrateLegacySharedPreferencesIfNeeded(context: Context) {
     val needsLegacyMigrations =
         !DataStoreManager.read(AppActionsPreferences.KEY_LEGACY_MIGRATED) ||
             !DataStoreManager.read(AppPreferences.KEY_LEGACY_APP_CONFIGS_MIGRATED) ||
@@ -50,17 +50,20 @@ fun migrateLegacySharedPreferences(context: Context) {
             !DataStoreManager.read(KEY_FAVOURITE_CHAPTERS_MIGRATED) ||
             !DataStoreManager.read(KEY_VERSION_STORES_MIGRATED)
 
-    runBlocking {
-        withContext(Dispatchers.IO) {
-            if (needsLegacyMigrations) {
-                AppActionsPreferences.migrateFromLegacyIfNeeded(context)
-                AppPreferences.migrateFromLegacyIfNeeded(context)
-                ReaderPreferences.migrateFromLegacyIfNeeded(context)
-                migrateFavouriteChapters(context)
-                migrateVersionStoresIfNeeded(context)
-            }
-            ReaderPreferences.repairStoredPreferencesIfNeeded()
-        }
+    if (!needsLegacyMigrations) return
+
+    withContext(Dispatchers.IO) {
+        AppActionsPreferences.migrateFromLegacyIfNeeded(context)
+        AppPreferences.migrateFromLegacyIfNeeded(context)
+        ReaderPreferences.migrateFromLegacyIfNeeded(context)
+        migrateFavouriteChapters(context)
+        migrateVersionStoresIfNeeded(context)
+    }
+}
+
+suspend fun repairStoredReaderPreferencesIfNeeded() {
+    withContext(Dispatchers.IO) {
+        ReaderPreferences.repairStoredPreferencesIfNeeded()
     }
 }
 

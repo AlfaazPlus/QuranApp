@@ -12,6 +12,7 @@ import com.quranapp.android.utils.miscellenous.Keys
 import com.quranapp.android.utils.reader.QuranScriptVariant
 import com.quranapp.android.utils.reader.QuranScripts
 import com.quranapp.android.utils.reader.ReaderTextSizeUtils
+import com.quranapp.android.utils.tafsir.TafsirManager
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -95,8 +96,6 @@ object ReaderPreferences {
 
     val KEY_LEGACY_MIGRATED =
         PrefKey(booleanPreferencesKey("reader.prefs.legacy_migrated_v1"), false)
-
-    var onTafsirSelected: ((String) -> Unit)? = null
 
     suspend fun getArabicTextEnabled(): Boolean {
         return DataStoreManager.readFirst(KEY_ARABIC_TEXT_ENABLED)
@@ -225,7 +224,7 @@ object ReaderPreferences {
 
     suspend fun setTafsirId(tafsirKey: String) {
         DataStoreManager.write(KEY_TAFSIR, tafsirKey)
-        onTafsirSelected?.invoke(tafsirKey)
+        TafsirManager.setSavedTafsirKey(tafsirKey)
     }
 
     fun tafsirIdFlow(): Flow<String> {
