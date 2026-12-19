@@ -65,6 +65,7 @@ import com.quranapp.android.generated.resources.ic_upload
 import com.quranapp.android.generated.resources.noResults
 import com.quranapp.android.generated.resources.strHintSearch
 import com.quranapp.android.generated.resources.strLabelCancel
+import com.quranapp.android.generated.resources.strMsgImportFileTooLarge
 import com.quranapp.android.platform.Platform
 import com.quranapp.android.platform.files.rememberDocumentPicker
 import com.quranapp.android.theme.alpha
@@ -112,6 +113,7 @@ fun ContentImportSheet(
     onImport: suspend (ImportManifest, String) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    val fileTooLargeMessage = stringResource(Res.string.strMsgImportFileTooLarge)
     val initialValues = remember(fields) { fields.associate { it.id to "" } }
     var values by rememberSaveable(stateSaver = formSaver) { mutableStateOf(initialValues) }
     var pickedLocation by remember { mutableStateOf<String?>(null) }
@@ -275,6 +277,7 @@ fun ContentImportSheet(
                                 val message = when ((failure as? ImportException)?.failure) {
                                     ImportFailure.DETAILS -> "Check the book details against the format guide"
                                     ImportFailure.RESERVED -> "This book name is already used by a built-in book"
+                                    ImportFailure.TOO_LARGE -> fileTooLargeMessage
                                     else -> "This file does not match the required format"
                                 }
 

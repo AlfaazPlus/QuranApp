@@ -580,4 +580,5 @@
     <string name="script_kfqpc_v4">King Fahd Complex V4 (Tajweed)</string>
     <string name="script_variant_indopak_15">Indopak 15 lines</string>
     <string name="script_variant_indopak_16">Indopak 16 lines</string>
+    <string name="strMsgImportFileTooLarge">This file is too large to import. The limit is 20 MB.</string>
 </resources>

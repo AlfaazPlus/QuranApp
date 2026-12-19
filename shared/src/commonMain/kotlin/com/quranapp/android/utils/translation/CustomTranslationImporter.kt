@@ -11,7 +11,7 @@ import com.quranapp.android.utils.app.Logger
 import com.quranapp.android.utils.importing.ImportException
 import com.quranapp.android.utils.importing.ImportFailure
 import com.quranapp.android.utils.importing.ImportManifest
-import com.quranapp.android.utils.miscellenous.readTextMaybeGzipped
+import com.quranapp.android.utils.importing.readImportText
 import com.quranapp.android.utils.quran.QuranConstants
 import com.quranapp.android.utils.quran.QuranMeta
 import com.quranapp.android.utils.reader.TranslUtils
@@ -29,7 +29,7 @@ object CustomTranslationImporter {
                 throw ImportException(ImportFailure.RESERVED)
             }
 
-            val text = Platform.externalFiles.source(location).readTextMaybeGzipped()
+            val text = Platform.externalFiles.source(location).readImportText()
             val root = try {
                 Json.parseToJsonElement(text).jsonObject
             } catch (error: Exception) {

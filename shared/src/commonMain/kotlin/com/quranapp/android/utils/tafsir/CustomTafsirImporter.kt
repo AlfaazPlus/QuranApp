@@ -8,6 +8,7 @@ import com.quranapp.android.utils.app.Logger
 import com.quranapp.android.utils.importing.ImportException
 import com.quranapp.android.utils.importing.ImportFailure
 import com.quranapp.android.utils.importing.ImportManifest
+import com.quranapp.android.utils.importing.readImportText
 import com.quranapp.android.utils.translation.isCustomImportSlug
 
 object CustomTafsirImporter {
@@ -21,7 +22,7 @@ object CustomTafsirImporter {
 
             val repository = DatabaseProvider.getQuranRepository()
             val models = parseTafsirImport(
-                Platform.externalFiles.readText(location),
+                Platform.externalFiles.source(location).readImportText(),
                 manifest.slug
             ) { chapterNo, verseNo ->
                 repository.isVerseValid4Chapter(chapterNo, verseNo)
