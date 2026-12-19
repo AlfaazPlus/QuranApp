@@ -55,12 +55,10 @@ object QuranExclusiveVerses {
     ): List<ExclusiveVerse> {
         val map = Platform.assets.readAssetText("verses/$filename/map.json")
 
-        val filenameWithExt = "$filename.json"
-        val fallbackPath = "verses/$filename/en/$filenameWithExt"
-        val fallbackTexts = Platform.assets.readAssetText(fallbackPath)
+        val fallbackTexts = Platform.assets.readAssetText("verses/$filename/lang_en.json")
 
         val localeTexts = appFallbackLanguageCodes().firstNotNullOfOrNull { code ->
-            Platform.assets.readAssetTextOrNull("verses/$filename/$code/$filenameWithExt")
+            Platform.assets.readAssetTextOrNull("verses/$filename/lang_$code.json")
         } ?: fallbackTexts
 
         return parseVersesInternal(

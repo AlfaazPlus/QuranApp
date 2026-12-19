@@ -34,6 +34,8 @@ data class AppLocale(
         pattern.toFormatted(languageTag, numeralSystem, *args)
 
     fun fallbackLanguageCodes(default: String = "en"): Sequence<String> {
+        // Map both directions because API <= 34 returns legacy codes (in/iw/ji) while API 35+
+        // and external data sources may use either modern (id/he/yi/fil) or legacy keys.
         val legacy = when (language) {
             "id" -> "in"
             "in" -> "id"
