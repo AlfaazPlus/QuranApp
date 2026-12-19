@@ -33,8 +33,11 @@ class ThemeBlueColors : BaseColors() {
             inverseOnSurface = Color(0xFFF2F0F4),
             inverseSurface = Color(0xFF303034),
             inversePrimary = Color(0xFFB0C6FF),
-            surfaceContainer = Color(0xFFFEFBFF),
-            surfaceContainerLow = Color(0xFFFEFBFF),
+            surfaceContainerLowest = Color(0xFFFFFFFF),
+            surfaceContainerLow = Color(0xFFF6F8FC),
+            surfaceContainer = Color(0xFFEBEEF6),
+            surfaceContainerHigh = Color(0xFFDFE4F0),
+            surfaceContainerHighest = Color(0xFFD2D8E8),
         )
     }
 
@@ -58,15 +61,18 @@ class ThemeBlueColors : BaseColors() {
             onErrorContainer = Color(0xFFFFDAD6),
             background = Color(0xFF101016),
             onBackground = Color(0xFFE3E2E6),
-            surface = Color(0xFF22222A),
+            surface = Color(0xFF15161F),
             onSurface = Color(0xFFE3E2E6),
             surfaceVariant = Color(0xFF44464F),
             onSurfaceVariant = Color(0xFFC5C6D0),
             inverseOnSurface = Color(0xFF1B1B1F),
             inverseSurface = Color(0xFFE3E2E6),
             inversePrimary = Color(0xFF0058CB),
-            surfaceContainer = Color(0xFF22222A),
-            surfaceContainerLow = Color(0xFF22222A),
+            surfaceContainerLowest = Color(0xFF0A0A0F),
+            surfaceContainerLow = Color(0xFF1D1F2A),
+            surfaceContainer = Color(0xFF252836),
+            surfaceContainerHigh = Color(0xFF2F3242),
+            surfaceContainerHighest = Color(0xFF393D50),
         )
     }
 }

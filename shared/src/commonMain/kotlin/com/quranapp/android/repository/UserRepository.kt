@@ -276,6 +276,10 @@ class UserRepository(
         ).flow
     }
 
+    suspend fun collectionIdsForVerse(chapterNo: Int, verseNo: Int): List<Long> {
+        return collectionDao.collectionIdsForVerse(chapterNo, verseNo)
+    }
+
     fun observeCollectionIdsForVerse(chapterNo: Int, verseNo: Int): Flow<List<Long>> {
         return collectionDao.observeCollectionIdsForVerse(chapterNo, verseNo)
     }

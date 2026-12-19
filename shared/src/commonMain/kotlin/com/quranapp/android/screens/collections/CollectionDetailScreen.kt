@@ -721,13 +721,15 @@ private fun CollectionVerseActionBar(
         onDismiss = { moreMenuOpen = false },
         title = stringResource(Res.string.strTitleVerseOptions),
     ) {
-        BottomSheetMenuItem(
-            text = stringResource(Res.string.remove_from_collection),
-            icon = Res.drawable.dr_icon_delete,
-            onClick = {
-                showDeleteAlert = true
-                moreMenuOpen = false
-            },
+        listOf(
+            BottomSheetMenuItem(
+                text = stringResource(Res.string.remove_from_collection),
+                icon = Res.drawable.dr_icon_delete,
+                onClick = {
+                    showDeleteAlert = true
+                    moreMenuOpen = false
+                },
+            ),
         )
     }
 

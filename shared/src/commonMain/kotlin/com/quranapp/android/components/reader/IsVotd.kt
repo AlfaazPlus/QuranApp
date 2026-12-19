@@ -9,12 +9,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.generated.resources.Res
@@ -25,15 +27,18 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun IsVotd() {
+    val edgeColor = lerp(colorScheme.primary, Color.Black, 0.85f)
+    val centerColor = lerp(colorScheme.primary, Color.Black, 0.45f)
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 12.dp, end = 12.dp, top = 12.dp)
             .background(
-                brush = Brush.sweepGradient(
-                    colors = listOf(Color.Black, Color(0xFF300505), Color.Black)
+                brush = Brush.horizontalGradient(
+                    colors = listOf(edgeColor, centerColor, edgeColor),
                 ),
-                shape = RoundedCornerShape(10.dp)
+                shape = RoundedCornerShape(10.dp),
             )
     ) {
         Row(

@@ -22,6 +22,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Scaffold
@@ -50,6 +51,7 @@ import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.alphabetically
 import com.quranapp.android.generated.resources.chronological
 import com.quranapp.android.generated.resources.dr_icon_sort
+import com.quranapp.android.generated.resources.ic_check
 import com.quranapp.android.generated.resources.sortBy
 import com.quranapp.android.generated.resources.strHintSearchProphet
 import com.quranapp.android.generated.resources.strMsgDuaOf
@@ -179,22 +181,38 @@ fun PropheticDuasScreen(title: String? = null) {
         icon = Res.drawable.dr_icon_sort,
         title = stringResource(Res.string.sortBy),
     ) {
-        BottomSheetMenuItem(
-            text = stringResource(Res.string.alphabetically),
-            isSelected = sortMode == 0,
-            onClick = {
-                sortMode = 0
-                sortMenuOpen = false
-            },
+        val options = listOf(
+            0 to stringResource(Res.string.alphabetically),
+            1 to stringResource(Res.string.chronological),
         )
-        BottomSheetMenuItem(
-            text = stringResource(Res.string.chronological),
-            isSelected = sortMode == 1,
-            onClick = {
-                sortMode = 1
-                sortMenuOpen = false
-            },
-        )
+
+        options.map { (mode, label) ->
+            val selected = sortMode == mode
+
+            BottomSheetMenuItem(
+                content = {
+                    val contentColor = if (selected) colorScheme.primary else LocalContentColor.current
+
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = contentColor,
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (selected) {
+                        Icon(
+                            painter = painterResource(Res.drawable.ic_check),
+                            contentDescription = null,
+                            tint = contentColor,
+                        )
+                    }
+                },
+                onClick = {
+                    sortMode = mode
+                    sortMenuOpen = false
+                },
+            )
+        }
     }
 }
 

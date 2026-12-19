@@ -1,10 +1,10 @@
 package com.quranapp.android.screens.reader
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -15,13 +15,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -38,8 +40,6 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -58,7 +58,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -69,22 +68,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
+import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.quranapp.android.components.IndexMenuButton
+import com.quranapp.android.components.mainBottomNavigationOuterHeight
 import com.quranapp.android.components.common.CenteredSecondaryScrollableTabRow
 import com.quranapp.android.components.common.Chip
 import com.quranapp.android.components.common.Loader
@@ -92,10 +98,10 @@ import com.quranapp.android.components.common.dialogs.AlertDialog
 import com.quranapp.android.components.common.dialogs.AlertDialogAction
 import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
 import com.quranapp.android.components.common.dialogs.BottomSheet
-import com.quranapp.android.components.reader.navigator.ChapterCard
-import com.quranapp.android.components.reader.navigator.FilterField
 import com.quranapp.android.components.player.MINI_PLAYER_HEIGHT
 import com.quranapp.android.components.player.rememberMiniPlayerVisibilityState
+import com.quranapp.android.components.reader.navigator.ChapterCard
+import com.quranapp.android.components.reader.navigator.FilterField
 import com.quranapp.android.components.reader.navigator.HizbCard
 import com.quranapp.android.components.reader.navigator.JuzCard
 import com.quranapp.android.db.relations.NavigationUnit
@@ -115,8 +121,10 @@ import com.quranapp.android.generated.resources.favourites
 import com.quranapp.android.generated.resources.filterSectionLength
 import com.quranapp.android.generated.resources.icon_star_outlined
 import com.quranapp.android.generated.resources.msgNoFavouriteChapters
+import com.quranapp.android.generated.resources.noResults
 import com.quranapp.android.generated.resources.quran_kareem
 import com.quranapp.android.generated.resources.sajda
+import com.quranapp.android.generated.resources.sortBy
 import com.quranapp.android.generated.resources.strHintSearch
 import com.quranapp.android.generated.resources.strHintSearchBy
 import com.quranapp.android.generated.resources.strHintSearchChapter
@@ -150,8 +158,6 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-private val ReaderIndexTabHeight = 48.dp
-
 private enum class ReaderIndexTab {
     chapters,
     juz,
@@ -161,10 +167,7 @@ private enum class ReaderIndexTab {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ReaderIndexScreen(
-    bottomBarInset: Dp = 0.dp,
-) {
-    val density = LocalDensity.current
+fun ReaderIndexScreen() {
     val viewModel = appViewModel<ReaderIndexViewModel>()
 
     val surahs by viewModel.surahs.collectAsState()
@@ -181,7 +184,10 @@ fun ReaderIndexScreen(
     }
 
     val pagerState = rememberPagerState(initialPage = 0, pageCount = { tabs.size })
-    val listReversed = remember { mutableStateMapOf<ReaderIndexTab, Boolean>() }
+    var reversedMask by rememberSaveable { mutableIntStateOf(0) }
+    val isReversed: (ReaderIndexTab) -> Boolean = { tab ->
+        (reversedMask and (1 shl tab.ordinal)) != 0
+    }
 
     val chaptersListState = rememberLazyGridState()
     val juzListState = rememberLazyGridState()
@@ -196,9 +202,23 @@ fun ReaderIndexScreen(
         snapAnimationSpec = null
     )
 
-    val selectedTab = tabs[pagerState.currentPage]
     val playerVisibilityState = rememberMiniPlayerVisibilityState()
-    val fabBottomPadding = bottomBarInset + if (playerVisibilityState.isVisible) MINI_PLAYER_HEIGHT else 0.dp
+    val listBottomPadding = mainBottomNavigationOuterHeight() +
+        (if (playerVisibilityState.isVisible) MINI_PLAYER_HEIGHT else 0.dp) +
+        16.dp
+
+    val toggleSort: (ReaderIndexTab) -> Unit = { tab ->
+        reversedMask = reversedMask xor (1 shl tab.ordinal)
+
+        scope.launch {
+            when (tab) {
+                ReaderIndexTab.chapters -> chaptersListState.scrollToItem(0)
+                ReaderIndexTab.juz -> juzListState.scrollToItem(0)
+                ReaderIndexTab.hizb -> hizbListState.scrollToItem(0)
+                else -> {}
+            }
+        }
+    }
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -209,94 +229,74 @@ fun ReaderIndexScreen(
         topBar = {
             ReaderIndexTopBar(scrollBehavior)
         },
-        floatingActionButton = {
-            ReaderIndexSortFab(
-                visible = selectedTab != ReaderIndexTab.favourites,
-                onClick = {
-                    listReversed[selectedTab] =
-                        !listReversed.getOrDefault(selectedTab, false)
-
-                    scope.launch {
-                        when (selectedTab) {
-                            ReaderIndexTab.chapters -> chaptersListState.scrollToItem(0)
-                            ReaderIndexTab.juz -> juzListState.scrollToItem(0)
-                            ReaderIndexTab.hizb -> hizbListState.scrollToItem(0)
-                            else -> {}
-                        }
-                    }
-                },
-                modifier = Modifier.padding(bottom = fabBottomPadding),
-            )
-        }
     ) { paddingValues ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
-            Box(
+            ReaderIndexTabs(
+                modifier = Modifier.zIndex(1f),
+                selectedTabIndex = pagerState.currentPage,
+                onTabSelected = { index ->
+                    if (index == pagerState.currentPage) {
+                        scope.launch {
+                            when (index) {
+                                0 -> chaptersListState.animateScrollToItem(0)
+                                1 -> juzListState.animateScrollToItem(0)
+                                2 -> hizbListState.animateScrollToItem(0)
+                                3 -> favListState.animateScrollToItem(0)
+                            }
+                        }
+                    } else {
+                        scope.launch {
+                            pagerState.animateScrollToPage(index)
+                        }
+                    }
+                }
+            )
+
+            HorizontalPager(
+                state = pagerState,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-            ) {
-                HorizontalPager(
-                    state = pagerState,
-                    modifier = Modifier.fillMaxSize()
-                ) { page ->
-                    when (page) {
-                        0 -> ReaderIndexChaptersList(
-                            viewModel = viewModel,
-                            surahs = surahs,
-                            reversed = listReversed.getOrDefault(ReaderIndexTab.chapters, false),
-                            listState = chaptersListState,
-                            nestedScrollConnection = scrollBehavior.nestedScrollConnection
-                        )
+            ) { page ->
+                when (page) {
+                    0 -> ReaderIndexChaptersList(
+                        viewModel = viewModel,
+                        surahs = surahs,
+                        reversed = isReversed(ReaderIndexTab.chapters),
+                        onToggleSort = { toggleSort(ReaderIndexTab.chapters) },
+                        listState = chaptersListState,
+                        bottomPadding = listBottomPadding,
+                    )
 
-                        1 -> ReaderIndexJuzList(
-                            viewModel = viewModel,
-                            juzs = juzs,
-                            reversed = listReversed.getOrDefault(ReaderIndexTab.juz, false),
-                            listState = juzListState,
-                            nestedScrollConnection = scrollBehavior.nestedScrollConnection
-                        )
+                    1 -> ReaderIndexJuzList(
+                        viewModel = viewModel,
+                        juzs = juzs,
+                        reversed = isReversed(ReaderIndexTab.juz),
+                        onToggleSort = { toggleSort(ReaderIndexTab.juz) },
+                        listState = juzListState,
+                        bottomPadding = listBottomPadding,
+                    )
 
-                        2 -> ReaderIndexHizbList(
-                            viewModel = viewModel,
-                            hizbs = hizbs,
-                            reversed = listReversed.getOrDefault(ReaderIndexTab.hizb, false),
-                            listState = hizbListState,
-                            nestedScrollConnection = scrollBehavior.nestedScrollConnection
-                        )
+                    2 -> ReaderIndexHizbList(
+                        viewModel = viewModel,
+                        hizbs = hizbs,
+                        reversed = isReversed(ReaderIndexTab.hizb),
+                        onToggleSort = { toggleSort(ReaderIndexTab.hizb) },
+                        listState = hizbListState,
+                        bottomPadding = listBottomPadding,
+                    )
 
-                        3 -> ReaderIndexFavChaptersList(
-                            viewModel = viewModel,
-                            surahs = surahs,
-                            listState = favListState,
-                            nestedScrollConnection = scrollBehavior.nestedScrollConnection
-                        )
-                    }
+                    3 -> ReaderIndexFavChaptersList(
+                        viewModel = viewModel,
+                        surahs = surahs,
+                        listState = favListState,
+                        bottomPadding = listBottomPadding,
+                    )
                 }
-
-                ReaderIndexTabs(
-                    modifier = Modifier.align(Alignment.TopCenter),
-                    selectedTabIndex = pagerState.currentPage,
-                    onTabSelected = { index ->
-                        if (index == pagerState.currentPage) {
-                            scope.launch {
-                                when (index) {
-                                    0 -> chaptersListState.animateScrollToItem(0)
-                                    1 -> juzListState.animateScrollToItem(0)
-                                    2 -> hizbListState.animateScrollToItem(0)
-                                    3 -> favListState.animateScrollToItem(0)
-                                }
-                            }
-                        } else {
-                            scope.launch {
-                                pagerState.animateScrollToPage(index)
-                            }
-                        }
-                    }
-                )
             }
         }
     }
@@ -309,14 +309,36 @@ private fun ReaderIndexTopBar(
 ) {
     val density = LocalDensity.current
     val collapsedFraction = scrollBehavior.state.collapsedFraction
+    val titleText = stringResource(Res.string.strTitleHolyQuran)
+    val titleStyle = MaterialTheme.typography.titleSmall.merge(tightTextStyle)
+    val textMeasurer = rememberTextMeasurer()
 
-    var expandedHeightPx by remember { mutableIntStateOf(0) }
+    var headerWidthPx by remember { mutableIntStateOf(0) }
     var collapsedHeightPx by remember { mutableIntStateOf(0) }
+
+    val expandedFixedHeightPx = with(density) {
+        24.dp.roundToPx() * 2 + 100.dp.roundToPx() + 8.dp.roundToPx()
+    }
+    val titleHeightPx = remember(textMeasurer, titleText, titleStyle, density, headerWidthPx) {
+        val constraints = if (headerWidthPx > 0) {
+            Constraints(maxWidth = headerWidthPx)
+        } else {
+            Constraints()
+        }
+        textMeasurer.measure(
+            text = titleText,
+            style = titleStyle,
+            constraints = constraints,
+        ).size.height
+    }
+    val expandedHeightPx = expandedFixedHeightPx + titleHeightPx
 
     LaunchedEffect(expandedHeightPx, collapsedHeightPx) {
         if (expandedHeightPx > 0 && collapsedHeightPx > 0) {
-            scrollBehavior.state.heightOffsetLimit =
-                -(expandedHeightPx - collapsedHeightPx).coerceAtLeast(0).toFloat()
+            val newLimit = -(expandedHeightPx - collapsedHeightPx).coerceAtLeast(0).toFloat()
+            scrollBehavior.state.heightOffsetLimit = newLimit
+            scrollBehavior.state.heightOffset =
+                scrollBehavior.state.heightOffset.coerceIn(newLimit, 0f)
         }
     }
 
@@ -332,7 +354,7 @@ private fun ReaderIndexTopBar(
         fraction = collapsedFraction
     )
 
-    val heightModifier = if (expandedHeightPx > 0 && collapsedHeightPx > 0) {
+    val heightModifier = if (collapsedHeightPx > 0) {
         val expandedHeight = with(density) { expandedHeightPx.toDp() }
         val collapsedHeight = with(density) { collapsedHeightPx.toDp() }
         Modifier.height(lerp(expandedHeight, collapsedHeight, collapsedFraction))
@@ -340,22 +362,35 @@ private fun ReaderIndexTopBar(
         Modifier
     }
 
+    val dragState = rememberDraggableState { delta ->
+        scrollBehavior.state.heightOffset += delta
+    }
+
+    val topBarInsets = WindowInsets.systemBars
+        .union(WindowInsets.displayCutout)
+        .only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .background(colorScheme.surfaceContainer)
-            .windowInsetsPadding(WindowInsets.statusBars)
+            .windowInsetsPadding(topBarInsets)
+            .onSizeChanged { size ->
+                headerWidthPx = size.width
+            }
             .then(heightModifier)
-            .clipToBounds(),
+            .clipToBounds()
+            .draggable(
+                orientation = Orientation.Vertical,
+                state = dragState,
+                enabled = !scrollBehavior.isPinned,
+            ),
     ) {
         ReaderIndexHeader(
+            titleText = titleText,
+            titleStyle = titleStyle,
             padding = padding,
             iconBottomSpacing = iconBottomSpacing,
-            modifier = Modifier.onSizeChanged { size ->
-                if (collapsedFraction == 0f) {
-                    expandedHeightPx = size.height
-                }
-            },
         )
         Row(
             modifier = Modifier
@@ -394,6 +429,8 @@ private fun ReaderIndexTopBar(
 
 @Composable
 private fun ReaderIndexHeader(
+    titleText: String,
+    titleStyle: TextStyle,
     padding: Dp,
     iconBottomSpacing: Dp,
     modifier: Modifier = Modifier,
@@ -401,12 +438,12 @@ private fun ReaderIndexHeader(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = padding),
+            .padding(top = padding),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Image(
             painter = painterResource(Res.drawable.quran_kareem),
-            contentDescription = stringResource(Res.string.strTitleHolyQuran),
+            contentDescription = titleText,
             modifier = Modifier
                 .height(100.dp),
             contentScale = ContentScale.Fit,
@@ -416,10 +453,12 @@ private fun ReaderIndexHeader(
         Spacer(modifier = Modifier.height(iconBottomSpacing))
 
         Text(
-            text = stringResource(Res.string.strTitleHolyQuran),
-            style = MaterialTheme.typography.titleSmall.merge(tightTextStyle),
-            color = colorScheme.onSurface
+            text = titleText,
+            style = titleStyle,
+            color = colorScheme.onSurface,
         )
+
+        Spacer(modifier = Modifier.height(padding))
     }
 }
 
@@ -487,8 +526,9 @@ private fun ReaderIndexChaptersList(
     viewModel: ReaderIndexViewModel,
     surahs: List<SurahWithLocalizations>,
     reversed: Boolean,
+    onToggleSort: () -> Unit,
     listState: LazyGridState,
-    nestedScrollConnection: NestedScrollConnection,
+    bottomPadding: Dp,
     modifier: Modifier = Modifier
 ) {
     val scope = rememberCoroutineScope()
@@ -530,23 +570,22 @@ private fun ReaderIndexChaptersList(
             LazyVerticalGrid(
                 columns = GridCells.Fixed(cellCount),
                 state = listState,
-                modifier = modifier
-                    .fillMaxSize()
-                    .nestedScroll(nestedScrollConnection),
+                modifier = modifier.fillMaxSize(),
                 contentPadding = PaddingValues(
                     start = 16.dp,
                     end = 16.dp,
-                    top = ReaderIndexTabHeight + 16.dp,
-                    bottom = 128.dp
+                    top = 0.dp,
+                    bottom = bottomPadding,
                 ),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                item(span = { GridItemSpan(maxLineSpan) }) {
+                stickyHeader(key = "filter_bar") {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(bottom = 6.dp),
+                            .fullWidthBackground(colorScheme.background)
+                            .padding(top = 16.dp, bottom = 6.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -567,7 +606,7 @@ private fun ReaderIndexChaptersList(
                         ) {
                             IconButton(
                                 onClick = { filterSheetOpen = true },
-                                modifier = Modifier.size(48.dp),
+                                modifier = Modifier.size(42.dp),
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.dr_icon_filter),
@@ -576,34 +615,45 @@ private fun ReaderIndexChaptersList(
                                 )
                             }
                         }
+
+                        ReaderIndexSortButton(
+                            reversed = reversed,
+                            onClick = onToggleSort,
+                        )
                     }
                 }
 
-                items(filteredSurahs, key = { it.surah.surahNo }) { surah ->
-                    val isFav = favChapters.contains(surah.surah.surahNo)
+                if (filteredSurahs.isEmpty() && (searchQuery.isNotBlank() || isFilterApplied)) {
+                    item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
+                        ReaderIndexEmptyResults()
+                    }
+                } else {
+                    items(filteredSurahs, key = { it.surah.surahNo }) { surah ->
+                        val isFav = favChapters.contains(surah.surah.surahNo)
 
-                    ChapterCard(
-                        surah = surah,
-                        isFavourite = isFav,
-                        onClick = {
-                            Platform.navigator.navigate(AppRoute.Reader(ReaderFactory.chapter(surah.surah.surahNo)))
-                        },
-                        onToggleFavourite = {
-                            scope.launch {
-                                if (isFav) {
-                                    viewModel.removeFromFavourites(
-                                        surah.surah.surahNo,
-                                        favChapters
-                                    )
-                                } else {
-                                    viewModel.addToFavourites(
-                                        surah.surah.surahNo,
-                                        favChapters
-                                    )
+                        ChapterCard(
+                            surah = surah,
+                            isFavourite = isFav,
+                            onClick = {
+                                Platform.navigator.navigate(AppRoute.Reader(ReaderFactory.chapter(surah.surah.surahNo)))
+                            },
+                            onToggleFavourite = {
+                                scope.launch {
+                                    if (isFav) {
+                                        viewModel.removeFromFavourites(
+                                            surah.surah.surahNo,
+                                            favChapters
+                                        )
+                                    } else {
+                                        viewModel.addToFavourites(
+                                            surah.surah.surahNo,
+                                            favChapters
+                                        )
+                                    }
                                 }
                             }
-                        }
-                    )
+                        )
+                    }
                 }
             }
 
@@ -613,6 +663,290 @@ private fun ReaderIndexChaptersList(
                 filters = chapterFilters,
                 onSetFilters = { viewModel.setChapterIndexFilters(it) },
             )
+        }
+    }
+}
+
+@Composable
+private fun ReaderIndexJuzList(
+    viewModel: ReaderIndexViewModel,
+    juzs: List<NavigationUnit>,
+    reversed: Boolean,
+    onToggleSort: () -> Unit,
+    listState: LazyGridState,
+    bottomPadding: Dp,
+    modifier: Modifier = Modifier
+) {
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    var filteredJuzs by remember { mutableStateOf(juzs) }
+
+    LaunchedEffect(searchQuery, juzs, reversed) {
+        val query = searchQuery.lowercase().trim()
+        val base = if (query.isEmpty()) {
+            juzs
+        } else {
+            val surahNos = viewModel.repository.searchSurahNos(query)
+            juzs.filter { juz ->
+                juz.unitNo.toString().contains(query)
+                        || juz.ranges.any { it.surah.surah.surahNo in surahNos }
+            }
+        }
+        filteredJuzs = if (reversed) base.reversed() else base
+    }
+
+    if (juzs.isEmpty()) return Loader(true)
+
+    BoxWithConstraints {
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(if (maxWidth < 600.dp) 1 else 2),
+            state = listState,
+            modifier = modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                start = 16.dp,
+                end = 16.dp,
+                top = 0.dp,
+                bottom = bottomPadding,
+            ),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            stickyHeader(key = "filter_bar") {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .fullWidthBackground(colorScheme.background)
+                        .padding(top = 16.dp, bottom = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    FilterField(
+                        modifier = Modifier.weight(1f),
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        hint = stringResource(Res.string.strHintSearchBy),
+                        keyboardType = KeyboardType.Text,
+                    )
+
+                    ReaderIndexSortButton(
+                        reversed = reversed,
+                        onClick = onToggleSort,
+                    )
+                }
+            }
+
+            if (filteredJuzs.isEmpty() && searchQuery.isNotBlank()) {
+                item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
+                    ReaderIndexEmptyResults()
+                }
+            } else {
+                items(filteredJuzs, key = { it.unitNo }) { juz ->
+                    JuzCard(
+                        juz = juz,
+                        onClick = {
+                            Platform.navigator.navigate(AppRoute.Reader(ReaderFactory.juz(juz.unitNo)))
+                        },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReaderIndexHizbList(
+    viewModel: ReaderIndexViewModel,
+    hizbs: List<NavigationUnit>,
+    reversed: Boolean,
+    onToggleSort: () -> Unit,
+    listState: LazyGridState,
+    bottomPadding: Dp,
+    modifier: Modifier = Modifier
+) {
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    var filteredHizbs by remember { mutableStateOf(hizbs) }
+
+    LaunchedEffect(searchQuery, hizbs, reversed) {
+        val query = searchQuery.lowercase().trim()
+        val base = if (query.isEmpty()) {
+            hizbs
+        } else {
+            val surahNos = viewModel.repository.searchSurahNos(query)
+            hizbs.filter { hizb ->
+                hizb.unitNo.toString().contains(query)
+                        || hizb.ranges.any { it.surah.surah.surahNo in surahNos }
+            }
+        }
+        filteredHizbs = if (reversed) base.reversed() else base
+    }
+
+    if (hizbs.isEmpty()) return Loader(true)
+
+    BoxWithConstraints {
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(if (maxWidth < 300.dp) 1 else 2),
+            state = listState,
+            modifier = modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                start = 16.dp,
+                end = 16.dp,
+                top = 0.dp,
+                bottom = bottomPadding,
+            ),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            stickyHeader(key = "filter_bar") {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .fullWidthBackground(colorScheme.background)
+                        .padding(top = 16.dp, bottom = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    FilterField(
+                        modifier = Modifier.weight(1f),
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        hint = stringResource(Res.string.strHintSearchHizb),
+                        keyboardType = KeyboardType.Text,
+                    )
+
+                    ReaderIndexSortButton(
+                        reversed = reversed,
+                        onClick = onToggleSort,
+                    )
+                }
+            }
+
+            if (filteredHizbs.isEmpty() && searchQuery.isNotBlank()) {
+                item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
+                    ReaderIndexEmptyResults()
+                }
+            } else {
+                items(filteredHizbs, key = { it.unitNo }) { hizb ->
+                    HizbCard(
+                        hizb = hizb,
+                        onClick = {
+                            Platform.navigator.navigate(AppRoute.Reader(ReaderFactory.hizb(hizb.unitNo)))
+                        }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReaderIndexFavChaptersList(
+    viewModel: ReaderIndexViewModel,
+    surahs: List<SurahWithLocalizations>,
+    listState: LazyGridState,
+    bottomPadding: Dp,
+    modifier: Modifier = Modifier
+) {
+    val scope = rememberCoroutineScope()
+    val favChapters by viewModel.favouriteChapters.collectAsStateWithLifecycle()
+
+    val favSurahs = remember(surahs, favChapters) {
+        favChapters.mapNotNull { chapterNo ->
+            surahs.find { it.surah.surahNo == chapterNo }
+        }
+    }
+
+    when {
+        favChapters.isEmpty() -> {
+            Box(
+                modifier = modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.padding(32.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Icon(
+                        painter = painterResource(Res.drawable.icon_star_outlined),
+                        contentDescription = null,
+                        tint = colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(56.dp)
+                    )
+                    Text(
+                        text = stringResource(Res.string.msgNoFavouriteChapters),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colorScheme.onSurface,
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+        }
+
+        else -> {
+            BoxWithConstraints {
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(if (maxWidth < 600.dp) 1 else 2),
+                    state = listState,
+                    modifier = modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(
+                        start = 16.dp,
+                        end = 16.dp,
+                        top = 16.dp,
+                        bottom = bottomPadding,
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(favSurahs, key = { it.surah.surahNo }) { surah ->
+                        var confirmRemove by remember { mutableStateOf(false) }
+
+                        ChapterCard(
+                            surah = surah,
+                            isFavourite = true,
+                            onClick = {
+                                Platform.navigator.navigate(
+                                    AppRoute.Reader(
+                                        ReaderFactory.chapter(
+                                            surah.surah.surahNo
+                                        )
+                                    )
+                                )
+                            },
+                            onToggleFavourite = { confirmRemove = true }
+                        )
+
+                        if (confirmRemove) {
+                            AlertDialog(
+                                isOpen = true,
+                                onClose = { confirmRemove = false },
+                                title = stringResource(Res.string.titleRemoveFromFavourites),
+                                actions = listOf(
+                                    AlertDialogAction(
+                                        text = stringResource(Res.string.strLabelCancel),
+                                    ),
+                                    AlertDialogAction(
+                                        text = stringResource(Res.string.strLabelRemove),
+                                        style = AlertDialogActionStyle.Danger,
+                                        onClick = {
+                                            scope.launch {
+                                                viewModel.removeFromFavourites(
+                                                    surah.surah.surahNo,
+                                                    favChapters,
+                                                )
+                                            }
+                                        },
+                                    ),
+                                ),
+                            ) {
+                                Text(
+                                    text = surah.getCurrentName(),
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -765,282 +1099,48 @@ private fun ReaderIndexChapterFiltersSheet(
     }
 }
 
+private fun Modifier.fullWidthBackground(
+    color: Color,
+    horizontalBleed: Dp = 16.dp,
+): Modifier = drawBehind {
+    val bleedPx = horizontalBleed.toPx()
+
+    drawRect(
+        color = color,
+        topLeft = Offset(-bleedPx, 0f),
+        size = Size(size.width + bleedPx * 2f, size.height),
+    )
+}
+
 @Composable
-private fun ReaderIndexJuzList(
-    viewModel: ReaderIndexViewModel,
-    juzs: List<NavigationUnit>,
+private fun ReaderIndexEmptyResults() {
+    Text(
+        text = stringResource(Res.string.noResults),
+        style = MaterialTheme.typography.bodyMedium,
+        color = colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 32.dp, horizontal = 16.dp),
+    )
+}
+
+@Composable
+private fun ReaderIndexSortButton(
     reversed: Boolean,
-    listState: LazyGridState,
-    nestedScrollConnection: NestedScrollConnection,
-    modifier: Modifier = Modifier
-) {
-    var searchQuery by rememberSaveable { mutableStateOf("") }
-    var filteredJuzs by remember { mutableStateOf(juzs) }
-
-    LaunchedEffect(searchQuery, juzs, reversed) {
-        val query = searchQuery.lowercase().trim()
-        val base = if (query.isEmpty()) {
-            juzs
-        } else {
-            val surahNos = viewModel.repository.searchSurahNos(query)
-            juzs.filter { juz ->
-                juz.unitNo.toString().contains(query)
-                        || juz.ranges.any { it.surah.surah.surahNo in surahNos }
-            }
-        }
-        filteredJuzs = if (reversed) base.reversed() else base
-    }
-
-    if (juzs.isEmpty()) return Loader(true)
-
-    BoxWithConstraints {
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(if (maxWidth < 600.dp) 1 else 2),
-            state = listState,
-            modifier = modifier
-                .fillMaxSize()
-                .nestedScroll(nestedScrollConnection),
-            contentPadding = PaddingValues(
-                start = 16.dp,
-                end = 16.dp,
-                top = ReaderIndexTabHeight + 16.dp,
-                bottom = 128.dp
-            ),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                FilterField(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 6.dp),
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    hint = stringResource(Res.string.strHintSearchBy),
-                    keyboardType = KeyboardType.Text,
-                )
-            }
-
-            items(filteredJuzs, key = { it.unitNo }) { juz ->
-                JuzCard(
-                    juz = juz,
-                    onClick = {
-                        Platform.navigator.navigate(AppRoute.Reader(ReaderFactory.juz(juz.unitNo)))
-                    },
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ReaderIndexHizbList(
-    viewModel: ReaderIndexViewModel,
-    hizbs: List<NavigationUnit>,
-    reversed: Boolean,
-    listState: LazyGridState,
-    nestedScrollConnection: NestedScrollConnection,
-    modifier: Modifier = Modifier
-) {
-    var searchQuery by rememberSaveable { mutableStateOf("") }
-    var filteredHizbs by remember { mutableStateOf(hizbs) }
-
-    LaunchedEffect(searchQuery, hizbs, reversed) {
-        val query = searchQuery.lowercase().trim()
-        val base = if (query.isEmpty()) {
-            hizbs
-        } else {
-            val surahNos = viewModel.repository.searchSurahNos(query)
-            hizbs.filter { hizb ->
-                hizb.unitNo.toString().contains(query)
-                        || hizb.ranges.any { it.surah.surah.surahNo in surahNos }
-            }
-        }
-        filteredHizbs = if (reversed) base.reversed() else base
-    }
-
-    if (hizbs.isEmpty()) return Loader(true)
-
-    BoxWithConstraints {
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(if (maxWidth < 300.dp) 1 else 2),
-            state = listState,
-            modifier = modifier
-                .fillMaxSize()
-                .nestedScroll(nestedScrollConnection),
-            contentPadding = PaddingValues(
-                start = 16.dp,
-                end = 16.dp,
-                top = ReaderIndexTabHeight + 16.dp,
-                bottom = 128.dp
-            ),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                FilterField(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 6.dp),
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    hint = stringResource(Res.string.strHintSearchHizb),
-                    keyboardType = KeyboardType.Text,
-                )
-            }
-
-            items(filteredHizbs, key = { it.unitNo }) { hizb ->
-                HizbCard(
-                    hizb = hizb,
-                    onClick = {
-                        Platform.navigator.navigate(AppRoute.Reader(ReaderFactory.hizb(hizb.unitNo)))
-                    }
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ReaderIndexFavChaptersList(
-    viewModel: ReaderIndexViewModel,
-    surahs: List<SurahWithLocalizations>,
-    listState: LazyGridState,
-    nestedScrollConnection: NestedScrollConnection,
-    modifier: Modifier = Modifier
-) {
-    val scope = rememberCoroutineScope()
-    val favChapters by viewModel.favouriteChapters.collectAsStateWithLifecycle()
-
-    val favSurahs = remember(surahs, favChapters) {
-        favChapters.mapNotNull { chapterNo ->
-            surahs.find { it.surah.surahNo == chapterNo }
-        }
-    }
-
-    when {
-        favChapters.isEmpty() -> {
-            Box(
-                modifier = modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.padding(32.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
-                ) {
-                    Icon(
-                        painter = painterResource(Res.drawable.icon_star_outlined),
-                        contentDescription = null,
-                        tint = colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(56.dp)
-                    )
-                    Text(
-                        text = stringResource(Res.string.msgNoFavouriteChapters),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = colorScheme.onSurface,
-                        textAlign = TextAlign.Center
-                    )
-                }
-            }
-        }
-
-        else -> {
-            BoxWithConstraints {
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(if (maxWidth < 600.dp) 1 else 2),
-                    state = listState,
-                    modifier = modifier
-                        .fillMaxSize()
-                        .nestedScroll(nestedScrollConnection),
-                    contentPadding = PaddingValues(
-                        start = 16.dp,
-                        end = 16.dp,
-                        top = ReaderIndexTabHeight + 16.dp,
-                        bottom = 16.dp
-                    ),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    items(favSurahs, key = { it.surah.surahNo }) { surah ->
-                        var confirmRemove by remember { mutableStateOf(false) }
-
-                        ChapterCard(
-                            surah = surah,
-                            isFavourite = true,
-                            onClick = {
-                                Platform.navigator.navigate(
-                                    AppRoute.Reader(
-                                        ReaderFactory.chapter(
-                                            surah.surah.surahNo
-                                        )
-                                    )
-                                )
-                            },
-                            onToggleFavourite = { confirmRemove = true }
-                        )
-
-                        if (confirmRemove) {
-                            AlertDialog(
-                                isOpen = true,
-                                onClose = { confirmRemove = false },
-                                title = stringResource(Res.string.titleRemoveFromFavourites),
-                                actions = listOf(
-                                    AlertDialogAction(
-                                        text = stringResource(Res.string.strLabelCancel),
-                                    ),
-                                    AlertDialogAction(
-                                        text = stringResource(Res.string.strLabelRemove),
-                                        style = AlertDialogActionStyle.Danger,
-                                        onClick = {
-                                            scope.launch {
-                                                viewModel.removeFromFavourites(
-                                                    surah.surah.surahNo,
-                                                    favChapters,
-                                                )
-                                            }
-                                        },
-                                    ),
-                                ),
-                            ) {
-                                Text(
-                                    text = surah.getCurrentName(),
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ReaderIndexSortFab(
-    visible: Boolean,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
 ) {
-    AnimatedVisibility(
-        visible = visible,
-        enter = fadeIn(),
-        exit = fadeOut(),
-        modifier = modifier
+    IconButton(
+        onClick = onClick,
+        modifier = Modifier.size(42.dp),
     ) {
-        FloatingActionButton(
-            modifier = Modifier.size(48.dp),
-            onClick = onClick,
-            containerColor = colorScheme.primary,
-            contentColor = colorScheme.onPrimary,
-            elevation = FloatingActionButtonDefaults.elevation(4.dp)
-        ) {
-            Icon(
-                painter = painterResource(Res.drawable.dr_icon_sort),
-                contentDescription = null,
-                modifier = Modifier.size(24.dp)
+        Icon(
+            painter = painterResource(Res.drawable.dr_icon_sort),
+            contentDescription = stringResource(Res.string.sortBy),
+            tint = if (reversed) colorScheme.primary else colorScheme.onBackground,
+            modifier = Modifier.rotate(
+                if (reversed) 180F else 0F
             )
-        }
+        )
     }
 }

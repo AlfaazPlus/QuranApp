@@ -146,7 +146,7 @@ fun MainScreen() {
             if (tab in visitedTabs) {
                 when (tab) {
                     HomeTab.HOME -> HomeScreen()
-                    HomeTab.QURAN -> ReaderIndexScreen(bottomBarInset = effectiveBottomInset)
+                    HomeTab.QURAN -> ReaderIndexScreen()
                     HomeTab.LIBRARY -> LibraryScreen()
                 }
             }

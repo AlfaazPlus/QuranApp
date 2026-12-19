@@ -22,6 +22,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.theme.alpha
@@ -71,6 +72,7 @@ fun BottomSheet(
     onDismiss: () -> Unit,
     icon: DrawableResource? = null,
     title: String? = null,
+    titleStyle: TextStyle? = null,
     headerArrangement: Arrangement.Horizontal = Arrangement.Center,
     actions: (@Composable RowScope.() -> Unit)? = null,
     dragHandle: @Composable (() -> Unit)? = { BottomSheetDefaults.DragHandle() },
@@ -87,7 +89,7 @@ fun BottomSheet(
         onDismiss = onDismiss,
         dragHandle = dh,
         header = {
-            BottomSheetHeader(icon, title, headerArrangement, dh != null, actions)
+            BottomSheetHeader(icon, title, titleStyle, headerArrangement, dh != null, actions)
         },
         contentWindowInsets = contentWindowInsets,
         sheetGesturesEnabled = sheetGesturesEnabled,
@@ -100,6 +102,7 @@ fun BottomSheet(
 fun BottomSheetHeader(
     icon: DrawableResource? = null,
     title: String? = null,
+    titleStyle: TextStyle? = null,
     headerArrangement: Arrangement.Horizontal = Arrangement.Center,
     hasDragHandle: Boolean,
     actions: (@Composable RowScope.() -> Unit)? = null,
@@ -128,7 +131,7 @@ fun BottomSheetHeader(
             if (title != null) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleMedium.merge(titleStyle),
                     maxLines = if (actions != null) 1 else Int.MAX_VALUE,
                     overflow = TextOverflow.Ellipsis,
                     modifier = if (actions != null) Modifier.weight(1f) else Modifier,

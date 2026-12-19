@@ -33,8 +33,11 @@ class ThemePurpleColors : BaseColors() {
             inverseOnSurface = Color(0xFFF8EEF1),
             inverseSurface = Color(0xFF342F32),
             inversePrimary = Color(0xFFFFACE7),
-            surfaceContainer = Color(0xFFFFFBFF),
-            surfaceContainerLow = Color(0xFFFFFBFF),
+            surfaceContainerLowest = Color(0xFFFFFFFF),
+            surfaceContainerLow = Color(0xFFFAF3F7),
+            surfaceContainer = Color(0xFFF1E7ED),
+            surfaceContainerHigh = Color(0xFFE7DBE2),
+            surfaceContainerHighest = Color(0xFFDDCDD7),
         )
     }
 
@@ -58,15 +61,18 @@ class ThemePurpleColors : BaseColors() {
             onErrorContainer = Color(0xFFFFDAD6),
             background = Color(0xFF110D0F),
             onBackground = Color(0xFFEAE0E3),
-            surface = Color(0xFF292226),
+            surface = Color(0xFF181215),
             onSurface = Color(0xFFEAE0E3),
             surfaceVariant = Color(0xFF4F444A),
             onSurfaceVariant = Color(0xFFD2C2CA),
             inverseOnSurface = Color(0xFF1F1A1D),
             inverseSurface = Color(0xFFEAE0E3),
             inversePrimary = Color(0xFF9B3489),
-            surfaceContainer = Color(0xFF292226),
-            surfaceContainerLow = Color(0xFF292226),
+            surfaceContainerLowest = Color(0xFF0A0709),
+            surfaceContainerLow = Color(0xFF21191D),
+            surfaceContainer = Color(0xFF2B2226),
+            surfaceContainerHigh = Color(0xFF362C31),
+            surfaceContainerHighest = Color(0xFF42363C),
         )
     }
 }

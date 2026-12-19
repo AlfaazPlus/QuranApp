@@ -41,8 +41,11 @@ class ThemeYellowColors : BaseColors() {
             inverseSurface = Color(0xFF362C24),
             inversePrimary = Color(0xFFD1B08A),
 
-            surfaceContainer = Color(0xFFF8F1E8),
-            surfaceContainerLow = Color(0xFFFFF8F1),
+            surfaceContainerLowest = Color(0xFFFFFFFF),
+            surfaceContainerLow = Color(0xFFFBF2E8),
+            surfaceContainer = Color(0xFFF2E6D8),
+            surfaceContainerHigh = Color(0xFFE7D8C7),
+            surfaceContainerHighest = Color(0xFFDCCAB5),
         )
     }
 
@@ -71,7 +74,7 @@ class ThemeYellowColors : BaseColors() {
             background = Color(0xFF1F1813),
             onBackground = Color(0xFFE9DED2),
 
-            surface = Color(0xFF2A211A),
+            surface = Color(0xFF251D17),
             onSurface = Color(0xFFE9DED2),
 
             surfaceVariant = Color(0xFF54463A),
@@ -81,8 +84,11 @@ class ThemeYellowColors : BaseColors() {
             inverseSurface = Color(0xFFE9DED2),
             inversePrimary = Color(0xFF6B4F3A),
 
-            surfaceContainer = Color(0xFF2F251E),
-            surfaceContainerLow = Color(0xFF2A211A),
+            surfaceContainerLowest = Color(0xFF16110D),
+            surfaceContainerLow = Color(0xFF2D231C),
+            surfaceContainer = Color(0xFF372B22),
+            surfaceContainerHigh = Color(0xFF43352A),
+            surfaceContainerHighest = Color(0xFF4F3F32),
         )
     }
 }
