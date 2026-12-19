@@ -42,7 +42,6 @@
     <string name="strMsgShareRange" formatted="false">%1$d - %2$d க்கு இடையில் வரம்பை உள்ளிடவும்</string>
     <string name="strMsgEnterValidRange">சரியான வரம்பை உள்ளிடவும்</string>
     <string name="strDescGoBack">திரும்பிச் செல்லுங்கள்</string>
-    <string name="strMsgUpdateAvailable">புதுப்பிப்பு கிடைக்கிறது! அண்மைக் கால அம்சங்களைப் பெற பயன்பாட்டைப் புதுப்பிக்கவும்.</string>
     <string name="translationCanBeFreedUp" formatted="false">%1$d பதிவிறக்கம் செய்யப்பட்ட மொழிபெயர்ப்புகளை விடுவிக்க முடியும்.</string>
     <string name="nFiles" formatted="false">%1$d கோப்புகள்</string>
     <string name="strTitleAppVersion">பயன்பாட்டு பதிப்பு</string>
@@ -226,9 +225,13 @@
     <string name="strTextPleaseWait">தயவுசெய்து காத்திருங்கள்…</string>
     <string name="strAyatulKursi">அயதுல் நாற்காலிகள்</string>
     <string name="strTitleInfo">தகவல்!</string>
-    <string name="strMsgUpdateAvailable4Dialog">புதுப்பிப்பு கிடைக்கிறது!\n பயன்பாட்டைப் புதுப்பிக்கவும்.</string>
     <string name="strTitleOops">அச்சச்சோ!</string>
-    <string name="strMsgUpdateAvailable2Continue">புதுப்பிப்பு தேவை!\n தொடர பயன்பாட்டைப் புதுப்பிக்கவும்.</string>
+    <string name="strMsgUpdateAvailable2Continue">தொடர பயன்பாட்டைப் புதுப்பிக்கவும்.</string>
+    <string name="whats_new">புதியது என்ன</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d புதுப்பிப்பு</item>
+        <item quantity="other">%1$d புதுப்பிப்புகள்</item>
+    </plurals>
     <string name="strLabelAllChapters">அனைத்து அத்தியாயங்களும்</string>
     <string name="strMsgDuaOf" formatted="false">%1$s இல் இரண்டு</string>
     <string name="strMsgDuaFor" formatted="false">%1$s க்கு DUA</string>

@@ -309,9 +309,12 @@
     <string name="strAyatulKursi">Ayatul Kursi</string>
     <string name="strTitleInfo">Info!</string>
     <string name="strTitleOops">Oops!</string>
-    <string name="strMsgUpdateAvailable">UPDATE AVAILABLE! Please update the app to get the latest features.</string>
-    <string name="strMsgUpdateAvailable4Dialog">UPDATE AVAILABLE!\nPlease update the app.</string>
-    <string name="strMsgUpdateAvailable2Continue">UPDATE REQUIRED!\nPlease update the app to continue.</string>
+    <string name="strMsgUpdateAvailable2Continue">Please update the app to continue</string>
+    <string name="whats_new">What's new</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d update</item>
+        <item quantity="other">%1$d updates</item>
+    </plurals>
     <string name="strLabelAllChapters">All Chapters</string>
     <string name="strMsgDuaFor" formatted="false">Dua for %1$s</string>
     <string name="strMsgDuaOf" formatted="false">Dua of %1$s</string>

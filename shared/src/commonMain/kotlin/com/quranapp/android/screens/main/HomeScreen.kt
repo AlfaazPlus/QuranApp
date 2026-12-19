@@ -16,9 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.components.MainAppBar
 import com.quranapp.android.components.mainBottomNavigationOuterHeight
-import com.quranapp.android.components.homepage.AppUpdateBanner
 import com.quranapp.android.components.homepage.AutoBackupDeletedBanner
-import com.quranapp.android.components.homepage.HomeResourceUpdatesBanner
+import com.quranapp.android.components.homepage.HomeUpdatesBanner
 import com.quranapp.android.components.homepage.HomeSectionFeaturedReading
 import com.quranapp.android.components.homepage.HomeSectionVersesCollections
 import com.quranapp.android.components.homepage.HomeTabbedSection
@@ -40,13 +39,12 @@ fun HomeScreen() {
                 .fillMaxSize()
                 .background(colorScheme.background)
                 .verticalScroll(rememberScrollState())
-                .padding(bottom = 64.dp)
+                .padding(top = 12.dp, bottom = 64.dp)
                 .padding(bottom = MINI_PLAYER_HEIGHT)
                 .padding(bottom = mainBottomNavigationOuterHeight()),
         ) {
-            AppUpdateBanner()
+            HomeUpdatesBanner()
             AutoBackupDeletedBanner()
-            HomeResourceUpdatesBanner()
 
             HomeTabbedSection()
 

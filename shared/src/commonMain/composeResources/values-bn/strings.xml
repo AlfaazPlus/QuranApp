@@ -119,7 +119,6 @@
     <string name="strHintToVerse">আয়াত পর্যন্ত</string>
     <string name="strHintBookmarkViewerNote">এই বুকমার্কে কিছু লিখতে চাইলে এখানে লিখুন…</string>
     <string name="strTextPleaseWait">অনুগ্রহ করে অপেক্ষা করুন…</string>
-    <string name="strMsgUpdateAvailable">নতুন আপডেট এসেছে! দারুণ সব ফিচারের জন্য অ্যাপটা আপডেট করে নিন।</string>
     <string name="strLabelMoreTranslations" formatted="false">আরও %1$dটি অনুবাদ</string>
     <string name="strMsgBookmarkRemoved">আয়াতটি সফলভাবে বুকমার্ক থেকে অপসারণ করা হয়েছে</string>
     <string name="strMsgBookmarkAddedAlready">আয়াতটি ইতিমধ্যে বুকমার্কে যোগ করা আছে</string>
@@ -205,8 +204,12 @@
     <string name="strDescVerseNoWithChapter" formatted="false">সূরা %1$s, আয়াত নম্বর %2$d।</string>
     <string name="strMsgSomethingWrong">কিছু একটা সমস্যা হয়েছে!</string>
     <string name="strMsgTryLater">অনুগ্রহ করে একটু পরে আবার চেষ্টা করুন।</string>
-    <string name="strMsgUpdateAvailable4Dialog">নতুন আপডেট এসেছে!\nঅ্যাপটা আপডেট করে নিন।</string>
-    <string name="strMsgUpdateAvailable2Continue">আপডেট করা জরুরি!\nচালিয়ে যেতে অ্যাপটা আপডেট করে নিন।</string>
+    <string name="strMsgUpdateAvailable2Continue">চালিয়ে যেতে অ্যাপটা আপডেট করে নিন।</string>
+    <string name="whats_new">নতুন কী আছে</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$dটি আপডেট</item>
+        <item quantity="other">%1$dটি আপডেট</item>
+    </plurals>
     <string name="strLabelAllChapters">সকল সূরা</string>
     <string name="strMsgReferenceInQuran" formatted="false">কুরআনে %1$s-এর বর্ণনা</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">কুরআনের মোট %2$dটি স্থানে %1$s সম্পর্কিত আয়াত খুঁজে পাওয়া গেছে।</string>

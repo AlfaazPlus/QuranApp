@@ -225,9 +225,12 @@
     <string name="strAyatulKursi">宝座经文</string>
     <string name="strTitleInfo">信息！</string>
     <string name="strTitleOops">哎呀！</string>
-    <string name="strMsgUpdateAvailable">可更新！请更新应用以获得最新功能。</string>
-    <string name="strMsgUpdateAvailable4Dialog">可更新！\n请更新应用。</string>
-    <string name="strMsgUpdateAvailable2Continue">需要更新！\n请更新应用以继续。</string>
+    <string name="strMsgUpdateAvailable2Continue">请更新应用以继续。</string>
+    <string name="whats_new">更新内容</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d 个更新</item>
+        <item quantity="other">%1$d 个更新</item>
+    </plurals>
     <string name="strLabelAllChapters">所有章节</string>
     <string name="strMsgDuaFor" formatted="false">为 %1$s 祈祷</string>
     <string name="strMsgDuaOf" formatted="false">%1$s 的祈祷</string>

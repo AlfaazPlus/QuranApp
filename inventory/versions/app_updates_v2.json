@@ -1,6 +1,8 @@
-{
-  "latest_version": 231111132,
-  "min_version": null,
-  "action_url": "https://play.google.com/store/apps/details?id=com.quranapp.android",
-  "release_notes": []
-}
+[
+  {
+    "version": 231111148,
+    "version_name": "2026.12.15.1",
+    "update_priority": 3,
+    "update_notes": "## Highlights\n- Option to set default homepage tab\n- Faster resouce downloads\n- New app translations - Polish, Hausa, Uzbek and Kiswahili\n- New tafsirs and Quran translations\n- Ui improvements and bug fixes\n\n> Update to get the latest improvements and fixes."
+  }
+]

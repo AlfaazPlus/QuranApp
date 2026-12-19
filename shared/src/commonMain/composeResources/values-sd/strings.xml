@@ -204,7 +204,12 @@
     <string name="strAyatulKursi">آيت الڪرسي</string>
     <string name="strTitleInfo">ڄاڻ!</string>
     <string name="strTitleOops">اڙي!</string>
-    <string name="strMsgUpdateAvailable2Continue">اپڊيٽ گهربل آهي!\nجاري رکڻ لاءِ مهرباني ڪري ايپ کي اپڊيٽ ڪريو.</string>
+    <string name="strMsgUpdateAvailable2Continue">جاري رکڻ لاءِ مهرباني ڪري ايپ کي اپڊيٽ ڪريو.</string>
+    <string name="whats_new">نئون ڇا آهي</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d اپڊيٽ</item>
+        <item quantity="other">%1$d اپڊيٽس</item>
+    </plurals>
     <string name="strLabelAllChapters">سڀ سورتون</string>
     <string name="strMsgReferenceInQuran" formatted="false">قرآن ۾ %1$s</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">ڪُل %2$d هنڌن تي %1$s سان لاڳاپيل آيتون مليون.</string>
@@ -319,11 +324,9 @@
     <string name="strLabelMoreTranslations" formatted="false">+%1$d وڌيڪ ترجما</string>
     <string name="strLabelSelectVerse">آيَتُون چونڊيو</string>
     <string name="strHintFromVerse">آيت منجهان</string>
-    <string name="strMsgUpdateAvailable4Dialog">اپڊيٽ موجود آهي!\nمھرباني ڪري ايپ کي اپڊيٽ ڪريو.</string>
     <string name="strMsgInvalidChapterNo" formatted="false">%1$d سورت جو درست نمبر نه آهي.</string>
     <string name="strMsgBookmarkAdded">آيت ڪاميابي سان بُڪ مارڪ ۾ شامل ڪئي وئي</string>
     <string name="strTextPleaseWait">مهرباني ڪري انتظار ڪريو…</string>
-    <string name="strMsgUpdateAvailable">اپڊيٽ موجود آهي! تازيون خاصيتون حاصل ڪرڻ لاءِ مهرباني ڪري ايپ کي اپڊيٽ ڪريو.</string>
     <string name="msgDownloadKFQPCResources">هن اسڪرپٽ کي استعمال ڪرڻ کان اڳ هيٺ ڏنل وسيلن کي ڊائون لوڊ ڪرڻ جي ضرورت آهي:</string>
     <string name="about_quran_science_msg">هن صفحي تي موجود مواد ڊاڪٽر ذاڪر نائڪ جي ڪتاب \"قرآن ۽ جديد سائنس: مطابقت يا غير مطابقت\" مان ورتو ويو آهي.\\n\\nڏيکاريل تصويرون صرف مثال طور آهن.</string>
     <string name="about_this_page">هن صفحي جي باري ۾</string>

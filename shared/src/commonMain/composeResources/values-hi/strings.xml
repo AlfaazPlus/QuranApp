@@ -197,9 +197,12 @@
     <string name="strAyatulKursi">आयतुल कुर्सी</string>
     <string name="strTitleInfo">सूचना!</string>
     <string name="strTitleOops">उफ़!</string>
-    <string name="strMsgUpdateAvailable">अपडेट उपलब्ध! नवीनतम सुविधाओं को प्राप्त करने के लिए कृपया ऐप को अपडेट करें।</string>
-    <string name="strMsgUpdateAvailable4Dialog">अपडेट उपलब्ध!\nकृपया ऐप को अपडेट करें।</string>
-    <string name="strMsgUpdateAvailable2Continue">अपडेट आवश्यक है!\nजारी रखने के लिए कृपया ऐप को अपडेट करें।</string>
+    <string name="strMsgUpdateAvailable2Continue">जारी रखने के लिए कृपया ऐप को अपडेट करें।</string>
+    <string name="whats_new">नया क्या है</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d अपडेट</item>
+        <item quantity="other">%1$d अपडेट</item>
+    </plurals>
     <string name="strLabelAllChapters">सभी सूरह</string>
     <string name="strLabelQuickLinks">क्विक लिंक</string>
     <string name="strLabelLater">बाद में</string>

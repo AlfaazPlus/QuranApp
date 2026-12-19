@@ -1,6 +1,5 @@
 package com.quranapp.android.components.homepage
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -9,25 +8,24 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.quranapp.android.models.ReferenceVerseModel
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_chevron_right
 import com.quranapp.android.generated.resources.strLabelSurah
 import com.quranapp.android.locale.LocalAppLocale
+import com.quranapp.android.models.ReferenceVerseModel
 import com.quranapp.android.navigation.AppRoute
 import com.quranapp.android.navigation.AppRoutes
 import com.quranapp.android.platform.Platform
@@ -44,11 +42,16 @@ fun HomeSectionRecommended(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+            .padding(vertical = 12.dp),
     ) {
-        recommendations.forEach { recommendation ->
+        recommendations.forEachIndexed { index, recommendation ->
             RecommendationCard(recommendation)
+
+            if (index < recommendations.lastIndex) {
+                HorizontalDivider(
+                    color = Color.White.copy(alpha = 0.1f)
+                )
+            }
         }
     }
 }
@@ -74,8 +77,6 @@ private fun RecommendationCard(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(shapes.medium)
-            .background(Color.White.copy(alpha = 0.08f))
             .clickable {
                 when (val ref = recommendation.reference) {
                     is RecommendationRef.Chapter -> {
@@ -114,7 +115,7 @@ private fun RecommendationCard(
                     }
                 }
             }
-            .padding(16.dp)
+            .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -122,22 +123,19 @@ private fun RecommendationCard(
         ) {
             Column(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
+                verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 resolvedChapterName?.let {
-                    Text(
-                        text = stringResource(Res.string.strLabelSurah, it),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = Color.White
-                    )
+                    stringResource(Res.string.strLabelSurah, it)
                 }
 
                 Text(
-                    text = recommendation.title,
-                    style = if (resolvedChapterName != null) MaterialTheme.typography.labelMedium
-                    else MaterialTheme.typography.titleSmall,
-                    fontWeight = if (resolvedChapterName != null) FontWeight.Medium else FontWeight.Bold,
-                    color = if (resolvedChapterName != null) Color.White.copy(alpha = 0.8f) else Color.White
+                    text = resolvedChapterName?.let {
+                        stringResource(Res.string.strLabelSurah, it)
+                    } ?: recommendation.title,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
                 )
 
                 if (recommendation.description.isNotBlank()) {

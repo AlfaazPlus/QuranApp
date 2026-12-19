@@ -188,16 +188,17 @@
     <string name="strLabelSurah" formatted="false">Capítulo %1$s</string>
     <string name="strTitleReadVerseRange" formatted="false">Ler versículos %1$d - %2$d</string>
     <string name="strTitleReaderVerseInformation" formatted="false">Capítulo %1$s : %2$d</string>
-    <string name="strMsgUpdateAvailable">ATUALIZAÇÃO DISPONÍVEL! Atualize o aplicativo para obter os recursos mais recentes.</string>
     <string name="strMsgTranslNoneSelected">Nenhuma tradução está selecionada. Vá às configurações para buscar traduções.</string>
-    <string name="strMsgUpdateAvailable4Dialog">ATUALIZAÇÃO DISPONÍVEL
-    \nPor favor, atualize o aplicativo.</string>
     <string name="strDescVerseNoWithChapter" formatted="false">Capítulo %1$s, versículo núm. %2$d.</string>
     <string name="strMsgBookmarkDate" formatted="false">%1$s à %2$s</string>
     <string name="strMsgSearchMultResultsFound" formatted="false">Total de resultados encontrados em %1$s: %2$d</string>
     <string name="strTitleChapInfoRukus">Rukus</string>
-    <string name="strMsgUpdateAvailable2Continue">ATUALIZAÇÃO NECESSÁRIA!
-    \nPor favor, atualize o aplicativo para continuar.</string>
+    <string name="strMsgUpdateAvailable2Continue">Por favor, atualize o aplicativo para continuar.</string>
+    <string name="whats_new">Novidades</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d atualização</item>
+        <item quantity="other">%1$d atualizações</item>
+    </plurals>
     <string name="strTitleSelectReciter">Selecionar recitador</string>
     <string name="inPlaces" formatted="false">em %1$s</string>
     <string name="inPlacesMore" formatted="false">em %1$s e %2$d mais</string>

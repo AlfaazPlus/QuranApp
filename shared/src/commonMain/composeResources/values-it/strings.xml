@@ -189,7 +189,6 @@
     <string name="strAyatulKursi">Ayatul Kursi</string>
     <string name="strTitleInfo">Informazioni!</string>
     <string name="strTitleOops">Ops!</string>
-    <string name="strMsgUpdateAvailable">AGGIORNAMENTO DISPONIBILE! Aggiorna l\'app per ottenere le funzionalità più recenti.</string>
     <string name="strLabelAllChapters">Tutti i capitoli</string>
     <string name="strMsgReferenceInQuran" formatted="false">%1$s nel Corano</string>
     <string name="strMsgReferenceDuas">Sono stati raccolti alcuni dua presi dal corano.</string>
@@ -205,14 +204,17 @@
     <string name="strMsgSearchWordPartExample">Ad esempio: \'uomo\' in \'umanità\'</string>
     <string name="strDescGoBack">Torna indietro</string>
     <string name="strMsgNoInternet">Per favore controlla la tua connessione Internet.</string>
-    <string name="strMsgUpdateAvailable4Dialog">AGGIORNAMENTO DISPONIBILE
-    \nSi prega di aggiornare l\'app.</string>
     <string name="strMsgShareRange" formatted="false">Inserisci un intervallo compreso tra %1$d–%2$d</string>
     <string name="strDescVerseNoWithChapter" formatted="false">Sura %1$s, versetto numero %2$d.</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">Sono stati trovati versi relativi a %1$s in %2$d posizioni totali.</string>
     <string name="strMsgBookmarkDate" formatted="false">%1$s a %2$s</string>
     <string name="strMsgSearchMultResultsFound" formatted="false">Risultati totali trovati in %1$s: %2$d</string>
-    <string name="strMsgUpdateAvailable2Continue">AGGIORNAMENTO RICHIESTO! \nAggiorna l\'app per continuare.</string>
+    <string name="strMsgUpdateAvailable2Continue">Aggiorna l\'app per continuare.</string>
+    <string name="whats_new">Novità</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d aggiornamento</item>
+        <item quantity="other">%1$d aggiornamenti</item>
+    </plurals>
     <string name="inPlaces" formatted="false">in %1$s</string>
     <string name="inPlacesMore" formatted="false">in %1$s e %2$d in più</string>
     <string name="labelPreviousTafsir">Tafsir Precedente</string>

@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
@@ -32,9 +34,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.quranapp.android.components.homepage.rememberHomeUpdatesSummary
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_home
 import com.quranapp.android.generated.resources.ic_library
@@ -44,6 +48,7 @@ import com.quranapp.android.generated.resources.strLabelNavHome
 import com.quranapp.android.generated.resources.strTitleQuran
 import com.quranapp.android.navigation.HomeTab
 import com.quranapp.android.preferences.AppPreferences
+import com.quranapp.android.preferences.BackupPreferences
 import com.quranapp.android.screens.settings.StartHomeTabSheet
 import com.quranapp.android.theme.alpha
 import org.jetbrains.compose.resources.DrawableResource
@@ -83,6 +88,8 @@ fun MainBottomNavigationBar(
         modifier = modifier
             .fillMaxWidth()
             .background(colorScheme.surfaceContainer)
+            // Stop hit-testing from falling through to the pager behind the bar.
+            .pointerInput(Unit) {}
             .windowInsetsPadding(WindowInsets.navigationBars)
     ) {
         Row(
@@ -96,6 +103,7 @@ fun MainBottomNavigationBar(
                 title = Res.string.strLabelNavHome,
                 icon = Res.drawable.dr_icon_home,
                 isActive = currentTab == HomeTab.HOME,
+                badge = { HomeBadgeDot() },
                 onClick = { onSelectTab(HomeTab.HOME) },
                 onLongClick = onLongPress,
             )
@@ -144,6 +152,7 @@ private fun RowScope.BottomItem(
     title: StringResource,
     icon: DrawableResource,
     isActive: Boolean,
+    badge: (@Composable () -> Unit)? = null,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
 ) {
@@ -161,15 +170,40 @@ private fun RowScope.BottomItem(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Icon(
-            painterResource(icon),
-            contentDescription = stringResource(title),
-            tint = tint
-        )
+        Box {
+            Icon(
+                painterResource(icon),
+                contentDescription = stringResource(title),
+                tint = tint
+            )
+            if (badge != null) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .offset(x = 3.dp, y = (-2).dp),
+                ) {
+                    badge()
+                }
+            }
+        }
         Text(
             stringResource(title),
             style = typography.labelSmall,
             color = tint
         )
     }
+}
+
+@Composable
+private fun HomeBadgeDot() {
+    val hasBackupError = BackupPreferences.observeFileDeletedAlert()
+    val summary = rememberHomeUpdatesSummary()
+
+    if (!hasBackupError && !summary.hasAnyUpdate) return
+
+    Box(
+        modifier = Modifier
+            .size(8.dp)
+            .background(colorScheme.error, CircleShape)
+    )
 }

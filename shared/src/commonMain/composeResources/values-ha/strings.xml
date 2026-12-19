@@ -309,9 +309,12 @@
     <string name="strAyatulKursi">Ayatul Kursiyyu</string>
     <string name="strTitleInfo">Bayani!</string>
     <string name="strTitleOops">Kash!</string>
-    <string name="strMsgUpdateAvailable">AKWAI SABON SIGA! A sabunta manhajar domin samun sabbin abubuwa.</string>
-    <string name="strMsgUpdateAvailable4Dialog">AKWAI SABON SIGA!\nDa fatan a sabunta manhajar.</string>
-    <string name="strMsgUpdateAvailable2Continue">ANA BUƘATAR SABUNTAWA!\nA sabunta manhajar kafin a ci gaba.</string>
+    <string name="strMsgUpdateAvailable2Continue">A sabunta manhajar kafin a ci gaba.</string>
+    <string name="whats_new">Abin da ke sabo</string>
+    <plurals name="nUpdates">
+        <item quantity="one">Sabuntawa %1$d</item>
+        <item quantity="other">Sabuntawa %1$d</item>
+    </plurals>
     <string name="strLabelAllChapters">Dukkan Surori</string>
     <string name="strMsgDuaFor" formatted="false">Addu\'ar %1$s</string>
     <string name="strMsgDuaOf" formatted="false">Addu\'ar %1$s</string>

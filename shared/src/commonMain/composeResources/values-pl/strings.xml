@@ -249,9 +249,12 @@
     <string name="strAyatulKursi">Ajatul Kursi</string>
     <string name="strTitleInfo">Informacja!</string>
     <string name="strTitleOops">Ups!</string>
-    <string name="strMsgUpdateAvailable">DOSTĘPNA AKTUALIZACJA! Zaktualizuj aplikację, aby korzystać z najnowszych funkcji.</string>
-    <string name="strMsgUpdateAvailable4Dialog">DOSTĘPNA AKTUALIZACJA!\nZaktualizuj aplikację.</string>
-    <string name="strMsgUpdateAvailable2Continue">WYMAGANA AKTUALIZACJA!\nZaktualizuj aplikację, aby kontynuować.</string>
+    <string name="strMsgUpdateAvailable2Continue">Zaktualizuj aplikację, aby kontynuować.</string>
+    <string name="whats_new">Co nowego</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d aktualizacja</item>
+        <item quantity="other">%1$d aktualizacje</item>
+    </plurals>
     <string name="strLabelAllChapters">Wszystkie sury</string>
     <string name="strMsgDuaFor" formatted="false">Du'a o %1$s</string>
     <string name="strMsgDuaOf" formatted="false">Du'a %1$s</string>

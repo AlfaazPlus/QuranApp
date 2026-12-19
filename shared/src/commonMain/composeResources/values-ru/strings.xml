@@ -242,11 +242,12 @@
     <string name="strAyatulKursi">Аят аль-Курсий</string>
     <string name="strTitleInfo">Информация!</string>
     <string name="strTitleOops">Ой!</string>
-    <string name="strMsgUpdateAvailable">ДОСТУПНО ОБНОВЛЕНИЕ! Пожалуйста, обновите приложение для доступа к новейшим функциям.</string>
-    <string name="strMsgUpdateAvailable4Dialog">ДОСТУПНО ОБНОВЛЕНИЕ!
-    \nПожалуйста, обновите приложение.</string>
-    <string name="strMsgUpdateAvailable2Continue">ТРЕБУЕТСЯ ОБНОВЛЕНИЕ!
-    \nПожалуста, обновите приложение, чтобы продолжить.</string>
+    <string name="strMsgUpdateAvailable2Continue">Пожалуста, обновите приложение, чтобы продолжить.</string>
+    <string name="whats_new">Что нового</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d обновление</item>
+        <item quantity="other">Обновлений: %1$d</item>
+    </plurals>
     <string name="strLabelAllChapters">Все главы</string>
     <string name="strMsgDuaFor" formatted="false">Дуа за %1$s</string>
     <string name="strMsgReferenceInQuran" formatted="false">%1$s в Коране</string>

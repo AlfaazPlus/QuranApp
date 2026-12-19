@@ -11,6 +11,8 @@ import com.quranapp.android.api.models.AppUpdate
 import com.quranapp.android.platform.Platform
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,7 +24,11 @@ data class UpdateBannerDecision(
     val showCriticalDialog: Boolean,
     val showMajorDialog: Boolean,
     val showInlineBanner: Boolean,
-)
+    val availableUpdates: List<AppUpdate> = emptyList(),
+) {
+    val latestUpdate: AppUpdate? = availableUpdates.firstOrNull()
+    val hasNotes: Boolean = availableUpdates.any { !it.updateNotes.isNullOrBlank() }
+}
 
 class UpdateManager private constructor() {
     companion object {
@@ -35,18 +41,21 @@ class UpdateManager private constructor() {
 
         private const val DIR_NAME = "other"
 
+        @Volatile
         private var INSTANCE: UpdateManager? = null
 
         fun getInstance(): UpdateManager {
-            if (INSTANCE == null) {
-                INSTANCE = UpdateManager()
+            return INSTANCE ?: synchronized(this) {
+                INSTANCE ?: UpdateManager().also { INSTANCE = it }
             }
-
-            return INSTANCE!!
         }
     }
 
-    private fun updatesFile() = AppFiles.savedFile(DIR_NAME, "app_updates.json")
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private var refreshJob: Job? = null
+
+    private fun updatesFile() = AppFiles.savedFile(DIR_NAME, "app_updates_v2.json")
+    private fun legacyUpdatesFile() = AppFiles.savedFile(DIR_NAME, "app_updates.json")
 
     private val _bannerDecision = MutableStateFlow(getBannerDecision())
     val bannerDecision: StateFlow<UpdateBannerDecision> = _bannerDecision.asStateFlow()
@@ -56,7 +65,8 @@ class UpdateManager private constructor() {
     }
 
     fun refreshAppUpdatesJson() {
-        CoroutineScope(Dispatchers.IO).launch { fetchAndSaveUpdates() }
+        if (refreshJob?.isActive == true) return
+        refreshJob = scope.launch { fetchAndSaveUpdates() }
     }
 
     private suspend fun fetchAndSaveUpdates() {
@@ -81,7 +91,7 @@ class UpdateManager private constructor() {
     }
 
     fun check4CriticalUpdate(): Boolean {
-        val decision = getBannerDecision()
+        val decision = _bannerDecision.value
 
         if (decision.showCriticalDialog) {
             Logger.print("UpdateManager:", "Critical update available")
@@ -92,31 +102,35 @@ class UpdateManager private constructor() {
     }
 
     fun getBannerDecision(): UpdateBannerDecision {
-        val priority = getMostImportantUpdate().priority
+        val currentAppVersion = APP_VERSION_CODE.toLong()
+        val newerUpdates = getAvailableUpdates()
+            .filter { it.version > currentAppVersion }
+            .sortedByDescending { it.version }
+
+        val priority = newerUpdates.maxOfOrNull { it.priority } ?: NONE
 
         return UpdateBannerDecision(
             priority = priority,
             showCriticalDialog = priority == CRITICAL,
             showMajorDialog = priority == MAJOR,
             showInlineBanner = priority in MAJOR downTo COSMETIC,
+            availableUpdates = newerUpdates,
         )
     }
 
-    private fun getMostImportantUpdate(): AppUpdate {
-        val currentAppVersion = APP_VERSION_CODE.toLong()
-
-        return getAvailableUpdates()
-            .filter { it.version > currentAppVersion }
-            .sortedByDescending { it.priority }
-            .firstOrNull() ?: AppUpdate(0, NONE)
-    }
-
     private fun getAvailableUpdates(): List<AppUpdate> {
+        MockUpdateManager.mockUpdates()?.let { return it }
+
         return try {
             val file = updatesFile().toFile()
+            val target = if (file.exists() && file.length() > 0L) {
+                file
+            } else {
+                legacyUpdatesFile().toFile()
+            }
 
-            if (file.exists()) {
-                JsonHelper.json.decodeFromString(file.readText())
+            if (target.exists() && target.length() > 0L) {
+                JsonHelper.json.decodeFromString(target.readText())
             } else {
                 emptyList()
             }

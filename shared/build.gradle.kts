@@ -112,6 +112,8 @@ kotlin {
             implementation(libs.datastore.core.okio)
             implementation(libs.apolloApi)
             implementation(libs.jsonSchemaValidator)
+            implementation(libs.multiplatform.markdown.renderer.m3)
+            implementation(libs.multiplatform.markdown.renderer.coil3)
         }
 
         androidMain.dependencies {

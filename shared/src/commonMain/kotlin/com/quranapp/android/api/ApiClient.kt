@@ -42,8 +42,17 @@ object ApiClient {
     )
 
 
-    suspend fun getAppUpdates(): List<AppUpdate> =
-        getJson(ghRepoUrl("inventory/versions/app_updates.json"))
+    suspend fun getAppUpdates(): List<AppUpdate> {
+        return try {
+            getJson(ghRepoUrl("inventory/versions/app_updates_v2.json"))
+        } catch (e: ProxyHttpException) {
+            if (e.code == 404) {
+                getJson(ghRepoUrl("inventory/versions/app_updates.json"))
+            } else {
+                throw e
+            }
+        }
+    }
 
     suspend fun getResourcesVersions(): ResourcesVersions =
         getJson(ghRepoUrl("inventory/versions/resources_versions.json"))

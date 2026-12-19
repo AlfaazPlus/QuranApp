@@ -224,11 +224,12 @@
     <string name="strMsgSearchWordPartExample">بۆ نمونە: \'پیاو\' لە \'مرۆڤایەتیدا\'</string>
     <string name="strMsgNoInternetLong">ئینتەرنێت بەردەست نییە، دڵنیابەرەوە لەوەی هێڵی ئینتەرنێتەکەت چالاککراوە لەڕێی وایفای یان داتای مۆبایل، پاشان دووبارە هەوڵبدەرەوە.</string>
     <string name="strTextPleaseWait">تکایە چاوەڕوانبە…</string>
-    <string name="strMsgUpdateAvailable">وەشانی نوێ بەردەستە! تکایە بەرنامەکە تازە بکەرەوە بۆ بینینی تایبەتمەندیە نوێیەکان.</string>
-    <string name="strMsgUpdateAvailable4Dialog">نوێکردنەوە بەردەستە!
-    \nتکایە بەرنامەکە تازە بکەرەوە.</string>
-    <string name="strMsgUpdateAvailable2Continue">نوێکردنەوە پێویستە!
-    \nتکایە بەرنامەکە تازە بکەرەوە بۆ بەردەوامبوون.</string>
+    <string name="strMsgUpdateAvailable2Continue">تکایە بەرنامەکە تازە بکەرەوە بۆ بەردەوامبوون.</string>
+    <string name="whats_new">چی نوێیە</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d نوێکردنەوە</item>
+        <item quantity="other">%1$d نوێکردنەوە</item>
+    </plurals>
     <string name="strMsgReferenceInQuran" formatted="false">%1$s لە قورئاندا</string>
     <string name="strMsgHistoryRemove">لابردنی مێژووی خوێندنەوە؟</string>
     <string name="strMsgSearchNoResultsFoundIn" formatted="false">هیچ ئەنجامێک نەدۆزرایەوە لە %1$s، دا تکایە دڵنیابەرەوە لەوەی بەدروستی نوسیوتە یان لە شوێنێکی ترا بگەڕێ.</string>

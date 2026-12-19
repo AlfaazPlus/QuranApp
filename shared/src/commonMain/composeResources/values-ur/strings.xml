@@ -196,11 +196,12 @@
     <string name="strAyatulKursi">اية الكرسي</string>
     <string name="strTitleInfo">معلومات!</string>
     <string name="strTitleOops">افسوس!</string>
-    <string name="strMsgUpdateAvailable">اپ ڈیٹ دستیاب ہے! تازہ ترین خصوصیات حاصل کرنے کے لیے براہ کرم ایپ کو اپ ڈیٹ کریں۔</string>
-    <string name="strMsgUpdateAvailable4Dialog">اپ ڈیٹ دستیاب ہے!
-    \nبراہ کرم ایپ کو اپ ڈیٹ کریں۔</string>
-    <string name="strMsgUpdateAvailable2Continue">اپ ڈیٹ کی ضرورت ہے!
-    \nجاری رکھنے کے لیے براہ کرم ایپ کو اپ ڈیٹ کریں۔</string>
+    <string name="strMsgUpdateAvailable2Continue">جاری رکھنے کے لیے براہ کرم ایپ کو اپ ڈیٹ کریں۔</string>
+    <string name="whats_new">نیا کیا ہے</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d اپ ڈیٹ</item>
+        <item quantity="other">%1$d اپ ڈیٹس</item>
+    </plurals>
     <string name="strLabelAllChapters">تمام سورہ</string>
     <string name="strLabelQuickLinks">فوری رابطے</string>
     <string name="strLabelLater">بعد میں</string>

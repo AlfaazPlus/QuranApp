@@ -150,7 +150,6 @@
     <string name="strLabelNavHome">صفحه اصلی</string>
     <string name="strMsgNoInternet">لطفا اتصال اینترنت خود را بررسی کنید.</string>
     <string name="strTitleInfo">اطلاعات!</string>
-    <string name="strMsgUpdateAvailable">به روز رسانی در دسترس است! لطفاً برای دریافت آخرین ویژگی‌ها، برنامه را به‌روزرسانی کنید.</string>
     <string name="strMsgReferenceDuas">چند دعا از قرآن جمع کرد.</string>
     <string name="strMsgReadShowupHere">سابقه خواندن شما در اینجا نشان داده می شود.</string>
     <string name="strMsgSearchNoResultsFound">نتیجه ای پیدا نشد. لطفاً فیلترهای جستجو را بررسی کنید یا در ترجمه دیگری جستجو کنید.</string>
@@ -203,10 +202,12 @@
     <string name="strTextPleaseWait">لطفا صبر کنید…</string>
     <string name="strAyatulKursi">آیت الکرسی</string>
     <string name="strTitleOops">اوه!</string>
-    <string name="strMsgUpdateAvailable4Dialog">به روز رسانی در دسترس است!
-    \nلطفا برنامه را به روز کنید.</string>
-    <string name="strMsgUpdateAvailable2Continue">به روزرسانی نیاز است!
-    \nبرای ادامه، لطفاً برنامه را به‌روزرسانی کنید.</string>
+    <string name="strMsgUpdateAvailable2Continue">برای ادامه، لطفاً برنامه را به‌روزرسانی کنید.</string>
+    <string name="whats_new">تغییرات جدید</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d به‌روزرسانی</item>
+        <item quantity="other">%1$d به‌روزرسانی</item>
+    </plurals>
     <string name="strLabelAllChapters">همه فصل ها</string>
     <string name="strMsgTranslNoneSelected">ترجمه ای انتخاب نشده است. برای یافتن ترجمه ها به تنظیمات بروید.</string>
     <string name="strDescAddToBookmarks">افزودن به نشانک ها</string>

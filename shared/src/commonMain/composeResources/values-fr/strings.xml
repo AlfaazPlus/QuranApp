@@ -167,9 +167,6 @@
     <string name="strLabelNavSearch">Recherche</string>
     <string name="strAyatulKursi">Âyatul Kursî</string>
     <string name="strTitleInfo">Info !</string>
-    <string name="strMsgUpdateAvailable">MISE À JOUR DISPONIBLE ! Veuillez mettre à jour l\'application pour obtenir les dernières fonctionnalités.</string>
-    <string name="strMsgUpdateAvailable4Dialog">MISE A JOUR DISPONIBLE !
-    \nVeuillez mettre à jour l\'application.</string>
     <string name="strLabelAllChapters">Tous les chapitres</string>
     <string name="strMsgReferenceInQuran" formatted="false">%1$s dans Le Coran</string>
     <string name="strMsgReferenceDuas">Quelques invocations provenant du Coran.</string>
@@ -202,8 +199,12 @@
     <string name="strTitleTranslations">Traductions</string>
     <string name="strTitleFilters">Filtres</string>
     <string name="strTitleSelectReciter">Sélectionner le récitateur</string>
-    <string name="strMsgUpdateAvailable2Continue">MISE A JOUR REQUISE !
-    \nVeuillez mettre à jour l\'application pour continuer.</string>
+    <string name="strMsgUpdateAvailable2Continue">Veuillez mettre à jour l\'application pour continuer.</string>
+    <string name="whats_new">Nouveautés</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d mise à jour</item>
+        <item quantity="other">%1$d mises à jour</item>
+    </plurals>
     <string name="strMsgSearchOneResultFoundIn" formatted="false">Un seul résultat trouvé dans %1$s</string>
     <string name="strMsgTranslNoneSelected">Aucune traduction n\'est sélectionnée. Accédez aux paramètres pour rechercher des traductions.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">Un maximum de %1$d traductions peuvent être sélectionnés en même temps. Veuillez en désélectionner une avant d\'en sélectionner une autre. Ceci est fait afin d\'éviter une perte de performances.</string>

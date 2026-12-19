@@ -151,8 +151,12 @@
     <string name="strTextPleaseWait">Сураныч, күтө туруңуз…</string>
     <string name="strAyatulKursi">Аят ал-Курсий</string>
     <string name="strTitleOops">Ой!</string>
-    <string name="strMsgUpdateAvailable">ЖАҢЫРТУУ ЖЕТКИЛИКТҮҮ! Акыркы функцияларды алуу үчүн тиркемени жаңыртыңыз.</string>
-    <string name="strMsgUpdateAvailable2Continue">Жаңыртуу зарыл!\nУлантуу үчүн тиркемени жаңыртыңыз.</string>
+    <string name="strMsgUpdateAvailable2Continue">Улантуу үчүн тиркемени жаңыртыңыз.</string>
+    <string name="whats_new">Жаңылыктар</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d жаңыртуу</item>
+        <item quantity="other">%1$d жаңыртуу</item>
+    </plurals>
     <string name="strLabelAllChapters">Бардык бөлүмдөр</string>
     <string name="strMsgDuaFor" formatted="false">%1$s үчүн</string>
     <string name="strMsgDuaOf" formatted="false">%1$s дубасы</string>
@@ -258,7 +262,6 @@
     <string name="strTitleInfo">Маалымат!</string>
     <string name="strMsgNoInternetLong">Интернет жок. Wi-Fi же мобилдик дайындарды күйгүзүңүз жана кайра аракет кылыңыз.</string>
     <string name="msgDownloadKFQPCResources">Бул шрифтти колдоуу үчүн ага керектүү ресурстарды жүктөшүңуз керек:</string>
-    <string name="strMsgUpdateAvailable4Dialog">ЖАҢЫРТУУ ЖЕТКИЛИКТҮҮ!\nТиркемени жаңыртыңыз.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">Эң көп %1$d котормо тандала алат. Өндүрүмдүүлүктү сактоо үчүн мурунку котормону өчүрүңүз.</string>
     <string name="strMsgTranslNoneSelected">Котормо тандалган жок. Жөндөөлөрдөн тандаңыз.</string>
     <string name="logRemoved">Журнал өчүрүлдү</string>

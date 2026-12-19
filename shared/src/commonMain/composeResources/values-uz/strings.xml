@@ -309,9 +309,12 @@
     <string name="strAyatulKursi">Oyatul Kursiy</string>
     <string name="strTitleInfo">Ma’lumot!</string>
     <string name="strTitleOops">Voy!</string>
-    <string name="strMsgUpdateAvailable">YANGILANISH MAVJUD! Eng so‘nggi imkoniyatlardan foydalanish uchun ilovani yangilang.</string>
-    <string name="strMsgUpdateAvailable4Dialog">YANGILANISH MAVJUD!\nIltimos, ilovani yangilang.</string>
-    <string name="strMsgUpdateAvailable2Continue">YANGILASH TALAB ETILADI!\nDavom etish uchun ilovani yangilang.</string>
+    <string name="strMsgUpdateAvailable2Continue">Davom etish uchun ilovani yangilang.</string>
+    <string name="whats_new">Yangiliklar</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d ta yangilanish</item>
+        <item quantity="other">%1$d ta yangilanish</item>
+    </plurals>
     <string name="strLabelAllChapters">Barcha suralar</string>
     <string name="strMsgDuaFor" formatted="false">%1$s uchun duo</string>
     <string name="strMsgDuaOf" formatted="false">%1$s duosi</string>

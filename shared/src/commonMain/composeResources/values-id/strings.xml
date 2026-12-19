@@ -203,9 +203,12 @@
     <string name="strTitleOops">Ups!</string>
     <string name="strTitleInfo">Informasi!</string>
     <string name="strAyatulKursi">Ayat Kursi</string>
-    <string name="strMsgUpdateAvailable">PEMBARUAN TERSEDIA! Tolong perbarui aplikasi untuk mendapatkan fitur terbaru.</string>
-    <string name="strMsgUpdateAvailable4Dialog">PEMBARUAN TERSEDIA!\nTolong perbarui aplikasi.</string>
-    <string name="strMsgUpdateAvailable2Continue">PEMBARUAN DIPERLUKAN!\nTolong perbarui aplikasi untuk melanjutkan.</string>
+    <string name="strMsgUpdateAvailable2Continue">Tolong perbarui aplikasi untuk melanjutkan.</string>
+    <string name="whats_new">Yang baru</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d pembaruan</item>
+        <item quantity="other">%1$d pembaruan</item>
+    </plurals>
     <string name="strLabelAllChapters">Semua Surah</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">Menemukan ayat yang sesuai %1$s dengan total %2$d lokasi.</string>
     <string name="strMsgReferenceInQuran" formatted="false">%1$s di Al Quran</string>

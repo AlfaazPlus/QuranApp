@@ -205,9 +205,12 @@
     <string name="strMsgBookmarkDeleteSelected">തിരഞ്ഞെടുത്ത ബുക്ക്മാർക്കുകൾ നീക്കം ചെയ്യപ്പെടും.</string>
     <string name="strMsgBookmarkRemoved">ബുക്ക്‌മാർക്കുകളിൽ നിന്ന് വാക്യം നീക്കം ചെയ്തു</string>
     <string name="strMsgBookmarkDeleteAll">എല്ലാ ബുക്ക്മാർക്കുകളും നീക്കം ചെയ്യപ്പെടും.</string>
-    <string name="strMsgUpdateAvailable4Dialog">അപ്ഡേറ്റ് ലഭ്യമാണ്! \nആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക.</string>
-    <string name="strMsgUpdateAvailable2Continue">അപ്ഡേറ്റ് ആവശ്യമാണ്! \nതുടരാൻ ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക.</string>
-    <string name="strMsgUpdateAvailable">അപ്ഡേറ്റ് ലഭ്യമാണ്! ഏറ്റവും പുതിയ ഫീച്ചറുകൾ ലഭിക്കാൻ ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക.</string>
+    <string name="strMsgUpdateAvailable2Continue">തുടരാൻ ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക.</string>
+    <string name="whats_new">പുതിയതെന്താണ്</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d അപ്‌ഡേറ്റ്</item>
+        <item quantity="other">%1$d അപ്‌ഡേറ്റുകൾ</item>
+    </plurals>
     <string name="strMsgReferenceInQuran" formatted="false">ഖുറാനിൽ %1$s</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">ആകെ %2$d സ്ഥലങ്ങളിൽ %1$s എന്നതുമായി ബന്ധപ്പെട്ട വാക്യങ്ങൾ കണ്ടെത്തി.</string>
     <string name="strMsgReferenceDuas">ഖുർആനിൽ നിന്ന് കുറച്ച് ദുആകൾ ശേഖരിച്ചു.</string>

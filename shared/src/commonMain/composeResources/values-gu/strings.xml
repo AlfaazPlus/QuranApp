@@ -255,11 +255,12 @@
     <string name="strAyatulKursi">આયતુલ કુર્સી</string>
     <string name="strTitleInfo">માહિતી!</string>
     <string name="strTitleOops">અરે!</string>
-    <string name="strMsgUpdateAvailable">અપડેટ ઉપલબ્ધ! નવીનતમ સુવિધાઓ મેળવવા માટે કૃપા કરીને એપ્લિકેશનને અપડેટ કરો.</string>
-    <string name="strMsgUpdateAvailable4Dialog">અપડેટ ઉપલબ્ધ!
-    \nકૃપા કરીને એપ્લિકેશન અપડેટ કરો.</string>
-    <string name="strMsgUpdateAvailable2Continue">અપડેટ જરૂરી!
-    \nચાલુ રાખવા માટે કૃપા કરીને એપ્લિકેશન અપડેટ કરો.</string>
+    <string name="strMsgUpdateAvailable2Continue">ચાલુ રાખવા માટે કૃપા કરીને એપ્લિકેશન અપડેટ કરો.</string>
+    <string name="whats_new">નવું શું છે</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d અપડેટ</item>
+        <item quantity="other">%1$d અપડેટ્સ</item>
+    </plurals>
     <string name="strMsgReferenceInQuran" formatted="false">કુરાનમાં %1$s</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">કુલ %2$d સ્થાનો પર %1$s થી સંબંધિત આયત મળ્યા.</string>
     <string name="titleDownloadScriptResources">આ સ્ક્રિપ્ટ માટે સંસાધનો ડાઉનલોડ કરીએ\?</string>

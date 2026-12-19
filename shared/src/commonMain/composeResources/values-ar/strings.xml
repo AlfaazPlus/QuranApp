@@ -203,10 +203,12 @@
     <string name="strMsgNoInternetLong">لا يوجد اتصال بالإنترنت. تأكد من تشغيل Wi-Fi أو البيانات الخلوية، ثم حاول مرة أخرى.</string>
     <string name="strMsgSomethingWrong">حدث خطأ ما!</string>
     <string name="strTextPleaseWait">الرجاء الإنتظار…</string>
-    <string name="strMsgUpdateAvailable4Dialog">تحديث متاح!
-    \nيرجى تحديث التطبيق.</string>
-    <string name="strMsgUpdateAvailable2Continue">مطلوب التحديث!
-    \nيرجى تحديث التطبيق للإستمرار.</string>
+    <string name="strMsgUpdateAvailable2Continue">يرجى تحديث التطبيق للإستمرار.</string>
+    <string name="whats_new">ما الجديد</string>
+    <plurals name="nUpdates">
+        <item quantity="one">تحديث واحد</item>
+        <item quantity="other">%1$d تحديثات</item>
+    </plurals>
     <string name="strLabelAllChapters">كل السور</string>
     <string name="strTitleReadHistory">سجل القراءة</string>
     <string name="strMsgReferenceDuas">بعض من الأدعية القرآنية.</string>
@@ -233,7 +235,6 @@
     <string name="onboardDescTheme">يمكنك تغيرها فيما بعد.</string>
     <string name="strMsgReadShowupHere">هنا سيعرض سجل قراءتك.</string>
     <string name="strMsgSearchNoResultsFound">لم يتم العثور على نتائج. يرجى التحقق من عوامل تصفية البحث أو البحث في ترجمة أخرى.</string>
-    <string name="strMsgUpdateAvailable">تحديث متاح! يرجى تحديث التطبيق للحصول على أحدث الميزات.</string>
     <string name="strMsgBookmarkAddFailed">فشلت إضافة الآية إلى الإشارات المرجعية</string>
     <string name="strMsgBookmarkAddedAlready">الآية موجودة مسبقًا في الإشارات المرجعية</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">لم يتم العثور على نتائج. يرجى التحقق من عوامل تصفية البحث.</string>

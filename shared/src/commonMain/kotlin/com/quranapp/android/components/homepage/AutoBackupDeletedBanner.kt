@@ -1,17 +1,13 @@
 package com.quranapp.android.components.homepage
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme.colorScheme
-import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,29 +37,27 @@ fun AutoBackupDeletedBanner() {
 
     val scope = rememberCoroutineScope()
 
-    Card(
+    HomeCompactBanner(
+        accentColor = colorScheme.error,
         onClick = {
             Platform.navigator.navigate(AppRoute.Screen(AppRoutes.EXPORT_IMPORT))
         },
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 10.dp, vertical = 6.dp),
-        shape = shapes.medium,
-        colors = CardDefaults.cardColors(containerColor = colorScheme.surface),
-        border = BorderStroke(1.dp, colorScheme.error.copy(alpha = 0.5f)),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, top = 6.dp, end = 4.dp, bottom = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                .padding(start = 12.dp, top = 6.dp, end = 2.dp, bottom = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                painter = painterResource(Res.drawable.ic_auto_backup),
-                contentDescription = null,
-                modifier = Modifier.size(22.dp),
-            )
+            HomeCompactBannerIconBadge(accentColor = colorScheme.error) {
+                Icon(
+                    painter = painterResource(Res.drawable.ic_auto_backup),
+                    contentDescription = null,
+                    tint = colorScheme.error,
+                    modifier = Modifier.size(18.dp),
+                )
+            }
 
             Text(
                 text = stringResource(Res.string.autoBackupFileDeleted),

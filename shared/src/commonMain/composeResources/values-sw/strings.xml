@@ -309,9 +309,12 @@
     <string name="strAyatulKursi">Ayatul Kursi</string>
     <string name="strTitleInfo">Taarifa!</string>
     <string name="strTitleOops">Samahani!</string>
-    <string name="strMsgUpdateAvailable">SASISHO LINAPATIKANA! Tafadhali sasisha programu ili kupata vipengele vipya zaidi.</string>
-    <string name="strMsgUpdateAvailable4Dialog">SASISHO LINAPATIKANA!\nTafadhali sasisha programu.</string>
-    <string name="strMsgUpdateAvailable2Continue">SASISHO LINAHITAJIKA!\nTafadhali sasisha programu ili kuendelea.</string>
+    <string name="strMsgUpdateAvailable2Continue">Tafadhali sasisha programu ili kuendelea.</string>
+    <string name="whats_new">Kilicho kipya</string>
+    <plurals name="nUpdates">
+        <item quantity="one">Sasisho %1$d</item>
+        <item quantity="other">Sasisho %1$d</item>
+    </plurals>
     <string name="strLabelAllChapters">Sura Zote</string>
     <string name="strMsgDuaFor" formatted="false">Dua kwa ajili ya %1$s</string>
     <string name="strMsgDuaOf" formatted="false">Dua ya %1$s</string>

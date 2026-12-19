@@ -57,7 +57,7 @@ fun HomeTabbedSection() {
                     text = {
                         Text(
                             stringResource(Res.string.labelRecommended),
-                            style = typography.labelLarge
+                            style = typography.labelMedium
                         )
                     },
                     selectedContentColor = Color.White,
@@ -68,7 +68,7 @@ fun HomeTabbedSection() {
                     onClick = { selectedTabIndex = 1 },
                     text = {
                         Text(
-                            stringResource(Res.string.strTitleVOTD), style = typography.labelLarge
+                            stringResource(Res.string.strTitleVOTD), style = typography.labelMedium
                         )
                     },
                     selectedContentColor = Color.White,

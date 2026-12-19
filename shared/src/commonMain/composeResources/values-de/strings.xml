@@ -184,8 +184,12 @@
     <string name="strAyatulKursi">Ayatul Kurs</string>
     <string name="strTitleInfo">Info!</string>
     <string name="strTitleOops">Ups!</string>
-    <string name="strMsgUpdateAvailable2Continue">AKTUALISIERUNG ERFORDERLICH!
-    \nBitte aktualisieren Sie die App, um fortzufahren.</string>
+    <string name="strMsgUpdateAvailable2Continue">Bitte aktualisieren Sie die App, um fortzufahren.</string>
+    <string name="whats_new">Neuigkeiten</string>
+    <plurals name="nUpdates">
+        <item quantity="one">%1$d Update</item>
+        <item quantity="other">%1$d Updates</item>
+    </plurals>
     <string name="strMsgReferenceInQuran" formatted="false">%1$s im Koran</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">Gefundene Verse mit Bezug zu %1$s an insgesamt %2$d Stellen.</string>
     <string name="titleDownloadScriptResources">Ressourcen für dieses Schriftsystem herunterladen\?</string>
@@ -232,9 +236,6 @@
     <string name="strMsgEnterValidRange">Bitte geben Sie einen gültigen Bereich ein</string>
     <string name="strMsgShareRange" formatted="false">Bereich eingeben zwischen %1$d–%2$d</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">Maximal %1$d Übersetzungen können auf einmal ausgewählt werden. Bitte heben Sie eine Auswahl auf, bevor Sie eine andere auswählen. Dies vermeidet Leistungsverluste.</string>
-    <string name="strMsgUpdateAvailable">UPDATE VERFÜGBAR! Bitte aktualisieren Sie die App, um die neuesten Funktionen zu erhalten.</string>
-    <string name="strMsgUpdateAvailable4Dialog">UPDATE VERFÜGBAR!
-    \nBitte aktualisieren Sie die App.</string>
     <string name="strMsgNoInternetLong">Keine Internetverbindung. Vergewissern Sie sich, dass WLAN oder mobile Daten aktiviert sind und versuchen Sie es erneut.</string>
     <string name="strTextPleaseWait">Bitte warten…</string>
     <string name="strLabelAllChapters">Alle Kapitel</string>
