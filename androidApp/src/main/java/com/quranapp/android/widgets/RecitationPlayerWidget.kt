@@ -91,7 +91,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
-import org.jetbrains.compose.resources.stringResource
 import java.util.concurrent.atomic.AtomicBoolean
 
 private data class RecitationWidgetRefreshTrigger(
@@ -106,6 +105,9 @@ private data class RecitationPlayerWidgetUiState(
     val artwork: Bitmap,
     val title: String,
     val subtitle: String,
+    val previousLabel: String,
+    val playPauseLabel: String,
+    val nextLabel: String,
     val isPlaying: Boolean,
     val isLoading: Boolean,
     val colors: ColorScheme,
@@ -138,6 +140,8 @@ private class RecitationPlayerGlanceWidget : GlanceAppWidget() {
     override val stateDefinition = PreferencesGlanceStateDefinition
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
+        val appName = getString(Res.string.app_name)
+
         provideContent {
             val sizes = LocalSize.current
             val glanceState = currentState<Preferences>()
@@ -155,7 +159,7 @@ private class RecitationPlayerGlanceWidget : GlanceAppWidget() {
                 }
             }
 
-            RecitationPlayerGlanceContent(context, state)
+            RecitationPlayerGlanceContent(context, appName = appName, state = state)
         }
     }
 }
@@ -163,6 +167,7 @@ private class RecitationPlayerGlanceWidget : GlanceAppWidget() {
 @Composable
 private fun RecitationPlayerGlanceContent(
     context: Context,
+    appName: String,
     state: RecitationPlayerWidgetUiState?,
 ) {
     if (state == null) {
@@ -174,7 +179,7 @@ private fun RecitationPlayerGlanceContent(
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = stringResource(Res.string.app_name),
+                text = appName,
                 style = TextStyle(
                     color = ColorProvider(Color.White),
                     fontWeight = FontWeight.Bold,
@@ -246,7 +251,7 @@ private fun RecitationPlayerGlanceContent(
                 WidgetIconButton(
                     colors = state.colors,
                     icon = R.drawable.ic_skip_back,
-                    contentDescription = stringResource(Res.string.strLabelPrevious),
+                    contentDescription = state.previousLabel,
                     onClick = actionRunCallback<RecitationPlayerPreviousAction>(),
                     sizeDp = 38,
                 )
@@ -257,13 +262,7 @@ private fun RecitationPlayerGlanceContent(
                     colors = state.colors,
                     isLoading = state.isLoading,
                     isPlaying = state.isPlaying,
-                    contentDescription = stringResource(
-                        when {
-                            state.isLoading -> Res.string.textPreparingAudio
-                            state.isPlaying -> Res.string.strLabelPause
-                            else -> Res.string.strLabelPlay
-                        }
-                    ),
+                    contentDescription = state.playPauseLabel,
                     onClick = actionRunCallback<RecitationPlayerToggleAction>(),
                     sizeDp = 44,
                 )
@@ -273,7 +272,7 @@ private fun RecitationPlayerGlanceContent(
                 WidgetIconButton(
                     colors = state.colors,
                     icon = R.drawable.ic_skip_forward,
-                    contentDescription = stringResource(Res.string.strLabelNext),
+                    contentDescription = state.nextLabel,
                     onClick = actionRunCallback<RecitationPlayerNextAction>(),
                     sizeDp = 38,
                 )
@@ -392,6 +391,14 @@ private suspend fun buildRecitationPlayerWidgetState(
             setClass(context, ActivityReader::class.java)
         }
 
+    val playPauseLabel = getString(
+        when {
+            isLoading -> Res.string.textPreparingAudio
+            isPlaying -> Res.string.strLabelPause
+            else -> Res.string.strLabelPlay
+        }
+    )
+
     return RecitationPlayerWidgetUiState(
         artwork = RecitationChapterArtwork.getChapterArtworkBitmap(
             context,
@@ -400,6 +407,9 @@ private suspend fun buildRecitationPlayerWidgetState(
         ),
         title = getString(Res.string.strLabelSurah, chapterName),
         subtitle = reciterName,
+        previousLabel = getString(Res.string.strLabelPrevious),
+        playPauseLabel = playPauseLabel,
+        nextLabel = getString(Res.string.strLabelNext),
         isPlaying = isPlaying,
         isLoading = isLoading,
         colors = colorScheme,

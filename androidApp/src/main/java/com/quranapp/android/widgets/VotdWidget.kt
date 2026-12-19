@@ -95,7 +95,6 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
-import org.jetbrains.compose.resources.stringResource
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.max
 import kotlin.math.min
@@ -142,6 +141,8 @@ private class VotdGlanceWidget : GlanceAppWidget() {
     override val stateDefinition = PreferencesGlanceStateDefinition
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
+        val title = getString(Res.string.strTitleVOTD)
+
         provideContent {
             val sizes = LocalSize.current
             val glanceState = currentState<Preferences>()
@@ -160,14 +161,18 @@ private class VotdGlanceWidget : GlanceAppWidget() {
                 }
             }
 
-            VotdGlanceContent(context, state = state)
+            VotdGlanceContent(context, title = title, state = state)
         }
     }
 }
 
 
 @Composable
-private fun VotdGlanceContent(context: Context, state: VotdWidgetUiState?) {
+private fun VotdGlanceContent(
+    context: Context,
+    title: String,
+    state: VotdWidgetUiState?,
+) {
     if (state == null) {
         Box(
             modifier = GlanceModifier
@@ -176,7 +181,7 @@ private fun VotdGlanceContent(context: Context, state: VotdWidgetUiState?) {
                 .cornerRadius(16.dp)
         ) {
             Text(
-                text = stringResource(Res.string.strTitleVOTD),
+                text = title,
                 modifier = GlanceModifier.padding(12.dp),
                 style = TextStyle(
                     color = ColorProvider(Color.White),
@@ -212,7 +217,7 @@ private fun VotdGlanceContent(context: Context, state: VotdWidgetUiState?) {
                 verticalAlignment = Alignment.Vertical.CenterVertically,
             ) {
                 Text(
-                    text = stringResource(Res.string.strTitleVOTD),
+                    text = title,
                     modifier = GlanceModifier
                         .background(Color.White.alpha(0.12f))
                         .padding(horizontal = 10.dp, vertical = 4.dp)
