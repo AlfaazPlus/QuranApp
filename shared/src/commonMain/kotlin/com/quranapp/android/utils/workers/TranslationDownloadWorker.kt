@@ -17,6 +17,7 @@ import com.quranapp.android.task.TaskWorker
 import com.quranapp.android.utils.app.AppFiles
 import com.quranapp.android.utils.app.Logger
 import com.quranapp.android.utils.miscellenous.isGzip
+import java.util.zip.GZIPInputStream
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -101,14 +102,14 @@ class TranslationDownloadWorker() : TaskWorker {
 
             if (context.isCancelled) throw CancellationException("Translation download cancelled")
 
-            val content = if (tmpFile.isGzip()) {
-                AppFiles.readTextGzipped(tmpFile)
-            } else {
-                AppFiles.readText(tmpFile)
+            val isGzipped = tmpFile.isGzip()
+            tmpFile.toFile().inputStream().buffered().use { raw ->
+                val stream = if (isGzipped) GZIPInputStream(raw) else raw
+                stream.use { input ->
+                    DatabaseProvider.getTranslationRepository()
+                        .store(bookInfo, input)
+                }
             }
-
-            DatabaseProvider.getTranslationRepository()
-                .store(bookInfo, content)
 
             SearchIndexScheduler.enqueueSlug(bookInfo.slug)
         } finally {

@@ -21,14 +21,25 @@ import io.ktor.http.encodeURLParameter
 import io.ktor.http.isSuccess
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.coroutines.CancellationException
+import okhttp3.ConnectionPool
+import okhttp3.OkHttpClient
 import okio.Path
+import java.util.concurrent.TimeUnit
 
 @OptIn(ExperimentalSerializationApi::class)
 object ApiClient {
     var githubProxyBaseUrl: String = ApiConfig.GH_PROXY_BASE_URL
     var githubLikeProxyBaseUrl: String = ApiConfig.GH_PROXY_ROOT
 
-    internal val client: HttpClient = createApiHttpClient(OkHttp.create())
+    internal val okHttpClient: OkHttpClient = OkHttpClient.Builder()
+        .connectionPool(ConnectionPool(5, 2, TimeUnit.MINUTES))
+        .build()
+
+    internal val client: HttpClient = createApiHttpClient(
+        OkHttp.create {
+            preconfigured = okHttpClient
+        }
+    )
 
 
     suspend fun getAppUpdates(): List<AppUpdate> =
@@ -73,12 +84,11 @@ object ApiClient {
         "${ApiConfig.ALFAAZPLUS_API_ROOT_URL}/quran/tafsirs/by_verse?ids=${tafsirKeys.encodeURLParameter()}&verse_key=${verseKey.encodeURLParameter()}",
     )
 
-    suspend fun getTafsirsByChapter(
+    fun tafsirsByChapterUrl(
         tafsirKey: String,
         surahRange: String,
-    ): TafsirResponseModel = getJson(
-        "${ApiConfig.ALFAAZPLUS_API_ROOT_URL}/quran/tafsirs/by_surah?id=${tafsirKey.encodeURLParameter()}&surahs=${surahRange.encodeURLParameter()}",
-    )
+    ): String =
+        "${ApiConfig.ALFAAZPLUS_API_ROOT_URL}/quran/tafsirs/by_surah?id=${tafsirKey.encodeURLParameter()}&surahs=${surahRange.encodeURLParameter()}"
 
     fun ghRepoUrl(path: String): String {
         val base = githubProxyBaseUrl.trimEnd('/')

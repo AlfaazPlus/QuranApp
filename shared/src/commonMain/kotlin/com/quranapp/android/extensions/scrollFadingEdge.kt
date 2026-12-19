@@ -23,7 +23,13 @@ private fun Modifier.verticalFadingEdge(
     canScrollBackward: Boolean,
     canScrollForward: Boolean,
     length: Dp = 24.dp,
-): Modifier = graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+): Modifier = graphicsLayer {
+    compositingStrategy = if (canScrollBackward || canScrollForward) {
+        CompositingStrategy.Offscreen
+    } else {
+        CompositingStrategy.Auto
+    }
+}
     .drawWithContent {
         val lengthPx = length.toPx()
 
@@ -98,7 +104,13 @@ private fun Modifier.horizontalFadingEdge(
     canScrollBackward: Boolean,
     canScrollForward: Boolean,
     length: Dp = 24.dp,
-): Modifier = graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+): Modifier = graphicsLayer {
+    compositingStrategy = if (canScrollBackward || canScrollForward) {
+        CompositingStrategy.Offscreen
+    } else {
+        CompositingStrategy.Auto
+    }
+}
     .drawWithContent {
         val lengthPx = length.toPx()
 

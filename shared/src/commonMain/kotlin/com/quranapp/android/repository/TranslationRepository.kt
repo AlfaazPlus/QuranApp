@@ -25,7 +25,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.json.jsonObject
+import java.io.InputStream
 
 class TranslationRepository(
     private val database: ExternalQuranDatabase,
@@ -60,6 +64,21 @@ class TranslationRepository(
 
     suspend fun store(bookInfo: TranslationBookInfoModel, translData: String) {
         storeParsed(dao(), bookInfo, translData)
+    }
+
+    @OptIn(ExperimentalSerializationApi::class)
+    suspend fun store(bookInfo: TranslationBookInfoModel, input: InputStream) {
+        val targetDao = dao()
+
+        val parsed = try {
+            val root = JsonHelper.json.decodeFromStream(JsonElement.serializer(), input).jsonObject
+            parseTranslationObject(bookInfo.slug, root)
+        } catch (error: Exception) {
+            Logger.saveError(error, "TranslationRepository.store")
+            return
+        }
+
+        targetDao.replaceSlug(bookInfo.toEntity(), parsed.verses, parsed.footnotes)
     }
 
     private suspend fun storeParsed(
@@ -292,6 +311,13 @@ class TranslationRepository(
 
     private fun parseTranslation(slug: String, translData: String): ParsedTranslation {
         val root = JsonHelper.json.parseToJsonElement(translData).jsonObject
+        return parseTranslationObject(slug, root)
+    }
+
+    private fun parseTranslationObject(
+        slug: String,
+        root: kotlinx.serialization.json.JsonObject,
+    ): ParsedTranslation {
         val chapters = root.safeJsonArray(QuranConstants.KEY_CHAPTER_LIST)
             ?: return ParsedTranslation(emptyList(), emptyList())
 
@@ -320,10 +346,10 @@ class TranslationRepository(
                 val rawFootnotes = verse.safeJsonArray(QuranConstants.KEY_FOOTNOTE_LIST)
                 if (rawFootnotes != null) {
                     footnotes.addAll(
-                        TranslationLegacyCopy.footnotesFromJson(
+                        TranslationLegacyCopy.footnotesFromJsonArray(
                             slug,
                             ayahId,
-                            rawFootnotes.toString(),
+                            rawFootnotes,
                         )
                     )
                 }
@@ -370,7 +396,7 @@ fun TranslationBookEntity.toModel(): TranslationBookInfoModel {
 private fun TranslationVerseEntity.toTranslation(
     footnotes: List<TranslationFootnoteEntity>,
 ): Translation {
-    val (chapterNo, verseNo) = QuranMeta.getVerseNoFromAyahId(ayahId)
+    val [chapterNo, verseNo] = QuranMeta.getVerseNoFromAyahId(ayahId)
 
     return Translation().apply {
         this.chapterNo = chapterNo
@@ -386,7 +412,7 @@ private fun List<TranslationFootnoteEntity>.toFootnoteMap(): HashMap<Int, Footno
     val map = HashMap<Int, Footnote>(size)
 
     for (row in this) {
-        val (chapterNo, verseNo) = QuranMeta.getVerseNoFromAyahId(row.ayahId)
+        val [chapterNo, verseNo] = QuranMeta.getVerseNoFromAyahId(row.ayahId)
 
         map[row.number] = Footnote().apply {
             this.chapterNo = chapterNo

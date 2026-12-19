@@ -22,9 +22,12 @@ import com.quranapp.android.utils.wbw.WbwManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromStream
 import okio.Path
 import org.jetbrains.compose.resources.getString
+import java.util.zip.GZIPInputStream
 
 class WbwDownloadWorker() : TaskWorker {
 
@@ -97,18 +100,21 @@ class WbwDownloadWorker() : TaskWorker {
         }
     }
 
+    @OptIn(ExperimentalSerializationApi::class)
     private suspend fun decodePayload(source: Path): WbwPayloadModel = withContext(Dispatchers.IO) {
         if (AppFiles.size(source) <= 0L) {
             throw IllegalStateException("Source file does not exist")
         }
 
-        val content = if (source.isGzip()) {
-            AppFiles.readTextGzipped(source)
-        } else {
-            AppFiles.readText(source)
-        }
+        val isGzipped = source.isGzip()
 
-        JsonHelper.json.decodeFromString(content)
+        source.toFile().inputStream().buffered().use { raw ->
+            val stream = if (isGzipped) GZIPInputStream(raw) else raw
+
+            stream.use { input ->
+                JsonHelper.json.decodeFromStream(input)
+            }
+        }
     }
 
     private val contentRoute = SettingRoutes.screen(SettingRoutes.WWB)

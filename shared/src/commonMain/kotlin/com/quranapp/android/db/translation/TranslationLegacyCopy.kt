@@ -50,7 +50,7 @@ class TranslationLegacyCopy(
             for (slug in slugs) {
                 val book = infos[slug] ?: emptyBook(slug)
 
-                val (verses, footnotes) = if (slug in tables) {
+                val [verses, footnotes] = if (slug in tables) {
                     readVerses(connection, slug)
                 } else {
                     emptyList<TranslationVerseEntity>() to emptyList()
@@ -88,7 +88,7 @@ class TranslationLegacyCopy(
             val versionCol = 6
 
             while (statement.step()) {
-                val slug = statement.getText(slugCol) ?: continue
+                val slug = statement.getText(slugCol)
 
                 books[slug] = TranslationBookEntity(
                     slug = slug,
@@ -114,7 +114,7 @@ class TranslationLegacyCopy(
             "SELECT name FROM sqlite_master WHERE type = 'table'"
         ).use { statement ->
             while (statement.step()) {
-                val name = statement.getText(0) ?: continue
+                val name = statement.getText(0)
 
                 if (name == INFO_TABLE) continue
                 if (name == "android_metadata") continue
@@ -239,8 +239,18 @@ class TranslationLegacyCopy(
             if (raw.isNullOrBlank()) return emptyList()
 
             return try {
-                val array = Json.parseToJsonElement(raw).jsonArray
+                footnotesFromJsonArray(slug, ayahId, Json.parseToJsonElement(raw).jsonArray)
+            } catch (_: Exception) {
+                emptyList()
+            }
+        }
 
+        fun footnotesFromJsonArray(
+            slug: String,
+            ayahId: Int,
+            array: kotlinx.serialization.json.JsonArray,
+        ): List<TranslationFootnoteEntity> {
+            return try {
                 array.mapNotNull { element ->
                     val obj = element.jsonObject
 

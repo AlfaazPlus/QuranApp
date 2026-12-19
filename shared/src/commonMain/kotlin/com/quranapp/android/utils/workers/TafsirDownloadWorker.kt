@@ -1,16 +1,20 @@
 package com.quranapp.android.utils.workers
 
 import com.quranapp.android.api.ApiClient
+import com.quranapp.android.api.JsonHelper
 import com.quranapp.android.api.models.tafsir.TafsirInfoModel
+import com.quranapp.android.api.models.tafsir.TafsirResponseModel
 import com.quranapp.android.db.tafsir.QuranTafsirDBHelper
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.textDownloading
 import com.quranapp.android.navigation.SettingRoutes
+import com.quranapp.android.platform.Platform
 import com.quranapp.android.task.ForegroundTaskInfo
 import com.quranapp.android.task.TaskContext
 import com.quranapp.android.task.TaskProgress
 import com.quranapp.android.task.TaskResult
 import com.quranapp.android.task.TaskWorker
+import com.quranapp.android.utils.app.AppFiles
 import com.quranapp.android.utils.app.Logger
 import com.quranapp.android.utils.quran.QuranMeta
 import kotlinx.coroutines.CancellationException
@@ -18,7 +22,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromStream
 import org.jetbrains.compose.resources.getString
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -58,12 +64,13 @@ class TafsirDownloadWorker() : TaskWorker {
         }
     }
 
+    @OptIn(ExperimentalSerializationApi::class)
     private suspend fun download(
         context: TaskContext,
         bookInfo: TafsirInfoModel
     ) = withContext(Dispatchers.IO) {
-        // max=10 is supported by the server
-        val batchSize = 10
+        // max=10 is supported by the server; use smaller batches on low-RAM devices.
+        val batchSize = if (Platform.environment.isLowRamDevice) 3 else 10
         val chapterRange = QuranMeta.chapterRange
         var downloadedChapters = setOf<Int>()
 
@@ -85,7 +92,21 @@ class TafsirDownloadWorker() : TaskWorker {
                 val range = "$start-$end"
                 Logger.d("Downloading tafsir ${bookInfo.key} chapters $range")
 
-                val response = ApiClient.getTafsirsByChapter(bookInfo.key, range)
+                val tmpFile = Platform.files.cacheDirectory /
+                    "tafsir_${bookInfo.key}_$range.${System.currentTimeMillis()}.tmp"
+
+                val response = try {
+                    ApiClient.downloadTo(
+                        url = ApiClient.tafsirsByChapterUrl(bookInfo.key, range),
+                        path = tmpFile,
+                    )
+
+                    tmpFile.toFile().inputStream().buffered().use { input ->
+                        JsonHelper.json.decodeFromStream<TafsirResponseModel>(input)
+                    }
+                } finally {
+                    AppFiles.delete(tmpFile)
+                }
 
                 dbHelper.storeTafsirs(response.tafsirs, response.version, response.timestamp1)
 

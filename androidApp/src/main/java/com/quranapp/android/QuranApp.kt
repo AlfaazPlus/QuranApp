@@ -1,6 +1,7 @@
 package com.quranapp.android
 
 import android.app.Application
+import android.content.ComponentCallbacks2
 import android.content.Context
 import android.os.Build
 import android.webkit.WebView
@@ -87,6 +88,23 @@ class QuranApp : Application() {
 
             SearchIndexScheduler.scheduleTranslationSearchIndexIfNeeded()
         }
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+
+        val shouldClearCaches = level >= ComponentCallbacks2.TRIM_MEMORY_BACKGROUND ||
+            level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW ||
+            level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL
+
+        if (shouldClearCaches) {
+            Platform.files.imageLoader.clear()
+        }
+    }
+
+    override fun onLowMemory() {
+        super.onLowMemory()
+        Platform.files.imageLoader.clear()
     }
 
     companion object {
