@@ -61,7 +61,6 @@ fun rememberInfoLinks(): (urlKey: String) -> Unit {
                         UrlsManager.URL_KEY_PRIVACY_POLICY -> it.privacyPolicy
                         UrlsManager.URL_KEY_ABOUT -> it.about
                         UrlsManager.URL_KEY_HELP -> it.help
-                        UrlsManager.URL_KEY_DISCORD -> it.discord
                         UrlsManager.URL_KEY_DONATION -> it.donation
                         else -> null
                     }

@@ -1,5 +1,8 @@
 package com.quranapp.android.screens.reader
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
@@ -12,6 +15,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -69,11 +73,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -85,6 +92,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.zIndex
@@ -242,15 +250,15 @@ fun ReaderIndexScreen() {
                     if (index == pagerState.currentPage) {
                         scope.launch {
                             when (index) {
-                                0 -> chaptersListState.animateScrollToItem(0)
-                                1 -> juzListState.animateScrollToItem(0)
-                                2 -> hizbListState.animateScrollToItem(0)
-                                3 -> favListState.animateScrollToItem(0)
+                                0 -> chaptersListState.scrollToItem(0)
+                                1 -> juzListState.scrollToItem(0)
+                                2 -> hizbListState.scrollToItem(0)
+                                3 -> favListState.scrollToItem(0)
                             }
                         }
                     } else {
                         scope.launch {
-                            pagerState.animateScrollToPage(index)
+                            pagerState.scrollToPage(index)
                         }
                     }
                 }
@@ -563,96 +571,91 @@ private fun ReaderIndexChaptersList(
 
     val isFilterApplied = !chapterFilters.isDefault()
 
-    BoxWithConstraints {
+    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val cellCount = if (maxWidth < 600.dp) 1 else 2
 
         Box(modifier = Modifier.fillMaxSize()) {
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(cellCount),
-                state = listState,
-                modifier = modifier.fillMaxSize(),
-                contentPadding = PaddingValues(
-                    start = 16.dp,
-                    end = 16.dp,
-                    top = 0.dp,
-                    bottom = bottomPadding,
-                ),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                stickyHeader(key = "filter_bar") {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .fullWidthBackground(colorScheme.background)
-                            .padding(top = 16.dp, bottom = 6.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        FilterField(
-                            modifier = Modifier.weight(1f),
-                            value = searchQuery,
-                            onValueChange = { searchQuery = it },
-                            hint = stringResource(Res.string.strHintSearchChapter),
-                            keyboardType = KeyboardType.Text,
-                        )
+            CollapsibleFilterBarContainer(
+                listState = listState,
+                modifier = Modifier.fillMaxSize(),
+                filterBar = {
+                    FilterField(
+                        modifier = Modifier.weight(1f),
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        hint = stringResource(Res.string.strHintSearchChapter),
+                        keyboardType = KeyboardType.Text,
+                    )
 
-                        BadgedBox(
-                            badge = {
-                                if (isFilterApplied) {
-                                    Badge()
-                                }
-                            }
-                        ) {
-                            IconButton(
-                                onClick = { filterSheetOpen = true },
-                                modifier = Modifier.size(42.dp),
-                            ) {
-                                Icon(
-                                    painter = painterResource(Res.drawable.dr_icon_filter),
-                                    contentDescription = stringResource(Res.string.chapterFilters),
-                                    tint = if (isFilterApplied) colorScheme.primary else colorScheme.onBackground
-                                )
+                    BadgedBox(
+                        badge = {
+                            if (isFilterApplied) {
+                                Badge()
                             }
                         }
-
-                        ReaderIndexSortButton(
-                            reversed = reversed,
-                            onClick = onToggleSort,
-                        )
+                    ) {
+                        IconButton(
+                            onClick = { filterSheetOpen = true },
+                            modifier = Modifier.size(42.dp),
+                        ) {
+                            Icon(
+                                painter = painterResource(Res.drawable.dr_icon_filter),
+                                contentDescription = stringResource(Res.string.chapterFilters),
+                                tint = if (isFilterApplied) colorScheme.primary else colorScheme.onBackground
+                            )
+                        }
                     }
-                }
 
-                if (filteredSurahs.isEmpty() && (searchQuery.isNotBlank() || isFilterApplied)) {
-                    item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
-                        ReaderIndexEmptyResults()
-                    }
-                } else {
-                    items(filteredSurahs, key = { it.surah.surahNo }) { surah ->
-                        val isFav = favChapters.contains(surah.surah.surahNo)
+                    ReaderIndexSortButton(
+                        reversed = reversed,
+                        onClick = onToggleSort,
+                    )
+                },
+            ) { filterBarHeight ->
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(cellCount),
+                    state = listState,
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(
+                        start = 16.dp,
+                        end = 16.dp,
+                        top = filterBarHeight + 8.dp,
+                        bottom = bottomPadding,
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (filteredSurahs.isEmpty() && (searchQuery.isNotBlank() || isFilterApplied)) {
+                        item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
+                            ReaderIndexEmptyResults()
+                        }
+                    } else {
+                        items(filteredSurahs, key = { it.surah.surahNo }) { surah ->
+                            val isFav = favChapters.contains(surah.surah.surahNo)
 
-                        ChapterCard(
-                            surah = surah,
-                            isFavourite = isFav,
-                            onClick = {
-                                Platform.navigator.navigate(AppRoute.Reader(ReaderFactory.chapter(surah.surah.surahNo)))
-                            },
-                            onToggleFavourite = {
-                                scope.launch {
-                                    if (isFav) {
-                                        viewModel.removeFromFavourites(
-                                            surah.surah.surahNo,
-                                            favChapters
-                                        )
-                                    } else {
-                                        viewModel.addToFavourites(
-                                            surah.surah.surahNo,
-                                            favChapters
-                                        )
+                            ChapterCard(
+                                surah = surah,
+                                isFavourite = isFav,
+                                onClick = {
+                                    Platform.navigator.navigate(AppRoute.Reader(ReaderFactory.chapter(surah.surah.surahNo)))
+                                },
+                                onToggleFavourite = {
+                                    scope.launch {
+                                        if (isFav) {
+                                            viewModel.removeFromFavourites(
+                                                surah.surah.surahNo,
+                                                favChapters
+                                            )
+                                        } else {
+                                            viewModel.addToFavourites(
+                                                surah.surah.surahNo,
+                                                favChapters
+                                            )
+                                        }
                                     }
                                 }
-                            }
-                        )
+                            )
+                        }
                     }
                 }
             }
@@ -696,56 +699,53 @@ private fun ReaderIndexJuzList(
 
     if (juzs.isEmpty()) return Loader(true)
 
-    BoxWithConstraints {
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(if (maxWidth < 600.dp) 1 else 2),
-            state = listState,
-            modifier = modifier.fillMaxSize(),
-            contentPadding = PaddingValues(
-                start = 16.dp,
-                end = 16.dp,
-                top = 0.dp,
-                bottom = bottomPadding,
-            ),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            stickyHeader(key = "filter_bar") {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .fullWidthBackground(colorScheme.background)
-                        .padding(top = 16.dp, bottom = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    FilterField(
-                        modifier = Modifier.weight(1f),
-                        value = searchQuery,
-                        onValueChange = { searchQuery = it },
-                        hint = stringResource(Res.string.strHintSearchBy),
-                        keyboardType = KeyboardType.Text,
-                    )
+    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        val cellCount = if (maxWidth < 600.dp) 1 else 2
 
-                    ReaderIndexSortButton(
-                        reversed = reversed,
-                        onClick = onToggleSort,
-                    )
-                }
-            }
+        CollapsibleFilterBarContainer(
+            listState = listState,
+            modifier = Modifier.fillMaxSize(),
+            filterBar = {
+                FilterField(
+                    modifier = Modifier.weight(1f),
+                    value = searchQuery,
+                    onValueChange = { searchQuery = it },
+                    hint = stringResource(Res.string.strHintSearchBy),
+                    keyboardType = KeyboardType.Text,
+                )
 
-            if (filteredJuzs.isEmpty() && searchQuery.isNotBlank()) {
-                item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
-                    ReaderIndexEmptyResults()
-                }
-            } else {
-                items(filteredJuzs, key = { it.unitNo }) { juz ->
-                    JuzCard(
-                        juz = juz,
-                        onClick = {
-                            Platform.navigator.navigate(AppRoute.Reader(ReaderFactory.juz(juz.unitNo)))
-                        },
-                    )
+                ReaderIndexSortButton(
+                    reversed = reversed,
+                    onClick = onToggleSort,
+                )
+            },
+        ) { filterBarHeight ->
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(cellCount),
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(
+                    start = 16.dp,
+                    end = 16.dp,
+                    top = filterBarHeight + 8.dp,
+                    bottom = bottomPadding,
+                ),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (filteredJuzs.isEmpty() && searchQuery.isNotBlank()) {
+                    item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
+                        ReaderIndexEmptyResults()
+                    }
+                } else {
+                    items(filteredJuzs, key = { it.unitNo }) { juz ->
+                        JuzCard(
+                            juz = juz,
+                            onClick = {
+                                Platform.navigator.navigate(AppRoute.Reader(ReaderFactory.juz(juz.unitNo)))
+                            },
+                        )
+                    }
                 }
             }
         }
@@ -781,56 +781,53 @@ private fun ReaderIndexHizbList(
 
     if (hizbs.isEmpty()) return Loader(true)
 
-    BoxWithConstraints {
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(if (maxWidth < 300.dp) 1 else 2),
-            state = listState,
-            modifier = modifier.fillMaxSize(),
-            contentPadding = PaddingValues(
-                start = 16.dp,
-                end = 16.dp,
-                top = 0.dp,
-                bottom = bottomPadding,
-            ),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            stickyHeader(key = "filter_bar") {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .fullWidthBackground(colorScheme.background)
-                        .padding(top = 16.dp, bottom = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    FilterField(
-                        modifier = Modifier.weight(1f),
-                        value = searchQuery,
-                        onValueChange = { searchQuery = it },
-                        hint = stringResource(Res.string.strHintSearchHizb),
-                        keyboardType = KeyboardType.Text,
-                    )
+    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        val cellCount = if (maxWidth < 300.dp) 1 else 2
 
-                    ReaderIndexSortButton(
-                        reversed = reversed,
-                        onClick = onToggleSort,
-                    )
-                }
-            }
+        CollapsibleFilterBarContainer(
+            listState = listState,
+            modifier = Modifier.fillMaxSize(),
+            filterBar = {
+                FilterField(
+                    modifier = Modifier.weight(1f),
+                    value = searchQuery,
+                    onValueChange = { searchQuery = it },
+                    hint = stringResource(Res.string.strHintSearchHizb),
+                    keyboardType = KeyboardType.Text,
+                )
 
-            if (filteredHizbs.isEmpty() && searchQuery.isNotBlank()) {
-                item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
-                    ReaderIndexEmptyResults()
-                }
-            } else {
-                items(filteredHizbs, key = { it.unitNo }) { hizb ->
-                    HizbCard(
-                        hizb = hizb,
-                        onClick = {
-                            Platform.navigator.navigate(AppRoute.Reader(ReaderFactory.hizb(hizb.unitNo)))
-                        }
-                    )
+                ReaderIndexSortButton(
+                    reversed = reversed,
+                    onClick = onToggleSort,
+                )
+            },
+        ) { filterBarHeight ->
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(cellCount),
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(
+                    start = 16.dp,
+                    end = 16.dp,
+                    top = filterBarHeight + 8.dp,
+                    bottom = bottomPadding,
+                ),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (filteredHizbs.isEmpty() && searchQuery.isNotBlank()) {
+                    item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
+                        ReaderIndexEmptyResults()
+                    }
+                } else {
+                    items(filteredHizbs, key = { it.unitNo }) { hizb ->
+                        HizbCard(
+                            hizb = hizb,
+                            onClick = {
+                                Platform.navigator.navigate(AppRoute.Reader(ReaderFactory.hizb(hizb.unitNo)))
+                            }
+                        )
+                    }
                 }
             }
         }
@@ -1099,17 +1096,118 @@ private fun ReaderIndexChapterFiltersSheet(
     }
 }
 
-private fun Modifier.fullWidthBackground(
-    color: Color,
-    horizontalBleed: Dp = 16.dp,
-): Modifier = drawBehind {
-    val bleedPx = horizontalBleed.toPx()
+@Composable
+private fun CollapsibleFilterBarContainer(
+    listState: LazyGridState,
+    modifier: Modifier = Modifier,
+    filterBar: @Composable RowScope.() -> Unit,
+    content: @Composable (filterBarHeight: Dp) -> Unit,
+) {
+    val density = LocalDensity.current
+    val initialHeightPx = remember(density) { with(density) { 70.dp.roundToPx() } }
+    var filterBarHeightPx by remember { mutableIntStateOf(initialHeightPx) }
+    val filterBarOffsetPx = remember { Animatable(0f) }
+    val coroutineScope = rememberCoroutineScope()
 
-    drawRect(
-        color = color,
-        topLeft = Offset(-bleedPx, 0f),
-        size = Size(size.width + bleedPx * 2f, size.height),
-    )
+    LaunchedEffect(filterBarHeightPx) {
+        if (filterBarHeightPx > 0) {
+            filterBarOffsetPx.updateBounds(
+                lowerBound = -filterBarHeightPx.toFloat(),
+                upperBound = 0f,
+            )
+        }
+    }
+
+    LaunchedEffect(listState.canScrollBackward) {
+        if (!listState.canScrollBackward && filterBarOffsetPx.value != 0f) {
+            filterBarOffsetPx.animateTo(
+                targetValue = 0f,
+                animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+            )
+        }
+    }
+
+    val nestedScrollConnection = remember(filterBarHeightPx) {
+        object : NestedScrollConnection {
+            override fun onPostScroll(
+                consumed: Offset,
+                available: Offset,
+                source: NestedScrollSource,
+            ): Offset {
+                val heightPx = filterBarHeightPx.toFloat()
+                if (heightPx <= 0f || consumed.y == 0f) return Offset.Zero
+
+                val nextOffset = (filterBarOffsetPx.value + consumed.y)
+                    .coerceIn(-heightPx, 0f)
+
+                if (nextOffset != filterBarOffsetPx.value) {
+                    coroutineScope.launch {
+                        filterBarOffsetPx.snapTo(nextOffset)
+                    }
+                }
+
+                return Offset.Zero
+            }
+
+            override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity {
+                val heightPx = filterBarHeightPx.toFloat()
+                if (heightPx > 0f) {
+                    val target = if (-filterBarOffsetPx.value > heightPx * 0.5f) {
+                        -heightPx
+                    } else {
+                        0f
+                    }
+
+                    if (filterBarOffsetPx.value != target) {
+                        filterBarOffsetPx.animateTo(
+                            targetValue = target,
+                            animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                        )
+                    }
+                }
+
+                return Velocity.Zero
+            }
+        }
+    }
+
+    val filterBarHeightDp = with(density) { filterBarHeightPx.toDp() }
+
+    Box(
+        modifier = modifier
+            .clipToBounds()
+            .nestedScroll(nestedScrollConnection),
+    ) {
+        content(filterBarHeightDp)
+
+        Row(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .pointerInput(Unit) {}
+                .onSizeChanged { size ->
+                    if (size.height > 0 && size.height != filterBarHeightPx) {
+                        filterBarHeightPx = size.height
+                    }
+                }
+                .graphicsLayer { translationY = filterBarOffsetPx.value }
+                .background(colorScheme.background)
+                .onFocusChanged { focusState ->
+                    if (focusState.hasFocus && filterBarOffsetPx.value != 0f) {
+                        coroutineScope.launch {
+                            filterBarOffsetPx.animateTo(
+                                targetValue = 0f,
+                                animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                            )
+                        }
+                    }
+                }
+                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            content = filterBar,
+        )
+    }
 }
 
 @Composable

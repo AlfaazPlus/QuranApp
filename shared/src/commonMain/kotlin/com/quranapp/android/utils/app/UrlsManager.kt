@@ -21,7 +21,6 @@ class UrlsManager {
         const val URL_KEY_PRIVACY_POLICY = "privacy-policy"
         const val URL_KEY_ABOUT = "about"
         const val URL_KEY_HELP = "help"
-        const val URL_KEY_DISCORD = "discord"
         const val URL_KEY_DONATION = "donation"
 
         private const val DIR_NAME = "urls"

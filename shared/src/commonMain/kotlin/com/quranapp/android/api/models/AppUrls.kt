@@ -9,6 +9,6 @@ data class AppUrls(
     val about: String,
     val help: String,
     val feedback: String,
-    val discord: String,
+    // val discord: String,
     val donation: String?
 )

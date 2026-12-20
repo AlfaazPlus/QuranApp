@@ -66,9 +66,6 @@ private fun aboutItems(openLink: (String) -> Unit): List<AboutItem> {
         AboutItem(Res.drawable.icon_github_2, Res.string.github) {
             Platform.links.browse(ApiConfig.GITHUB_REPOSITORY_URL)
         },
-        AboutItem(Res.drawable.icon_discord, Res.string.discord) {
-            openLink(UrlsManager.URL_KEY_DISCORD)
-        },
     )
 }
 
