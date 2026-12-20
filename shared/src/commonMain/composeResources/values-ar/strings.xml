@@ -86,14 +86,12 @@
     <string name="strLabelNextVerse">الآية التالية</string>
     <string name="strTitleVerseOptions">خيارات الآية</string>
     <string name="strTitleVerseRecitation">تلاوة الآية</string>
-    <string name="strTitleGotoVerseNo" formatted="false">الذهاب إلى الآية %1$d</string>
     <string name="strTitleSendFeedback">شاركنا رأيك</string>
     <string name="strTitleAboutUs">معلومات عنا</string>
     <string name="strTitleRateApp">قيم التطبيق</string>
     <string name="strTitleReaderTextSizeTransl">حجم خط الترجمة</string>
     <string name="strLabelOn">مفعل</string>
     <string name="strTitleSettings">الإعدادات</string>
-    <string name="strTitleBookmark">إشارة مرجعية</string>
     <string name="strTitleShareApp">شارك التطبيق</string>
     <string name="strTitleAddNote">إضافة ملاحظة</string>
     <string name="strTitleNote">ملاحظة</string>
@@ -103,7 +101,6 @@
     <string name="strTitleBookmarks">الإشارات المرجعية</string>
     <string name="strTitleAboutSurah">عن السورة</string>
     <string name="strTitleReaderVerseInformation" formatted="false">ال‮‮‭‮سور %1$s:%2$d</string>
-    <string name="strTitleReadVerseRange" formatted="false">قراءة الآية %1$d ‐ %2$d</string>
     <string name="strTitleRecitations">التلاوات</string>
     <string name="strTitleSelectReciter">اختيار القارئ</string>
     <string name="strTitleBookmarkDeleteThis">إزالة هذه الإشارة المرجعية؟</string>
@@ -112,7 +109,6 @@
     <string name="strTitleChapInfoChapterNo">ترتيبها المصحفي</string>
     <string name="strTitleChapInfoRevOrder">ترتيب نزولها</string>
     <string name="strTitleTheme">السمة</string>
-    <string name="strTitleNoInternet">لا يوجد إتصال بالانترنت</string>
     <string name="strLabelPlay">تشغيل</string>
     <string name="strTitleAppLanguage">لغة التطبيق</string>
     <string name="strLabelPause">توقف</string>
@@ -132,12 +128,10 @@
     <string name="strTitleChapInfoRukus">الركوعات</string>
     <string name="strTitleChapInfoPages">الصفحات</string>
     <string name="strTitleChapInfoRevType">نوعها</string>
-    <string name="strMsgChapInfoFailedLoad">فشل في تحميل معلومات السورة. فضلاً حاول مرة اخرى لاحقاً.</string>
     <string name="strTitleAppSettings">إعدادات التطبيق</string>
     <string name="strTitleReaderSettings">إعدادات المصحف</string>
     <string name="strLabelIncludeFootnotes">تضمين الهواميش</string>
     <string name="includeBookmarkNote">تضمين ملاحظة الإشارة المرجعية (إن وجدت)</string>
-    <string name="strLabelLater">لاحقًا</string>
     <string name="strHintSearch">بحث</string>
     <string name="strHintSearchChapter">البحث عن سورة</string>
     <string name="strHintFromVerse">من الآية</string>
@@ -147,39 +141,32 @@
     <string name="strMsgThemeDark">الوضع الداكن يقلل من استهلاك الطاقة.</string>
     <string name="strMsgThemeDefault">الضبط وفقًا لإعدادات النظام.</string>
     <string name="strLabelWhatsappStyling">تنسيق الواتساب</string>
-    <string name="strLabelQuickLinks">روابط سريعة</string>
     <string name="strTitleFilters">تصفية</string>
     <string name="strTitleChapInfoJuzNo">جزء رقم.</string>
-    <string name="strLabelRemoveBookmark">إزالة الإشارة المرجعية</string>
     <string name="strLabelBookmark">الإشارة المرجعية</string>
     <string name="strLabelSelectedCount" formatted="false">%1$d تم تحديد</string>
-    <string name="strLabelMoreTranslations" formatted="false">+%1$d المزيد من الترجمات</string>
     <string name="strLabelCurrentVerse">الآية الحالية</string>
     <string name="strLabelVerseRange">نطاق الآية</string>
     <string name="strLabelSelectVerse">اختيار الآيات</string>
     <string name="strLabelSelectTranslations">اختيار الترجمات</string>
-    <string name="strLabelSelectTranslation">اختيار الترجمة</string>
     <string name="strLabelIncludeArabic">تضمين النص القرآني</string>
     <string name="strMsgInvalidChapterNo" formatted="false">لا يوجد سورة رقم %1$d</string>
     <string name="inPlaces" formatted="false">في %1$s</string>
     <string name="inPlacesMore" formatted="false">في %1$s و %2$d أخرى</string>
-    <string name="strDescAddToBookmarks">إضافة إلى الإشارات المرجعية</string>
     <string name="strDescClose">إغلاق</string>
     <string name="strMsgShareRange" formatted="false">أدخل النطاق بين %1$d - %2$d</string>
-    <string name="strMsgTranslDownloaded" formatted="false">تم التنزيل: \"%1$s\".</string>
+    <string name="strMsgTranslDownloaded" formatted="false">تم التنزيل: "%1$s".</string>
     <string name="strMsgTranslNoneSelected">لم يتم تحديد أي ترجمة. انتقل إلى الإعدادات للعثور على الترجمات.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">يمكن تحديد الحد الأقصى للترجمات %1$d مرة واحدة. الرجاء إلغاء تحديد واحد قبل اختيار آخر. هذا لتجنب فقدان الأداء.</string>
     <string name="strDescGoBack">الرجوع</string>
     <string name="strDescVerseNoWithChapter" formatted="false">سورة %1$s, الآية رقم %2$d.</string>
-    <string name="strMsgTranslFailedToDownload" formatted="false">فشل تنزيل \"%1$s\".</string>
+    <string name="strMsgTranslFailedToDownload" formatted="false">فشل تنزيل "%1$s".</string>
     <string name="strMsgEnterValidRange">الرجاء إدخال نطاق صحيح</string>
     <string name="strMsgTryLater">يرجى إعادة المحاولة لاحقًا.</string>
     <string name="strTitleSelectTafsir">اختيار تفسير</string>
-    <string name="strTitleReadTafsirOfVerse" formatted="false">قراءة تفسير الآية %1$d</string>
     <string name="noFootnotesForThisVerse">لا يوجد هواميش لهذه الآية.</string>
     <string name="scriptCanBeFreedUp" formatted="false">تم تنزيل %1$d من الخطوط التي يمكن حذفها.</string>
     <string name="strLabelNavHome">الرئيسية</string>
-    <string name="strTitleOops">عفوا!</string>
     <string name="strTitleInfo">معلومات!</string>
     <string name="titleScriptCleanup">هل تريد حذف الخط؟</string>
     <string name="strMsgNoInternet">الرجاء التحقق من اتصالك بالإنترنت.</string>
@@ -187,9 +174,6 @@
     <string name="strLabelNavSearch">البحث</string>
     <string name="library">مكتبتي</string>
     <string name="strMsgBookmarkRemoved">تمت إزالة الآية من الإشارات المرجعية</string>
-    <string name="strMsgHistoryRemoved" formatted="false">تمت إزالة \"%1$s\" من السجل</string>
-    <string name="strMsgSearchMultResultsFound" formatted="false">إجمالي النتائج التي تم العثور عليها في %1$s:%2$d</string>
-    <string name="strMsgSearchNoResultsFoundIn" formatted="false">لم يتم العثور على نتائج في %1$s. يرجى التحقق من عوامل تصفية البحث أو البحث في ترجمة أخرى.</string>
     <string name="strMsgBookmarkAdded">تمت إضافة الآية إلى الإشارات المرجعية</string>
     <string name="strMsgBookmarkRemoveFailed">فشل إزالة الآية من الإشارات المرجعية</string>
     <string name="strMsgBookmarkDate" formatted="false">%1$s في %2$s</string>
@@ -198,8 +182,6 @@
     <string name="strMsgBookmarkDeleteSelected">ستتم إزالة الإشارات المرجعية المحددة.</string>
     <string name="strMsgBookmarkDeleteAll">سيتم إزالة جميع الإشارات المرجعية.</string>
     <string name="strMsgBookmarkDateToday" formatted="false">اليوم في %1$s</string>
-    <string name="strMsgSearchWordPart">البحث عن جزء الكلمة</string>
-    <string name="strMsgSearchWordPartExample">على سبيل المثال: \"الإنسان\" في \"الإنسانية\"</string>
     <string name="strMsgNoInternetLong">لا يوجد اتصال بالإنترنت. تأكد من تشغيل Wi-Fi أو البيانات الخلوية، ثم حاول مرة أخرى.</string>
     <string name="strMsgSomethingWrong">حدث خطأ ما!</string>
     <string name="strTextPleaseWait">الرجاء الإنتظار…</string>
@@ -240,14 +222,11 @@
     <string name="strMsgSearchNoResultsFoundAbsolute">لم يتم العثور على نتائج. يرجى التحقق من عوامل تصفية البحث.</string>
     <string name="strMsgReadHistoryNoItems">لا يوجد سجل قراءة</string>
     <string name="strMsgReadHistoryDeleteAll">ستتم إزالة جميع سجلات القراءة.</string>
-    <string name="strMsgHistoryRemove">هل تريد إزالة هذا السجل؟</string>
-    <string name="strMsgSearchOneResultFoundIn" formatted="false">تم العثور على نتيجة واحدة فقط في %1$s</string>
     <string name="strMsgCouldNotOpenPage">تعذر فتح الصفحة.</string>
     <string name="tafseerCanBeFreedUp" formatted="false">تم حفظ عدد %1$d من التفاسير التي يمكن حذفها.</string>
     <string name="strPreviewTextTransl">بسم الله الرحمن الرحيم</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">عدد المواضع التي تم العثور عن آيات متعلقة بـ%1$s هي: %2$d.</string>
     <string name="translationCanBeFreedUp" formatted="false">تم تنزيل %1$d من الترجمات التي يمكن حذفها.</string>
-    <string name="nFiles" formatted="false">%1$d ملفات</string>
     <string name="lastCrashLog">تقرير الأعطال الأخيرة</string>
     <string name="copiedToClipboard">تم النسخ.</string>
     <string name="github">GitHub</string>
@@ -276,7 +255,6 @@
     <string name="titleOtherSettings">إعدادات اخرى</string>
     <string name="audioBothArabicTranslation">تشغيل القرآن والترجمات</string>
     <string name="strHintSearchQuran">ابحث باسم السورة أو الرقم</string>
-    <string name="nScriptsAndFonts" formatted="false">%1$d من الرسم و%2$d من الخطوط</string>
     <string name="verseSyncOn">متابعة الآية: مفعل</string>
     <string name="strTitleFeaturedQuran">قراءة مختارة</string>
     <string name="verseSyncOff">متابعة الآية: متوقف</string>
@@ -319,13 +297,12 @@
     <string name="backupUnsupportedVersion">هذه النسخة الاحتياطية من إصدار أحدث من التطبيق.</string>
     <string name="backupTooLarge">ملف النسخة الاحتياطية كبير جدًا ولا يمكن فتحه.</string>
     <string name="labelExport">تصدير</string>
-    <string name="desc_votd_widget">احصل على آية جديدة كل يوم</string>
     <string name="autoScroll">التمرير التلقائي</string>
     <string name="startAutoScroll">بدء التمرير التلقائي</string>
     <string name="autoScrollSpeed">ضبط السرعة</string>
     <string name="msgExtractingFonts">استخراج الخطوط</string>
     <string name="strTitleDeleteTafsir">حذف التفسير؟</string>
-    <string name="strMsgDeleteTafsir" formatted="false">هل أنت متأكد أنك تريد حذف \"%1$s\"؟ سيؤدي هذا إلى إزالة بيانات التفسير التي تم تنزيلها من جهازك.</string>
+    <string name="strMsgDeleteTafsir" formatted="false">هل أنت متأكد أنك تريد حذف "%1$s"؟ سيؤدي هذا إلى إزالة بيانات التفسير التي تم تنزيلها من جهازك.</string>
     <string name="strTitleMajorSins">الخطايا الكبرى في القرآن الكريم</string>
     <string name="warnImportSettings">استيراد الإعدادات يستبدل إعداداتك الحالية.</string>
     <string name="labelExportSelected" formatted="false">تصدير المحدد (%1$d)</string>
@@ -345,7 +322,6 @@
     <string name="readingTafsirMultiVerses">قراءة التفسير لآيات متعددة:</string>
     <string name="strLabelDownloaded">تحميل</string>
     <string name="clear">مسح</string>
-    <string name="strLabelAll">الكل</string>
     <string name="strLabelPrevious">السابق</string>
     <string name="nextChapter">السورة التالية</string>
     <string name="previousChapter">السورة السابقة</string>
@@ -353,7 +329,6 @@
     <string name="previousJuz">الجزء السابق</string>
     <string name="nextHizb">الحزب التالي</string>
     <string name="previousHizb">الحزب السابق</string>
-    <string name="strLabelRukuNo" formatted="false">ركوع %1$d</string>
     <string name="endOfPageNo" formatted="false">نهاية الصفحة %1$d</string>
     <string name="endOfRukuNo" formatted="false">نهاية الركوع %1$d</string>
     <string name="endOfRubNo" formatted="false">نهاية الربع %1$d</string>
@@ -377,11 +352,8 @@
     <string name="recitationDownloadAllComplete">تم تنزيل جميع السور</string>
     <string name="recitationDownloadConfirmTitle">تنزيل التلاوات</string>
     <string name="recitationDownloadConfirmMessage">هل تريد تنزيل جميع السور لهذا القارئ؟ قد يستهلك هذا مساحة تخزين وبيانات كبيرة.</string>
-    <string name="recitationDownloadSomeFailed">فشل تنزيل بعض السور. اضغط على إعادة المحاولة لوضع السور المتبقية في قائمة الانتظار.</string>
     <string name="recitationDownloadWaitForOtherReciter">هناك قارئ آخر قيد التنزيل حالياً. انتظر حتى ينتهي أو قم بإلغائه قبل بدء تنزيل جديد.</string>
     <string name="recitationBulkDownloadNotifProgress" formatted="false">%1$d / %2$d سورة تم تنزيلها</string>
-    <string name="recitationBulkEnqueueNotifTitle">جاري تحضير تنزيلات التلاوة</string>
-    <string name="recitationBulkEnqueueNotifText" formatted="false">%1$s — تم وضع %2$d من %3$d في قائمة الانتظار</string>
     <string name="playbackCount">عدد المرات</string>
     <string name="titleRecitationGroupSize">حجم مجموعة الآيات</string>
     <string name="msgRecitationGroupSize">اختر عدد الآيات التي يتم تشغيلها قبل بدء الترجمة. مثال: إذا اخترت 3، فسيتم تشغيل 3 آيات قرآنية متبوعة بتراجمها.</string>
@@ -409,7 +381,6 @@
     <string name="notification_permission">إذن الإشعارات</string>
     <string name="noResults">لا توجد نتائج</string>
     <string name="onboardDescTafsir">اختر تفسيراً للقراءة بجانب الآيات. يمكنك تنزيل وإدارة التفاسير في الإعدادات.</string>
-    <string name="labelTransliteration">كتابة صوتية</string>
     <string name="favourites">المفضلة</string>
     <string name="strMsgSearchHistoryDeleteAll">سيتم حذف سجل البحث بالكامل.</string>
     <string name="stopAutoScroll">إيقاف التمرير التلقائي</string>
@@ -492,7 +463,6 @@
     <string name="filterTranslationsEmpty">لم تُنزَّل أي ترجمات بعد.</string>
     <string name="wbwAudioTimingsCouldNotLoad">تعذّر تحميل توقيتات الكلمات. تحقّق من اتصالك ثم حاول مرة أخرى.</string>
     <string name="wbwAudioCouldNotPlay">تعذّر تشغيل صوت الكلمة.</string>
-    <string name="wbwAudioDownloadHint">نزّل الصوت كلمة بكلمة للاستماع دون اتصال وتشغيل أكثر سلاسة.</string>
     <string name="wbwAudio">الصوت كلمة بكلمة</string>
     <string name="wbwAudioDownloadAll">تنزيل الكل</string>
     <string name="wbwAudioDownloadAllConfirm">هل تريد تنزيل الصوت كلمة بكلمة لجميع السور؟ قد يستهلك هذا مساحة تخزين وبيانات جوال بشكل كبير.</string>
@@ -504,15 +474,11 @@
     <string name="estimatedSize" formatted="false">الحجم التقريبي: %1$s</string>
     <string name="msgPreparingPrebuiltAtlas">جارٍ تجهيز نص القرآن لأول مرة. قد يستغرق هذا بضع ثوانٍ.</string>
     <string name="create">إنشاء</string>
-    <string name="strLabelManage">إدارة</string>
     <string name="update_note">تحديث الملاحظة</string>
     <string name="updateAvailable">يتوفر تحديث</string>
     <string name="recitationDownloadUpdateConfirmTitle">تحديث التلاوات</string>
     <string name="recitationDownloadUpdateConfirmMessage">تتوفر تلاوة أحدث لهذا القارئ. التحديث سيستبدل السور المنزّلة.</string>
-    <string name="recitationDownloadBannerUpdateAvailable">تتوفر تحديثات للتلاوات المنزّلة.</string>
     <string name="continue_reading">متابعة القراءة</string>
-    <string name="recitationPlayer">مشغّل التلاوة</string>
-    <string name="desc_recitation_player_widget">تحكّم في تلاوة القرآن من الشاشة الرئيسية</string>
     <string name="my_collections">مجموعاتي</string>
     <string name="add_to_collection">إضافة إلى مجموعة</string>
     <string name="remove_from_collection">إزالة من المجموعة</string>
@@ -607,11 +573,4 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">المظهر</string>
     <string name="startHomeTab">علامة التبويب عند التشغيل</string>
-    <string name="script_indopak">نستعليق</string>
-    <string name="script_uthmani_hafs">العثماني حفص</string>
-    <string name="script_kfqpc_v1">مجمع الملك فهد V1</string>
-    <string name="script_kfqpc_v2">مجمع الملك فهد V2</string>
-    <string name="script_kfqpc_v4">مجمع الملك فهد V4 (Tajweed)</string>
-    <string name="script_variant_indopak_15">إندوباك 15 سطراً</string>
-    <string name="script_variant_indopak_16">إندوباك 16 سطراً</string>
 </resources>

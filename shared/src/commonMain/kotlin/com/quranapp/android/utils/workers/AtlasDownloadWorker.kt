@@ -1,6 +1,9 @@
 package com.quranapp.android.utils.workers
 
+import com.quranapp.android.api.ApiClient
+import com.quranapp.android.api.ProxyTransportException
 import com.quranapp.android.api.downloadInventoryTo
+import com.quranapp.android.api.models.fonts.FontResourceInfo
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.textDownloading
@@ -13,12 +16,15 @@ import com.quranapp.android.task.TaskWorker
 import com.quranapp.android.task.buildTaskParams
 import com.quranapp.android.utils.app.AppFiles
 import com.quranapp.android.utils.app.Logger
+import com.quranapp.android.utils.reader.FontVersionManager
+import com.quranapp.android.utils.reader.FontsManifestManager
 import com.quranapp.android.utils.reader.atlas.AtlasManager
-import com.quranapp.android.utils.reader.toAtlasBundleDownloadKey
+import com.quranapp.android.utils.reader.isScriptReady
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okio.IOException
+import okio.Path
 import org.jetbrains.compose.resources.getString
 
 class AtlasDownloadWorker() : TaskWorker {
@@ -56,36 +62,70 @@ class AtlasDownloadWorker() : TaskWorker {
         val tmpFile = AtlasManager.getTempDownloadFile(scriptKey)
 
         try {
-            downloadInventoryTo(
-                url = "ghraw://AlfaazPlus/QuranAppInventory/master/atlas/${scriptKey.toAtlasBundleDownloadKey()}/${densityLevel}x.zip",
-                path = tmpFile,
-                onFailed = {
-                    throw IllegalStateException("Atlas download failed: HTTP ${it.code}")
-                },
-                onProgress = { downloaded, totalBytes ->
-                    if (!context.isCancelled) {
-                        val progress = if (totalBytes != null && totalBytes > 0L) {
-                            ((downloaded * 100) / totalBytes).toInt()
-                        } else {
-                            null
-                        }
+            val fontInfo = FontsManifestManager.getFontInfo(scriptKey) as? FontResourceInfo.Atlas
+                ?: throw IllegalStateException("Atlas manifest missing atlas entry for $scriptKey")
+            val downloadUrl = fontInfo.bundle.resolveUrl(densityLevel)
+                ?: throw IllegalStateException("Invalid atlas URL template for $scriptKey")
 
-                        context.setProgress(
-                            TaskProgress.of(
-                                current = downloaded,
-                                total = totalBytes ?: 0L,
-                                indeterminate = progress == null,
-                            )
-                        )
-                        context.setForeground(createForegroundInfo(scriptKey, progress))
+            val onProgress: suspend (Long, Long?) -> Unit = { downloaded, totalBytes ->
+                if (!context.isCancelled) {
+                    val progress = if (totalBytes != null && totalBytes > 0L) {
+                        ((downloaded * 100) / totalBytes).toInt()
+                    } else {
+                        null
                     }
-                },
-            )
+
+                    context.setProgress(
+                        TaskProgress.of(
+                            current = downloaded,
+                            total = totalBytes ?: 0L,
+                            indeterminate = progress == null,
+                        )
+                    )
+                    context.setForeground(createForegroundInfo(scriptKey, progress))
+                }
+            }
+
+            val validatePack: (Path) -> Unit = { path ->
+                if (!AtlasManager.zipHasRequiredScriptTables(path, scriptKey)) {
+                    throw ProxyTransportException(
+                        IllegalStateException("Atlas pack missing word or map tables for $scriptKey"),
+                    )
+                }
+            }
+
+            if (downloadUrl.startsWith("ghraw://")) {
+                downloadInventoryTo(
+                    url = downloadUrl,
+                    path = tmpFile,
+                    onFailed = {
+                        throw IllegalStateException("Atlas download failed: HTTP ${it.code}")
+                    },
+                    onProgress = onProgress,
+                    validate = validatePack,
+                )
+            } else {
+                ApiClient.downloadTo(
+                    url = downloadUrl,
+                    path = tmpFile,
+                    onFailed = {
+                        throw IllegalStateException("Atlas download failed: HTTP ${it.code}")
+                    },
+                    onProgress = onProgress,
+                    validate = validatePack,
+                )
+            }
 
             if (context.isCancelled) throw CancellationException("Atlas download cancelled")
 
             val db = DatabaseProvider.getExternalQuranDatabase()
             AtlasManager.importAtlasFromZip(tmpFile, scriptKey, db)
+            
+            if (!scriptKey.isScriptReady()) {
+                throw IllegalStateException("Atlas import incomplete for $scriptKey")
+            }
+
+            FontVersionManager.recordInstalledVersion(scriptKey, fontInfo.version)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

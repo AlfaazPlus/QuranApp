@@ -273,7 +273,7 @@ object ReaderItemsBuilder {
         val isDarkThem = ThemeUtils.isDarkTheme()
 
         val scriptCode = ReaderPreferences.getQuranScript()
-        val mushafId = scriptCode.toQuranMushafId(ReaderPreferences.getQuranScriptVariant())
+        val layoutId = scriptCode.layoutScriptId(ReaderPreferences.getQuranScriptVariant())
 
         val batch =
             quranRepository.loadVersesBatch(
@@ -448,7 +448,7 @@ object ReaderItemsBuilder {
 
         out.addSectionMarkerAtRangeEnd(
             quranRepository,
-            mushafId,
+            layoutId,
             chapterNo = chapterNo,
             toVerse = toVerse,
             verseCount = surah.surah.ayahCount,
@@ -688,20 +688,20 @@ object ReaderItemsBuilder {
         pageNumbers: Collection<Int>,
         params: PageBuilderParams,
         scriptCode: String,
-        scriptVariant: QuranScriptVariant?,
+        scriptVariant: String?,
     ): Map<Int, QuranPageItem> {
         val distinct = pageNumbers.filter { it > 0 }.distinct().sorted()
         if (distinct.isEmpty()) return emptyMap()
 
         val uiConfig = params.uiConfig
 
-        val mushafId = scriptCode.toQuranMushafId(scriptVariant)
+        val layoutId = scriptCode.layoutScriptId(scriptVariant)
 
         val quranRepository = DatabaseProvider.getQuranRepository()
         val externalQuranDb = DatabaseProvider.getExternalQuranDatabase()
 
-        val linesByPage = quranRepository.getPageLinesGroupedForPages(mushafId, distinct)
-        val juzByPage = quranRepository.getJuzForMushafPages(mushafId, distinct)
+        val linesByPage = quranRepository.getPageLinesGroupedForPages(layoutId, distinct)
+        val juzByPage = quranRepository.getJuzForMushafPages(layoutId, distinct)
         val ayahRows = linesByPage.values.asSequence()
             .flatten()
             .filter { it.lineType == MushafLineType.ayah }
@@ -802,7 +802,7 @@ object ReaderItemsBuilder {
                 pageNo = pageNo,
                 juzNo = juzByPage[pageNo] ?: -1,
                 lines = lines,
-                cacheKey = "$scriptCode:${scriptVariant?.value.orEmpty()}:${params.toKey()}"
+                cacheKey = "$scriptCode:${scriptVariant.orEmpty()}:${params.toKey()}"
             )
         }
 
@@ -822,13 +822,13 @@ object ReaderItemsBuilder {
         val distinct = pageNumbers.filter { it > 0 }.distinct().sorted()
         if (distinct.isEmpty()) return emptyMap()
 
-        val mushafId = ReaderPreferences.getQuranScript()
-            .toQuranMushafId(ReaderPreferences.getQuranScriptVariant())
-        if (mushafId <= 0) return emptyMap()
+        val layoutId = ReaderPreferences.getQuranScript()
+            .layoutScriptId(ReaderPreferences.getQuranScriptVariant())
+        if (layoutId.isEmpty()) return emptyMap()
 
-        val linesByPage = quranRepository.getPageLinesGroupedForPages(mushafId, distinct)
-        val juzByPage = quranRepository.getJuzForMushafPages(mushafId, distinct)
-        val hizbByPage = quranRepository.getHizbForMushafPages(mushafId, distinct)
+        val linesByPage = quranRepository.getPageLinesGroupedForPages(layoutId, distinct)
+        val juzByPage = quranRepository.getJuzForMushafPages(layoutId, distinct)
+        val hizbByPage = quranRepository.getHizbForMushafPages(layoutId, distinct)
 
         val ayahRows = distinct.flatMap { page ->
             linesByPage[page].orEmpty().filter { it.lineType == MushafLineType.ayah }
@@ -842,7 +842,7 @@ object ReaderItemsBuilder {
         val chapterNamesByPage = LinkedHashMap<Int, String>(distinct.size)
         for (pageNo in distinct) {
             chapterNamesByPage[pageNo] =
-                quranRepository.getChapterNamesOnMushafPage(mushafId, pageNo)
+                quranRepository.getChapterNamesOnMushafPage(layoutId, pageNo)
         }
 
         val translationRepo = DatabaseProvider.getTranslationRepository()
@@ -1086,13 +1086,13 @@ object ReaderItemsBuilder {
         if (distinct.isEmpty()) return emptyMap()
 
         val scriptCode = ReaderPreferences.getQuranScript()
-        val mushafId = scriptCode.toQuranMushafId(ReaderPreferences.getQuranScriptVariant())
-        if (mushafId <= 0) return emptyMap()
+        val layoutId = scriptCode.layoutScriptId(ReaderPreferences.getQuranScriptVariant())
+        if (layoutId.isEmpty()) return emptyMap()
 
         val externalQuranDb = DatabaseProvider.getExternalQuranDatabase()
-        val linesByPage = quranRepository.getPageLinesGroupedForPages(mushafId, distinct)
-        val juzByPage = quranRepository.getJuzForMushafPages(mushafId, distinct)
-        val hizbByPage = quranRepository.getHizbForMushafPages(mushafId, distinct)
+        val linesByPage = quranRepository.getPageLinesGroupedForPages(layoutId, distinct)
+        val juzByPage = quranRepository.getJuzForMushafPages(layoutId, distinct)
+        val hizbByPage = quranRepository.getHizbForMushafPages(layoutId, distinct)
 
         val ayahRows = linesByPage.values.asSequence()
             .flatten()
@@ -1112,7 +1112,7 @@ object ReaderItemsBuilder {
         val chapterNamesByPage = LinkedHashMap<Int, String>(distinct.size)
         for (pageNo in distinct) {
             chapterNamesByPage[pageNo] =
-                quranRepository.getChapterNamesOnMushafPage(mushafId, pageNo)
+                quranRepository.getChapterNamesOnMushafPage(layoutId, pageNo)
         }
 
         val wordsByLine = LinkedHashMap<Pair<Int, Int>, List<AyahWordEntity>>()
@@ -1356,7 +1356,7 @@ object ReaderItemsBuilder {
 
     private suspend fun ArrayList<ReaderLayoutItem>.addSectionMarkerAtRangeEnd(
         quranRepository: QuranRepository,
-        mushafId: Int,
+        layoutId: String,
         chapterNo: Int,
         toVerse: Int,
         verseCount: Int,
@@ -1390,11 +1390,11 @@ object ReaderItemsBuilder {
             !isLastVerseOfChapter -> {
                 val p = batch.pageByVerseNo[toVerse + 1]
                 if (p != null && p > 0) p
-                else quranRepository.getPageForVerse(chapterNo, toVerse + 1, mushafId)
+                else quranRepository.getPageForVerse(chapterNo, toVerse + 1, layoutId)
             }
 
             QuranMeta.isChapterValid(chapterNo + 1) ->
-                quranRepository.getPageForVerse(chapterNo + 1, 1, mushafId)
+                quranRepository.getPageForVerse(chapterNo + 1, 1, layoutId)
 
             else -> null
         }

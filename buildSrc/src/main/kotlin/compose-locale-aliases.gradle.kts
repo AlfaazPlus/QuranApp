@@ -31,7 +31,7 @@ tasks.configureEach {
         if (copiedCount == 0) {
             throw GradleException(
                 "Expected legacy Compose resource value files (in/iw/ji) to be mirrored from " +
-                    "convertXmlValueResourcesForCommonMain outputs, but none matched.",
+                        "convertXmlValueResourcesForCommonMain outputs, but none matched.",
             )
         }
 

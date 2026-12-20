@@ -4,9 +4,14 @@ import androidx.room3.withWriteTransaction
 import com.apollographql.apollo.api.json.BufferedSourceJsonReader
 import com.apollographql.apollo.api.json.JsonReader
 import com.apollographql.apollo.api.json.JsonReader.Token
+import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.db.ExternalQuranDatabase
 import com.quranapp.android.db.entities.atlas.AtlasBundleEntity
 import com.quranapp.android.db.entities.atlas.AtlasWordShapeEntity
+import com.quranapp.android.db.quran.ScriptDataImporter
+import com.quranapp.android.db.quran.ScriptRegistry
+import com.quranapp.android.utils.reader.FontsManifestManager
+import com.quranapp.android.utils.reader.isPrebuiltAtlas
 import com.quranapp.android.platform.AppZipArchive
 import com.quranapp.android.platform.Platform
 import com.quranapp.android.utils.app.AppFiles
@@ -55,8 +60,59 @@ object AtlasManager {
         }
     }
 
-    fun getPrebuiltAtlasAssetPath(scriptKey: String): String {
-        return "atlas/$scriptKey/6x.zip"
+    fun getPrebuiltAtlasAssetPath(scriptKey: String): String? {
+        val scale = FontsManifestManager.preferredScale(scriptKey) ?: return null
+        return "atlas/$scriptKey/${scale}x.zip"
+    }
+
+    /**
+     * Imports packaged `ayah_words.tsv` / `mushaf_map.tsv` for prebuilt scripts.
+     * Atlas glyphs stay lazy; page maps and words must exist before the reader opens.
+     */
+    suspend fun importPrebuiltScriptTables(
+        db: ExternalQuranDatabase,
+        registry: ScriptRegistry,
+    ) = withContext(Dispatchers.IO) {
+        val fonts = FontsManifestManager.getAvailable()?.fonts.orEmpty()
+
+        for (font in fonts) {
+            if (!font.id.isPrebuiltAtlas()) continue
+
+            val needsWords = !registry.hasWords(font.id)
+            val needsMap = !registry.hasAnyMap(font.id)
+
+            if (!needsWords && !needsMap) continue
+
+            val assetPath = getPrebuiltAtlasAssetPath(font.id) ?: continue
+            val tmpFile = Platform.files.cacheDirectory / "${font.id}_prebuilt_tables.zip"
+
+            try {
+                Platform.assets.copyAssetToFile(assetPath, tmpFile)
+                importScriptTablesFromZip(tmpFile, font.id, db, registry, replace = false)
+            } finally {
+                AppFiles.delete(tmpFile)
+            }
+        }
+    }
+
+    suspend fun importScriptTablesFromZip(
+        zipFile: Path,
+        scriptId: String,
+        db: ExternalQuranDatabase,
+        registry: ScriptRegistry,
+        replace: Boolean,
+    ) {
+        Platform.files.zipReader.open(zipFile).use { zip ->
+            db.withWriteTransaction {
+                importScriptTablesFromArchive(zip, scriptId, db, registry, replace)
+            }
+        }
+    }
+
+    fun zipHasRequiredScriptTables(zipFile: Path, scriptId: String): Boolean {
+        return Platform.files.zipReader.open(zipFile).use { zip ->
+            ScriptDataImporter.archiveHasRequiredScriptTables(zip.entries(), scriptId)
+        }
     }
 
     suspend fun importAtlasFromZip(
@@ -183,6 +239,14 @@ object AtlasManager {
                 }
             }
 
+            importScriptTablesFromArchive(
+                zip = zip,
+                scriptId = bundleKey,
+                db = db,
+                registry = DatabaseProvider.getScriptRegistry(),
+                replace = true,
+            )
+
             val bundle = AtlasBundleEntity(
                 bundleKey = bundleKey,
                 metaJson = metaJson,
@@ -206,7 +270,7 @@ object AtlasManager {
 
         suspend fun flushRows() {
             if (rows.isEmpty()) return
-            insertRows(rows.toList())
+            insertRows(rows)
             rows.clear()
         }
 
@@ -382,6 +446,47 @@ object AtlasManager {
     private val JSON_NUMBER = Regex(
         """-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?"""
     )
+
+    private suspend fun importScriptTablesFromArchive(
+        zip: AppZipArchive,
+        scriptId: String,
+        db: ExternalQuranDatabase,
+        registry: ScriptRegistry,
+        replace: Boolean,
+    ) {
+        var importedWords = false
+
+        for (entry in zip.entries()) {
+            val path = normalizeZipPath(entry)
+            val baseName = path.substringAfterLast('/')
+
+            if (baseName == ScriptDataImporter.AYAH_WORDS_TSV) {
+                if (!replace && registry.hasWords(scriptId)) continue
+                if (importedWords) continue
+
+                zip.openEntry(entry).use { source ->
+                    ScriptDataImporter.replaceWordsFromTsv(source, scriptId, db, registry)
+                }
+                importedWords = true
+                continue
+            }
+
+            if (baseName == ScriptDataImporter.MUSHAF_MAP_TSV) {
+                val defaultTarget = ScriptDataImporter.defaultMapTarget(scriptId, path)
+                if (!replace && registry.hasExactMap(defaultTarget.scriptId, defaultTarget.variant)) continue
+
+                zip.openEntry(entry).use { source ->
+                    ScriptDataImporter.replaceMapFromTsv(
+                        input = source,
+                        packScriptId = scriptId,
+                        db = db,
+                        registry = registry,
+                        defaultTarget = defaultTarget,
+                    )
+                }
+            }
+        }
+    }
 
     private fun normalizeZipPath(path: String): String {
         return path.trimStart('/').replace('\\', '/')

@@ -121,6 +121,12 @@ object FontResolver {
         }
     }
 
+    fun dropKfqpcFonts(script: String) {
+        fontSynchronized(kfqpcLock) {
+            kfqpcFontCache.keys.removeAll { it.script == script }
+        }
+    }
+
     private fun resolveKfqpcFont(key: KfqpcFontKey): ResolvedFont {
         fontSynchronized(kfqpcLock) {
             kfqpcFontCache[key]?.let { existing ->

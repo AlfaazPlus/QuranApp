@@ -1,0 +1,516 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 6,
+    "identityHash": "20e7c894f87018f35631efd8978e42a1",
+    "entities": [
+      {
+        "tableName": "wbw_words",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`ayah_id` INTEGER NOT NULL, `word_index` INTEGER NOT NULL, `wbw_id` TEXT NOT NULL, `translation` TEXT, `transliteration` TEXT, PRIMARY KEY(`wbw_id`, `ayah_id`, `word_index`))",
+        "fields": [
+          {
+            "fieldPath": "ayahId",
+            "columnName": "ayah_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wordIndex",
+            "columnName": "word_index",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wbwId",
+            "columnName": "wbw_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "translation",
+            "columnName": "translation",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "transliteration",
+            "columnName": "transliteration",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "wbw_id",
+            "ayah_id",
+            "word_index"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_wbw_words_ayah_wbw",
+            "unique": false,
+            "columnNames": [
+              "ayah_id",
+              "wbw_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_wbw_words_ayah_wbw` ON `${TABLE_NAME}` (`ayah_id`, `wbw_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "wbw_audio_timing",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`audio_id` TEXT NOT NULL, `ayah_id` INTEGER NOT NULL, `word_index` INTEGER NOT NULL, `start_millis` INTEGER NOT NULL, `end_millis` INTEGER NOT NULL, PRIMARY KEY(`audio_id`, `ayah_id`, `word_index`))",
+        "fields": [
+          {
+            "fieldPath": "audioId",
+            "columnName": "audio_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ayahId",
+            "columnName": "ayah_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wordIndex",
+            "columnName": "word_index",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startMillis",
+            "columnName": "start_millis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endMillis",
+            "columnName": "end_millis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "audio_id",
+            "ayah_id",
+            "word_index"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_wbw_audio_timing_ayah_word_index",
+            "unique": false,
+            "columnNames": [
+              "ayah_id",
+              "word_index"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_wbw_audio_timing_ayah_word_index` ON `${TABLE_NAME}` (`ayah_id`, `word_index`)"
+          }
+        ]
+      },
+      {
+        "tableName": "atlas_bundles",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`bundle_key` TEXT NOT NULL, `meta_json` TEXT NOT NULL, `layer_json` TEXT NOT NULL, PRIMARY KEY(`bundle_key`))",
+        "fields": [
+          {
+            "fieldPath": "bundleKey",
+            "columnName": "bundle_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "metaJson",
+            "columnName": "meta_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "layerJson",
+            "columnName": "layer_json",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "bundle_key"
+          ]
+        }
+      },
+      {
+        "tableName": "atlas_word_shapes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`bundle_key` TEXT NOT NULL, `word` TEXT NOT NULL, `page` INTEGER NOT NULL, `placements_json` TEXT NOT NULL, PRIMARY KEY(`bundle_key`, `word`, `page`))",
+        "fields": [
+          {
+            "fieldPath": "bundleKey",
+            "columnName": "bundle_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "word",
+            "columnName": "word",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "page",
+            "columnName": "page",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "placementsJson",
+            "columnName": "placements_json",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "bundle_key",
+            "word",
+            "page"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_atlas_word_shapes_bundle",
+            "unique": false,
+            "columnNames": [
+              "bundle_key"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_atlas_word_shapes_bundle` ON `${TABLE_NAME}` (`bundle_key`)"
+          }
+        ]
+      },
+      {
+        "tableName": "script_keys",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`script_key` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `script_id` TEXT NOT NULL, `variant` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "scriptKey",
+            "columnName": "script_key",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "scriptId",
+            "columnName": "script_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "variant",
+            "columnName": "variant",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "script_key"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_script_keys_script_id_variant",
+            "unique": true,
+            "columnNames": [
+              "script_id",
+              "variant"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_script_keys_script_id_variant` ON `${TABLE_NAME}` (`script_id`, `variant`)"
+          }
+        ]
+      },
+      {
+        "tableName": "ayah_words",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`script_key` INTEGER NOT NULL, `ayah_id` INTEGER NOT NULL, `word_index` INTEGER NOT NULL, `text` TEXT NOT NULL, PRIMARY KEY(`script_key`, `ayah_id`, `word_index`))",
+        "fields": [
+          {
+            "fieldPath": "scriptKey",
+            "columnName": "script_key",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ayahId",
+            "columnName": "ayah_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wordIndex",
+            "columnName": "word_index",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "text",
+            "columnName": "text",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "script_key",
+            "ayah_id",
+            "word_index"
+          ]
+        }
+      },
+      {
+        "tableName": "mushaf_map",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`mushaf_id` INTEGER NOT NULL, `page_number` INTEGER NOT NULL, `line_number` INTEGER NOT NULL, `line_type` TEXT NOT NULL, `is_centered` INTEGER NOT NULL, `start_ayah_id` INTEGER, `start_word_index` INTEGER, `end_ayah_id` INTEGER, `end_word_index` INTEGER, `surah_no` INTEGER, PRIMARY KEY(`mushaf_id`, `page_number`, `line_number`))",
+        "fields": [
+          {
+            "fieldPath": "mushafId",
+            "columnName": "mushaf_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pageNumber",
+            "columnName": "page_number",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lineNumber",
+            "columnName": "line_number",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lineType",
+            "columnName": "line_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isCentered",
+            "columnName": "is_centered",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startAyahId",
+            "columnName": "start_ayah_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "startWordIndex",
+            "columnName": "start_word_index",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "endAyahId",
+            "columnName": "end_ayah_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "endWordIndex",
+            "columnName": "end_word_index",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "surahNo",
+            "columnName": "surah_no",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "mushaf_id",
+            "page_number",
+            "line_number"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_pages_lookup",
+            "unique": false,
+            "columnNames": [
+              "mushaf_id",
+              "page_number"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_pages_lookup` ON `${TABLE_NAME}` (`mushaf_id`, `page_number`)"
+          },
+          {
+            "name": "index_mushaf_map_start_ayah_id",
+            "unique": false,
+            "columnNames": [
+              "start_ayah_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_mushaf_map_start_ayah_id` ON `${TABLE_NAME}` (`start_ayah_id`)"
+          },
+          {
+            "name": "index_mushaf_map_end_ayah_id",
+            "unique": false,
+            "columnNames": [
+              "end_ayah_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_mushaf_map_end_ayah_id` ON `${TABLE_NAME}` (`end_ayah_id`)"
+          },
+          {
+            "name": "index_mushaf_map_surah_no",
+            "unique": false,
+            "columnNames": [
+              "surah_no"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_mushaf_map_surah_no` ON `${TABLE_NAME}` (`surah_no`)"
+          }
+        ]
+      },
+      {
+        "tableName": "translation_books",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`slug` TEXT NOT NULL, `lang_code` TEXT NOT NULL, `lang_name` TEXT NOT NULL, `book_name` TEXT NOT NULL DEFAULT '', `author_name` TEXT NOT NULL DEFAULT '', `display_name` TEXT NOT NULL DEFAULT '', `version` INTEGER NOT NULL, PRIMARY KEY(`slug`))",
+        "fields": [
+          {
+            "fieldPath": "slug",
+            "columnName": "slug",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "langCode",
+            "columnName": "lang_code",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "langName",
+            "columnName": "lang_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bookName",
+            "columnName": "book_name",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "authorName",
+            "columnName": "author_name",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "displayName",
+            "columnName": "display_name",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "version",
+            "columnName": "version",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "slug"
+          ]
+        }
+      },
+      {
+        "tableName": "translation_verses",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`slug` TEXT NOT NULL, `ayah_id` INTEGER NOT NULL, `text` TEXT NOT NULL, PRIMARY KEY(`slug`, `ayah_id`))",
+        "fields": [
+          {
+            "fieldPath": "slug",
+            "columnName": "slug",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ayahId",
+            "columnName": "ayah_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "text",
+            "columnName": "text",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "slug",
+            "ayah_id"
+          ]
+        }
+      },
+      {
+        "tableName": "translation_footnotes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`slug` TEXT NOT NULL, `ayah_id` INTEGER NOT NULL, `number` INTEGER NOT NULL, `text` TEXT NOT NULL, PRIMARY KEY(`slug`, `ayah_id`, `number`))",
+        "fields": [
+          {
+            "fieldPath": "slug",
+            "columnName": "slug",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ayahId",
+            "columnName": "ayah_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "number",
+            "columnName": "number",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "text",
+            "columnName": "text",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "slug",
+            "ayah_id",
+            "number"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '20e7c894f87018f35631efd8978e42a1')"
+    ]
+  }
+}

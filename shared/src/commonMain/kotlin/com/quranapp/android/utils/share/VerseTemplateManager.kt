@@ -34,7 +34,7 @@ object VerseTemplateManager {
 
     private fun getRootDir(): Path = AppFiles.savedDir(DIR_NAME)
 
-    private fun getImagesDir(): Path = getRootDir() / IMAGES_SUBDIR
+    private fun getImagesDir(): Path = AppFiles.savedDir(DIR_NAME, IMAGES_SUBDIR)
 
     private fun getManifestFile(): Path = getRootDir() / MANIFEST_FILENAME
 

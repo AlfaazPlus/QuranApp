@@ -396,7 +396,7 @@ class ReaderViewModel() : ReaderProviderViewModel() {
                 )
 
                 if (_mushafSession.value.layout != script) {
-                    val pageCount = mushafPageCount(script.toMushafId())
+                    val pageCount = mushafPageCount(script.layoutId())
 
                     _pageItems.value = emptyMap()
                     _translationPageItems.value = emptyMap()
@@ -469,9 +469,9 @@ class ReaderViewModel() : ReaderProviderViewModel() {
     }
 
     private suspend fun resolveFirstVerseOnPage(pageNo: Int): ChapterVersePair? {
-        val mushafId = _mushafSession.value.layout.toMushafId()
+        val layoutId = _mushafSession.value.layout.layoutId()
         val ayahId = withContext(Dispatchers.IO) {
-            repository.getFirstAyahIdOnPage(mushafId, pageNo)
+            repository.getFirstAyahIdOnPage(layoutId, pageNo)
         } ?: return null
 
         val [chapterNo, verseNo] = QuranMeta.getVerseNoFromAyahId(ayahId)
@@ -492,11 +492,11 @@ class ReaderViewModel() : ReaderProviderViewModel() {
             QuranScriptUtils.validatePreferredScript(data.mushafCode),
             data.mushafVariant,
         )
-        val mushafId = script.toMushafId()
-        val pageCount = mushafPageCount(mushafId)
+        val layoutId = script.layoutId()
+        val pageCount = mushafPageCount(layoutId)
         val anchorVerse = data.initialVerse?.takeIf { it.isValid }
             ?: withContext(Dispatchers.IO) {
-                repository.getFirstAyahIdOnPage(mushafId, data.pageNo)
+                repository.getFirstAyahIdOnPage(layoutId, data.pageNo)
             }?.let {
                 QuranMeta.getVerseNoFromAyahId(it).let { [chapter, verse] ->
                     ChapterVersePair(chapter, verse)
@@ -575,7 +575,7 @@ class ReaderViewModel() : ReaderProviderViewModel() {
             val isPageBasedMode = mode == ReaderMode.Reading || mode == ReaderMode.Translation
             val mushafCode = if (isPageBasedMode) ReaderPreferences.getQuranScript() else null
             val mushafVariant =
-                if (isPageBasedMode) ReaderPreferences.getQuranScriptVariant()?.value else null
+                if (isPageBasedMode) ReaderPreferences.getQuranScriptVariant() else null
             val pageNo = if (isPageBasedMode) mushafSession.currentPageNo else null
 
             val entity = when (viewType) {
@@ -833,16 +833,16 @@ class ReaderViewModel() : ReaderProviderViewModel() {
         } ?: ReaderPreparedData(emptyList(), emptyMap())
     }
 
-    suspend fun resolvePageNo(chapterNo: Int, verseNo: Int = 1, mushafId: Int? = null): Int? {
-        val mId = mushafId ?: _mushafSession.value.layout.toMushafId()
+    suspend fun resolvePageNo(chapterNo: Int, verseNo: Int = 1, scriptId: String? = null): Int? {
+        val layoutId = scriptId ?: _mushafSession.value.layout.layoutId()
 
         return withContext(Dispatchers.IO) {
-            repository.getPageForVerse(chapterNo, verseNo, mId)
+            repository.getPageForVerse(chapterNo, verseNo, layoutId)
         }
     }
 
-    suspend fun mushafPageCount(mushafId: Int): Int {
-        return repository.getNumberOfPages(mushafId)
+    suspend fun mushafPageCount(scriptId: String): Int {
+        return repository.getNumberOfPages(scriptId)
     }
 
     suspend fun fetchMushafPages(
@@ -851,7 +851,7 @@ class ReaderViewModel() : ReaderProviderViewModel() {
     ) {
         val session = _mushafSession.value
         val builderKey =
-            "${session.layout.scriptCode}:${session.layout.variant?.value.orEmpty()}:${params.toKey()}"
+            "${session.layout.scriptCode}:${session.layout.variant.orEmpty()}:${params.toKey()}"
         val totalPages = session.pageCount
         val targets = mushafPrefetchTargets(anchorPages, totalPages)
         if (targets.isEmpty()) return
@@ -976,7 +976,7 @@ class ReaderViewModel() : ReaderProviderViewModel() {
 
         if (current.pageCount > 0 || current.layout != script) return
 
-        val pageCount = mushafPageCount(script.toMushafId())
+        val pageCount = mushafPageCount(script.layoutId())
 
         _mushafSession.update {
             it.copy(
@@ -1007,10 +1007,10 @@ class ReaderViewModel() : ReaderProviderViewModel() {
             )
 
             val verse = resolveAnchorVerse(old)
-            val newCount = mushafPageCount(newScript.toMushafId())
+            val newCount = mushafPageCount(newScript.layoutId())
 
             val newPage = verse?.let {
-                repository.getPageForVerse(verse.chapterNo, verse.verseNo, newScript.toMushafId())
+                repository.getPageForVerse(verse.chapterNo, verse.verseNo, newScript.layoutId())
             }
 
             clearPageCaches()
@@ -1051,11 +1051,11 @@ class ReaderViewModel() : ReaderProviderViewModel() {
         if (verseFromMemory != null) return verseFromMemory
 
         val currentPage = session.currentPageNo ?: return null
-        val oldMushafId = session.layout.toMushafId()
+        val oldLayoutId = session.layout.layoutId()
 
-        if (currentPage <= 0 || oldMushafId <= 0) return null
+        if (currentPage <= 0 || oldLayoutId.isEmpty()) return null
 
-        val ayahId = repository.getFirstAyahIdOnPage(oldMushafId, currentPage) ?: return null
+        val ayahId = repository.getFirstAyahIdOnPage(oldLayoutId, currentPage) ?: return null
 
         val [chapterNo, verseNo] = QuranMeta.getVerseNoFromAyahId(ayahId)
 

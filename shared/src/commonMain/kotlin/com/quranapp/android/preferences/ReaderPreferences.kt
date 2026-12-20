@@ -9,7 +9,6 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.quranapp.android.reader.ReaderMode
 import com.quranapp.android.reader.ReadingLayout
 import com.quranapp.android.utils.miscellenous.Keys
-import com.quranapp.android.utils.reader.QuranScriptVariant
 import com.quranapp.android.utils.reader.QuranScripts
 import com.quranapp.android.utils.reader.ReaderTextSizeUtils
 import com.quranapp.android.utils.tafsir.TafsirManager
@@ -173,11 +172,11 @@ object ReaderPreferences {
 
     suspend fun setQuranScriptWithVariant(
         font: String?,
-        variant: QuranScriptVariant?,
+        variant: String?,
     ) {
         DataStoreManager.edit {
             this[KEY_SCRIPT.key] = font ?: QuranScripts.DEFAULT
-            this[KEY_SCRIPT_VARIANT.key] = variant?.value ?: ""
+            this[KEY_SCRIPT_VARIANT.key] = variant?.takeIf { it.isNotBlank() } ?: ""
         }
     }
 
@@ -185,16 +184,18 @@ object ReaderPreferences {
         return DataStoreManager.flow(KEY_SCRIPT).map { QuranScripts.coerce(it) }
     }
 
-    suspend fun getQuranScriptVariant(): QuranScriptVariant? {
-        return QuranScriptVariant.fromValue(DataStoreManager.readFirst(KEY_SCRIPT_VARIANT))
+    suspend fun getQuranScriptVariant(): String? {
+        return DataStoreManager.readFirst(KEY_SCRIPT_VARIANT).takeIf { it.isNotBlank() }
     }
 
-    suspend fun setQuranScriptVariant(variant: QuranScriptVariant?) {
-        DataStoreManager.write(KEY_SCRIPT_VARIANT, variant?.value ?: "")
+    suspend fun setQuranScriptVariant(variant: String?) {
+        DataStoreManager.write(KEY_SCRIPT_VARIANT, variant?.takeIf { it.isNotBlank() } ?: "")
     }
 
-    fun quranScriptVariantFlow(): Flow<QuranScriptVariant?> {
-        return DataStoreManager.flow(KEY_SCRIPT_VARIANT).map { QuranScriptVariant.fromValue(it) }
+    fun quranScriptVariantFlow(): Flow<String?> {
+        return DataStoreManager.flow(KEY_SCRIPT_VARIANT).map { value ->
+            value.takeIf { it.isNotBlank() }
+        }
     }
 
     suspend fun getReaderMode(): ReaderMode {
@@ -364,9 +365,8 @@ object ReaderPreferences {
     }
 
     @Composable
-    fun observeQuranScriptVariant(): QuranScriptVariant? {
-        val value = DataStoreManager.observe(KEY_SCRIPT_VARIANT)
-        return QuranScriptVariant.fromValue(value)
+    fun observeQuranScriptVariant(): String? {
+        return DataStoreManager.observe(KEY_SCRIPT_VARIANT).takeIf { it.isNotBlank() }
     }
 
     @Composable

@@ -39,7 +39,7 @@ sealed class ReaderIntentData {
 
     data class MushafPage(
         val mushafCode: String,
-        val mushafVariant: QuranScriptVariant?,
+        val mushafVariant: String?,
         val pageNo: Int,
         override val initialVerse: ChapterVersePair? = null,
     ) : ReaderIntentData()

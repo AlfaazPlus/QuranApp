@@ -137,6 +137,8 @@ private class AndroidZipArchive(path: Path) : AppZipArchive {
     }
 
     override fun copyEntry(path: String, destination: Path) {
+        destination.parent?.let { FileSystem.SYSTEM.createDirectories(it) }
+
         openEntry(path).use { source ->
             FileSystem.SYSTEM.sink(destination).buffer().use { sink ->
                 sink.writeAll(source)

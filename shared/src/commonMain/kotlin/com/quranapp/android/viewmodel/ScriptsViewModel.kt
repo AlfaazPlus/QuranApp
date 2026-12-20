@@ -1,15 +1,16 @@
 package com.quranapp.android.viewmodel
 
 import androidx.lifecycle.viewModelScope
-import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.extensions.canProceed
 import com.quranapp.android.platform.Platform
 import com.quranapp.android.task.TaskState
+import com.quranapp.android.utils.app.ResourceUpdateManager
 import com.quranapp.android.utils.managers.AtlasDownloadManager
 import com.quranapp.android.utils.managers.ScriptFontsDownloadManager
+import com.quranapp.android.utils.reader.FontVersionManager
+import com.quranapp.android.utils.reader.FontsManifestManager
 import com.quranapp.android.utils.reader.QuranScriptUtils
-import com.quranapp.android.utils.reader.QuranScriptVariant
-import com.quranapp.android.utils.reader.isPrebuiltAtlas
+import com.quranapp.android.utils.reader.isScriptReady
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,8 +20,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 data class ScriptsUiState(
-    val scripts: Map<String, List<QuranScriptVariant>> = QuranScriptUtils.availableScripts(),
+    val scripts: Map<String, List<String>> = QuranScriptUtils.availableScripts(),
     val downloadStates: Map<String, TaskState> = emptyMap(),
+    val availableUpdates: Set<String> = emptySet(),
+    val isRefreshing: Boolean = false,
 )
 
 sealed interface ScriptEvent {
@@ -28,17 +31,71 @@ sealed interface ScriptEvent {
     data class DownloadAtlas(val key: String, val densityLevel: Int) : ScriptEvent
 
     data class CancelDownload(val key: String) : ScriptEvent
+    data object Refresh : ScriptEvent
 }
 
 class ScriptsViewModel() : AppViewModel() {
     private val _uiState = MutableStateFlow(ScriptsUiState())
     val uiState: StateFlow<ScriptsUiState> = _uiState.asStateFlow()
+    private var initialized = false
 
     fun initialize() {
+        if (initialized) return
+        initialized = true
+
         ScriptFontsDownloadManager.initialize()
         AtlasDownloadManager.initialize()
         observeDownloadStates()
+        viewModelScope.launch {
+            FontVersionManager.availableUpdates.collect { updates ->
+                _uiState.update { it.copy(availableUpdates = updates) }
+            }
+        }
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                syncCatalog(forceRefresh = false)
+
+                if (Platform.networkMonitor.isConnected) {
+                    ResourceUpdateManager.getInstance().checkAndPerformUpdates()
+                    syncCatalog(forceRefresh = false)
+                }
+            }
+        }
     }
+
+    private suspend fun syncCatalog(forceRefresh: Boolean) {
+        val manifest = FontsManifestManager.getAvailable(forceRefresh)
+        _uiState.update { state ->
+            state.copy(scripts = FontsManifestManager.availableScripts())
+        }
+
+        if (manifest != null) {
+            val installed = manifest.fonts
+                .filter { !it.prebuilt && isScriptInstalled(it.id) }
+                .map { it.id }
+            FontVersionManager.refreshUpdates(installed)
+        }
+    }
+
+    private fun refreshCatalog() {
+        if (_uiState.value.isRefreshing) return
+
+        viewModelScope.launch {
+            if (!Platform.networkMonitor.canProceed()) return@launch
+
+            _uiState.update { it.copy(isRefreshing = true) }
+            try {
+                withContext(Dispatchers.IO) {
+                    syncCatalog(forceRefresh = true)
+                }
+            } finally {
+                _uiState.update { it.copy(isRefreshing = false) }
+            }
+        }
+    }
+
+    private suspend fun isScriptInstalled(scriptId: String): Boolean =
+        scriptId.isScriptReady()
 
     private fun observeDownloadStates() {
         viewModelScope.launch {
@@ -54,11 +111,7 @@ class ScriptsViewModel() : AppViewModel() {
     }
 
     suspend fun isAtlasInstalled(script: String): Boolean = withContext(Dispatchers.IO) {
-        if (script.isPrebuiltAtlas()) return@withContext true
-
-        DatabaseProvider.getExternalQuranDatabase()
-            .atlasWordShapeDao()
-            .getBundleByKey(script) != null
+        script.isScriptReady()
     }
 
     fun onEvent(event: ScriptEvent) {
@@ -66,6 +119,7 @@ class ScriptsViewModel() : AppViewModel() {
             is ScriptEvent.DownloadScript -> downloadScript(event.key)
             is ScriptEvent.DownloadAtlas -> downloadAtlas(event.key, event.densityLevel)
             is ScriptEvent.CancelDownload -> cancelDownload(event.key)
+            ScriptEvent.Refresh -> refreshCatalog()
         }
     }
 

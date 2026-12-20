@@ -34,7 +34,7 @@ import com.quranapp.android.extensions.verticalFadingEdge
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.strHintSearchPage
 import com.quranapp.android.preferences.ReaderPreferences
-import com.quranapp.android.utils.reader.toQuranMushafId
+import com.quranapp.android.utils.reader.layoutScriptId
 import com.quranapp.android.viewmodel.ReaderViewModel
 import org.jetbrains.compose.resources.stringResource
 
@@ -47,9 +47,9 @@ fun PageNavigationList(
 
     val scriptCode = ReaderPreferences.observeQuranScript()
     val scriptVariant = ReaderPreferences.observeQuranScriptVariant()
-    val mushafId = scriptCode.toQuranMushafId(scriptVariant)
-    val pageCount by produceState(0, mushafId) {
-        value = readerVm.mushafPageCount(mushafId).takeIf { it > 0 } ?: 0
+    val layoutId = scriptCode.layoutScriptId(scriptVariant)
+    val pageCount by produceState(0, layoutId) {
+        value = readerVm.mushafPageCount(layoutId).takeIf { it > 0 } ?: 0
     }
 
     val allPages = remember(pageCount) { (1..pageCount).toList() }

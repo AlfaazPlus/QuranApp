@@ -106,8 +106,8 @@ import com.quranapp.android.theme.ThemeUtils
 import com.quranapp.android.theme.alpha
 import com.quranapp.android.theme.observeDarkTheme
 import com.quranapp.android.utils.reader.ComposeUiConfig
+import com.quranapp.android.utils.reader.FontsManifestManager
 import com.quranapp.android.utils.reader.LocalVerseActions
-import com.quranapp.android.utils.reader.QuranScriptUtils
 import com.quranapp.android.utils.reader.ReaderLaunchParams
 import com.quranapp.android.viewmodel.ReaderViewModel
 import kotlinx.coroutines.launch
@@ -425,7 +425,7 @@ private fun BoxScope.FloatingBar(
     }
 
     val tajweedSupported = readerMode != ReaderMode.Translation &&
-            ReaderPreferences.observeQuranScript() == QuranScriptUtils.SCRIPT_KFQPC_V4
+            FontsManifestManager.supportsTajweed(ReaderPreferences.observeQuranScript())
 
     LaunchedEffect(tajweedSupported) {
         if (!tajweedSupported) {

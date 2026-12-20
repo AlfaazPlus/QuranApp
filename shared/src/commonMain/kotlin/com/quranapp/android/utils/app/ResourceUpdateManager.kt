@@ -7,6 +7,8 @@ import com.quranapp.android.utils.mediaplayer.RecitationModelManager
 import com.quranapp.android.utils.mediaplayer.RecitationVersionManager
 import com.quranapp.android.utils.mediaplayer.WbwAudioRepository
 import com.quranapp.android.utils.share.VerseTemplateManager
+import com.quranapp.android.utils.reader.FontVersionManager
+import com.quranapp.android.utils.reader.FontsManifestManager
 import com.quranapp.android.utils.tafsir.TafsirManager
 import com.quranapp.android.utils.translation.TranslationVersionManager
 import com.quranapp.android.utils.wbw.WbwManager
@@ -92,7 +94,8 @@ class ResourceUpdateManager private constructor() {
                 remote.tafsirsVersion > local.tafsirsVersion ||
                 remote.wbwVersion > local.wbwVersion ||
                 remote.wbwAudioVersion > local.wbwAudioVersion ||
-                remote.templatesVersion > local.templatesVersion
+                remote.templatesVersion > local.templatesVersion ||
+                remote.fontsVersion > local.fontsVersion
     }
 
     private suspend fun performUpdates(
@@ -180,6 +183,18 @@ class ResourceUpdateManager private constructor() {
                         VerseTemplateManager.getAvailable(forceRefresh = true)
                     } catch (e: Exception) {
                         Logger.saveError(e, "ResourceUpdateManager.updateTemplates")
+                    }
+                }
+            }
+
+            // Fonts catalog is small metadata. Pack zips update from each font.version.
+            launch {
+                if (force || local == null || remote.fontsVersion > local.fontsVersion) {
+                    try {
+                        FontsManifestManager.getAvailable(forceRefresh = true)
+                        FontVersionManager.reconcileAfterManifestRefresh()
+                    } catch (e: Exception) {
+                        Logger.saveError(e, "ResourceUpdateManager.updateFonts")
                     }
                 }
             }

@@ -2,7 +2,6 @@ package com.quranapp.android.db.entities.quran
 
 import androidx.room3.ColumnInfo
 import androidx.room3.Entity
-import androidx.room3.ForeignKey
 import androidx.room3.Index
 
 enum class MushafLineType {
@@ -14,29 +13,6 @@ enum class MushafLineType {
 @Entity(
     tableName = "mushaf_map",
     primaryKeys = ["mushaf_id", "page_number", "line_number"],
-    foreignKeys = [
-        ForeignKey(
-            entity = MushafEntity::class,
-            parentColumns = ["mushaf_id"],
-            childColumns = ["mushaf_id"],
-            onDelete = ForeignKey.CASCADE,
-            onUpdate = ForeignKey.CASCADE
-        ),
-        ForeignKey(
-            entity = AyahEntity::class,
-            parentColumns = ["ayah_id"],
-            childColumns = ["start_ayah_id"],
-            onDelete = ForeignKey.SET_NULL,
-            onUpdate = ForeignKey.CASCADE
-        ),
-        ForeignKey(
-            entity = AyahEntity::class,
-            parentColumns = ["ayah_id"],
-            childColumns = ["end_ayah_id"],
-            onDelete = ForeignKey.SET_NULL,
-            onUpdate = ForeignKey.CASCADE
-        )
-    ],
     indices = [
         Index(value = ["mushaf_id", "page_number"], name = "idx_pages_lookup"),
         Index(value = ["start_ayah_id"]),

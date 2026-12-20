@@ -82,8 +82,6 @@
     <string name="strTitleVerseOptions">വാക്യ ഓപ്ഷനുകൾ</string>
     <string name="strTitleVerseRecitation">വാക്യപാരായണം</string>
     <string name="strTitleReaderVerseInformation" formatted="false">സൂറത്ത് %1$s : %2$d</string>
-    <string name="strTitleGotoVerseNo" formatted="false">വാക്യത്തിലേക്ക് പോകുക %1$d</string>
-    <string name="strTitleReadVerseRange" formatted="false">വാക്യങ്ങൾ വായിക്കുക %1$d - %2$d</string>
     <string name="strTitleSettings">ക്രമീകരണങ്ങൾ</string>
     <string name="strTitleAddNote">കുറിപ്പ് ചേർക്കുക</string>
     <string name="strTitleNote">കുറിപ്പ്</string>
@@ -99,7 +97,6 @@
     <string name="strTitleBookmarkDeleteAll">എല്ലാ ബുക്ക്‌മാർക്കുകളും നീക്കം ചെയ്യണോ?</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">%1$d ബുക്ക്‌മാർക്കുകൾ നീക്കം ചെയ്യണോ?</string>
     <string name="strTitleTranslDelete">വിവർത്തനം ഇല്ലാതാക്കണോ?</string>
-    <string name="strTitleBookmark">ബുക്ക്മാർക്ക്</string>
     <string name="strTitleAboutUs">ഞങ്ങളേക്കുറിച്ച്</string>
     <string name="strTitleSendFeedback">ഫീഡ്ബാക്ക് അയയ്ക്കുക</string>
     <string name="strTitleHelpSupport">സഹായവും പിന്തുണയും</string>
@@ -125,25 +122,20 @@
     <string name="strTitleAppSettings">ആപ്പ് ക്രമീകരണങ്ങൾ</string>
     <string name="strTitleReaderSettings">റീഡർ ക്രമീകരണങ്ങൾ</string>
     <string name="strTitleTheme">തീം</string>
-    <string name="strTitleNoInternet">ഇന്റർനെറ്റ് ഇല്ല</string>
-    <string name="strMsgChapInfoFailedLoad">സൂറത്തിന്റെ വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു. ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="strTitleAppLanguage">അപ്ലിക്കേഷൻ ഭാഷ</string>
     <string name="strLabelPlay">പ്ലേ ചെയ്യുക</string>
     <string name="strLabelPause">പോസ് ചെയ്യുക</string>
     <string name="strLabelBookmark">ബുക്ക്മാർക്ക്</string>
     <string name="strLabelShare">പങ്കിടുക</string>
     <string name="strLabelReport">റിപ്പോർട്ട് ചെയ്യുക</string>
-    <string name="strLabelRemoveBookmark">ബുക്ക്മാർക്ക് നീക്കം ചെയ്യുക</string>
     <string name="continue_reading_2">വായിക്കുന്നത് തുടരുക »</string>
     <string name="strMsgNoInternetLong">ഇന്റർനെറ്റ് കണക്ഷനില്ല. Wi-Fi അല്ലെങ്കിൽ സെല്ലുലാർ ഡാറ്റ ഓണാക്കിയിട്ടുണ്ടെന്ന് ഉറപ്പുവരുത്തുക, തുടർന്ന് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="strLabelNavHome">ഹോം</string>
     <string name="library">ലൈബ്രറി</string>
     <string name="strTextPleaseWait">കാത്തിരിക്കൂ…</string>
     <string name="strLabelOrder">ക്രമം</string>
-    <string name="strLabelMoreTranslations" formatted="false">+%1$d കൂടുതൽ വിവർത്തനങ്ങൾ</string>
-    <string name="strLabelLater">പിന്നീട്</string>
     <string name="strHintSearch">തിരയുക</string>
-    <string name="strHintSearchQuran">ഒരു പദം ടൈപ്പ് ചെയ്യുക ഉദാ., \"ജീവിതം\"</string>
+    <string name="strHintSearchQuran">ഒരു പദം ടൈപ്പ് ചെയ്യുക ഉദാ., "ജീവിതം"</string>
     <string name="strHintSearchProphet">പ്രവാചകനെ തിരയുക</string>
     <string name="strHintSearchChapter">സൂറത്ത് തിരയുക</string>
     <string name="strMsgThemeDefault">സിസ്റ്റം ക്രമീകരണങ്ങൾക്ക് അനുസരിച്ച് ക്രമീകരിക്കുക.</string>
@@ -151,32 +143,23 @@
     <string name="strMsgReadHistoryNoItems">വായന ഹിസ്റ്ററി ഇല്ല</string>
     <string name="strMsgBookmarkDate" formatted="false">%2$sൽ %1$s</string>
     <string name="strMsgBookmarkDateToday" formatted="false">ഇന്ന് %1$sൽ</string>
-    <string name="strMsgHistoryRemove">ഈ ഹിസ്റ്ററി നീക്കം ചെയ്യണോ?</string>
-    <string name="strMsgHistoryRemoved" formatted="false">\"%1$s\" ഹിസ്റ്ററിയിൽ നിന്ന് നീക്കം ചെയ്തു</string>
-    <string name="strMsgSearchOneResultFoundIn" formatted="false">1 ഫലം മാത്രം %1$sൽ കണ്ടെത്തി</string>
     <string name="strMsgSearchNoResultsFound">ഒരു ഫലവും കണ്ടെത്താനായില്ല. തിരയൽ ഫിൽട്ടറുകൾ പരിശോധിക്കുക അല്ലെങ്കിൽ മറ്റൊരു വിവർത്തനത്തിൽ തിരയുക.</string>
-    <string name="strMsgSearchWordPart">പദഭാഗത്തിനായി തിരയുക</string>
-    <string name="strMsgSearchWordPartExample">ഉദാഹരണത്തിന്: \'മനുഷ്യരാശി\'യിലെ \'മനുഷ്യൻ\'</string>
     <string name="strMsgEnterValidRange">സാധുവായ ഒരു ശ്രേണി നൽകുക</string>
-    <string name="strMsgTranslFailedToDownload" formatted="false">\"%1$s\" ഡൗൺലോഡ് ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു.</string>
-    <string name="strMsgTranslDownloaded" formatted="false">ഡൗൺലോഡ് ചെയ്‌തത്: \"%1$s\".</string>
+    <string name="strMsgTranslFailedToDownload" formatted="false">"%1$s" ഡൗൺലോഡ് ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു.</string>
+    <string name="strMsgTranslDownloaded" formatted="false">ഡൗൺലോഡ് ചെയ്‌തത്: "%1$s".</string>
     <string name="strDescVerseNoWithChapter" formatted="false">സൂറത്ത് %1$s, വാക്യ നമ്പർ %2$d.</string>
-    <string name="strDescAddToBookmarks">ബുക്ക്മാർക്കുകളിലേക്ക് ചേർക്കുക</string>
     <string name="strMsgNoInternet">നിങ്ങളുടെ ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.</string>
     <string name="strDescGoBack">മടങ്ങിപ്പോവുക</string>
     <string name="strDescClose">അടയ്ക്കുക</string>
     <string name="strMsgSomethingWrong">എന്തോ കുഴപ്പം സംഭവിച്ചു!</string>
     <string name="strMsgTryLater">ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="strTitleInfo">വിവരം!</string>
-    <string name="strTitleOops">ശ്ശോ!</string>
     <string name="strLabelNavSearch">തിരയുക</string>
     <string name="strLabelSelectedCount" formatted="false">%1$d തിരഞ്ഞെടുത്തു</string>
     <string name="strMsgThemeDark">ഇരുണ്ട മോഡ് ചാർജ് ഉപയോഗം കുറക്കും.</string>
     <string name="strMsgInvalidChapterNo" formatted="false">%1$d സാധുവായ സൂറത്ത് നമ്പർ അല്ല.</string>
     <string name="strMsgReadShowupHere">നിങ്ങളുടെ വായന ഹിസ്റ്ററി ഇവിടെ കാണിക്കും.</string>
     <string name="strMsgReadHistoryDeleteAll">എല്ലാ വായന ഹിസ്റ്ററിയും നീക്കം ചെയ്യപ്പെടും.</string>
-    <string name="strMsgSearchMultResultsFound" formatted="false">ആകെ ഫലങ്ങൾ %1$s: %2$dൽ കണ്ടെത്തി</string>
-    <string name="strMsgSearchNoResultsFoundIn" formatted="false">ഫലങ്ങളൊന്നും %1$sൽ കണ്ടെത്തിയില്ല. തിരയൽ ഫിൽട്ടറുകൾ പരിശോധിക്കുക അല്ലെങ്കിൽ മറ്റൊരു വിവർത്തനത്തിൽ തിരയുക.</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">ഒരു ഫലവും കണ്ടെത്താനായില്ല. തിരയൽ ഫിൽട്ടറുകൾ പരിശോധിക്കുക.</string>
     <string name="strMsgShareRange" formatted="false">%1$d–%2$d ഇടയിലുള്ള ശ്രേണി നൽകുക</string>
     <string name="strMsgTranslNoneSelected">വിവർത്തനമൊന്നും തിരഞ്ഞെടുത്തിട്ടില്ല. വിവർത്തനങ്ങൾ കണ്ടെത്താൻ ക്രമീകരണങ്ങളിലേക്ക് പോകുക.</string>
@@ -189,10 +172,8 @@
     <string name="strLabelCurrentVerse">നിലവിലെ വാക്യം</string>
     <string name="strLabelVerseRange">വാക്യ പരിധി</string>
     <string name="strLabelSelectTranslations">വിവർത്തനങ്ങൾ തിരഞ്ഞെടുക്കുക</string>
-    <string name="strLabelSelectTranslation">വിവർത്തനങ്ങൾ തിരഞ്ഞെടുക്കുക</string>
     <string name="strLabelIncludeFootnotes">അടിക്കുറിപ്പുകൾ ഉൾപ്പെടുത്തുക</string>
     <string name="includeBookmarkNote">ബുക്ക്മാർക്ക് കുറിപ്പ് ഉൾപ്പെടുത്തുക (ഉണ്ടെങ്കിൽ)</string>
-    <string name="strLabelQuickLinks">ദ്രുത ലിങ്കുകൾ</string>
     <string name="strHintFromVerse">വാക്യത്തിൽ നിന്ന്</string>
     <string name="strHintToVerse">വാക്യത്തിലേക്ക്</string>
     <string name="strHintBookmarkViewerNote">ഈ ബുക്ക്‌മാർക്കിനെക്കുറിച്ച് ഒരു അധിക കുറിപ്പ് ഇവിടെ എഴുതുക…</string>
@@ -219,7 +200,7 @@
     <string name="strTitleRecitations">പാരായണങ്ങൾ</string>
     <string name="strTitleScripts">സ്ക്രിപ്റ്റുകൾ</string>
     <string name="msgDownloadKFQPCResources">നിങ്ങൾക്ക് ഈ സ്ക്രിപ്റ്റ് ഉപയോഗിക്കുന്നതിന് മുമ്പ് ഈപ്പറയുന്ന റിസോർസുകൾ ഡൗൺലോഡ് ചെയ്യേണ്ടതുണ്ട്:</string>
-    <string name="titleDownloadScriptResources">ഈ സ്ക്രിപ്റ്റിനായുള്ള റിസോർസുകൾ ഡൗൺലോഡ് ചെയ്യണോ\?</string>
+    <string name="titleDownloadScriptResources">ഈ സ്ക്രിപ്റ്റിനായുള്ള റിസോർസുകൾ ഡൗൺലോഡ് ചെയ്യണോ?</string>
     <string name="verseSyncOff">വാക്യ സമന്വയം: ഓഫാണ്</string>
     <string name="verseSyncOn">വാക്യ സമന്വയം: ഓൺ</string>
     <string name="strPreviewTextTransl">പരമകാരുണികനും കരുണാനിധിയുമായ അല്ലാഹുവിന്റെ തിരുനാമത്തില്‍</string>
@@ -238,8 +219,6 @@
     <string name="lastCrashLog">അവസാന ക്രാഷ് ലോഗ്</string>
     <string name="titleStorageCleanup">സ്റ്റോറേജ് ക്ലീൻ ആക്കൽ</string>
     <string name="copiedToClipboard">ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി.</string>
-    <string name="nFiles" formatted="false">%1$d ഫയലുകൾ</string>
-    <string name="nScriptsAndFonts" formatted="false">%1$d സ്ക്രിപ്റ്റുകളും %2$d ഫോണ്ടുകളും</string>
     <string name="nothingToCleanup">ഇല്ലാതാക്കാൻ ഒന്നുമില്ല.</string>
     <string name="tafseerCanBeFreedUp" formatted="false">%1$d സേവ് ചെയ്ത തഫ്സീറുകൾ ഇല്ലാതാക്കാം.</string>
     <string name="labelFreeUpSpace">സ്പേസ് ഉണ്ടാക്കുക</string>
@@ -247,9 +226,9 @@
     \n%2$s
     \n
     \nനിങ്ങൾ അത് വീണ്ടും ഡൗൺലോഡ് ചെയ്യേണ്ടതുണ്ട്.</string>
-    <string name="titleRecitationCleanup">പാരായണം ഇല്ലാതാക്കണോ\?</string>
+    <string name="titleRecitationCleanup">പാരായണം ഇല്ലാതാക്കണോ?</string>
     <string name="msgRecitationCleanup" formatted="false">%1$sൽ നിന്ന് സേവ് ചെയ്ത എല്ലാ പാരായണങ്ങളും ഇല്ലാതാക്കപ്പെടും. ഓരോ സൂറത്തും പ്രത്യേകം ഡിലീറ്റ് ചെയ്യാൻ സെറ്റിംഗ്സിൽ പോകുക.</string>
-    <string name="titleScriptCleanup">സ്ക്രിപ്റ്റ് ഇല്ലാതാക്കണോ\?</string>
+    <string name="titleScriptCleanup">സ്ക്രിപ്റ്റ് ഇല്ലാതാക്കണോ?</string>
     <string name="msgScriptCleanup" formatted="false">%1$s സ്‌ക്രിപ്റ്റും അതിന്റെ സംഭരിച്ചിരിക്കുന്ന എല്ലാ ഫോണ്ടുകളും ഇല്ലാതാക്കപ്പെടും. അവ ഉപയോഗിക്കുന്നതിന് നിങ്ങൾ വീണ്ടും ഡൗൺലോഡ് ചെയ്യേണ്ടതുണ്ട്.</string>
     <string name="github">ഗിറ്റ്ഹബ്</string>
     <string name="inPlaces" formatted="false">%1$sൽ</string>
@@ -260,7 +239,6 @@
     <string name="strLabelDownloaded">ഡൗൺലോഡ് ചെയ്‌തവ</string>
     <string name="strTitleDeleteTafsir">തഫ്സീർ ഇല്ലാതാക്കണോ?</string>
     <string name="strMsgDeleteTafsir" formatted="false">“%1$s” ഇല്ലാതാക്കണമെന്ന് നിങ്ങൾക്ക് ഉറപ്പാണോ? ഇത് നിങ്ങളുടെ ഉപകരണത്തിൽ നിന്ന് ഡൗൺലോഡ് ചെയ്ത തഫ്സീർ ഡാറ്റ നീക്കം ചെയ്യും.</string>
-    <string name="strLabelAll">എല്ലാം</string>
     <string name="strLabelPrevious">മുമ്പത്തെ</string>
     <string name="labelPreviousTafsir">മുമ്പത്തെ തഫ്സീർ</string>
     <string name="labelNextTafsir">അടുത്ത തഫ്സീർ</string>
@@ -270,14 +248,12 @@
     <string name="previousJuz">മുമ്പത്തെ ജുസ്അ്</string>
     <string name="nextHizb">അടുത്ത ഹിസ്ബ്</string>
     <string name="previousHizb">മുമ്പത്തെ ഹിസ്ബ്</string>
-    <string name="strLabelRukuNo" formatted="false">റുകൂഅ് %1$d</string>
     <string name="endOfPageNo" formatted="false">പേജ് %1$d-ൻ്റെ അവസാനം</string>
     <string name="endOfRukuNo" formatted="false">റുകൂഅ് %1$d-ൻ്റെ അവസാനം</string>
     <string name="endOfRubNo" formatted="false">റുബ്അ് %1$d-ൻ്റെ അവസാനം</string>
     <string name="endOfManzilNo" formatted="false">മൻസിൽ %1$d-ൻ്റെ അവസാനം</string>
     <string name="strTitleReaderHizb">ഹിസ്ബ്</string>
     <string name="labelHizbNo" formatted="false">ഹിസ്ബ് %1$d</string>
-    <string name="strTitleReadTafsirOfVerse" formatted="false">വചനം %1$d-ൻ്റെ തഫ്സീർ വായിക്കുക</string>
     <string name="tafsirForVerse" formatted="false">വചനം %1$d:%2$d-ൻ്റെ തഫ്സീർ</string>
     <string name="textSizes">അക്ഷര വലുപ്പം</string>
     <string name="titleReaderTextSizeTafsir">തഫ്സീർ അക്ഷര വലുപ്പം</string>
@@ -298,11 +274,8 @@
     <string name="recitationDownloadAllComplete">എല്ലാ അധ്യായങ്ങളും ഡൗൺലോഡ് ചെയ്തു</string>
     <string name="recitationDownloadConfirmTitle">പാരായണങ്ങൾ ഡൗൺലോഡ് ചെയ്യുക</string>
     <string name="recitationDownloadConfirmMessage">ഈ ഖാരിഇൻ്റെ എല്ലാ അധ്യായങ്ങളും ഡൗൺലോഡ് ചെയ്യണോ? ഇത് വലിയ അളവിൽ സ്റ്റോറേജും ഡാറ്റയും ഉപയോഗിച്ചേക്കാം.</string>
-    <string name="recitationDownloadSomeFailed">ചില അധ്യായങ്ങൾ പരാജയപ്പെട്ടു. ബാക്കിയുള്ളവ വീണ്ടും ഡൗൺലോഡ് ചെയ്യാൻ ശ്രമിക്കുക.</string>
     <string name="recitationDownloadWaitForOtherReciter">മറ്റൊരു പാരായണം നിലവിൽ ഡൗൺലോഡ് ചെയ്തുകൊണ്ടിരിക്കുന്നു. പുതിയത് തുടങ്ങുന്നതിന് മുമ്പ് അത് പൂർത്തിയാകുന്നത് വരെ കാത്തിരിക്കുക അല്ലെങ്കിൽ അത് റദ്ദാക്കുക.</string>
     <string name="recitationBulkDownloadNotifProgress" formatted="false">%1$d / %2$d അധ്യായങ്ങൾ ഡൗൺലോഡ് ചെയ്തു</string>
-    <string name="recitationBulkEnqueueNotifTitle">തയ്യാറെടുക്കുന്നു</string>
-    <string name="recitationBulkEnqueueNotifText" formatted="false">%1$s — %3$d-ൽ %2$d ക്യൂവിൽ ഉണ്ട്</string>
     <string name="audioOption">ഓഡിയോ ഓപ്ഷൻ</string>
     <string name="playbackSpeed">വേഗത</string>
     <string name="playbackCount">എത്ര തവണ കേൾക്കണം</string>
@@ -354,7 +327,6 @@
     <string name="onboardDescTafsir">വചനങ്ങൾക്കൊപ്പം വായിക്കാൻ ഒരു തഫ്സീർ തിരഞ്ഞെടുക്കുക. ക്രമീകരണങ്ങളിൽ തഫ്സീറുകൾ ഡൗൺലോഡ് ചെയ്യാനും നിയന്ത്രിക്കാനും കഴിയും.</string>
     <string name="labelArabic">അറബിക്</string>
     <string name="labelTranslation">പരിഭാഷ</string>
-    <string name="labelTransliteration">മൊഴിമാറ്റം</string>
     <string name="favourites">പ്രിയപ്പെട്ടവ</string>
     <string name="titleRemoveFromFavourites">പ്രിയപ്പെട്ടവയിൽ നിന്ന് നീക്കം ചെയ്യുക</string>
     <string name="msgNoFavouriteChapters">കാണുന്നതിനായി അധ്യായങ്ങൾ പ്രിയപ്പെട്ടവയിൽ ചേർക്കുക.</string>
@@ -401,7 +373,6 @@
     <string name="backupFailed">ഈ ബാക്കപ്പ് വായിക്കാനായില്ല.</string>
     <string name="backupUnsupportedVersion">ഈ ബാക്കപ്പ് ആപ്പിന്റെ പുതിയ പതിപ്പിൽ നിന്നുള്ളതാണ്.</string>
     <string name="backupTooLarge">ഈ ബാക്കപ്പ് ഫയൽ തുറക്കാൻ വളരെ വലുതാണ്.</string>
-    <string name="desc_votd_widget">ദിവസവും ഓരോ പുതിയ വചനങ്ങൾ നേടുക</string>
     <string name="autoScroll">ഓട്ടോ സ്ക്രോൾ</string>
     <string name="startAutoScroll">ഓട്ടോ സ്ക്രോൾ തുടങ്ങുക</string>
     <string name="stopAutoScroll">ഓട്ടോ സ്ക്രോൾ നിർത്തുക</string>
@@ -489,7 +460,6 @@
     <string name="filterTranslationsEmpty">ഇതുവരെ വിവർത്തനങ്ങളൊന്നും ഡൗൺലോഡ് ചെയ്തിട്ടില്ല.</string>
     <string name="wbwAudioTimingsCouldNotLoad">വാക്കുകളുടെ ടൈമിംഗ് ലോഡ് ചെയ്യാനായില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="wbwAudioCouldNotPlay">വാക്കിന്റെ ഓഡിയോ പ്ലേ ചെയ്യാനായില്ല.</string>
-    <string name="wbwAudioDownloadHint">ഓഫ്‌ലൈനായി കേൾക്കാനും കൂടുതൽ സ്മൂത്ത് പ്ലേബാക്കിനുമായി വാക്ക്‌പ്രതി ഓഡിയോ ഡൗൺലോഡ് ചെയ്യുക.</string>
     <string name="wbwAudio">വാക്ക്‌പ്രതി ഓഡിയോ</string>
     <string name="wbwAudioDownloadAll">എല്ലാം ഡൗൺലോഡ് ചെയ്യുക</string>
     <string name="wbwAudioDownloadAllConfirm">എല്ലാ സൂറങ്ങൾക്കുമുള്ള വാക്ക്‌പ്രതി തിലാവത്ത് ഓഡിയോ ഡൗൺലോഡ് ചെയ്യണോ? ഇത് കൂടുതൽ സ്റ്റോറേജും മൊബൈൽ ഡാറ്റയും ഉപയോഗിക്കാം.</string>
@@ -501,15 +471,11 @@
     <string name="estimatedSize" formatted="false">അനുമാനിത വലുപ്പം: %1$s</string>
     <string name="msgPreparingPrebuiltAtlas">ഖുർആൻ ലിപി ആദ്യമായി തയ്യാറാക്കുന്നു. ഇതിന് കുറച്ച് സെക്കൻഡ് എടുക്കും.</string>
     <string name="create">സൃഷ്ടിക്കുക</string>
-    <string name="strLabelManage">കൈകാര്യം ചെയ്യുക</string>
     <string name="update_note">കുറിപ്പ് പുതുക്കുക</string>
     <string name="updateAvailable">അപ്ഡേറ്റ് ലഭ്യമാണ്</string>
     <string name="recitationDownloadUpdateConfirmTitle">പാരായണം അപ്ഡേറ്റ് ചെയ്യുക</string>
     <string name="recitationDownloadUpdateConfirmMessage">ഈ ഖാരിയുടെ പുതിയ ഓഡിയോ ലഭ്യമാണ്. അപ്ഡേറ്റ് ചെയ്താൽ ഡൗൺലോഡ് ചെയ്ത അധ്യായങ്ങൾ മാറും.</string>
-    <string name="recitationDownloadBannerUpdateAvailable">ഡൗൺലോഡ് ചെയ്ത പാരായണത്തിന് അപ്ഡേറ്റ് ഉണ്ട്.</string>
     <string name="continue_reading">വായന തുടരുക</string>
-    <string name="recitationPlayer">പാരായണ പ്ലേയർ</string>
-    <string name="desc_recitation_player_widget">ഹോം സ്ക്രീനിൽ നിന്ന് ഖുർആൻ പാരായണം നിയന്ത്രിക്കുക</string>
     <string name="my_collections">എന്റെ ശേഖരങ്ങൾ</string>
     <string name="add_to_collection">ശേഖരത്തിലേക്ക് ചേർക്കുക</string>
     <string name="remove_from_collection">ശേഖരത്തിൽ നിന്ന് നീക്കം ചെയ്യുക</string>
@@ -580,11 +546,4 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">രൂപം</string>
     <string name="startHomeTab">തുറക്കുമ്പോൾ കാണേണ്ട ടാബ്</string>
-    <string name="script_indopak">ഇൻഡോപാക്</string>
-    <string name="script_uthmani_hafs">ഓട്ടോമൻ ഹാഫുകൾ</string>
-    <string name="script_kfqpc_v1">കിംഗ് ഫഹദ് കോംപ്ലക്സ് V1</string>
-    <string name="script_kfqpc_v2">കിംഗ് ഫഹദ് കോംപ്ലക്സ് V2</string>
-    <string name="script_kfqpc_v4">കിംഗ് ഫഹദ് കോംപ്ലക്സ് V4 (Tajweed)</string>
-    <string name="script_variant_indopak_15">ഇൻഡോപാക് 15 വരികൾ</string>
-    <string name="script_variant_indopak_16">ഇൻഡോപാക് 16 വരികൾ</string>
 </resources>

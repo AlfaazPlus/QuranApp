@@ -10,7 +10,6 @@ import com.quranapp.android.theme.ThemeUtils
 import com.quranapp.android.utils.app.ResourceDownloadProxy
 import com.quranapp.android.utils.mediaplayer.AudioEndBehaviour
 import com.quranapp.android.utils.mediaplayer.AudioOption
-import com.quranapp.android.utils.reader.QuranScriptVariant
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -200,13 +199,7 @@ object SettingsContract {
         ),
         SettingSpec(WBW_SCALE, SettingKind.NUMBER, true, range = textScale),
         SettingSpec(SCRIPT, SettingKind.TEXT, true, v1Key = "script.current"),
-        SettingSpec(
-            SCRIPT_VARIANT,
-            SettingKind.TEXT,
-            true,
-            allowed = QuranScriptVariant.entries.map { it.value }.toSet() + "",
-            v1Key = "script_variant.current",
-        ),
+        SettingSpec(SCRIPT_VARIANT, SettingKind.TEXT, true, v1Key = "script_variant.current"),
         SettingSpec(TAFSIR, SettingKind.TEXT, true, v1Key = "tafsir.current"),
         SettingSpec(TRANSLATIONS, SettingKind.TEXTS, true, v1Key = "translation.current"),
         SettingSpec(WBW_SOURCE, SettingKind.TEXT, true),
@@ -338,7 +331,7 @@ object SettingsContract {
             )
         }
 
-        if (spec.path == SCRIPT_VARIANT) return value.isEmpty() || value in spec.allowed.orEmpty()
+        if (spec.path == SCRIPT_VARIANT) return true
         if (spec.allowed != null) return value in spec.allowed
         return value.isNotBlank()
     }
