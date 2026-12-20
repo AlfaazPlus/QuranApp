@@ -217,11 +217,11 @@
     <string name="strMsgReadShowupHere">Lalabas dito ang iyong nabasang history.</string>
     <string name="strMsgReadHistoryNoItems">Walang nabasang kasaysayan</string>
     <string name="nothingToCleanup">Walang dapat linisin.</string>
+    <string name="msgStorageCleanup" formatted="false">Tatanggalin ang %1$s. Kakailanganin mong i-download itong muli.</string>
     <string name="onboardDescLanguage">I-personalize ang app sa iyong wika. Maaari mong baguhin ito palagi sa ibang pagkakataon.</string>
     <string name="msgChapterAddedToFavourites">Idinagdag ang Surah sa mga paborito.</string>
     <string name="msgChapterRemovedFromFavourites">Inalis ang Surah sa mga paborito.</string>
     <string name="textNoLogsFound">Walang nakitang mga log</string>
-    <string name="msgScriptCleanup" formatted="false">%1$s script at lahat ng nakaimbak nitong font ay tatanggalin. Kakailanganin mong muling i-download upang magamit ang mga ito.</string>
     <string name="noItems">Walang item</string>
     <string name="verseSyncOn">Pag-sync ng taludtod : NAKA-ON</string>
     <string name="verseSyncOff">Pag-sync ng taludtod : NAKA-OFF</string>
@@ -368,7 +368,6 @@
     <string name="labelFreeUpSpace">Magbakante ng espasyo</string>
     <string name="msgDeleteTranslation" formatted="false">%1$s\n%2$s\n\nKailangan mong i-download itong muli.</string>
     <string name="titleRecitationCleanup">I-delete ang pagbigkas?</string>
-    <string name="msgRecitationCleanup" formatted="false">Lahat ng nakaimbak na pagbigkas mula sa %1$s ay ide-delete. Upang isa-isang i-delete ang mga pagbigkas ayon sa surah, pumunta sa settings.</string>
     <string name="titleScriptCleanup">I-delete ang script?</string>
     <string name="noResults">Walang resulta</string>
     <string name="onboardDescTafsir">Pumili ng komentaryo na babasahin kasabay ng mga bersikulo. Maaari kang mag-download at mag-ayos ng mga tafsir sa mga setting.</string>

@@ -90,6 +90,24 @@ interface TranslationDao {
 
     @Query(
         """
+        SELECT COALESCE(SUM(LENGTH(CAST(text AS BLOB))), 0)
+        FROM translation_verses
+        WHERE slug IN (:slugs)
+        """
+    )
+    suspend fun verseBytes(slugs: List<String>): Long
+
+    @Query(
+        """
+        SELECT COALESCE(SUM(LENGTH(CAST(text AS BLOB))), 0)
+        FROM translation_footnotes
+        WHERE slug IN (:slugs)
+        """
+    )
+    suspend fun footnoteBytes(slugs: List<String>): Long
+
+    @Query(
+        """
         SELECT ayah_id, text FROM translation_verses
         WHERE slug = :slug
         ORDER BY ayah_id ASC

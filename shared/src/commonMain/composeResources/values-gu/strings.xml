@@ -113,6 +113,7 @@
     <string name="strMsgSearchNoResultsFoundAbsolute">કોઈ પરિણામો મળ્યા નથી. કૃપા કરીને શોધ ફિલ્ટર્સ તપાસો.</string>
     <string name="strMsgShareRange" formatted="false">%1$d–%2$d ની વચ્ચેની શ્રેણી દાખલ કરો</string>
     <string name="nothingToCleanup">સાફ કરવા માટે કંઈ નથી.</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s કાઢી નાખવામાં આવશે. તમારે તેને ફરીથી ડાઉનલોડ કરવું પડશે.</string>
     <string name="verseSyncOn">આયત સમન્વય: ચાલુ</string>
     <string name="verseSyncOff">આયત સમન્વયન: બંધ</string>
     <string name="onboardDescLanguage">તમારી ભાષામાં એપ્લિકેશનને વ્યક્તિગત કરો. તમે આને પછીથી હંમેશા બદલી શકો છો.</string>
@@ -129,7 +130,6 @@
     <string name="strTitleReadHistory">ઇતિહાસ વાંચો</string>
     <string name="strMsgSearchNoResultsFound">કોઈ પરિણામો મળ્યા નથી. કૃપા કરીને શોધ ફિલ્ટર્સ તપાસો અથવા અન્ય અનુવાદમાં શોધો.</string>
     <string name="titleScriptCleanup">સ્ક્રિપ્ટ કાઢી નાખીએ?</string>
-    <string name="msgScriptCleanup" formatted="false">%1$s સ્ક્રિપ્ટ અને તેના બધા સંગ્રહિત ફોન્ટ્સ કાઢી નાખવામાં આવશે. તેનો ઉપયોગ કરવા માટે તમારે ફરીથી ડાઉનલોડ કરવાની જરૂર પડશે.</string>
     <string name="onboardDescTranslations">તમે આને પછીથી હંમેશા બદલી શકો છો. તમે સેટિંગ્સમાંથી વધુ અનુવાદો ડાઉનલોડ કરી શકો છો.</string>
     <string name="inPlacesMore" formatted="false">%1$s અને %2$d વધુ માં</string>
     <string name="noItems">કોઈ આઇટમ નથી</string>
@@ -175,7 +175,6 @@
     <string name="recitationCanBeFreedUp" formatted="false">%2$d વાચકોની %1$d સંગ્રહિત પઠન ફાઇલો ખાલી કરી શકાય છે.</string>
     <string name="scriptCanBeFreedUp" formatted="false">%1$d ડાઉનલોડ કરેલ સ્ક્રિપ્ટો અને તેમના ફોન્ટ્સ મુક્ત કરી શકાય છે.</string>
     <string name="tafseerCanBeFreedUp" formatted="false">%1$d સાચવેલી તફસીરો સાફ કરી શકાય છે.</string>
-    <string name="msgRecitationCleanup" formatted="false">%1$s ના બધા સંગ્રહિત પઠન કાઢી નાખવામાં આવશે. સુરાહ દ્વારા વ્યક્તિગત રીતે પઠન કાઢી નાખવા માટે, સેટિંગ્સમાં જાઓ.</string>
     <string name="strTitleReaderTextSizeArabic">અરબી ટેક્સ્ટનું કદ</string>
     <string name="strTitleReaderTextSizeTransl">અનુવાદ ટેક્સ્ટનું કદ</string>
     <string name="titleReaderTextSizeTafsir">તફસીર ટેક્સ્ટનું કદ</string>

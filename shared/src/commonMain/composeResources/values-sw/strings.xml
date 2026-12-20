@@ -324,10 +324,9 @@
     <string name="labelFreeUpSpace">Pata nafasi</string>
     <string name="msgDeleteTranslation" formatted="false">%1$s\n%2$s\n\nUtahitaji kuipakua tena.</string>
     <string name="titleRecitationCleanup">Futa kisomo?</string>
-    <string name="msgRecitationCleanup" formatted="false">Visomo vyote vilivyohifadhiwa vya %1$s vitafutwa. Ili kufuta visomo kwa sura moja moja, nenda kwenye mipangilio.</string>
     <string name="titleScriptCleanup">Futa hati?</string>
-    <string name="msgScriptCleanup" formatted="false">Hati ya %1$s na fonti zake zote zilizohifadhiwa zitafutwa. Utahitaji kupakua tena ili kuzitumia.</string>
     <string name="nothingToCleanup">Hakuna cha kusafisha.</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s itafutwa. Utahitaji kuipakua tena.</string>
     <string name="noItems">Hakuna vipengee</string>
     <string name="noResults">Hakuna matokeo</string>
     <string name="verseSyncOn">Ulandanishi wa aya : IMEWASHWA</string>

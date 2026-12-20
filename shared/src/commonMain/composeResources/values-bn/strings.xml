@@ -219,6 +219,7 @@
     <string name="titleRecitationCleanup">তেলাওয়াত মুছে ফেলবেন?</string>
     <string name="appLogs">অ্যাপ লগ</string>
     <string name="nothingToCleanup">মুছে ফেলার মতো কিছু নেই।</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s মুছে ফেলা হবে। আপনাকে এটি আবার ডাউনলোড করতে হবে।</string>
     <string name="verseSyncOn">আয়াত সিঙ্ক: চালু</string>
     <string name="verseSyncOff">আয়াত সিঙ্ক: বন্ধ</string>
     <string name="msgChapterRemovedFromFavourites">সূরাটি পছন্দের তালিকা থেকে মুছে ফেলা হয়েছে।</string>
@@ -231,7 +232,6 @@
     <string name="titleEtiquetteVerses">কুরআনে আদব-কায়দা</string>
     <string name="msgChapterAddedToFavourites">সূরাটি পছন্দের তালিকায় যোগ করা হয়েছে।</string>
     <string name="textDownloading">ডাউনলোড করা হচ্ছে…</string>
-    <string name="msgScriptCleanup" formatted="false">%1$s স্ক্রিপ্ট (কুরআনের লেখার ধরন) এবং এর সাথে সংরক্ষিত সকল ফন্ট মুছে ফেলা হবে। এগুলো পুনরায় ব্যবহার করতে চাইলে আবার ডাউনলোড করতে হবে।</string>
     <string name="msgNoFavouriteChapters">এখানে দেখতে পছন্দের তালিকায় একটি সূরা যোগ করুন।</string>
     <string name="titleStorageCleanup">অপ্রয়োজনীয় ফাইলগুলো মুছে ফেলুন</string>
     <string name="translationCanBeFreedUp" formatted="false">%1$dটা ডাউনলোড করা অনুবাদ মুছে ফেলা যাবে।</string>
@@ -254,7 +254,6 @@
     <string name="msgVerseReminderNotifPermission">আয়াতের স্বরণ বার্তা চালু করতে নোটিফিকেশন অনুমতি প্রয়োজন।</string>
     <string name="scriptCanBeFreedUp" formatted="false">%1$dটি ডাউনলোডকৃত কুরআনের লেখার ধরন ও তার ফন্ট মুছে জায়গা খালি করা যাবে।</string>
     <string name="msgDeleteTranslation" formatted="false">%1$s \n%2$s \n \nআপনাকে এটি আবার ডাউনলোড করতে হবে।</string>
-    <string name="msgRecitationCleanup" formatted="false">%1$s থেকে সংরক্ষিত সকল তিলাওয়াত মুছে ফেলা হবে। সূরাভিত্তিক তিলাওয়াত আলাদাভাবে মুছতে চাইলে সেটিংসে যান।</string>
     <string name="titleScriptCleanup">স্ক্রিপ্টটি (কুরআনের লেখার ধরন) মুছে ফেলবেন?</string>
     <string name="labelTranslation">অনুবাদ</string>
     <string name="recitationCanBeFreedUp" formatted="false">%2$d জন ক্বারীর %1$dটি সংরক্ষিত তেলাওয়াতের ফাইল মুছে জায়গা খালি করা যাবে।</string>

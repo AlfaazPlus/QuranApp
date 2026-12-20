@@ -241,10 +241,9 @@
     <string name="labelFreeUpSpace">இலவச இடம்</string>
     <string name="msgDeleteTranslation" formatted="false">%1$s\n %2$s\n\n நீங்கள் அதை மீண்டும் பதிவிறக்கம் செய்ய வேண்டும்.</string>
     <string name="titleRecitationCleanup">பாராயணத்தை நீக்கவா?</string>
-    <string name="msgRecitationCleanup" formatted="false">%1$s இலிருந்து சேமிக்கப்பட்ட அனைத்து பாராயணங்களும் நீக்கப்படும். தனிப்பட்ட முறையில் சூரா வாரியாக பாராயணங்களை நீக்க, அமைப்புகளுக்குச் செல்லவும்।</string>
     <string name="titleScriptCleanup">ச்கிரிப்டை நீக்கவா?</string>
-    <string name="msgScriptCleanup" formatted="false">%1$s ஸ்கிரிப்ட் மற்றும் அதன் சேமிக்கப்பட்ட அனைத்து எழுத்துருக்களும் நீக்கப்படும். அவற்றைப் பயன்படுத்த நீங்கள் மீண்டும் பதிவிறக்க வேண்டும்.</string>
     <string name="nothingToCleanup">தூய்மை செய்ய எதுவும் இல்லை.</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s நீக்கப்படும். நீங்கள் அதை மீண்டும் பதிவிறக்க வேண்டும்.</string>
     <string name="noItems">உருப்படிகள் இல்லை</string>
     <string name="verseSyncOn">உரையாடல் ஒத்திசைவு: ஆன்</string>
     <string name="verseSyncOff">உரையாடல் ஒத்திசைவு: ஆஃப்</string>

@@ -16,6 +16,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,13 +34,15 @@ import com.quranapp.android.extensions.appViewModel
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_delete
 import com.quranapp.android.generated.resources.item_count
-import com.quranapp.android.generated.resources.msgRecitationCleanup
+import com.quranapp.android.generated.resources.msgStorageCleanup
 import com.quranapp.android.generated.resources.nothingToCleanup
 import com.quranapp.android.generated.resources.strLabelCancel
 import com.quranapp.android.generated.resources.strLabelDelete
 import com.quranapp.android.generated.resources.titleRecitationCleanup
+import com.quranapp.android.utils.mediaplayer.DownloadedAudioStats
 import com.quranapp.android.utils.mediaplayer.RecitationAudioKind
 import com.quranapp.android.utils.mediaplayer.RecitationModelManager
+import com.quranapp.android.utils.miscellenous.formatFileSize
 import com.quranapp.android.viewmodel.RecitationDownloadEvent
 import com.quranapp.android.viewmodel.RecitationDownloadViewModel
 import kotlinx.coroutines.Dispatchers
@@ -60,10 +63,38 @@ private data class ReciterCleanupRow(
 fun StorageCleanupRecitationScreen(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues,
+    initialFileCount: Int,
+    initialReciterCount: Int,
+    initialBytes: Long,
+    refreshTick: Int,
+    onStorageChanged: (fileCount: Int, reciterCount: Int, bytes: Long) -> Unit,
 ) {
     val viewModel = appViewModel<RecitationDownloadViewModel>()
     val uiState by viewModel.uiState.collectAsState()
     val scope = rememberCoroutineScope()
+    var recitationStats by remember {
+        mutableStateOf(
+            DownloadedAudioStats(
+                fileCount = initialFileCount,
+                reciterCount = initialReciterCount,
+                totalBytes = initialBytes,
+            ),
+        )
+    }
+
+    val openedAtTick = remember { refreshTick }
+
+    LaunchedEffect(refreshTick) {
+        if (refreshTick == openedAtTick) return@LaunchedEffect
+
+        val stats = withContext(Dispatchers.IO) {
+            RecitationModelManager.getDownloadedAudioStats()
+        }
+
+        recitationStats = stats
+        onStorageChanged(stats.fileCount, stats.reciterCount, stats.totalBytes)
+        viewModel.onEvent(RecitationDownloadEvent.Refresh)
+    }
 
     val rows =
         remember(uiState.quranReciters, uiState.translationReciters, uiState.downloadStates) {
@@ -145,6 +176,19 @@ fun StorageCleanupRecitationScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(0.dp),
             ) {
+                item(key = "recitation_cleanup_summary") {
+                    Text(
+                        text = pluralStringResource(
+                            Res.plurals.item_count,
+                            recitationStats.fileCount,
+                            recitationStats.fileCount,
+                        ) + " · " + formatFileSize(recitationStats.totalBytes),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
+                        modifier = Modifier.padding(bottom = 8.dp),
+                    )
+                }
+
                 items(
                     items = rows,
                     key = { "${it.kind.name}:${it.id}" },
@@ -176,6 +220,7 @@ fun StorageCleanupRecitationScreen(
                             Icon(
                                 painter = painterResource(Res.drawable.dr_icon_delete),
                                 contentDescription = stringResource(Res.string.strLabelDelete),
+                                tint = MaterialTheme.colorScheme.error,
                             )
                         }
                     }
@@ -198,9 +243,12 @@ fun StorageCleanupRecitationScreen(
                 onClick = {
                     toDelete?.let { row ->
                         scope.launch {
-                            withContext(Dispatchers.IO) {
+                            val stats = withContext(Dispatchers.IO) {
                                 RecitationModelManager.deleteReciterAudioDirectory(row.id)
+                                RecitationModelManager.getDownloadedAudioStats()
                             }
+                            recitationStats = stats
+                            onStorageChanged(stats.fileCount, stats.reciterCount, stats.totalBytes)
                             viewModel.onEvent(RecitationDownloadEvent.Refresh)
                         }
                     }
@@ -212,7 +260,7 @@ fun StorageCleanupRecitationScreen(
         if (toDelete != null) {
             Text(
                 text = stringResource(
-                    Res.string.msgRecitationCleanup,
+                    Res.string.msgStorageCleanup,
                     toDelete.name,
                 ),
             )

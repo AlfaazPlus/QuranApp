@@ -324,10 +324,9 @@
     <string name="labelFreeUpSpace">Samu sarari</string>
     <string name="msgDeleteTranslation" formatted="false">%1$s\n%2$s\n\nZa ka buƙaci sake sauke ta.</string>
     <string name="titleRecitationCleanup">A goge karatun?</string>
-    <string name="msgRecitationCleanup" formatted="false">Za a goge dukkan karatun %1$s da aka ajiye. Domin goge karatu sura-sura, je zuwa saituna.</string>
     <string name="titleScriptCleanup">A goge rubutun?</string>
-    <string name="msgScriptCleanup" formatted="false">Za a goge rubutun %1$s da dukkan haruffansa da aka ajiye. Za ka buƙaci sake saukewa domin amfani da su.</string>
     <string name="nothingToCleanup">Babu abin da za a tsaftace.</string>
+    <string name="msgStorageCleanup" formatted="false">Za a goge %1$s. Kuna buƙatar sake sauke shi.</string>
     <string name="noItems">Babu komai</string>
     <string name="noResults">Babu sakamako</string>
     <string name="verseSyncOn">Bin aya : A KUNNE</string>

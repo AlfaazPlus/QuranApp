@@ -224,13 +224,12 @@
     <string name="scriptCanBeFreedUp" formatted="false">%1$d ڈاؤن لوڈ کردہ اسکرپٹس اور ان کے فونٹس کو خالی کیا جا سکتا ہے۔</string>
     <string name="tafseerCanBeFreedUp" formatted="false">%1$d محفوظ شدہ تفسیروں کو صاف کیا جا سکتا ہے۔</string>
     <string name="nothingToCleanup">صاف کرنے کے لیے کچھ نہیں ہے۔</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s حذف کر دیا جائے گا۔ آپ کو اسے دوبارہ ڈاؤن لوڈ کرنا ہوگا۔</string>
     <string name="verseSyncOn">آیت کی مطابقت پذیری: آن</string>
     <string name="verseSyncOff">آیت کی مطابقت پذیری: آف</string>
     <string name="strPreviewTextTransl">شروع کرتا ہوں اللہ تعالیٰ کے نام سے جو بڑا مہربان نہایت رحم واﻻ ہے</string>
     <string name="titleRecitationCleanup">تلاوت حذف کریں؟</string>
     <string name="titleScriptCleanup">اسکرپٹ حذف کریں؟</string>
-    <string name="msgRecitationCleanup" formatted="false">%1$s کی تمام ذخیرہ شدہ تلاوتیں حذف کر دی جائیں گی۔ سورت کے حساب سے انفرادی طور پر تلاوتیں حذف کرنے کے لیے ترتیبات میں جائیں۔</string>
-    <string name="msgScriptCleanup" formatted="false">%1$s اسکرپٹ اور اس کے تمام ذخیرہ شدہ فونٹس کو حذف کر دیا جائے گا۔ انہیں استعمال کرنے کے لیے آپ کو دوبارہ ڈاؤن لوڈ کرنے کی ضرورت ہوگی۔</string>
     <string name="inPlaces" formatted="false">%1$s میں</string>
     <string name="inPlacesMore" formatted="false">%1$s اور %2$d مزید میں</string>
     <string name="onboardDescLanguage">ایپ کو اپنی زبان میں ذاتی بنائیں۔ آپ اسے بعد میں کبھی بھی تبدیل کر سکتے ہیں۔</string>

@@ -226,10 +226,9 @@
     \n
     \nVous devrez le retélécharger.</string>
     <string name="titleScriptCleanup">Supprimer le type d'écriture ?</string>
-    <string name="msgScriptCleanup" formatted="false">Le type d'écriture %1$s et toutes ses polices d'écriture sauvegardées seront supprimées. Vous devrez les retéléchargez pour les utiliser à nouveau.</string>
-    <string name="msgRecitationCleanup" formatted="false">Toutes les récitations sauvegardées de %1$s seront supprimées. Pour supprimer individuellement des récitations par sourate, allez dans les paramètres.</string>
     <string name="titleRecitationCleanup">Supprimer la récitation ?</string>
     <string name="nothingToCleanup">Il n'y a rien à effacer.</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s sera supprimé. Vous devrez le télécharger à nouveau.</string>
     <string name="strPreviewTextTransl">Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux</string>
     <string name="inPlaces" formatted="false">en %1$s</string>
     <string name="inPlacesMore" formatted="false">dans %1$s et %2$d de plus</string>

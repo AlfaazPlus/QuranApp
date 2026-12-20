@@ -226,11 +226,10 @@
     <string name="strPreviewTextTransl">अल्लाह के नाम से, जो अत्यन्त कृपाशील तथा दयावान् है</string>
     <string name="verseSyncOn">आयत सिंक: चालू</string>
     <string name="verseSyncOff">आयत सिंक: बंद</string>
-    <string name="msgScriptCleanup" formatted="false">%1$s स्क्रिप्ट और इसके सभी डाउनलोड किए गए फ़ॉन्ट हटा दिए जाएँगे। इनका उपयोग करने के लिए आपको पुनः डाउनलोड करना होगा।</string>
-    <string name="msgRecitationCleanup" formatted="false">%1$s के सभी डाउनलोड किए तिलावत हटा दिए जाएंगे। सूरह द्वारा व्यक्तिगत रूप से तिलावत को हटाने के लिए, सेटिंग्स में जाएं।</string>
     <string name="titleRecitationCleanup">तिलावत हटाना चाहते हैं?</string>
     <string name="titleScriptCleanup">स्क्रिप्ट मिटाना चाहते हैं?</string>
     <string name="nothingToCleanup">साफ करने के लिए कुछ भी नहीं है।</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s हटा दिया जाएगा। आपको इसे फिर से डाउनलोड करना होगा।</string>
     <string name="inPlaces" formatted="false">%1$s में</string>
     <string name="inPlacesMore" formatted="false">%1$s और %2$d अधिक में</string>
     <string name="onboardDescLanguage">ऐप को अपनी भाषा में वैयक्तिकृत करें। आप इसे बाद में कभी भी बदल सकते हैं।</string>

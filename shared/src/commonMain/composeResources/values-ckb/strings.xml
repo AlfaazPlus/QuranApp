@@ -225,13 +225,12 @@
     \nئەم فایلانە ئەتوانرێت بسڕێتەوە:</string>
     <string name="msgDownloadFontsSize" formatted="false">قەبارەی داگرتن: ~%1$dMB\nدوای داگرتن، ئەپەکە نزیکەی ~%2$dMB بەکاردێنێت.</string>
     <string name="nothingToCleanup">هیچ شتێک نییە بۆ خاوێنکردنەوە.</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s دەسڕدرێتەوە. پێویستە دووبارە دایبگریتەوە.</string>
     <string name="verseSyncOn">هاوکاتکردنی ئایەت : چالاک</string>
     <string name="verseSyncOff">هاوکاتکردنی ئایەت : نا چالاک</string>
     <string name="strPreviewTextTransl">بەناوی خوای بەخشندەی میهرەبان</string>
     <string name="titleScriptCleanup">سڕینەوەی سکریپت؟</string>
-    <string name="msgRecitationCleanup" formatted="false">سەرجەم فایلە دەنگییەکانی %1$s دەسڕێتەوە. بۆ سڕینەوەی قورئانخوێنەکان بە جیا بەپێی سوورەت، بڕۆ بۆ ڕێکخستنەکان.</string>
     <string name="titleRecitationCleanup">سڕینەوەی قورئانخوێن؟</string>
-    <string name="msgScriptCleanup" formatted="false">%1$s فۆنتی دابەزێنراو دەسڕێتەوە، کە پێویستە دووبارە دایبەزێنیتەوە بۆ بەکارهێنان.</string>
     <string name="onboardDescLanguage">بەرنامەکە بەکاربهێنە بەزمانی دڵخوازی خۆت، ئەتوانی دواتر لە رێکخستنەکاندا ئەمە بگۆڕیت.</string>
     <string name="onboardDescTheme">ئەتوانی دواتر ڕووکار بگۆڕیت.</string>
     <string name="onboardDescTranslations">ئەتوانی دواتر ئەمە بگۆڕیت، لەبەشی ڕێکخستن وەرگێڕانی زیاتر بەردەستە بۆ دابەزاندن.</string>

@@ -177,8 +177,8 @@
     <string name="msgDeleteTranslation" formatted="false">%1$s  %2$s    Калыбына келтирүү үчүн кайра жүктөшүңүз керек.</string>
     <string name="titleRecitationCleanup">Окуу файлын өчүрүңүзбү?</string>
     <string name="titleScriptCleanup">Шрифт өчүрүңүзбү?</string>
-    <string name="msgScriptCleanup" formatted="false">%1$s шрифт өчүрүлөт, кайра жүктөшүңүз керек.</string>
     <string name="nothingToCleanup">Тазалоочу эч нерсе жок</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s өчүрүлөт. Аны кайра жүктөшүңүз керек.</string>
     <string name="noItems">Эч нерсе жок</string>
     <string name="verseSyncOn">Аят синхрон: күйгүзүлгөн</string>
     <string name="inPlaces" formatted="false">%1$s сүрөсүндө</string>
@@ -261,7 +261,6 @@
     <string name="storageCleanupMessage">Керексиз жүктөлгөн файлдарды өчүрүп, эс тутумду бошотуңуз. Бул сиздин кыстармаларыңызга же жөндөөлөрүңүзгө таасир этпейт. Бошотула турган ресурстар:</string>
     <string name="onboardDescTranslations">Бир нече котормону тандасаңыз да болот.</string>
     <string name="verseSyncOff">Аят синхрон: өчүрүлгөн</string>
-    <string name="msgRecitationCleanup" formatted="false">%1$s окуулары өчүрүлөт. Сүрөө боюнча окууларды өзүнчө өчүрүү үчүн жөндөөлөргө өтүңүз.</string>
     <string name="msgResourceDownloadSource">Эгер биринчи булак иштебей жатса, башка булакты тандап көрүңүз</string>
     <string name="msgChapterRemovedFromFavourites">Сүрө сүйүктүүлөрдөн өчүрүлдү</string>
     <string name="modeMushaf">Мусхаф режими</string>

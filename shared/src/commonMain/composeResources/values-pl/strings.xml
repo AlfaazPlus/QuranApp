@@ -266,10 +266,9 @@
     <string name="labelFreeUpSpace">Zwolnij miejsce</string>
     <string name="msgDeleteTranslation" formatted="false">%1$s\n%2$s\n\nBędziesz musiał pobrać to ponownie.</string>
     <string name="titleRecitationCleanup">Usunąć recytację?</string>
-    <string name="msgRecitationCleanup" formatted="false">Wszystkie zapisane recytacje od %1$s zostaną usunięte. Aby usunąć recytacje pojedynczo (według sur), przejdź do ustawień.</string>
     <string name="titleScriptCleanup">Usunąć pismo?</string>
-    <string name="msgScriptCleanup" formatted="false">Pismo %1$s i wszystkie powiązane z nim zapisane czcionki zostaną usunięte. Będziesz musiał pobrać je ponownie, aby móc z nich korzystać.</string>
     <string name="nothingToCleanup">Nie ma nic do wyczyszczenia.</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s zostanie usunięte. Trzeba będzie pobrać to ponownie.</string>
     <string name="noItems">Brak elementów</string>
     <string name="noResults">Brak wyników</string>
     <string name="verseSyncOn">Synchronizacja wersetów: WŁ</string>

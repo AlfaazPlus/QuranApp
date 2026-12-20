@@ -16,6 +16,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,26 +30,67 @@ import com.quranapp.android.components.common.ErrorMessageCard
 import com.quranapp.android.components.common.dialogs.AlertDialog
 import com.quranapp.android.components.common.dialogs.AlertDialogAction
 import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
+import com.quranapp.android.db.tafsir.QuranTafsirDBHelper
 import com.quranapp.android.extensions.appViewModel
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_delete
+import com.quranapp.android.generated.resources.item_count
+import com.quranapp.android.generated.resources.msgStorageCleanup
 import com.quranapp.android.generated.resources.nothingToCleanup
 import com.quranapp.android.generated.resources.strLabelCancel
 import com.quranapp.android.generated.resources.strLabelDelete
-import com.quranapp.android.generated.resources.strMsgDeleteTafsir
 import com.quranapp.android.generated.resources.strTitleDeleteTafsir
+import com.quranapp.android.utils.miscellenous.formatFileSize
 import com.quranapp.android.viewmodel.TafsirEvent
 import com.quranapp.android.viewmodel.TafsirViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun StorageCleanupTafsirScreen(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues,
+    initialBytes: Long,
+    refreshTick: Int,
+    onStorageChanged: (count: Int, bytes: Long) -> Unit,
 ) {
     val viewModel = appViewModel<TafsirViewModel>()
     val uiState by viewModel.uiState.collectAsState()
+    var totalBytes by remember { mutableStateOf(initialBytes) }
+    var observedKeys by remember { mutableStateOf<Set<String>?>(null) }
+    var handledRefreshTick by remember { mutableStateOf(refreshTick) }
+
+    LaunchedEffect(refreshTick) {
+        if (refreshTick == handledRefreshTick) return@LaunchedEffect
+        viewModel.onEvent(TafsirEvent.Refresh)
+    }
+
+    LaunchedEffect(uiState.downloadedTafsirKeys, uiState.isLoading, refreshTick) {
+        if (uiState.isLoading) return@LaunchedEffect
+
+        val keys = uiState.downloadedTafsirKeys
+        val previous = observedKeys
+        val forceRefresh = refreshTick > handledRefreshTick
+
+        observedKeys = keys
+        handledRefreshTick = refreshTick
+
+        if (!forceRefresh && (previous == null || previous == keys)) return@LaunchedEffect
+
+        val bytes = withContext(Dispatchers.IO) {
+            val helper = QuranTafsirDBHelper()
+            try {
+                helper.getDownloadedTafsirBytes()
+            } finally {
+                helper.close()
+            }
+        }
+        totalBytes = bytes
+        onStorageChanged(keys.size, bytes)
+    }
 
     val downloadedRows = remember(uiState.tafsirGroups, uiState.downloadedTafsirKeys) {
         buildList {
@@ -103,6 +145,19 @@ fun StorageCleanupTafsirScreen(
                     .fillMaxSize(),
                 contentPadding = PaddingValues(16.dp),
             ) {
+                item(key = "tafsir_cleanup_summary") {
+                    Text(
+                        text = pluralStringResource(
+                            Res.plurals.item_count,
+                            downloadedRows.size,
+                            downloadedRows.size,
+                        ) + " · " + formatFileSize(totalBytes),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
+                        modifier = Modifier.padding(bottom = 8.dp),
+                    )
+                }
+
                 items(
                     items = downloadedRows,
                     key = { it.key },
@@ -130,6 +185,7 @@ fun StorageCleanupTafsirScreen(
                             Icon(
                                 painter = painterResource(Res.drawable.dr_icon_delete),
                                 contentDescription = stringResource(Res.string.strLabelDelete),
+                                tint = MaterialTheme.colorScheme.error,
                             )
                         }
                     }
@@ -159,7 +215,7 @@ fun StorageCleanupTafsirScreen(
         if (toDelete != null) {
             Text(
                 text = stringResource(
-                    Res.string.strMsgDeleteTafsir,
+                    Res.string.msgStorageCleanup,
                     toDelete.name,
                 ),
             )

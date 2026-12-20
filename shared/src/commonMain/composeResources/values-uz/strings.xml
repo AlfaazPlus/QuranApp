@@ -324,10 +324,9 @@
     <string name="labelFreeUpSpace">Joy bo‘shatish</string>
     <string name="msgDeleteTranslation" formatted="false">%1$s\n%2$s\n\nUni qayta yuklab olishingiz kerak bo‘ladi.</string>
     <string name="titleRecitationCleanup">Tilovat o‘chirilsinmi?</string>
-    <string name="msgRecitationCleanup" formatted="false">%1$s ning barcha saqlangan tilovatlari o‘chiriladi. Tilovatlarni sura bo‘yicha alohida o‘chirish uchun sozlamalarga o‘ting.</string>
     <string name="titleScriptCleanup">Xat o‘chirilsinmi?</string>
-    <string name="msgScriptCleanup" formatted="false">%1$s xati va uning barcha saqlangan shriftlari o‘chiriladi. Qayta foydalanish uchun ularni yana yuklab olishingiz kerak bo‘ladi.</string>
     <string name="nothingToCleanup">Tozalanadigan hech narsa yo‘q.</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s o‘chiriladi. Uni qayta yuklab olishingiz kerak bo‘ladi.</string>
     <string name="noItems">Elementlar yo‘q</string>
     <string name="noResults">Natijalar yo‘q</string>
     <string name="verseSyncOn">Oyat sinxronizatsiyasi : YOQILGAN</string>

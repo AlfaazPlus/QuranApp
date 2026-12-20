@@ -19,11 +19,6 @@ import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -44,55 +39,57 @@ import com.quranapp.android.generated.resources.tafseerCanBeFreedUp
 import com.quranapp.android.generated.resources.translationCanBeFreedUp
 import com.quranapp.android.theme.alpha
 import com.quranapp.android.utils.mediaplayer.RecitationModelManager
+import com.quranapp.android.utils.miscellenous.formatFileSize
 import com.quranapp.android.utils.reader.ScriptStorageCleanup
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
 
-private data class HubMetrics(
+data class HubMetrics(
     val translationCount: Int = 0,
+    val translationBytes: Long = 0L,
     val recitationFileCount: Int = 0,
     val recitationReciterCount: Int = 0,
+    val recitationBytes: Long = 0L,
     val scriptDirCount: Int = 0,
+    val scriptBytes: Long = 0L,
     val tafsirDownloadedCount: Int = 0,
+    val tafsirBytes: Long = 0L,
 )
+
+internal suspend fun loadStorageCleanupMetrics(): HubMetrics {
+    val translationRepo = DatabaseProvider.getTranslationRepository()
+    val downloadedBooks = translationRepo.getDownloadedBooks()
+    val recitation = RecitationModelManager.getDownloadedAudioStats()
+    val scripts = ScriptStorageCleanup.listRemovable()
+    val [tafsirCount, tafsirBytes] = run {
+        val helper = QuranTafsirDBHelper()
+        try {
+            helper.getDownloadedTafsirKeys().size to helper.getDownloadedTafsirBytes()
+        } finally {
+            helper.close()
+        }
+    }
+
+    return HubMetrics(
+        translationCount = downloadedBooks.size,
+        translationBytes = translationRepo.getDownloadedBooksBytes(downloadedBooks.keys),
+        recitationFileCount = recitation.fileCount,
+        recitationReciterCount = recitation.reciterCount,
+        recitationBytes = recitation.totalBytes,
+        scriptDirCount = scripts.size,
+        scriptBytes = ScriptStorageCleanup.fileBytes(scripts.map { it.scriptKey }),
+        tafsirDownloadedCount = tafsirCount,
+        tafsirBytes = tafsirBytes,
+    )
+}
 
 @Composable
 fun StorageCleanupMainScreen(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues,
+    metrics: HubMetrics,
+    loading: Boolean,
     onOpenSection: (StorageCleanupPane) -> Unit,
 ) {
-    var metrics by remember { mutableStateOf(HubMetrics()) }
-    var loading by remember { mutableStateOf(true) }
-
-    LaunchedEffect(Unit) {
-        loading = true
-        metrics = withContext(Dispatchers.IO) {
-            val translations = DatabaseProvider.getTranslationRepository().let {
-                it.getDownloadedBooks().size
-            }
-            val (recFiles, recReciters) = RecitationModelManager.getDownloadedAudioStats()
-            val scripts = ScriptStorageCleanup.listRemovable().size
-            val tafsirCount = run {
-                val helper = QuranTafsirDBHelper()
-                try {
-                    helper.getDownloadedTafsirKeys().size
-                } finally {
-                    helper.close()
-                }
-            }
-            HubMetrics(
-                translationCount = translations,
-                recitationFileCount = recFiles,
-                recitationReciterCount = recReciters,
-                scriptDirCount = scripts,
-                tafsirDownloadedCount = tafsirCount,
-            )
-        }
-        loading = false
-    }
-
     val hasAnything = metrics.translationCount > 0 ||
             metrics.recitationFileCount > 0 ||
             metrics.scriptDirCount > 0 ||
@@ -103,7 +100,7 @@ fun StorageCleanupMainScreen(
             .fillMaxSize()
             .padding(contentPadding)
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 20.dp),
+            .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 120.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (loading) {
@@ -126,7 +123,7 @@ fun StorageCleanupMainScreen(
                 description = stringResource(
                     Res.string.translationCanBeFreedUp,
                     metrics.translationCount,
-                ),
+                ) + " · " + formatFileSize(metrics.translationBytes),
                 onAction = { onOpenSection(StorageCleanupPane.Translations) },
             )
         }
@@ -138,7 +135,7 @@ fun StorageCleanupMainScreen(
                     Res.string.recitationCanBeFreedUp,
                     metrics.recitationFileCount,
                     metrics.recitationReciterCount,
-                ),
+                ) + " · " + formatFileSize(metrics.recitationBytes),
                 onAction = { onOpenSection(StorageCleanupPane.Recitations) },
             )
         }
@@ -149,7 +146,7 @@ fun StorageCleanupMainScreen(
                 description = stringResource(
                     Res.string.scriptCanBeFreedUp,
                     metrics.scriptDirCount,
-                ),
+                ) + " · " + formatFileSize(metrics.scriptBytes),
                 onAction = { onOpenSection(StorageCleanupPane.Scripts) },
             )
         }
@@ -160,7 +157,7 @@ fun StorageCleanupMainScreen(
                 description = stringResource(
                     Res.string.tafseerCanBeFreedUp,
                     metrics.tafsirDownloadedCount,
-                ),
+                ) + " · " + formatFileSize(metrics.tafsirBytes),
                 onAction = { onOpenSection(StorageCleanupPane.Tafsir) },
             )
         }

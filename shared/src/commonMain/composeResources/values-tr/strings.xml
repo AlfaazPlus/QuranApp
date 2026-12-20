@@ -226,12 +226,11 @@
     <string name="github">GitHub</string>
     <string name="msgVerseReminderNotifPermission">Günlük ayet hatırlatıcıyı etkinleştirmek için bildirim izni gerekiyor.</string>
     <string name="titleRecitationCleanup">Tilavet dosyası silinsin mi?</string>
-    <string name="msgRecitationCleanup" formatted="false">%1$s'e ait depolanmış tüm tilavet dosyaları silinecek. Tilavetleri sure bazında tek tek silmek için ayarlara gidin.</string>
     <string name="nothingToCleanup">Temizlenecek bir şey yok.</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s silinecek. Tekrar indirmeniz gerekecek.</string>
     <string name="verseSyncOn">Ayet takibi : AÇIK</string>
     <string name="verseSyncOff">Ayet takibi : KAPALI</string>
     <string name="titleScriptCleanup">Hat silinsin mi?</string>
-    <string name="msgScriptCleanup" formatted="false">%1$s hattı ve beraberinde depolanmış bütün yazı tipleri silinecek. Bunları kullanmak isterseniz tekrar indirmeniz gerekecektir.</string>
     <string name="inPlaces" formatted="false">%1$s içinde</string>
     <string name="inPlacesMore" formatted="false">%1$s ve %2$d daha fazla</string>
     <string name="onboardDescTheme">Bunu daha sonra istediğiniz zaman değiştirebilirsiniz.</string>

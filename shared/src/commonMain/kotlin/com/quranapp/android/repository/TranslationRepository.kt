@@ -128,6 +128,14 @@ class TranslationRepository(
         return getBooks().filterKeys { !TranslUtils.isPrebuilt(it) }
     }
 
+    suspend fun getDownloadedBooksBytes(slugs: Collection<String>): Long {
+        if (slugs.isEmpty()) return 0L
+
+        val slugList = slugs.toList()
+        val targetDao = dao()
+        return targetDao.verseBytes(slugList) + targetDao.footnoteBytes(slugList)
+    }
+
     suspend fun getTranslation(
         slug: String,
         chapterNo: Int,

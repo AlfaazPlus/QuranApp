@@ -102,6 +102,24 @@ object AppFiles {
 
     fun size(path: Path): Long = metadata(path)?.size ?: 0L
 
+    fun treeSize(path: Path): Long {
+        val meta = metadata(path) ?: return 0L
+
+        if (meta.isRegularFile) return meta.size ?: 0L
+        if (!meta.isDirectory) return 0L
+
+        var total = 0L
+
+        for (child in FileSystem.SYSTEM.listRecursively(path)) {
+            val childMeta = metadata(child) ?: continue
+            if (childMeta.isRegularFile) {
+                total += childMeta.size ?: 0L
+            }
+        }
+
+        return total
+    }
+
     fun metadata(path: Path) = FileSystem.SYSTEM.metadataOrNull(path)
 
     private fun relative(vararg parts: String): String {

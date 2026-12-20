@@ -227,10 +227,9 @@
     <string name="verseSyncOn">Sincronización de los versos : ON</string>
     <string name="verseSyncOff">Sincronización de los versos : OFF</string>
     <string name="titleScriptCleanup">¿Borrar el script?</string>
-    <string name="msgScriptCleanup" formatted="false">El script %1$s y todas sus fuentes almacenadas serán eliminadas. Deberá volver a descargarlo para poder utilizarlas.</string>
     <string name="titleRecitationCleanup">¿Suprimir el recitado?</string>
-    <string name="msgRecitationCleanup" formatted="false">Se borrarán todas las recitaciones almacenadas de %1$s. Para borrar recitaciones individualmente por sura, vaya a los ajustes.</string>
     <string name="nothingToCleanup">No hay nada que limpiar.</string>
+    <string name="msgStorageCleanup" formatted="false">Se eliminará %1$s. Tendrá que descargarlo de nuevo.</string>
     <string name="inPlaces" formatted="false">En %1$s</string>
     <string name="inPlacesMore" formatted="false">en %1$s y %2$d más</string>
     <string name="noFootnotesForThisVerse">No hay nota al pie de página para este versículo.</string>

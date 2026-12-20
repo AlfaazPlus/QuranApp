@@ -33,42 +33,63 @@ import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.extensions.appViewModel
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_delete
-import com.quranapp.android.generated.resources.msgDeleteTranslation
+import com.quranapp.android.generated.resources.item_count
+import com.quranapp.android.generated.resources.msgStorageCleanup
 import com.quranapp.android.generated.resources.nothingToCleanup
 import com.quranapp.android.generated.resources.strLabelCancel
 import com.quranapp.android.generated.resources.strLabelDelete
 import com.quranapp.android.generated.resources.strTitleTranslDelete
 import com.quranapp.android.models.transls.TranslModel
 import com.quranapp.android.models.transls.TranslationGroupModel
+import com.quranapp.android.utils.miscellenous.formatFileSize
 import com.quranapp.android.viewmodel.TranslationEvent
 import com.quranapp.android.viewmodel.TranslationViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun StorageCleanupTranslationScreen(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues,
+    initialBytes: Long,
+    refreshTick: Int,
+    onStorageChanged: (count: Int, bytes: Long) -> Unit,
 ) {
     val viewModel = appViewModel<TranslationViewModel>()
     val uiState by viewModel.uiState.collectAsState()
 
     var downloadedSlugs by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var totalBytes by remember { mutableStateOf(initialBytes) }
     var downloadedSlugsReady by remember { mutableStateOf(false) }
+    var handledRefreshTick by remember { mutableStateOf(refreshTick) }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(refreshTick) {
         viewModel.onEvent(TranslationEvent.Refresh)
     }
 
-    LaunchedEffect(uiState.translationGroups, uiState.isLoading) {
+    LaunchedEffect(uiState.translationGroups, uiState.isLoading, refreshTick) {
         if (uiState.isLoading) return@LaunchedEffect
-        withContext(Dispatchers.IO) {
-            DatabaseProvider.getTranslationRepository().let { repo ->
-                downloadedSlugs = repo.getDownloadedBooks().keys.toSet()
-            }
+
+        val slugs = withContext(Dispatchers.IO) {
+            DatabaseProvider.getTranslationRepository().getDownloadedBooks().keys.toSet()
         }
+
+        val shouldRecalcBytes = refreshTick > handledRefreshTick ||
+                (downloadedSlugsReady && slugs != downloadedSlugs)
+
+        if (shouldRecalcBytes) {
+            val bytes = withContext(Dispatchers.IO) {
+                DatabaseProvider.getTranslationRepository().getDownloadedBooksBytes(slugs)
+            }
+            totalBytes = bytes
+            onStorageChanged(slugs.size, bytes)
+        }
+
+        handledRefreshTick = refreshTick
+        downloadedSlugs = slugs
         downloadedSlugsReady = true
     }
 
@@ -121,6 +142,19 @@ fun StorageCleanupTranslationScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                item(key = "translation_cleanup_summary") {
+                    Text(
+                        text = pluralStringResource(
+                            Res.plurals.item_count,
+                            downloadedSlugs.size,
+                            downloadedSlugs.size,
+                        ) + " · " + formatFileSize(totalBytes),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
+                        modifier = Modifier.padding(bottom = 8.dp),
+                    )
+                }
+
                 items(
                     items = filteredGroups,
                     key = { it.langCode },
@@ -157,9 +191,8 @@ fun StorageCleanupTranslationScreen(
         if (toDelete != null) {
             Text(
                 text = stringResource(
-                    Res.string.msgDeleteTranslation,
+                    Res.string.msgStorageCleanup,
                     toDelete.bookInfo.bookName,
-                    toDelete.bookInfo.authorName,
                 ),
             )
         }
@@ -203,6 +236,7 @@ private fun TranslationCleanupGroup(
                     Icon(
                         painter = painterResource(Res.drawable.dr_icon_delete),
                         contentDescription = stringResource(Res.string.strLabelDelete),
+                        tint = MaterialTheme.colorScheme.error,
                     )
                 }
             }

@@ -244,10 +244,9 @@
     <string name="labelFreeUpSpace">釋放空間</string>
     <string name="msgDeleteTranslation" formatted="false">%1$s\n%2$s\n\n您需要重新下載。</string>
     <string name="titleRecitationCleanup">刪除朗誦？</string>
-    <string name="msgRecitationCleanup" formatted="false">將刪除 %1$s 中儲存的所有朗誦。如需按蘇拉單獨刪除朗誦，請前往設定。</string>
     <string name="titleScriptCleanup">刪除版本？</string>
-    <string name="msgScriptCleanup" formatted="false">%1$s 個版本及其儲存的所有字型將被刪除。您需要重新下載才能使用它們。</string>
     <string name="nothingToCleanup">無需清理。</string>
+    <string name="msgStorageCleanup" formatted="false">將刪除 %1$s。您需要重新下載。</string>
     <string name="noItems">無專案</string>
     <string name="verseSyncOn">經文同步：開</string>
     <string name="verseSyncOff">經文同步：關</string>

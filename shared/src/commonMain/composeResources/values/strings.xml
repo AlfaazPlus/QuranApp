@@ -324,9 +324,8 @@
     <string name="labelFreeUpSpace">Free up space</string>
     <string name="msgDeleteTranslation" formatted="false">%1$s\n%2$s\n\nYou will need to download it again.</string>
     <string name="titleRecitationCleanup">Delete recitation?</string>
-    <string name="msgRecitationCleanup" formatted="false">All the stored recitation from %1$s will be deleted. To individually delete recitations by surah, go to the settings.</string>
     <string name="titleScriptCleanup">Delete script?</string>
-    <string name="msgScriptCleanup" formatted="false">%1$s script and all its stored fonts will be deleted. You will need to re-download to use them again.</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s will be deleted. You will need to download it again.</string>
     <string name="nothingToCleanup">There is nothing to clean up.</string>
     <string name="noItems">No items</string>
     <string name="noResults">No results</string>

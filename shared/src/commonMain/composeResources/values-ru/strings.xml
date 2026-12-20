@@ -135,7 +135,6 @@
     <string name="storageCleanupMessage">Освободите место, удалив неиспользуемые ресурсы. Закладки и настройки удалены не будут.
     \n
     \nСледующие ресурсы могут быть очищены:</string>
-    <string name="msgRecitationCleanup" formatted="false">Все сохранённые чтения %1$s будут удалены. Чтобы удалить чтения отдельно по сурам, перейдите в настройки.</string>
     <string name="msgNoFavouriteChapters">Избранные главы будут отображаться здесь.</string>
     <string name="strPreviewTextTransl">С Именем Аллаха, Милостивого, Милосердного</string>
     <string name="msgResourceDownloadSource">Используйте эту опцию чтобы загрузить Коран из другого источника, если этот не работает</string>
@@ -270,8 +269,8 @@
     <string name="tafseerCanBeFreedUp" formatted="false">%1$d сохранённых толкований могут быть удалены.</string>
     <string name="titleRecitationCleanup">Удалить чтение?</string>
     <string name="titleScriptCleanup">Удалить шрифт?</string>
-    <string name="msgScriptCleanup" formatted="false">%1$s шрифт будет удалён. Для использования вам будет необходимо его перезагрузить.</string>
     <string name="nothingToCleanup">Нет данных для очистки.</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s будет удалено. Вам потребуется скачать это снова.</string>
     <string name="noItems">Нет предметов</string>
     <string name="noResults">Результатов не найдено</string>
     <string name="verseSyncOn">Синхронизация аятов : ВКЛ</string>

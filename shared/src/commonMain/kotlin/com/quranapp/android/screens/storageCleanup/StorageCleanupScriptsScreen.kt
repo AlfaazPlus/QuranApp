@@ -31,12 +31,13 @@ import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_delete
 import com.quranapp.android.generated.resources.item_count
-import com.quranapp.android.generated.resources.msgScriptCleanup
+import com.quranapp.android.generated.resources.msgStorageCleanup
 import com.quranapp.android.generated.resources.nothingToCleanup
 import com.quranapp.android.generated.resources.strLabelCancel
 import com.quranapp.android.generated.resources.strLabelDelete
 import com.quranapp.android.generated.resources.titleScriptCleanup
 import com.quranapp.android.preferences.ReaderPreferences
+import com.quranapp.android.utils.miscellenous.formatFileSize
 import com.quranapp.android.utils.reader.QuranScriptUtils
 import com.quranapp.android.utils.reader.ScriptCleanupItem
 import com.quranapp.android.utils.reader.ScriptStorageCleanup
@@ -52,19 +53,34 @@ import org.jetbrains.compose.resources.stringResource
 fun StorageCleanupScriptsScreen(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues,
+    initialBytes: Long,
+    refreshTick: Int,
+    onStorageChanged: (count: Int, bytes: Long) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
 
     var rows by remember { mutableStateOf<List<ScriptCleanupItem>>(emptyList()) }
+    var totalBytes by remember { mutableStateOf(initialBytes) }
     var rowsLoaded by remember { mutableStateOf(false) }
 
-    LaunchedEffect(Unit) {
+    val openedAtTick = remember { refreshTick }
+
+    LaunchedEffect(refreshTick) {
         withContext(Dispatchers.IO) {
             val list = ScriptStorageCleanup.listRemovable()
+            val bytes = if (refreshTick == openedAtTick) {
+                initialBytes
+            } else {
+                ScriptStorageCleanup.fileBytes(list.map { it.scriptKey })
+            }
 
             withContext(Dispatchers.Main) {
                 rows = list
+                totalBytes = bytes
                 rowsLoaded = true
+                if (refreshTick != openedAtTick) {
+                    onStorageChanged(list.size, bytes)
+                }
             }
         }
     }
@@ -101,6 +117,19 @@ fun StorageCleanupScriptsScreen(
                     .fillMaxSize(),
                 contentPadding = PaddingValues(16.dp),
             ) {
+                item(key = "script_cleanup_summary") {
+                    Text(
+                        text = pluralStringResource(
+                            Res.plurals.item_count,
+                            rows.size,
+                            rows.size,
+                        ) + " · " + formatFileSize(totalBytes),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
+                        modifier = Modifier.padding(bottom = 8.dp),
+                    )
+                }
+
                 items(
                     items = rows,
                     key = { it.scriptKey },
@@ -134,6 +163,7 @@ fun StorageCleanupScriptsScreen(
                             Icon(
                                 painter = painterResource(Res.drawable.dr_icon_delete),
                                 contentDescription = stringResource(Res.string.strLabelDelete),
+                                tint = MaterialTheme.colorScheme.error,
                             )
                         }
                     }
@@ -162,12 +192,15 @@ fun StorageCleanupScriptsScreen(
                                     null,
                                 )
                             }
-                            
+
                             ScriptStorageCleanup.delete(row.scriptKey)
-                            
+
                             val list = ScriptStorageCleanup.listRemovable()
+                            val bytes = ScriptStorageCleanup.fileBytes(list.map { it.scriptKey })
                             withContext(Dispatchers.Main) {
                                 rows = list
+                                totalBytes = bytes
+                                onStorageChanged(list.size, bytes)
                             }
                         }
                     }
@@ -179,7 +212,7 @@ fun StorageCleanupScriptsScreen(
         if (toDelete != null) {
             Text(
                 text = stringResource(
-                    Res.string.msgScriptCleanup,
+                    Res.string.msgStorageCleanup,
                     toDelete.scriptKey.getQuranScriptName(),
                 ),
             )

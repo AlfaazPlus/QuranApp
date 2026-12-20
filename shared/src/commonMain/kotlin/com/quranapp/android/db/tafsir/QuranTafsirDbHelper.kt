@@ -180,6 +180,24 @@ class QuranTafsirDBHelper() {
         }
     }
 
+    fun getDownloadedTafsirBytes(): Long {
+        return use { db ->
+            db.prepare(
+                """
+                SELECT COALESCE(SUM(LENGTH(CAST(${QuranTafsirEntry.COL_TEXT} AS BLOB))), 0)
+                FROM ${QuranTafsirEntry.TABLE_NAME}
+                WHERE ${QuranTafsirEntry.COL_TAFSIR_KEY} IN (
+                    SELECT ${QuranTafsirInfoEntry.COL_TAFSIR_KEY}
+                    FROM ${QuranTafsirInfoEntry.TABLE_NAME}
+                    WHERE ${QuranTafsirInfoEntry.COL_IS_DOWNLOADED} = 1
+                )
+                """.trimIndent()
+            ).use { statement ->
+                if (statement.step()) statement.getLong(0) else 0L
+            }
+        }
+    }
+
     fun getDownloadedTafsirKeys(): Set<String> {
         return use { db ->
             val keys = mutableSetOf<String>()

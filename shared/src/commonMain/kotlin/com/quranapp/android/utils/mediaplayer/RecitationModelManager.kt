@@ -233,29 +233,36 @@ object RecitationModelManager {
             }
         }
 
-    fun getDownloadedAudioStats(): Pair<Int, Int> {
+    fun getDownloadedAudioStats(): DownloadedAudioStats {
         val root = AppFiles.savedDir(DIR_NAME, create = false)
-        if (!AppFiles.exists(root)) return 0 to 0
+        if (!AppFiles.exists(root)) return DownloadedAudioStats()
 
         var mp3Count = 0
         var recitersWithAudio = 0
+        var totalBytes = 0L
         FileSystem.SYSTEM.list(root)
             .filter { it.name != "timing_metadata" && FileSystem.SYSTEM.metadataOrNull(it)?.isDirectory == true }
             .forEach { dir ->
                 var hasMp3 = false
+                var dirBytes = 0L
                 FileSystem.SYSTEM.listRecursively(dir).forEach { path ->
                     val metadata = FileSystem.SYSTEM.metadataOrNull(path) ?: return@forEach
-                    val isMp3 = metadata.isRegularFile &&
-                            (metadata.size ?: 0L) > 0L &&
+                    if (!metadata.isRegularFile) return@forEach
+
+                    dirBytes += metadata.size ?: 0L
+                    val isMp3 = (metadata.size ?: 0L) > 0L &&
                             path.name.endsWith(".mp3", ignoreCase = true)
                     if (isMp3) {
                         mp3Count++
                         hasMp3 = true
                     }
                 }
-                if (hasMp3) recitersWithAudio++
+                if (hasMp3) {
+                    recitersWithAudio++
+                    totalBytes += dirBytes + AppFiles.size(getRecitationTimingFile(dir.name))
+                }
             }
-        return mp3Count to recitersWithAudio
+        return DownloadedAudioStats(mp3Count, recitersWithAudio, totalBytes)
     }
 
     fun deleteReciterAudioDirectory(reciterId: String) {
@@ -330,3 +337,9 @@ object RecitationModelManager {
         }
     }
 }
+
+data class DownloadedAudioStats(
+    val fileCount: Int = 0,
+    val reciterCount: Int = 0,
+    val totalBytes: Long = 0L,
+)

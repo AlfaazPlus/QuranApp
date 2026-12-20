@@ -227,7 +227,6 @@
     \nمنابع زیر را می توان آزاد کرد:</string>
     <string name="recitationCanBeFreedUp" formatted="false">%1$d فایل تلاوت ذخیره شده از %2$d تلاوت کننده را می توان آزاد کرد.</string>
     <string name="tafseerCanBeFreedUp" formatted="false">%1$d تفسیر ذخیره شده قابل پاکسازی است.</string>
-    <string name="msgRecitationCleanup" formatted="false">تمام تلاوت ذخیره شده از %1$s حذف خواهد شد. برای حذف جداگانه تلاوت‌ها بر اساس سوره، به تنظیمات بروید.</string>
     <string name="noFootnotesForThisVerse">هیچ پاورقی برای این آیه وجود ندارد.</string>
     <string name="github">گیتهاب</string>
     <string name="msgVerseReminderNotifPermission">برای فعال کردن یادآوری آیه، مجوز اعلان لازم است.</string>
@@ -236,8 +235,8 @@
     <string name="labelFreeUpSpace">فضا را آزاد کنید</string>
     <string name="titleRecitationCleanup">تلاوت حذف شود؟</string>
     <string name="nothingToCleanup">چیزی برای تمیز کردن وجود ندارد.</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s حذف خواهد شد. باید دوباره آن را دانلود کنید.</string>
     <string name="titleScriptCleanup">اسکریپت حذف شود؟</string>
-    <string name="msgScriptCleanup" formatted="false">اسکریپت %1$s و تمام فونت های ذخیره شده آن حذف خواهند شد. برای استفاده از آنها باید دوباره دانلود کنید.</string>
     <string name="msgChapterAddedToFavourites">سوره به علاقه مندی ها افزوده شد.</string>
     <string name="msgChapterRemovedFromFavourites">سوره از علاقه مندی ها حذف شد.</string>
     <string name="labelTranslation">ترجمه</string>

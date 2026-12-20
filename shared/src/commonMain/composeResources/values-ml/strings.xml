@@ -220,6 +220,7 @@
     <string name="titleStorageCleanup">സ്റ്റോറേജ് ക്ലീൻ ആക്കൽ</string>
     <string name="copiedToClipboard">ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി.</string>
     <string name="nothingToCleanup">ഇല്ലാതാക്കാൻ ഒന്നുമില്ല.</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s ഇല്ലാതാക്കും. നിങ്ങൾ അത് വീണ്ടും ഡൗൺലോഡ് ചെയ്യേണ്ടതുണ്ട്.</string>
     <string name="tafseerCanBeFreedUp" formatted="false">%1$d സേവ് ചെയ്ത തഫ്സീറുകൾ ഇല്ലാതാക്കാം.</string>
     <string name="labelFreeUpSpace">സ്പേസ് ഉണ്ടാക്കുക</string>
     <string name="msgDeleteTranslation" formatted="false">%1$s
@@ -227,9 +228,7 @@
     \n
     \nനിങ്ങൾ അത് വീണ്ടും ഡൗൺലോഡ് ചെയ്യേണ്ടതുണ്ട്.</string>
     <string name="titleRecitationCleanup">പാരായണം ഇല്ലാതാക്കണോ?</string>
-    <string name="msgRecitationCleanup" formatted="false">%1$sൽ നിന്ന് സേവ് ചെയ്ത എല്ലാ പാരായണങ്ങളും ഇല്ലാതാക്കപ്പെടും. ഓരോ സൂറത്തും പ്രത്യേകം ഡിലീറ്റ് ചെയ്യാൻ സെറ്റിംഗ്സിൽ പോകുക.</string>
     <string name="titleScriptCleanup">സ്ക്രിപ്റ്റ് ഇല്ലാതാക്കണോ?</string>
-    <string name="msgScriptCleanup" formatted="false">%1$s സ്‌ക്രിപ്റ്റും അതിന്റെ സംഭരിച്ചിരിക്കുന്ന എല്ലാ ഫോണ്ടുകളും ഇല്ലാതാക്കപ്പെടും. അവ ഉപയോഗിക്കുന്നതിന് നിങ്ങൾ വീണ്ടും ഡൗൺലോഡ് ചെയ്യേണ്ടതുണ്ട്.</string>
     <string name="github">ഗിറ്റ്ഹബ്</string>
     <string name="inPlaces" formatted="false">%1$sൽ</string>
     <string name="inPlacesMore" formatted="false">%1$s ലും %2$dലും കൂടാതെ മറ്റുള്ളതിലും</string>

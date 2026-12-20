@@ -253,6 +253,7 @@
     <string name="msgChapterAddedToFavourites">La surah è stata aggiunta ai preferiti.</string>
     <string name="onboardDescLanguage">Personalizza l'app nella tua lingua. Puoi sempre cambiarla dopo.</string>
     <string name="nothingToCleanup">Non c'è nulla da pulire.</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s verrà eliminato. Dovrai scaricarlo di nuovo.</string>
     <string name="tafseerCanBeFreedUp" formatted="false">%1$d dei tafsir salvati possono essere puliti.</string>
     <string name="titleScriptCleanup">Rimuovere lo script?</string>
     <string name="noItems">Nessun elemento</string>
@@ -283,8 +284,6 @@
     <string name="strTitleDeleteTafsir">Rimuovere tafsir?</string>
     <string name="strMsgDeleteTafsir" formatted="false">Sei sicuro che vuoi rimuovere "%1$s"? Questo rimuoverà i dati del tafsir scaricato dal tuo dispositivo.</string>
     <string name="recitationCanBeFreedUp" formatted="false">È possibile liberare %1$d file di recitazione memorizzati da %2$d recitatori.</string>
-    <string name="msgRecitationCleanup" formatted="false">Tutte le recitazioni memorizzate da %1$s verranno eliminate. Per eliminare individualmente le recitazioni per sura, vai nelle impostazioni.</string>
-    <string name="msgScriptCleanup" formatted="false">Lo script %1$s e tutti i suoi font verranno eliminati. Per continuare a usarli dopo averli eliminati, dovrai scaricarli di nuovo.</string>
     <string name="strLabelScienceReferences" formatted="false">%1$d fonti</string>
     <string name="about_quran_science_msg">I contenuti di questa pagina sono stati presi dal libro "The Quran and Modern Science: Compatible or Incompatibe" scritto da Dr. Zakir Naik\n\nLe immagini presenti sono mostrate solo a scopo illustrativo.</string>
     <string name="about_this_page">Informazioni riguardo questa pagina</string>

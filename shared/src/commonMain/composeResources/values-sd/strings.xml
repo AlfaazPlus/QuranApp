@@ -215,8 +215,8 @@
     <string name="msgDeleteTranslation" formatted="false">%1$s\n%2$s\n\nتوهان کي ان کي ٻيهر ڊائون لوڊ ڪرڻو پوندو.</string>
     <string name="titleRecitationCleanup">تلاوت ڊليٽ ڪريو؟</string>
     <string name="titleScriptCleanup">اسڪرپٽ ڊليٽ ڪريو ٿا؟</string>
-    <string name="msgScriptCleanup" formatted="false">%1$s اسڪرپٽ ۽ ان جا سڀئي محفوظ ٿيل فانٽ ڊهي ويندا. انهن کي استعمال ڪرڻ لاءِ توهان کي ٻيهر ڊائون لوڊ ڪرڻ جي ضرورت پوندي.</string>
     <string name="nothingToCleanup">هتي صاف ڪرڻ لاءِ ڪجهه به ناهي.</string>
+    <string name="msgStorageCleanup" formatted="false">%1$s ڊهي ويندو. توهان کي ان کي ٻيهر ڊائون لوڊ ڪرڻو پوندو.</string>
     <string name="noItems">ڪوبه آئٽم ناهي</string>
     <string name="inPlaces" formatted="false">%1$s ۾</string>
     <string name="inPlacesMore" formatted="false">%1$s ۾ %2$d وڌيڪ</string>
@@ -280,7 +280,6 @@
     <string name="verseSyncOn">آيت جي هم وقت سازي: کوليو</string>
     <string name="onboardDescTranslations">توهان ڪڏهن به هن کي بعد ۾ تبديل ڪري سگهو ٿا. توهان سيٽنگز مان وڌيڪ ترجما ڊائون لوڊ ڪري سگهو ٿا.</string>
     <string name="downloadRecitations">تلاوتون ڊائونلوڊ ڪريو</string>
-    <string name="msgRecitationCleanup" formatted="false">%1$s کان سڀئي ذخيرو ٿيل تلاوتون ختم ٿي وينديون. سورة جي حساب سان انفرادي طور تي تلاوت ختم ڪرڻ لاءِ سيٽنگز ۾ وڃو.</string>
     <string name="strTitleFootnotes">حاشيہ</string>
     <string name="verseSyncOff">آيت جي هم وقت سازي: بند ڪريو</string>
     <string name="strPreviewTextTransl">الله ٻاجهاري مھربان جي نالي سان ( شروع )</string>

@@ -6,6 +6,7 @@ import com.quranapp.android.db.quran.ScriptRegistry
 import com.quranapp.android.utils.app.AppFiles
 import com.quranapp.android.utils.reader.atlas.AtlasManager
 import com.quranapp.android.utils.reader.atlas.QuranAtlasLoader
+import okio.FileSystem
 
 data class ScriptCleanupItem(
     val scriptKey: String,
@@ -33,6 +34,30 @@ object ScriptStorageCleanup {
         }
 
         return items
+    }
+
+    fun fileBytes(scriptIds: Collection<String>): Long {
+        if (scriptIds.isEmpty()) return 0L
+
+        var total = 0L
+        val atlasFiles = FileSystem.SYSTEM.listOrNull(AppFiles.savedDir("atlas", create = false)).orEmpty()
+
+        for (scriptId in scriptIds) {
+            total += AppFiles.size(QuranScriptUtils.scriptFile(scriptId, createDirs = false))
+
+            if (scriptId.isQuranAtlasScript()) {
+                val texturePrefix = "${scriptId}_tex"
+                for (file in atlasFiles) {
+                    if (file.name == "$scriptId.png" || file.name.startsWith(texturePrefix)) {
+                        total += AppFiles.size(file)
+                    }
+                }
+            } else if (scriptId.isKFQPCScript()) {
+                total += AppFiles.treeSize(QuranScriptUtils.kfqpcFontDir(scriptId, create = false))
+            }
+        }
+
+        return total
     }
 
     suspend fun delete(scriptId: String) {
