@@ -20,7 +20,7 @@
     <string name="prophetMusa">Musa</string>
     <string name="prophetNuh">Nuh</string>
     <string name="prophetSaleh">Saleh</string>
-    <string name="prophetShuaib">Shu\'aib</string>
+    <string name="prophetShuaib">Shu'aib</string>
     <string name="prophetSulayman">Sulayman</string>
     <string name="prophetYahya">Yahya</string>
     <string name="prophetYaqub">Yaqub</string>
@@ -28,7 +28,7 @@
     <string name="prophetYusuf">Yusuf</string>
     <string name="prophetZakariyya">Zakariyya</string>
     <string name="strTitleAppVersion">Toleo la programu</string>
-    <string name="strMsgShareApp" formatted="false">QuranApp ni programu ya bure na huria ya kusoma na kuchunguza Qur\'ani Tukufu pamoja na tafsiri. Programu hii ina muundo mzuri na safi wenye vipengele kama tafsiri, kisomo, ukumbusho na vingine vingi.\n\nPAKUA SASA:\n%1$s</string>
+    <string name="strMsgShareApp" formatted="false">QuranApp ni programu ya bure na huria ya kusoma na kuchunguza Qur'ani Tukufu pamoja na tafsiri. Programu hii ina muundo mzuri na safi wenye vipengele kama tafsiri, kisomo, ukumbusho na vingine vingi.\n\nPAKUA SASA:\n%1$s</string>
     <string name="strTitleDownloadSunnahApp">Pakua SunnahApp</string>
     <string name="strLabelClose">Funga</string>
     <string name="clear">Futa</string>
@@ -51,7 +51,6 @@
     <string name="strLabelOpenInReader">Fungua katika Msomaji</string>
     <string name="strLabelRead">Soma »</string>
     <string name="strLabelViewAll">Tazama zote</string>
-    <string name="strLabelAll">Zote</string>
     <string name="strLabelSkip">Ruka</string>
     <string name="strLabelNext">Inayofuata</string>
     <string name="strLabelPrevious">Iliyotangulia</string>
@@ -59,7 +58,6 @@
     <string name="labelDownload">Pakua</string>
     <string name="strLabelUpdate">Sasisha</string>
     <string name="create">Unda</string>
-    <string name="strLabelManage">Dhibiti</string>
     <string name="strLabelOn">Imewashwa</string>
     <string name="strLabelOff">Imezimwa</string>
     <string name="strLabelThemeDark">Giza</string>
@@ -77,7 +75,6 @@
     <string name="previousHizb">Hizbu iliyotangulia</string>
     <string name="strLabelSurah" formatted="false">Sura ya %1$s</string>
     <string name="strLabelPageNo" formatted="false">Ukurasa wa %1$d</string>
-    <string name="strLabelRukuNo" formatted="false">Rukuu ya %1$d</string>
     <string name="strLabelJuzNo" formatted="false">Juzuu ya %1$d</string>
     <string name="endOfPageNo" formatted="false">Mwisho wa Ukurasa wa %1$d</string>
     <string name="endOfRukuNo" formatted="false">Mwisho wa Rukuu ya %1$d</string>
@@ -93,8 +90,8 @@
     <string name="strLabelVerseWithChapNameAndNo" formatted="false">Sura %1$s %2$d: Aya ya %3$d</string>
     <string name="strLabelVerseWithChapNameWithBar" formatted="false">Sura %1$s │ Aya ya %2$d</string>
     <string name="strLabelFeatureQuranMiniInfo" formatted="false">Sura Na. %1$d │ Aya %2$d–%3$d</string>
-    <string name="strTitleHolyQuran">Qur\'ani Tukufu</string>
-    <string name="strTitleQuran">Qur\'ani</string>
+    <string name="strTitleHolyQuran">Qur'ani Tukufu</string>
+    <string name="strTitleQuran">Qur'ani</string>
     <string name="strTitleMakki">Makka</string>
     <string name="strTitleMadani">Madina</string>
     <string name="strTitleFootnote">Tanbihi</string>
@@ -107,16 +104,12 @@
     <string name="strTitleVerseOptions">Chaguo za aya</string>
     <string name="strTitleVerseRecitation">Kisomo cha Aya</string>
     <string name="strTitleReaderVerseInformation" formatted="false">Sura %1$s : %2$d</string>
-    <string name="strTitleGotoVerseNo" formatted="false">Nenda kwa Aya ya %1$d</string>
-    <string name="strTitleReadVerseRange" formatted="false">Soma Aya %1$d - %2$d</string>
-    <string name="strTitleReadTafsirOfVerse" formatted="false">Soma tafsiri ya aya ya %1$d</string>
     <string name="tafsirForVerse" formatted="false">Tafsiri ya aya %1$d:%2$d</string>
     <string name="textSizes">Ukubwa wa maandishi</string>
     <string name="strTitleReaderTextSizeArabic">Ukubwa wa maandishi ya Kiarabu</string>
     <string name="strTitleReaderTextSizeTransl">Ukubwa wa maandishi ya tafsiri</string>
     <string name="titleReaderTextSizeTafsir">Ukubwa wa maandishi ya tafsiri (maelezo)</string>
     <string name="strTitleSettings">Mipangilio</string>
-    <string name="strTitleBookmark">Alamisho</string>
     <string name="strTitleSendFeedback">Tuma Maoni</string>
     <string name="strTitleHelpSupport">Msaada na Usaidizi</string>
     <string name="strTitleAboutUs">Kuhusu Sisi</string>
@@ -154,20 +147,16 @@
     <string name="updateAvailable">Sasisho linapatikana</string>
     <string name="recitationDownloadUpdateConfirmTitle">Sasisha visomo</string>
     <string name="recitationDownloadUpdateConfirmMessage">Toleo jipya la sauti linapatikana kwa msomaji huyu. Kusasisha kutabadilisha sura zilizopakuliwa.</string>
-    <string name="recitationDownloadBannerUpdateAvailable">Sauti za visomo zilizopakuliwa zina masasisho.</string>
-    <string name="recitationDownloadSomeFailed">Baadhi ya sura zimeshindwa. Gusa jaribu tena ili kupanga sura zilizokosekana.</string>
     <string name="recitationDownloadWaitForOtherReciter">Msomaji mwingine tayari anapakuliwa. Subiri ikamilike au ughairi kabla ya kuanza upakuaji mpya.</string>
     <string name="recitationBulkDownloadNotifProgress" formatted="false">Sura %1$d / %2$d zimepakuliwa</string>
-    <string name="recitationBulkEnqueueNotifTitle">Inaandaa upakuaji wa visomo</string>
-    <string name="recitationBulkEnqueueNotifText" formatted="false">%1$s — %2$d kati ya %3$d zimepangwa</string>
     <string name="audioOption">Chaguo la sauti</string>
     <string name="playbackSpeed">Kasi ya uchezaji</string>
     <string name="playbackCount">Idadi ya marudio</string>
-    <string name="audioOnlyArabic">Cheza Qur\'ani pekee</string>
+    <string name="audioOnlyArabic">Cheza Qur'ani pekee</string>
     <string name="audioOnlyTranslation">Cheza tafsiri pekee</string>
-    <string name="audioBothArabicTranslation">Cheza Qur\'ani na tafsiri</string>
-    <string name="titleRecitationGroupSize">Ukubwa wa Kundi la Aya za Qur\'ani</string>
-    <string name="msgRecitationGroupSize">Chagua ni aya ngapi za Qur\'ani zichezwe kabla tafsiri haijaanza. Mfano: ukichagua 3, itacheza aya 3 za Qur\'ani zikifuatiwa na tafsiri zake.</string>
+    <string name="audioBothArabicTranslation">Cheza Qur'ani na tafsiri</string>
+    <string name="titleRecitationGroupSize">Ukubwa wa Kundi la Aya za Qur'ani</string>
+    <string name="msgRecitationGroupSize">Chagua ni aya ngapi za Qur'ani zichezwe kabla tafsiri haijaanza. Mfano: ukichagua 3, itacheza aya 3 za Qur'ani zikifuatiwa na tafsiri zake.</string>
     <string name="strTitleScripts">Hati za Maandishi</string>
     <string name="strTitleBookmarkDeleteThis">Ondoa alamisho hii?</string>
     <string name="strTitleBookmarkDeleteAll">Ondoa alamisho zote?</string>
@@ -189,11 +178,11 @@
     <string name="strTitleVOTD">Aya ya Siku</string>
     <string name="labelRecommended">Inapendekezwa</string>
     <string name="strTitleProphets">Manabii</string>
-    <string name="strTitleFeaturedDuas">Dua katika Qur\'ani</string>
-    <string name="titleSolutionVerses">Suluhisho kutoka Qur\'ani</string>
-    <string name="titleEtiquetteVerses">Adabu katika Qur\'ani</string>
-    <string name="strTitleFeaturedProphets">Manabii katika Qur\'ani</string>
-    <string name="strTitleMajorSins">Dhambi Kubwa katika Qur\'ani</string>
+    <string name="strTitleFeaturedDuas">Dua katika Qur'ani</string>
+    <string name="titleSolutionVerses">Suluhisho kutoka Qur'ani</string>
+    <string name="titleEtiquetteVerses">Adabu katika Qur'ani</string>
+    <string name="strTitleFeaturedProphets">Manabii katika Qur'ani</string>
+    <string name="strTitleMajorSins">Dhambi Kubwa katika Qur'ani</string>
     <string name="strTitlePrivacyPolicy">Sera ya Faragha</string>
     <string name="strTitleFailed">Imeshindwa</string>
     <string name="strTitleSuccess">Imefanikiwa</string>
@@ -205,17 +194,14 @@
     <string name="strTitleChapInfoPages">Kurasa</string>
     <string name="strTitleChapInfoRevOrder">Mpangilio wa Uteremsho</string>
     <string name="strTitleChapInfoRevType">Aina ya Uteremsho</string>
-    <string name="strMsgChapInfoFailedLoad">Imeshindwa kupakia taarifa za sura. Tafadhali jaribu tena baadaye.</string>
     <string name="strTitleAppSettings">Mipangilio ya Programu</string>
     <string name="strTitleReaderSettings">Mipangilio ya Msomaji</string>
     <string name="titleOtherSettings">Mipangilio Mingine</string>
     <string name="strTitleAppLanguage">Lugha ya Programu</string>
     <string name="strTitleTheme">Mandhari</string>
-    <string name="strTitleNoInternet">Hakuna Mtandao</string>
     <string name="strLabelPlay">Cheza</string>
     <string name="strLabelPause">Sitisha</string>
     <string name="strLabelBookmark">Alamisho</string>
-    <string name="strLabelRemoveBookmark">Ondoa Alamisho</string>
     <string name="strLabelShare">Shiriki</string>
     <string name="strLabelReport">Ripoti</string>
     <string name="continue_reading">Endelea kusoma</string>
@@ -226,18 +212,14 @@
     <string name="readingLayoutFlow">Sogeza</string>
     <string name="strLabelOrder">Mpangilio</string>
     <string name="strLabelSelectedCount" formatted="false">%1$d zimechaguliwa</string>
-    <string name="strLabelMoreTranslations" formatted="false">+%1$d tafsiri zaidi</string>
     <string name="strLabelSelectVerse">Chagua Aya</string>
     <string name="strLabelCurrentVerse">Aya ya sasa</string>
     <string name="strLabelVerseRange">Mfululizo wa aya</string>
     <string name="strLabelSelectTranslations">Chagua tafsiri</string>
-    <string name="strLabelSelectTranslation">Chagua tafsiri</string>
     <string name="strLabelWhatsappStyling">Mtindo wa WhatsApp</string>
     <string name="strLabelIncludeArabic">Jumuisha Kiarabu</string>
     <string name="strLabelIncludeFootnotes">Jumuisha tanbihi</string>
     <string name="includeBookmarkNote">Jumuisha maelezo ya alamisho (kama yapo)</string>
-    <string name="strLabelQuickLinks">Viungo vya haraka</string>
-    <string name="strLabelLater">Baadaye</string>
     <string name="titleGlobalSearch">Utafutaji wa Jumla</string>
     <string name="searchIndexingInProgress">Inaandaa utafutaji. Matokeo yanaweza kuwa hayajakamilika hadi uorodheshaji ukamilike.</string>
     <string name="search_match">Linganisha</string>
@@ -277,22 +259,14 @@
     <string name="strMsgReadHistoryDeleteAll">Historia zote za usomaji zitaondolewa.</string>
     <string name="strMsgBookmarkDate" formatted="false">%1$s saa %2$s</string>
     <string name="strMsgBookmarkDateToday" formatted="false">Leo saa %1$s</string>
-    <string name="strMsgHistoryRemove">Ondoa historia hii?</string>
-    <string name="strMsgHistoryRemoved" formatted="false">“%1$s” imeondolewa kwenye historia</string>
-    <string name="strMsgSearchMultResultsFound" formatted="false">Jumla ya matokeo yaliyopatikana katika %1$s: %2$d</string>
-    <string name="strMsgSearchOneResultFoundIn" formatted="false">Tokeo 1 pekee limepatikana katika %1$s</string>
-    <string name="strMsgSearchNoResultsFoundIn" formatted="false">Hakuna matokeo yaliyopatikana katika %1$s. Tafadhali angalia vichujio vya utafutaji au tafuta katika tafsiri nyingine.</string>
     <string name="strMsgSearchNoResultsFound">Hakuna matokeo yaliyopatikana. Tafadhali angalia vichujio vya utafutaji au tafuta katika tafsiri nyingine.</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">Hakuna matokeo yaliyopatikana. Tafadhali angalia vichujio vya utafutaji.</string>
-    <string name="strMsgSearchWordPart">Tafuta sehemu ya neno</string>
-    <string name="strMsgSearchWordPartExample">Kwa mfano: \'mtu\' katika \'wanadamu\'</string>
     <string name="strMsgShareRange" formatted="false">Weka mfululizo kati ya %1$d–%2$d</string>
     <string name="strMsgEnterValidRange">Tafadhali weka mfululizo sahihi</string>
     <string name="strMsgTranslFailedToDownload" formatted="false">Imeshindwa kupakua “%1$s”.</string>
     <string name="strMsgTranslDownloaded" formatted="false">Imepakuliwa: “%1$s”.</string>
     <string name="strMsgTranslNoneSelected">Hakuna tafsiri iliyochaguliwa. Nenda kwenye mipangilio ili kupata tafsiri.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">Tafsiri zisizozidi %1$d zinaweza kuchaguliwa kwa wakati mmoja. Tafadhali ondoa moja kabla ya kuchagua nyingine ili kuepuka kupunguza kasi.</string>
-    <string name="strDescAddToBookmarks">Ongeza kwenye alamisho</string>
     <string name="strDescGoBack">Rudi nyuma</string>
     <string name="strDescClose">Funga</string>
     <string name="strDescVerseNoWithChapter" formatted="false">Sura %1$s, aya ya %2$d.</string>
@@ -308,7 +282,6 @@
     <string name="strTextPleaseWait">Tafadhali subiri…</string>
     <string name="strAyatulKursi">Ayatul Kursi</string>
     <string name="strTitleInfo">Taarifa!</string>
-    <string name="strTitleOops">Samahani!</string>
     <string name="strMsgUpdateAvailable2Continue">Tafadhali sasisha programu ili kuendelea.</string>
     <string name="whats_new">Kilicho kipya</string>
     <plurals name="nUpdates">
@@ -318,10 +291,10 @@
     <string name="strLabelAllChapters">Sura Zote</string>
     <string name="strMsgDuaFor" formatted="false">Dua kwa ajili ya %1$s</string>
     <string name="strMsgDuaOf" formatted="false">Dua ya %1$s</string>
-    <string name="strMsgReferenceInQuran" formatted="false">%1$s katika Qur\'ani</string>
+    <string name="strMsgReferenceInQuran" formatted="false">%1$s katika Qur'ani</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">Zimepatikana aya zinazohusiana na %1$s katika jumla ya sehemu %2$d.</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">Dua ya %1$s katika Qur\'ani</string>
-    <string name="strMsgReferenceDuas">Zimekusanywa baadhi ya dua kutoka katika Qur\'ani.</string>
+    <string name="strMsgPropheticDuaInQuran" formatted="false">Dua ya %1$s katika Qur'ani</string>
+    <string name="strMsgReferenceDuas">Zimekusanywa baadhi ya dua kutoka katika Qur'ani.</string>
     <string name="titleDownloadScriptResources">Pakua rasilimali za hati hii?</string>
     <string name="msgDownloadKFQPCResources">Rasilimali zifuatazo zinahitaji kupakuliwa kabla ya kutumia hati hii:</string>
     <string name="msgDownloadFontsSize" formatted="false">Ukubwa wa upakuaji: ~%1$dMB\nBaada ya kupakua, programu itatumia ~%2$dMB.</string>
@@ -354,8 +327,6 @@
     <string name="msgRecitationCleanup" formatted="false">Visomo vyote vilivyohifadhiwa vya %1$s vitafutwa. Ili kufuta visomo kwa sura moja moja, nenda kwenye mipangilio.</string>
     <string name="titleScriptCleanup">Futa hati?</string>
     <string name="msgScriptCleanup" formatted="false">Hati ya %1$s na fonti zake zote zilizohifadhiwa zitafutwa. Utahitaji kupakua tena ili kuzitumia.</string>
-    <string name="nFiles" formatted="false">faili %1$d</string>
-    <string name="nScriptsAndFonts" formatted="false">hati %1$d na fonti %2$d</string>
     <string name="nothingToCleanup">Hakuna cha kusafisha.</string>
     <string name="noItems">Hakuna vipengee</string>
     <string name="noResults">Hakuna matokeo</string>
@@ -369,7 +340,6 @@
     <string name="onboardDescTafsir">Chagua tafsiri ya kusoma pamoja na aya. Unaweza kupakua na kudhibiti tafsiri katika mipangilio.</string>
     <string name="labelArabic">Kiarabu</string>
     <string name="labelTranslation">Tafsiri</string>
-    <string name="labelTransliteration">Matamshi</string>
     <string name="favourites">Vipendwa</string>
     <string name="titleRemoveFromFavourites">Ondoa kwenye vipendwa</string>
     <string name="msgNoFavouriteChapters">Ongeza sura kwenye vipendwa ili kuiona hapa.</string>
@@ -381,7 +351,7 @@
     <string name="msgClearSearchHistory">Futa historia ya utafutaji</string>
     <string name="strMsgSearchHistoryDeleteAll">Historia yote ya utafutaji itaondolewa.</string>
     <string name="titleResourceDownloadSource">Chanzo cha kupakua rasilimali</string>
-    <string name="msgResourceDownloadSource">Tumia chaguo hili kupakua data ya Qur\'ani kutoka chanzo kingine ikiwa kimoja hakifanyi kazi</string>
+    <string name="msgResourceDownloadSource">Tumia chaguo hili kupakua data ya Qur'ani kutoka chanzo kingine ikiwa kimoja hakifanyi kazi</string>
     <string name="titleArabicTextToggle">Onyesha Maandishi ya Aya ya Kiarabu</string>
     <string name="msgArabicTextToggle">Kuzima kipengele hiki kutaficha maandishi ya aya za Kiarabu kote katika programu.</string>
     <string name="titleKeepScreenOnWhileReading">Weka skrini ikiwa imewaka wakati wa kusoma</string>
@@ -417,7 +387,6 @@
     <string name="backupFailed">Imeshindwa kusoma nakala hii.</string>
     <string name="backupUnsupportedVersion">Nakala hii iliundwa na toleo jipya zaidi la programu.</string>
     <string name="backupTooLarge">Faili hii ya nakala ni kubwa mno kufunguliwa.</string>
-    <string name="desc_votd_widget">Pata aya mpya kila siku</string>
     <string name="autoScroll">Sogeza otomatiki</string>
     <string name="startAutoScroll">Anza kusogeza otomatiki</string>
     <string name="stopAutoScroll">Acha kusogeza otomatiki</string>
@@ -427,14 +396,14 @@
     <string name="noContinueDownload">Hapana, endelea</string>
     <string name="readingTafsirMultiVerses">Inasoma tafsiri ya aya nyingi:</string>
     <string name="donate">Tuchangie</string>
-    <string name="quran_and_science">Qur\'ani na Sayansi</string>
+    <string name="quran_and_science">Qur'ani na Sayansi</string>
     <string name="about_this_page">Kuhusu ukurasa huu</string>
     <string name="about_quran_science_msg">Maudhui kwenye ukurasa huu yamechukuliwa kutoka kwenye kitabu cha Dkt. Zakir Naik kiitwacho “The Quran and Modern Science: Compatible or Incompatible”\n\nPicha zinazoonyeshwa ni kwa madhumuni ya kielelezo pekee.</string>
     <string name="strLabelScienceReferences" formatted="false">marejeleo %1$d</string>
     <string name="once">Mara moja</string>
     <string name="twice">Mara mbili</string>
     <string name="nTimes" formatted="false">Mara %1$d</string>
-    <string name="msgRepeat">Weka mara ngapi kila aya ichezwe kabla ya kuendelea na inayofuata. Inapatikana tu wakati “Cheza Qur\'ani pekee” imewashwa katika Chaguo za Sauti.</string>
+    <string name="msgRepeat">Weka mara ngapi kila aya ichezwe kabla ya kuendelea na inayofuata. Inapatikana tu wakati “Cheza Qur'ani pekee” imewashwa katika Chaguo za Sauti.</string>
     <string name="notSupported">Haitumiki</string>
     <string name="missingTimingData" formatted="false">Data ya muda inakosekana kwa %1$s — haiwezi kucheza.</string>
     <string name="expandedPlayerModeControls">Vidhibiti</string>
@@ -475,13 +444,13 @@
     <string name="results">Matokeo</string>
     <string name="topics">Mada</string>
     <string name="titleRecentSearches">Utafutaji wa hivi karibuni</string>
-    <string name="searchInQuran">Tafuta katika Qur\'ani</string>
+    <string name="searchInQuran">Tafuta katika Qur'ani</string>
     <string name="searchTipsTitle">Vidokezo vya utafutaji</string>
     <string name="searchTipDirectVerse">Soma aya au tafsiri moja kwa moja</string>
     <string name="searchTipChapter">Tafuta sura</string>
     <string name="searchTipDirectJuz">Ruka hadi “Sura ya 30”, “Juzuu ya 30” au “Hizbu ya 30”</string>
     <string name="searchTipTranslation">Tafuta katika tafsiri</string>
-    <string name="searchTipArabic">Tafuta katika maandishi ya Qur\'ani</string>
+    <string name="searchTipArabic">Tafuta katika maandishi ya Qur'ani</string>
     <string name="enterFullscreen">Ingia skrini nzima</string>
     <string name="exitFullscreen">Toka skrini nzima</string>
     <string name="belowWord">Chini ya neno</string>
@@ -504,7 +473,6 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="wbwAudioTimingsCouldNotLoad">Muda wa maneno haukuweza kupakiwa. Angalia muunganisho wako na ujaribu tena.</string>
     <string name="wbwAudioCouldNotPlay">Imeshindwa kucheza sauti ya neno.</string>
-    <string name="wbwAudioDownloadHint">Pakua sauti za neno-kwa-neno kwa usikilizaji wa nje ya mtandao na uchezaji laini.</string>
     <string name="wbwAudio">Sauti ya neno-kwa-neno</string>
     <string name="wbwAudioDownloadAll">Pakua zote</string>
     <string name="wbwAudioDownloadAllConfirm">Pakua sura zote za sauti ya kisomo cha neno-kwa-neno? Hii inaweza kutumia hifadhi na data nyingi.</string>
@@ -514,9 +482,7 @@
     <string name="thematicTopics">Mada kwa Muktadha</string>
     <string name="englishContentOnly">Maudhui kwenye ukurasa huu yanapatikana kwa Kiingereza pekee.</string>
     <string name="estimatedSize" formatted="false">Ukubwa wa makadirio: %1$s</string>
-    <string name="msgPreparingPrebuiltAtlas">Inaandaa hati ya Qur\'ani kwa mara ya kwanza. Hii itachukua sekunde chache.</string>
-    <string name="recitationPlayer">Kicheza Kisomo</string>
-    <string name="desc_recitation_player_widget">Dhibiti kisomo cha Qur\'ani kutoka skrini yako ya nyumbani</string>
+    <string name="msgPreparingPrebuiltAtlas">Inaandaa hati ya Qur'ani kwa mara ya kwanza. Hii itachukua sekunde chache.</string>
     <string name="my_collections">Mikusanyiko Yangu</string>
     <string name="add_to_collection">Ongeza kwenye Mkusanyiko</string>
     <string name="remove_from_collection">Ondoa kwenye Mkusanyiko</string>
@@ -575,11 +541,4 @@
     <string name="tajweed_tafkhim">Tafkhim (uzito)</string>
     <string name="appearance">Muonekano</string>
     <string name="startHomeTab">Kichupo cha kuanzia programu inapofunguliwa</string>
-    <string name="script_indopak">IndoPak</string>
-    <string name="script_uthmani_hafs">Uthmani Hafs</string>
-    <string name="script_kfqpc_v1">King Fahd Complex V1</string>
-    <string name="script_kfqpc_v2">King Fahd Complex V2</string>
-    <string name="script_kfqpc_v4">King Fahd Complex V4 (Tajwidi)</string>
-    <string name="script_variant_indopak_15">Indopak mistari 15</string>
-    <string name="script_variant_indopak_16">Indopak mistari 16</string>
 </resources>

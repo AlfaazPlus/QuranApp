@@ -36,9 +36,8 @@ import com.quranapp.android.utils.reader.QuranScriptUtils
 import com.quranapp.android.utils.reader.atlas.AtlasGlyphPlacement
 import com.quranapp.android.utils.reader.atlas.QuranAtlasBundle
 import com.quranapp.android.utils.reader.atlas.QuranAtlasLoader
-import com.quranapp.android.utils.reader.isKFQPCScript
-import com.quranapp.android.utils.reader.isPrebuiltAtlas
 import com.quranapp.android.utils.reader.isQuranAtlasScript
+import com.quranapp.android.utils.reader.isScriptReady
 import com.quranapp.android.utils.share.PreparedVerseScene
 import com.quranapp.android.platform.VerseBitmap
 import com.quranapp.android.utils.share.VerseFitStage
@@ -518,20 +517,5 @@ private val ShareContentOptionSaver = Saver<ShareContentOption, String>(
 )
 
 private suspend fun listAvailableScripts(): List<String> {
-    val db = DatabaseProvider.getExternalQuranDatabase()
-
-    return QuranScriptUtils.availableScripts().keys.filter { script ->
-        when {
-            script.isPrebuiltAtlas() -> true
-            script.isQuranAtlasScript() -> {
-                db.atlasWordShapeDao().getBundleByKey(script) != null
-            }
-
-            script.isKFQPCScript() -> {
-                QuranScriptUtils.getKFQPCFontDownloadedCount(script).remaining == 0
-            }
-
-            else -> true
-        }
-    }
+    return QuranScriptUtils.availableScripts().keys.filter { it.isScriptReady() }
 }

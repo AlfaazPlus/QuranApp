@@ -17,7 +17,6 @@ import com.quranapp.android.utils.app.ResourceDownloadProxy
 import com.quranapp.android.utils.mediaplayer.AudioEndBehaviour
 import com.quranapp.android.utils.mediaplayer.AudioOption
 import com.quranapp.android.utils.miscellenous.DateUtils
-import com.quranapp.android.utils.reader.QuranScriptVariant
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -159,7 +158,7 @@ class BackupImportService() {
             JsonPrimitive(ReaderPreferences.getWbwTextSizeMultiplier())
         values[SettingsContract.SCRIPT] = JsonPrimitive(ReaderPreferences.getQuranScript())
         ReaderPreferences.getQuranScriptVariant()?.let {
-            values[SettingsContract.SCRIPT_VARIANT] = JsonPrimitive(it.value)
+            values[SettingsContract.SCRIPT_VARIANT] = JsonPrimitive(it)
         }
         ReaderPreferences.getTafsirId()?.takeIf { it.isNotBlank() }?.let {
             values[SettingsContract.TAFSIR] = JsonPrimitive(it)
@@ -312,7 +311,7 @@ class BackupImportService() {
             SettingsContract.SCRIPT -> ReaderPreferences.setQuranScript((setting.value as SettingValue.Text).value)
             SettingsContract.SCRIPT_VARIANT -> {
                 val value = (setting.value as SettingValue.Text).value
-                ReaderPreferences.setQuranScriptVariant(QuranScriptVariant.fromValue(value))
+                ReaderPreferences.setQuranScriptVariant(value)
             }
 
             SettingsContract.TAFSIR -> ReaderPreferences.setTafsirId((setting.value as SettingValue.Text).value)

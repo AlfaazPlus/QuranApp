@@ -63,14 +63,13 @@
     <string name="strLabelVersesWithColon" formatted="false">Ayetler : %1$d–%2$d</string>
     <string name="strLabelVerses" formatted="false">%1$d–%2$d. ayetler</string>
     <string name="strLabelVerseWithChapNo" formatted="false">Ayet %1$d:%2$d</string>
-    <string name="strTitleHolyQuran">Kur\'an\'ı Kerim</string>
-    <string name="strTitleQuran">Kur\'an</string>
+    <string name="strTitleHolyQuran">Kur'an'ı Kerim</string>
+    <string name="strTitleQuran">Kur'an</string>
     <string name="strTitleMakki">Mekki</string>
     <string name="strTitleFootnote">Dipnot</string>
     <string name="strTitleVerseOptions">Ayet seçenekleri</string>
     <string name="strTitleVerseRecitation">Ayet tilaveti</string>
     <string name="strTitleReaderTextSizeTransl">Meal metin boyutu</string>
-    <string name="strTitleBookmark">Yer imi</string>
     <string name="strTitleSendFeedback">Geri bildirim gönder</string>
     <string name="strTitleHelpSupport">Yardım &amp; Destek</string>
     <string name="strTitleAddNote">Not ekle</string>
@@ -80,8 +79,6 @@
     <string name="strTitleTranslations">Mealler</string>
     <string name="strTitleRecitations">Tilavet</string>
     <string name="strTitleSelectReciter">Hafız seç</string>
-    <string name="strTitleGotoVerseNo" formatted="false">%1$d. ayete git</string>
-    <string name="strTitleReadVerseRange" formatted="false">%1$d - %2$d. ayetleri oku</string>
     <string name="strTitleNote">Not</string>
     <string name="strTitleFilters">Filtreler</string>
     <string name="strTitleReaderTextSizeArabic">Arapça metin boyutu</string>
@@ -105,16 +102,16 @@
     <string name="strTitleReaderJuz">Cüz (Bölümler)</string>
     <string name="strLabelVerseWithChapNameAndNo" formatted="false">(%2$d) %1$s suresi: %3$d. ayet</string>
     <string name="strTitleReaderVerseInformation" formatted="false">%1$s Suresi : %2$d</string>
-    <string name="strTitleBookmarkDeleteThis">Bu yer imi kaldırılsın mı\?</string>
-    <string name="strTitleBookmarkDeleteAll">Tüm yer imleri kaldırılsın mı\?</string>
-    <string name="strTitleBookmarkDeleteCount" formatted="false">%1$d yer imi kaldırılsın mı\?</string>
-    <string name="strTitleTranslDelete">Meal silinsin mi\?</string>
+    <string name="strTitleBookmarkDeleteThis">Bu yer imi kaldırılsın mı?</string>
+    <string name="strTitleBookmarkDeleteAll">Tüm yer imleri kaldırılsın mı?</string>
+    <string name="strTitleBookmarkDeleteCount" formatted="false">%1$d yer imi kaldırılsın mı?</string>
+    <string name="strTitleTranslDelete">Meal silinsin mi?</string>
     <string name="strTitleShareVerse">Ayeti paylaş</string>
     <string name="strTitleFeaturedQuran">Öne çıkanlar</string>
     <string name="strTitleVOTD">Günün ayeti</string>
     <string name="strTitleProphets">Peygamberler</string>
-    <string name="strTitleFeaturedDuas">Kur\'an\'daki dualar</string>
-    <string name="strTitleFeaturedProphets">Kur\'an\'daki peygamberler</string>
+    <string name="strTitleFeaturedDuas">Kur'an'daki dualar</string>
+    <string name="strTitleFeaturedProphets">Kur'an'daki peygamberler</string>
     <string name="strTitleFailed">Başarısız</string>
     <string name="strTitleChapInfoJuzNo">Cüz Nu.</string>
     <string name="strTitleChapInfoRukus">Bölümler</string>
@@ -129,26 +126,20 @@
     <string name="strTitleAppSettings">Uygulama ayarları</string>
     <string name="strTitleAppLanguage">Uygulama dili</string>
     <string name="strTitleTheme">Tema</string>
-    <string name="strTitleNoInternet">İnternet yok</string>
     <string name="strLabelPause">Duraklat</string>
     <string name="strLabelBookmark">Yer imi</string>
-    <string name="strLabelRemoveBookmark">Yer imini Kaldır</string>
     <string name="strLabelReport">Bildir</string>
     <string name="continue_reading_2">Okumaya Devam Et »</string>
     <string name="strLabelSelectedCount" formatted="false">%1$d tane seçildi</string>
-    <string name="strLabelMoreTranslations" formatted="false">+%1$d daha fazla meal</string>
     <string name="strLabelSelectVerse">Ayet seç</string>
     <string name="strLabelCurrentVerse">Geçerli ayet</string>
     <string name="strLabelVerseRange">Ayet aralığı</string>
     <string name="strLabelSelectTranslations">Mealleri seç</string>
-    <string name="strLabelSelectTranslation">Meal seç</string>
     <string name="strLabelIncludeArabic">Arapça dahil</string>
     <string name="strLabelIncludeFootnotes">Dipnotlar dahil</string>
     <string name="includeBookmarkNote">Yer imi notunu ekle (varsa)</string>
-    <string name="strLabelLater">Daha sonra</string>
     <string name="strHintSearch">Ara</string>
-    <string name="strHintSearchQuran">Bir terim yaz, örn. \"Hayat\"</string>
-    <string name="strLabelQuickLinks">Hızlı bağlantılar</string>
+    <string name="strHintSearchQuran">Bir terim yaz, örn. "Hayat"</string>
     <string name="strHintSearchProphet">Peygamber ara</string>
     <string name="strHintFromVerse">Ayetten</string>
     <string name="strHintToVerse">Ayete</string>
@@ -160,17 +151,11 @@
     <string name="strMsgBookmarkRemoveFailed">Ayet, yer imlerinden kaldırılamadı</string>
     <string name="strMsgBookmarkDeleteAll">Tüm yer imleri kaldırılacak.</string>
     <string name="strMsgReadHistoryDeleteAll">Tüm okuma geçmişi kaldırılacak.</string>
-    <string name="strMsgBookmarkDate" formatted="false">%1$s ,%2$s\'de</string>
-    <string name="strMsgBookmarkDateToday" formatted="false">Bugün %1$s\'de</string>
-    <string name="strMsgHistoryRemove">Bu geçmişi kaldır\?</string>
-    <string name="strMsgHistoryRemoved" formatted="false">\"%1$s\" geçmişten kaldırıldı</string>
-    <string name="strMsgSearchOneResultFoundIn" formatted="false">%1$s\'de sadece 1 sonuç bulundu</string>
+    <string name="strMsgBookmarkDate" formatted="false">%1$s ,%2$s'de</string>
+    <string name="strMsgBookmarkDateToday" formatted="false">Bugün %1$s'de</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">Sonuç bulunamadı. Lütfen arama filtrelerini kontrol edin.</string>
-    <string name="strMsgSearchWordPart">Kelime içinde ara</string>
-    <string name="strMsgSearchWordPartExample">Örneğin: \'insanlık\'taki \'insan\'</string>
     <string name="strMsgEnterValidRange">Lütfen geçerli bir aralık gir</string>
-    <string name="strMsgTranslDownloaded" formatted="false">İndirme başarılı: \"%1$s\".</string>
-    <string name="strDescAddToBookmarks">Yer imlerine ekle</string>
+    <string name="strMsgTranslDownloaded" formatted="false">İndirme başarılı: "%1$s".</string>
     <string name="strDescGoBack">Geri git</string>
     <string name="strMsgNoInternet">Lütfen internet bağlantısını kontrol edin.</string>
     <string name="strMsgSomethingWrong">Bir şeyler ters gitti!</string>
@@ -181,7 +166,6 @@
     <string name="library">Kütüphane</string>
     <string name="strTextPleaseWait">Lütfen bekleyin…</string>
     <string name="strAyatulKursi">Ayet-el Kürsi</string>
-    <string name="strTitleOops">Eyvah!</string>
     <string name="strMsgUpdateAvailable2Continue">Devam etmek için lütfen uygulamayı güncelleyin.</string>
     <string name="whats_new">Yenilikler</string>
     <plurals name="nUpdates">
@@ -190,13 +174,13 @@
     </plurals>
     <string name="strLabelAllChapters">Tüm Bölümler</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">%1$s ile ilgili ayetler toplamda %2$d yerde bulundu.</string>
-    <string name="titleDownloadScriptResources">Bu hat için gerekli kaynaklar indirilsin mi\?</string>
+    <string name="titleDownloadScriptResources">Bu hat için gerekli kaynaklar indirilsin mi?</string>
     <string name="msgDownloadingFonts">Yazı tipleri indiriliyor</string>
     <string name="textDownloading">İndiriliyor…</string>
     <string name="lastCrashLog">Son çökme günlüğü</string>
     <string name="createIssue">Sorun oluştur</string>
     <string name="copiedToClipboard">Panoya kopyalandı.</string>
-    <string name="pasteCrashLogGithubIssue">Günlük panoya kopyalandı. Lütfen kopyalanan metni GitHub\'daki ilgili alana yapıştırın.</string>
+    <string name="pasteCrashLogGithubIssue">Günlük panoya kopyalandı. Lütfen kopyalanan metni GitHub'daki ilgili alana yapıştırın.</string>
     <string name="titleStorageCleanup">Depolama temizleme</string>
     <string name="storageCleanupMessage">İndirilmiş ama kullanılmayan kaynaklar silinerek yer açılabilir. Bu işlem yer imlerinizi veya ayarlarınızı etkilemez.
     \n
@@ -210,8 +194,7 @@
     \n%2$s
     \n
     \nBunları tekrar indirmeniz gerekiyor.</string>
-    <string name="strPreviewTextTransl">Rahman ve Rahim olan Allah\'ın adıyla</string>
-    <string name="strMsgChapInfoFailedLoad">Sure bilgisi yüklenemedi. Lütfen daha sonra tekrar deneyin.</string>
+    <string name="strPreviewTextTransl">Rahman ve Rahim olan Allah'ın adıyla</string>
     <string name="strTitleReaderSettings">Okuyucu ayarları</string>
     <string name="strLabelPlay">Oynat</string>
     <string name="strLabelShare">Paylaş</string>
@@ -227,36 +210,31 @@
     <string name="strTitleReadHistory">Okuma Geçmişi</string>
     <string name="strMsgReadShowupHere">Okuma geçmişin burada gözükür.</string>
     <string name="strMsgReadHistoryNoItems">Okuma geçmişi yok</string>
-    <string name="strMsgSearchMultResultsFound" formatted="false">%1$s\'de bulunan toplam sonuç: %2$d</string>
     <string name="strMsgSearchNoResultsFound">Sonuç bulunamadı. Lütfen arama filtrelerini kontrol edin veya başka bir meal içinde arama yapın.</string>
-    <string name="strMsgSearchNoResultsFoundIn" formatted="false">%1$s\'de sonuç bulunamadı. Lütfen arama filtrelerini kontrol edin veya başka bir meal içinde arama yapın.</string>
     <string name="strMsgShareRange" formatted="false">%1$d–%2$d arasında bir aralık gir</string>
-    <string name="strMsgTranslFailedToDownload" formatted="false">\"%1$s\" indirilemedi.</string>
+    <string name="strMsgTranslFailedToDownload" formatted="false">"%1$s" indirilemedi.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">Tek seferde en fazla %1$d adet meal seçilebilir. Lütfen yeni bir tane seçmeden önce diğer seçimi kaldırın. Bu, performans kaybını önlemek içindir.</string>
     <string name="strMsgTranslNoneSelected">Hiçbir meal seçilmedi. Ayarlardan meal kısmını bulun ve birini seçin.</string>
     <string name="strDescClose">Kapat</string>
     <string name="strDescVerseNoWithChapter" formatted="false">%1$s Suresi, %2$d. Ayet.</string>
     <string name="strTitleInfo">Bilgi!</string>
     <string name="strMsgNoInternetLong">İnternet bağlantısı yok. Wi-Fi veya mobil verinin açık olduğundan emin olun ve tekrar deneyin.</string>
-    <string name="strMsgReferenceInQuran" formatted="false">Kur\'an\'da %1$s</string>
-    <string name="strMsgReferenceDuas">Kur\'an\'dan bazı dualar bir araya getirildi.</string>
+    <string name="strMsgReferenceInQuran" formatted="false">Kur'an'da %1$s</string>
+    <string name="strMsgReferenceDuas">Kur'an'dan bazı dualar bir araya getirildi.</string>
     <string name="msgDownloadKFQPCResources">Bu hattı kullanabilmek için öncelikle gerekli olan şu kaynaklar indirilmeli:</string>
     <string name="msgDownloadFontsSize" formatted="false">İndirme boyutu: ~%1$dMB\nİndirmeden sonra uygulama yaklaşık ~%2$dMB kullanacak.</string>
     <string name="github">GitHub</string>
     <string name="msgVerseReminderNotifPermission">Günlük ayet hatırlatıcıyı etkinleştirmek için bildirim izni gerekiyor.</string>
-    <string name="titleRecitationCleanup">Tilavet dosyası silinsin mi\?</string>
-    <string name="msgRecitationCleanup" formatted="false">%1$s\'e ait depolanmış tüm tilavet dosyaları silinecek. Tilavetleri sure bazında tek tek silmek için ayarlara gidin.</string>
+    <string name="titleRecitationCleanup">Tilavet dosyası silinsin mi?</string>
+    <string name="msgRecitationCleanup" formatted="false">%1$s'e ait depolanmış tüm tilavet dosyaları silinecek. Tilavetleri sure bazında tek tek silmek için ayarlara gidin.</string>
     <string name="nothingToCleanup">Temizlenecek bir şey yok.</string>
     <string name="verseSyncOn">Ayet takibi : AÇIK</string>
     <string name="verseSyncOff">Ayet takibi : KAPALI</string>
-    <string name="nFiles" formatted="false">%1$d dosya</string>
-    <string name="nScriptsAndFonts" formatted="false">%1$d hat ve %2$d yazı tipi</string>
-    <string name="titleScriptCleanup">Hat silinsin mi\?</string>
+    <string name="titleScriptCleanup">Hat silinsin mi?</string>
     <string name="msgScriptCleanup" formatted="false">%1$s hattı ve beraberinde depolanmış bütün yazı tipleri silinecek. Bunları kullanmak isterseniz tekrar indirmeniz gerekecektir.</string>
     <string name="inPlaces" formatted="false">%1$s içinde</string>
     <string name="inPlacesMore" formatted="false">%1$s ve %2$d daha fazla</string>
     <string name="onboardDescTheme">Bunu daha sonra istediğiniz zaman değiştirebilirsiniz.</string>
-    <string name="strTitleReadTafsirOfVerse" formatted="false">%1$d. ayetin tefsirini oku</string>
     <string name="onboardDescLanguage">Uygulamayı kendi dilinize göre ayarlayın. Bunu daha sonra istediğiniz zaman değiştirebilirsiniz.</string>
     <string name="noFootnotesForThisVerse">Bu ayetin dipnotu yok.</string>
     <string name="onboardDescTranslations">Bunu daha sonra istediğiniz zaman değiştirebilirsiniz. Ayarlardan daha fazla meal indirebilirsiniz.</string>
@@ -281,13 +259,13 @@
     <string name="labelArabic">Arapça</string>
     <string name="labelTranslation">Meal</string>
     <string name="strMsgDuaFor" formatted="false">%1$s için dua ediniz</string>
-    <string name="strMsgShareApp" formatted="false">QuranApp, Kur\'an-ı Kerim\'i meali ile okumak ve keşfetmek için ücretsiz ve açık kaynaklı bir uygulamadır. Bu uygulama, tefsir, tilavet, hatırlatma ve daha birçok özelliğiyle zarif ve sade bir arayüze sahiptir. \n \nŞİMDİ İNDİR: \n%1$s</string>
+    <string name="strMsgShareApp" formatted="false">QuranApp, Kur'an-ı Kerim'i meali ile okumak ve keşfetmek için ücretsiz ve açık kaynaklı bir uygulamadır. Bu uygulama, tefsir, tilavet, hatırlatma ve daha birçok özelliğiyle zarif ve sade bir arayüze sahiptir. \n \nŞİMDİ İNDİR: \n%1$s</string>
     <string name="labelNextTafsir">Sonraki tefsir</string>
     <string name="labelPreviousTafsir">Önceki tefsir</string>
-    <string name="titleSolutionVerses">Kur\'an\'dan çözümler</string>
-    <string name="titleEtiquetteVerses">Kur\'an\'daki görgü kuralları</string>
+    <string name="titleSolutionVerses">Kur'an'dan çözümler</string>
+    <string name="titleEtiquetteVerses">Kur'an'daki görgü kuralları</string>
     <string name="strMsgDuaOf" formatted="false">%1$s duası</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">Kuran\'daki %1$s duası</string>
+    <string name="strMsgPropheticDuaInQuran" formatted="false">Kuran'daki %1$s duası</string>
     <string name="titleArabicTextToggle">Arapça Ayet Metnini Göster</string>
     <string name="msgArabicTextToggle">Bu özelliğin devre dışı bırakılması, Arapça ayet metnini uygulamanın her yerinde gizleyecektir.</string>
     <string name="titleKeepScreenOnWhileReading">Okurken ekranı açık tut</string>
@@ -329,27 +307,25 @@
     <string name="backupFailed">Bu yedek okunamadı.</string>
     <string name="backupUnsupportedVersion">Bu yedek uygulamanın daha yeni bir sürümünden.</string>
     <string name="backupTooLarge">Bu yedek dosyası açmak için çok büyük.</string>
-    <string name="desc_votd_widget">Her gün yeni bir ayet alın</string>
     <string name="autoScroll">Otomatik kaydırma</string>
     <string name="startAutoScroll">Otomatik kaydırmayı başlat</string>
     <string name="autoScrollSpeed">Hızı ayarla</string>
-    <string name="strTitleMajorSins">Kuran\'da Büyük Günahlar</string>
+    <string name="strTitleMajorSins">Kuran'da Büyük Günahlar</string>
     <string name="titleCancelDownload">İndirmeyi iptal etmek istiyor musunuz?</string>
     <string name="yesCancelDownload">Evet, iptal et</string>
     <string name="noContinueDownload">Hayır, devam et</string>
     <string name="readingTafsirMultiVerses">Birden fazla ayet için tefsir okunuyor:</string>
     <string name="strLabelDownloaded">İndirildi</string>
     <string name="strTitleDeleteTafsir">Tefsiri Silmek istiyormusunuz?</string>
-    <string name="strMsgDeleteTafsir" formatted="false">\"%1$s\"\'i silmek istediğinize emin misiniz? Bu indirilen tefsir verilerini cihazınızdan kaldıracaktır.</string>
+    <string name="strMsgDeleteTafsir" formatted="false">"%1$s"'i silmek istediğinize emin misiniz? Bu indirilen tefsir verilerini cihazınızdan kaldıracaktır.</string>
     <string name="favourites">Favoriler</string>
     <string name="donate">Bize bağış yapın</string>
-    <string name="quran_and_science">Kur\'an ve Bilim</string>
+    <string name="quran_and_science">Kur'an ve Bilim</string>
     <string name="topics">Konular</string>
     <string name="about_this_page">Bu sayfa hakkında</string>
-    <string name="about_quran_science_msg">Bu sayfadaki içerikler Dr. Zakir Naik\'in \'The Quran and Modern Science: Compatible or Incompatible\' adlı kitabından alınmıştır.\n\nGösterilen resimler yalnızca açıklama amaçlıdır.</string>
+    <string name="about_quran_science_msg">Bu sayfadaki içerikler Dr. Zakir Naik'in 'The Quran and Modern Science: Compatible or Incompatible' adlı kitabından alınmıştır.\n\nGösterilen resimler yalnızca açıklama amaçlıdır.</string>
     <string name="strLabelScienceReferences" formatted="false">%1$d referanslar</string>
     <string name="clear">Temizle</string>
-    <string name="strLabelAll">Tümü</string>
     <string name="strLabelPrevious">Önceki</string>
     <string name="nextChapter">Sonraki sure</string>
     <string name="previousChapter">Önceki sure</string>
@@ -357,7 +333,6 @@
     <string name="previousJuz">Önceki cüz</string>
     <string name="nextHizb">Sonraki hizb</string>
     <string name="previousHizb">Önceki hizb</string>
-    <string name="strLabelRukuNo" formatted="false">Rükû %1$d</string>
     <string name="endOfPageNo" formatted="false">Sayfa %1$d Sonu</string>
     <string name="endOfRukuNo" formatted="false">Rükû %1$d Sonu</string>
     <string name="endOfRubNo" formatted="false">Rub %1$d Sonu</string>
@@ -381,14 +356,11 @@
     <string name="recitationDownloadAllComplete">Tüm sureler indirildi</string>
     <string name="recitationDownloadConfirmTitle">Kıraatleri indir</string>
     <string name="recitationDownloadConfirmMessage">Bu kâri için tüm sureler indirilsin mi? Bu işlem önemli miktarda depolama alanı ve veri kullanabilir.</string>
-    <string name="recitationDownloadSomeFailed">Bazı sureler başarısız oldu. Eksik sureleri tekrar sıraya koymak için yeniden dene\'ye dokunun.</string>
     <string name="recitationDownloadWaitForOtherReciter">Başka bir kâri zaten indiriliyor. Yeni bir indirme başlatmadan önce bitmesini bekleyin veya iptal edin.</string>
     <string name="recitationBulkDownloadNotifProgress" formatted="false">%1$d / %2$d sure indirildi</string>
-    <string name="recitationBulkEnqueueNotifTitle">Kıraat indirmeleri hazırlanıyor</string>
-    <string name="recitationBulkEnqueueNotifText" formatted="false">%1$s — %3$d sure içinden %2$d tanesi sıraya alındı</string>
     <string name="playbackCount">Oynatma sayısı</string>
-    <string name="titleRecitationGroupSize">Kur\'an Ayet Grubu Boyutu</string>
-    <string name="msgRecitationGroupSize">Çeviri başlamadan önce kaç Kur\'an ayetinin oynatılacağını seçin. Örnek: Eğer 3\'ü seçerseniz, 3 Kur\'an ayetini ve ardından bunların çevirilerini oynatır.</string>
+    <string name="titleRecitationGroupSize">Kur'an Ayet Grubu Boyutu</string>
+    <string name="msgRecitationGroupSize">Çeviri başlamadan önce kaç Kur'an ayetinin oynatılacağını seçin. Örnek: Eğer 3'ü seçerseniz, 3 Kur'an ayetini ve ardından bunların çevirilerini oynatır.</string>
     <string name="labelRecommended">Önerilen</string>
     <string name="modeVerseByVerse">Ayet ayet modu</string>
     <string name="modeMushaf">Mushaf modu</string>
@@ -413,13 +385,12 @@
     <string name="notification_permission">Bildirim İzni</string>
     <string name="noResults">Sonuç yok</string>
     <string name="onboardDescTafsir">Ayetlerin yanında okumak için bir tefsir seçin. Tefsirleri ayarlardan indirebilir ve yönetebilirsiniz.</string>
-    <string name="labelTransliteration">Transkripsiyon</string>
     <string name="strMsgSearchHistoryDeleteAll">Tüm arama geçmişi kaldırılacak.</string>
     <string name="stopAutoScroll">Otomatik kaydırmayı durdur</string>
     <string name="once">Bir kez</string>
     <string name="twice">İki kez</string>
     <string name="nTimes" formatted="false">%1$d kez</string>
-    <string name="msgRepeat">Bir sonrakine geçmeden önce her ayetin kaç kez oynatılacağını ayarlayın. Yalnızca Ses Seçeneklerinde “Yalnızca Kur\'an oynat” etkinleştirildiğinde kullanılabilir.</string>
+    <string name="msgRepeat">Bir sonrakine geçmeden önce her ayetin kaç kez oynatılacağını ayarlayın. Yalnızca Ses Seçeneklerinde “Yalnızca Kur'an oynat” etkinleştirildiğinde kullanılabilir.</string>
     <string name="notSupported">Desteklenmiyor</string>
     <string name="missingTimingData" formatted="false">Missing timing data for %1$s — cannot play.</string>
     <string name="expandedPlayerModeControls">Kontroller</string>
@@ -459,13 +430,13 @@
     <string name="wbwSelectLanguage">Kelime kelime dil seçin</string>
     <string name="results">Sonuçlar</string>
     <string name="titleRecentSearches">Son aramalar</string>
-    <string name="searchInQuran">Kur\'an\'da ara</string>
+    <string name="searchInQuran">Kur'an'da ara</string>
     <string name="searchTipsTitle">Arama ipuçları</string>
     <string name="searchTipDirectVerse">Bir ayeti veya tefsiri doğrudan okuyun</string>
     <string name="searchTipChapter">Surelerde ara</string>
     <string name="searchTipDirectJuz">“Sure 30”, “Cüz 30” veya “Hizb 30”a atlayın</string>
     <string name="searchTipTranslation">Çevirilerde ara</string>
-    <string name="searchTipArabic">Kur\'an metninde ara</string>
+    <string name="searchTipArabic">Kur'an metninde ara</string>
     <string name="enterFullscreen">Tam ekran</string>
     <string name="exitFullscreen">Tam ekrandan çık</string>
     <string name="belowWord">Kelimenin altında</string>
@@ -489,7 +460,6 @@
     <string name="filterTranslationsEmpty">Henüz indirilmiş çeviri yok.</string>
     <string name="wbwAudioTimingsCouldNotLoad">Kelime zamanlamaları yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="wbwAudioCouldNotPlay">Kelime sesi oynatılamadı.</string>
-    <string name="wbwAudioDownloadHint">Çevrimdışı dinleme ve daha akıcı oynatma için kelime kelime sesi indirin.</string>
     <string name="wbwAudio">Kelime kelime ses</string>
     <string name="wbwAudioDownloadAll">Hepsini indir</string>
     <string name="wbwAudioDownloadAllConfirm">Tüm sureler için kelime kelime tilavet sesini indirmek istiyor musunuz? Bu işlem önemli miktarda depolama ve mobil veri kullanabilir.</string>
@@ -499,17 +469,13 @@
     <string name="thematicTopics">Temaya göre konular</string>
     <string name="englishContentOnly">Bu sayfadaki içerikler yalnızca İngilizce dilinde mevcuttur.</string>
     <string name="estimatedSize" formatted="false">Tahmini boyut: %1$s</string>
-    <string name="msgPreparingPrebuiltAtlas">Kur\'an metni ilk kez hazırlanıyor. Bu işlem birkaç saniye sürebilir.</string>
+    <string name="msgPreparingPrebuiltAtlas">Kur'an metni ilk kez hazırlanıyor. Bu işlem birkaç saniye sürebilir.</string>
     <string name="create">Oluştur</string>
-    <string name="strLabelManage">Yönet</string>
     <string name="update_note">Notu güncelle</string>
     <string name="updateAvailable">Güncelleme var</string>
     <string name="recitationDownloadUpdateConfirmTitle">Kıraatleri güncelle</string>
     <string name="recitationDownloadUpdateConfirmMessage">Bu kâri için daha yeni bir ses kaydı var. Güncelleme, indirilen surelerin yerine yenisini koyar.</string>
-    <string name="recitationDownloadBannerUpdateAvailable">İndirilen kıraatler için güncelleme var.</string>
     <string name="continue_reading">Okumaya devam et</string>
-    <string name="recitationPlayer">Kıraat oynatıcı</string>
-    <string name="desc_recitation_player_widget">Ana ekrandan Kur\'an kıraatini yönetin</string>
     <string name="my_collections">Koleksiyonlarım</string>
     <string name="add_to_collection">Koleksiyona ekle</string>
     <string name="remove_from_collection">Koleksiyondan çıkar</string>
@@ -580,11 +546,4 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">Görünüm</string>
     <string name="startHomeTab">Başlangıç sekmesi</string>
-    <string name="script_indopak">Hint Paketi</string>
-    <string name="script_uthmani_hafs">Osmanca Hafs</string>
-    <string name="script_kfqpc_v1">King Fahd Complex V1</string>
-    <string name="script_kfqpc_v2">King Fahd Complex V2</string>
-    <string name="script_kfqpc_v4">King Fahd Complex V4 (Tajweed)</string>
-    <string name="script_variant_indopak_15">Indopak 15 satır</string>
-    <string name="script_variant_indopak_16">Indopak 16 satır</string>
 </resources>

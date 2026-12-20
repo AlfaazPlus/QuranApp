@@ -91,14 +91,10 @@
     <string name="strTitleVerseOptions">Настройки аятов</string>
     <string name="strTitleVerseRecitation">Чтение аята</string>
     <string name="strTitleReaderVerseInformation" formatted="false">Сура %1$s : %2$d</string>
-    <string name="strTitleGotoVerseNo" formatted="false">Перейти к аяту %1$d</string>
-    <string name="strTitleReadVerseRange" formatted="false">Читать аяты %1$d - %2$d</string>
-    <string name="strTitleReadTafsirOfVerse" formatted="false">Читать толкование аята %1$d</string>
     <string name="strTitleReaderTextSizeArabic">Размер арабского текста</string>
     <string name="strTitleReaderTextSizeTransl">Размер текста перевода</string>
     <string name="titleReaderTextSizeTafsir">Размер текста Тафсира</string>
     <string name="strTitleSettings">Настройки</string>
-    <string name="strTitleBookmark">Закладка</string>
     <string name="strTitleSendFeedback">Отправить отзыв</string>
     <string name="strTitleHelpSupport">Помощь и Поддержка</string>
     <string name="strTitleAboutUs">О нас</string>
@@ -129,8 +125,6 @@
     <string name="strMsgBookmarkDeleteAll">Все закладки будут удалены.</string>
     <string name="strMsgReadShowupHere">Ваша история чтения будет показана здесь.</string>
     <string name="strTitleReadHistory">История чтения</string>
-    <string name="strMsgSearchWordPart">Искать часть слова</string>
-    <string name="strMsgSearchWordPartExample">Например: \"вер\" в слове \"верующие\"</string>
     <string name="strDescVerseNoWithChapter" formatted="false">Сура %1$s, аят номер %2$d.</string>
     <string name="strMsgNoInternet">Пожалуйста, проверьте подключение.</string>
     <string name="strMsgPropheticDuaInQuran" formatted="false">Дуа для %1$s в Коране</string>
@@ -142,7 +136,6 @@
     \n
     \nСледующие ресурсы могут быть очищены:</string>
     <string name="msgRecitationCleanup" formatted="false">Все сохранённые чтения %1$s будут удалены. Чтобы удалить чтения отдельно по сурам, перейдите в настройки.</string>
-    <string name="nScriptsAndFonts" formatted="false">%1$d шрифтов и %2$d суб-шрифтов</string>
     <string name="msgNoFavouriteChapters">Избранные главы будут отображаться здесь.</string>
     <string name="strPreviewTextTransl">С Именем Аллаха, Милостивого, Милосердного</string>
     <string name="msgResourceDownloadSource">Используйте эту опцию чтобы загрузить Коран из другого источника, если этот не работает</string>
@@ -173,32 +166,25 @@
     <string name="strTitleChapInfoJuzNo">Джуз Нет.</string>
     <string name="verses">Аятов</string>
     <string name="strTitleChapInfoRevType">По периоду ниспосылания</string>
-    <string name="strMsgChapInfoFailedLoad">Не удалось загрузить сведения о суре. Пожалуйста, попробуйте позже.</string>
     <string name="strTitleAppSettings">Настройки приложения</string>
     <string name="strTitleReaderSettings">Настройки ридера</string>
     <string name="titleOtherSettings">Другие настройки</string>
     <string name="strTitleAppLanguage">Язык приложения</string>
-    <string name="strTitleNoInternet">Нет подключения</string>
     <string name="strLabelPlay">Воспроизвести</string>
     <string name="strLabelPause">Пауза</string>
-    <string name="strLabelRemoveBookmark">Удалить из закладок</string>
     <string name="strLabelBookmark">В закладки</string>
     <string name="strLabelVerseRange">Диапазон аятов</string>
     <string name="strLabelSelectTranslations">Выберите переводы</string>
-    <string name="strLabelSelectTranslation">Выберите перевод</string>
     <string name="strLabelWhatsappStyling">В стиле WhatsApp</string>
     <string name="strLabelIncludeArabic">Включая арабский текст</string>
     <string name="strLabelOrder">Порядок</string>
     <string name="strLabelSelectedCount" formatted="false">%1$d выбрано</string>
-    <string name="strLabelMoreTranslations" formatted="false">+ ещё более %1$d переводов</string>
     <string name="strLabelSelectVerse">Выберите аяты</string>
     <string name="strLabelCurrentVerse">Текущий аят</string>
     <string name="strLabelIncludeFootnotes">Включая примечания</string>
     <string name="includeBookmarkNote">Включить заметку закладки (если есть)</string>
-    <string name="strLabelQuickLinks">Быстрый переход</string>
-    <string name="strLabelLater">Позже</string>
     <string name="strHintSearch">Поиск</string>
-    <string name="strHintSearchQuran">Введите запрос, например: \"Жизнь\"</string>
+    <string name="strHintSearchQuran">Введите запрос, например: "Жизнь"</string>
     <string name="strHintSearchProphet">Искать пророка</string>
     <string name="strHintSearchChapter">Искать суру</string>
     <string name="strHintFromVerse">От аята</string>
@@ -217,20 +203,14 @@
     <string name="strMsgReadHistoryDeleteAll">Все истории чтения будут удалены.</string>
     <string name="strMsgBookmarkDate" formatted="false">%1$s в %2$s</string>
     <string name="strMsgBookmarkDateToday" formatted="false">Сегодня в %1$s</string>
-    <string name="strMsgHistoryRemove">Удалить эту историю?</string>
-    <string name="strMsgHistoryRemoved" formatted="false">\"%1$s\" удалена из истории</string>
-    <string name="strMsgSearchMultResultsFound" formatted="false">Всего совпадений найдено в %1$s: %2$d</string>
-    <string name="strMsgSearchOneResultFoundIn" formatted="false">Только 1 совпадение найдено в %1$s</string>
-    <string name="strMsgSearchNoResultsFoundIn" formatted="false">Не найдено совпадений в %1$s. Пожалуйста, проверьте фильтры поиска или поищите в другом переводе.</string>
     <string name="strMsgSearchNoResultsFound">Не найдено совпадений. Пожалуйста, проверьте фильтры поиска или поищите в другом переводе.</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">Не найдено совпадений. Пожалуйста, проверьте фильтры поиска.</string>
     <string name="strMsgShareRange" formatted="false">Введите диапазон между %1$d–%2$d</string>
     <string name="strMsgEnterValidRange">Пожалуйста, введите допустимый диапазон</string>
-    <string name="strMsgTranslFailedToDownload" formatted="false">Не удалось загрузить \"%1$s\".</string>
-    <string name="strMsgTranslDownloaded" formatted="false">Загружено: \"%1$s\".</string>
+    <string name="strMsgTranslFailedToDownload" formatted="false">Не удалось загрузить "%1$s".</string>
+    <string name="strMsgTranslDownloaded" formatted="false">Загружено: "%1$s".</string>
     <string name="strMsgTranslNoneSelected">Не выбран ни один перевод. Перейдите в настройки, чтобы найти перевод.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">Максимум %1$d переводов может быть выбрано за раз. Во избежание падения производительности, пожалуйста, отмените выбор перевода прежде чем выбрать другой.</string>
-    <string name="strDescAddToBookmarks">Добавить в закладки</string>
     <string name="strDescGoBack">Вернуться</string>
     <string name="strDescClose">Закрыть</string>
     <string name="strMsgTryLater">Пожалуйста, попробуйте позже.</string>
@@ -241,7 +221,6 @@
     <string name="strTextPleaseWait">Пожалуйста, подождите…</string>
     <string name="strAyatulKursi">Аят аль-Курсий</string>
     <string name="strTitleInfo">Информация!</string>
-    <string name="strTitleOops">Ой!</string>
     <string name="strMsgUpdateAvailable2Continue">Пожалуста, обновите приложение, чтобы продолжить.</string>
     <string name="whats_new">Что нового</string>
     <plurals name="nUpdates">
@@ -292,7 +271,6 @@
     <string name="titleRecitationCleanup">Удалить чтение?</string>
     <string name="titleScriptCleanup">Удалить шрифт?</string>
     <string name="msgScriptCleanup" formatted="false">%1$s шрифт будет удалён. Для использования вам будет необходимо его перезагрузить.</string>
-    <string name="nFiles" formatted="false">%1$d файлов</string>
     <string name="nothingToCleanup">Нет данных для очистки.</string>
     <string name="noItems">Нет предметов</string>
     <string name="noResults">Результатов не найдено</string>
@@ -300,7 +278,6 @@
     <string name="inPlaces" formatted="false">в %1$s</string>
     <string name="inPlacesMore" formatted="false">в %1$s и ещё в %2$d других</string>
     <string name="onboardDescLanguage">Используйте приложение на вашем языке. Вы всегда сможете изменить его позже.</string>
-    <string name="desc_votd_widget">Получать новое стихотворение каждый день</string>
     <string name="startAutoScroll">Запустить авто промотку</string>
     <string name="titleExportData">Экспорт &amp; Импорт</string>
     <string name="labelExport">Экспорт</string>
@@ -340,14 +317,13 @@
     <string name="msgExtractingFonts">Извлечение шрифтов</string>
     <string name="strLabelDownloaded">Скачано</string>
     <string name="strTitleDeleteTafsir">Удалить Тафсир?</string>
-    <string name="strMsgDeleteTafsir" formatted="false">Вы уверены что хотите удалить \"%1$s\"? Это удалит скачанные на ваше устройство данные тафсира.</string>
+    <string name="strMsgDeleteTafsir" formatted="false">Вы уверены что хотите удалить "%1$s"? Это удалит скачанные на ваше устройство данные тафсира.</string>
     <string name="strTitleMajorSins">Тяжкие Грехи в Коране</string>
     <string name="titleCancelDownload">Отменить загрузку?</string>
     <string name="yesCancelDownload">Да, отменить</string>
     <string name="noContinueDownload">Нет, продолжить</string>
     <string name="readingTafsirMultiVerses">Чтение тафсира для нескольких строф:</string>
     <string name="clear">Очистить</string>
-    <string name="strLabelAll">Все</string>
     <string name="strLabelPrevious">Предыдущий</string>
     <string name="nextChapter">Следующая сура</string>
     <string name="previousChapter">Предыдущая сура</string>
@@ -355,7 +331,6 @@
     <string name="previousJuz">Предыдущий джуз</string>
     <string name="nextHizb">Следующий хизб</string>
     <string name="previousHizb">Предыдущий хизб</string>
-    <string name="strLabelRukuNo" formatted="false">Руку %1$d</string>
     <string name="endOfPageNo" formatted="false">Конец страницы %1$d</string>
     <string name="endOfRukuNo" formatted="false">Конец руку %1$d</string>
     <string name="endOfRubNo" formatted="false">Конец руб %1$d</string>
@@ -379,11 +354,8 @@
     <string name="recitationDownloadAllComplete">Все суры скачаны</string>
     <string name="recitationDownloadConfirmTitle">Скачать аудио</string>
     <string name="recitationDownloadConfirmMessage">Скачать все суры этого чтеца? Это может занять значительный объем памяти и трафика.</string>
-    <string name="recitationDownloadSomeFailed">Не удалось скачать некоторые суры. Нажмите «Повторить», чтобы снова поставить их в очередь.</string>
     <string name="recitationDownloadWaitForOtherReciter">Уже идет загрузка другого чтеца. Дождитесь окончания или отмените её перед началом новой.</string>
     <string name="recitationBulkDownloadNotifProgress" formatted="false">Скачано сур: %1$d / %2$d</string>
-    <string name="recitationBulkEnqueueNotifTitle">Подготовка к загрузке аудио</string>
-    <string name="recitationBulkEnqueueNotifText" formatted="false">%1$s — в очереди %2$d из %3$d</string>
     <string name="playbackCount">Количество повторов</string>
     <string name="titleRecitationGroupSize">Размер группы аятов</string>
     <string name="msgRecitationGroupSize">Выберите, сколько аятов Корана будет воспроизводиться перед началом перевода. Например: если вы выберете 3, прозвучат 3 аята Корана, а затем их переводы.</string>
@@ -410,7 +382,6 @@
     <string name="textPreparingAudio">Подготовка аудио…</string>
     <string name="notification_permission">Разрешение на уведомления</string>
     <string name="onboardDescTafsir">Выберите комментарий (тафсир) для чтения вместе с аятами. Вы можете скачивать и управлять тафсирами в настройках.</string>
-    <string name="labelTransliteration">Транслитерация</string>
     <string name="favourites">Избранное</string>
     <string name="strMsgSearchHistoryDeleteAll">Вся история поиска будет удалена.</string>
     <string name="donate">Поддержать нас</string>
@@ -492,7 +463,6 @@
     <string name="filterTranslationsEmpty">Переводы ещё не загружены.</string>
     <string name="wbwAudioTimingsCouldNotLoad">Не удалось загрузить тайминги слов. Проверьте подключение и попробуйте снова.</string>
     <string name="wbwAudioCouldNotPlay">Не удалось воспроизвести аудио слова.</string>
-    <string name="wbwAudioDownloadHint">Скачайте пословное аудио для офлайн-прослушивания и более плавного воспроизведения.</string>
     <string name="wbwAudio">Пословное аудио</string>
     <string name="wbwAudioDownloadAll">Скачать все</string>
     <string name="wbwAudioDownloadAllConfirm">Скачать пословное аудио чтения для всех сур? Это может занять много памяти и мобильного трафика.</string>
@@ -504,15 +474,11 @@
     <string name="estimatedSize" formatted="false">Предполагаемый размер: %1$s</string>
     <string name="msgPreparingPrebuiltAtlas">Подготавливается текст Корана в первый раз. Это займет несколько секунд.</string>
     <string name="create">Создать</string>
-    <string name="strLabelManage">Управлять</string>
     <string name="update_note">Изменить заметку</string>
     <string name="updateAvailable">Доступно обновление</string>
     <string name="recitationDownloadUpdateConfirmTitle">Обновить аудио</string>
     <string name="recitationDownloadUpdateConfirmMessage">Для этого чтеца доступна новая версия аудио. При обновлении скачанные суры будут заменены.</string>
-    <string name="recitationDownloadBannerUpdateAvailable">Для скачанных чтений доступны обновления.</string>
     <string name="continue_reading">Продолжить чтение</string>
-    <string name="recitationPlayer">Плеер чтения</string>
-    <string name="desc_recitation_player_widget">Управляйте чтением Корана с главного экрана</string>
     <string name="my_collections">Мои подборки</string>
     <string name="add_to_collection">Добавить в подборку</string>
     <string name="remove_from_collection">Убрать из подборки</string>
@@ -595,11 +561,4 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">Внешний вид</string>
     <string name="startHomeTab">Начальная вкладка при запуске</string>
-    <string name="script_indopak">ИндоПак</string>
-    <string name="script_uthmani_hafs">Усмани Хафс</string>
-    <string name="script_kfqpc_v1">King Fahd Complex V1</string>
-    <string name="script_kfqpc_v2">King Fahd Complex V2</string>
-    <string name="script_kfqpc_v4">King Fahd Complex V4 (Tajweed)</string>
-    <string name="script_variant_indopak_15">Индопак 15 строк</string>
-    <string name="script_variant_indopak_16">Индопак 16 строк</string>
 </resources>

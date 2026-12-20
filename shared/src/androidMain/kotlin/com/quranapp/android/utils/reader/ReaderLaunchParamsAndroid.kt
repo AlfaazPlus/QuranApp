@@ -26,7 +26,7 @@ fun ReaderLaunchParams.toIntent(): Intent = Intent().apply {
 
         is ReaderIntentData.MushafPage -> {
             putExtra(ReaderLaunchParams.KEY_MUSHAF_CODE, d.mushafCode)
-            putExtra(ReaderLaunchParams.KEY_MUSHAF_VARIANT, d.mushafVariant?.value)
+            putExtra(ReaderLaunchParams.KEY_MUSHAF_VARIANT, d.mushafVariant)
             putExtra(ReaderLaunchParams.KEY_RESTORE_PAGE, d.pageNo)
             d.initialVerse?.putInto(this)
         }
@@ -41,7 +41,7 @@ fun ReaderLaunchParams.Companion.fromIntent(intent: Intent): ReaderLaunchParams 
     val mainHistoryId = intent.getLongExtra(KEY_MAIN_HISTORY_ID, -1L).takeIf { it > 0L }
     val enableVerseSync = intent.getBooleanExtra(KEY_ENABLE_VERSE_SYNC, false)
     val mushafCode = intent.getStringExtra(KEY_MUSHAF_CODE)
-    val mushafVariant = QuranScriptVariant.fromValue(intent.getStringExtra(KEY_MUSHAF_VARIANT))
+    val mushafVariant = intent.getStringExtra(KEY_MUSHAF_VARIANT)?.takeIf { it.isNotBlank() }
     val restorePage = intent.getIntExtra(KEY_RESTORE_PAGE, -1)
 
     if (mushafCode != null && restorePage > 0) {

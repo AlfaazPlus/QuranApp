@@ -12,7 +12,7 @@ import com.quranapp.android.platform.VerseTextLayout
 import com.quranapp.android.platform.VerseTextPaint
 import com.quranapp.android.platform.withSave
 import com.quranapp.android.utils.miscellenous.isRtlLanguageCode
-import com.quranapp.android.utils.reader.QuranScriptUtils
+import com.quranapp.android.utils.reader.FontsManifestManager
 import com.quranapp.android.utils.reader.RichTextPart
 import com.quranapp.android.utils.reader.TranslUtils
 import com.quranapp.android.utils.reader.atlas.AtlasGlyphJson
@@ -293,16 +293,17 @@ object VerseTemplateRenderer {
 
     fun isRenderableImage(image: Image?): Boolean = Platform.verseRenderer.isImageRenderable(image)
 
-    fun scriptFactorsFor(scriptCode: String): ScriptFactors = when (scriptCode) {
-        QuranScriptUtils.SCRIPT_UTHMANI -> ScriptFactors(1f, 1f)
-        QuranScriptUtils.SCRIPT_DK_INDOPAK,
-        QuranScriptUtils.SCRIPT_NASTALEEQ_INDOPAK -> ScriptFactors(1f, 1.06f)
+    fun scriptFactorsFor(scriptCode: String): ScriptFactors {
+        val medium = FontsManifestManager.textSizeSp(scriptCode)?.medium ?: 28f
+        val sizeFactor = medium / 28f
+        
+        val lineHeightFactor = when {
+            FontsManifestManager.ruledPage(scriptCode) -> 1.06f
+            medium < 28f -> 1.22f
+            else -> 1f
+        }
 
-        QuranScriptUtils.SCRIPT_KFQPC_V1 -> ScriptFactors(30f / 28f, 1f)
-        QuranScriptUtils.SCRIPT_KFQPC_V2,
-        QuranScriptUtils.SCRIPT_KFQPC_V4 -> ScriptFactors(22f / 28f, 1.22f)
-
-        else -> ScriptFactors(1f, 1f)
+        return ScriptFactors(sizeFactor, lineHeightFactor)
     }
 
     fun cleanTranslationText(translation: Translation?): String {

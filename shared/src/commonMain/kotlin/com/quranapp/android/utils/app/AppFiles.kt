@@ -68,6 +68,8 @@ object AppFiles {
     }
 
     fun writeText(path: Path, text: String) {
+        path.parent?.let { FileSystem.SYSTEM.createDirectories(it) }
+
         FileSystem.SYSTEM.write(path) {
             writeUtf8(text)
         }
@@ -84,6 +86,8 @@ object AppFiles {
     }
 
     fun move(src: Path, dst: Path) {
+        dst.parent?.let { FileSystem.SYSTEM.createDirectories(it) }
+
         try {
             FileSystem.SYSTEM.atomicMove(src, dst)
         } catch (e: Exception) {

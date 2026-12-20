@@ -29,6 +29,13 @@ suspend fun downloadInventoryTo(
         throw Exception("Download failed: HTTP ${it.code}")
     },
     onProgress: (suspend (downloaded: Long, total: Long?) -> Unit)? = null,
+    validate: ((Path) -> Unit)? = null,
 ) {
-    ApiClient.downloadTo(resolveInventoryUrl(url), path, onFailed = onFailed, onProgress = onProgress)
+    ApiClient.downloadTo(
+        url = resolveInventoryUrl(url),
+        path = path,
+        onFailed = onFailed,
+        onProgress = onProgress,
+        validate = validate,
+    )
 }

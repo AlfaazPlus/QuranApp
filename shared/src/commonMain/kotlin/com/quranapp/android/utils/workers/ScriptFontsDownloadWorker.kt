@@ -1,6 +1,10 @@
 package com.quranapp.android.utils.workers
 
 import com.quranapp.android.api.ApiClient
+import com.quranapp.android.api.downloadInventoryTo
+import com.quranapp.android.api.models.fonts.FontResourceInfo
+import com.quranapp.android.db.DatabaseProvider
+import com.quranapp.android.db.quran.ScriptDataImporter
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.msgDownloadingFonts
 import com.quranapp.android.generated.resources.msgExtractingFonts
@@ -14,11 +18,16 @@ import com.quranapp.android.task.TaskResult
 import com.quranapp.android.task.TaskWorker
 import com.quranapp.android.utils.app.AppFiles
 import com.quranapp.android.utils.app.Logger
+import com.quranapp.android.utils.reader.FontVersionManager
+import com.quranapp.android.utils.reader.FontsManifestManager
 import com.quranapp.android.utils.reader.QuranScriptUtils
-import com.quranapp.android.utils.reader.getQuranScriptNameRes
+import com.quranapp.android.utils.reader.isScriptReady
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import okio.Buffer
+import okio.Source
+import okio.Timeout
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream
 import org.jetbrains.compose.resources.getString
 import java.io.File
@@ -65,27 +74,16 @@ class ScriptFontsDownloadWorker() : TaskWorker {
         context: TaskContext,
         scriptKey: String
     ) = withContext(Dispatchers.IO) {
-        val fileName = when (scriptKey) {
-            QuranScriptUtils.SCRIPT_KFQPC_V1 -> "qpc_v1_by_page.tar.gz"
-            QuranScriptUtils.SCRIPT_KFQPC_V2 -> "qpc_v2_by_page.tar.gz"
-            QuranScriptUtils.SCRIPT_KFQPC_V4 -> "qpc_v4_tajweed_by_page.tar.gz"
-            else -> throw IllegalArgumentException("Unknown script key: $scriptKey")
-        }
-
-        val url = "https://github.com/AlfaazPlus/QuranAppInventory/releases/download/qpc/$fileName"
+        val fontInfo = FontsManifestManager.getFontInfo(scriptKey) as? FontResourceInfo.PageTtf
+            ?: throw IllegalStateException("Font manifest missing page_ttf entry for $scriptKey")
+        val url = fontInfo.bundle.url
+        val fileName = url.substringAfterLast('/').ifBlank { "${scriptKey}.tar.gz" }
         val tempFile =
             Platform.files.filesDirectory / "tmp_${System.currentTimeMillis()}_$fileName"
 
         try {
-            ApiClient.downloadTo(
-                url = url,
-                path = tempFile,
-                onFailed = {
-                    throw IllegalStateException("Font download failed: HTTP ${it.code}")
-                },
-                onProgress = { bytesCopied, totalBytes ->
-                    if (context.isCancelled) return@downloadTo
-
+            val onProgress: suspend (Long, Long?) -> Unit = { bytesCopied, totalBytes ->
+                if (!context.isCancelled) {
                     val progress = if (totalBytes != null && totalBytes > 0L) {
                         ((bytesCopied * 100) / totalBytes).toInt()
                     } else {
@@ -93,14 +91,40 @@ class ScriptFontsDownloadWorker() : TaskWorker {
                     }
 
                     updateProgress(context, scriptKey, progress)
-                },
-            )
+                }
+            }
+
+            if (url.startsWith("ghraw://")) {
+                downloadInventoryTo(
+                    url = url,
+                    path = tempFile,
+                    onFailed = {
+                        throw IllegalStateException("Font download failed: HTTP ${it.code}")
+                    },
+                    onProgress = onProgress,
+                )
+            } else {
+                ApiClient.downloadTo(
+                    url = url,
+                    path = tempFile,
+                    onFailed = {
+                        throw IllegalStateException("Font download failed: HTTP ${it.code}")
+                    },
+                    onProgress = onProgress,
+                )
+            }
 
             if (context.isCancelled) throw CancellationException("Font download cancelled")
 
             val fontsDir = QuranScriptUtils.kfqpcFontDir(scriptKey).toFile()
 
             extractFonts(context, scriptKey, tempFile.toFile(), fontsDir)
+            
+            if (!scriptKey.isScriptReady()) {
+                throw IllegalStateException("Font pack import incomplete for $scriptKey")
+            }
+
+            FontVersionManager.recordInstalledVersion(scriptKey, fontInfo.version)
         } finally {
             AppFiles.delete(tempFile)
         }
@@ -124,6 +148,54 @@ class ScriptFontsDownloadWorker() : TaskWorker {
                 if (context.isCancelled) throw CancellationException("Font extraction cancelled")
 
                 if (!tarIn.canReadEntryData(entry)) {
+                    entry = tarIn.nextEntry
+                    continue
+                }
+
+                val normalizedName = entry.name.trimStart('/').replace('\\', '/')
+                val baseName = normalizedName.substringAfterLast('/')
+                if (ScriptDataImporter.isScriptTableEntry(baseName)) {
+                    val externalDb = DatabaseProvider.getExternalQuranDatabase()
+                    val nonClosingEntrySource = object : Source {
+                        private val scratch = ByteArray(DEFAULT_BUFFER_SIZE)
+
+                        override fun read(sink: Buffer, byteCount: Long): Long {
+                            val toRead = minOf(byteCount, scratch.size.toLong()).toInt()
+                            val n = tarIn.read(scratch, 0, toRead)
+                            if (n <= 0) return -1L
+                            sink.write(scratch, 0, n)
+                            return n.toLong()
+                        }
+
+                        override fun timeout(): Timeout = Timeout.NONE
+
+                        override fun close() = Unit
+                    }
+
+                    when (baseName) {
+                        ScriptDataImporter.AYAH_WORDS_TSV -> {
+                            ScriptDataImporter.importWordsReplacing(
+                                input = nonClosingEntrySource,
+                                scriptId = FontsManifestManager.wordScriptId(scriptKey),
+                                db = externalDb,
+                                registry = DatabaseProvider.getScriptRegistry(),
+                            )
+                        }
+
+                        ScriptDataImporter.MUSHAF_MAP_TSV -> {
+                            ScriptDataImporter.importMapReplacing(
+                                input = nonClosingEntrySource,
+                                packScriptId = scriptKey,
+                                db = externalDb,
+                                registry = DatabaseProvider.getScriptRegistry(),
+                                defaultTarget = ScriptDataImporter.defaultMapTarget(
+                                    scriptKey,
+                                    normalizedName,
+                                ),
+                            )
+                        }
+                    }
+
                     entry = tarIn.nextEntry
                     continue
                 }
@@ -171,7 +243,7 @@ class ScriptFontsDownloadWorker() : TaskWorker {
         return ForegroundTaskInfo(
             notificationId = scriptKey.hashCode(),
             title = getString(Res.string.msgDownloadingFonts),
-            body = scriptKey.getQuranScriptNameRes()?.let { getString(it) } ?: "",
+            body = FontsManifestManager.localizedName(scriptKey),
             subText = subText,
             indeterminate = progress == null || isExtracting,
             progressCurrent = progress ?: 0,

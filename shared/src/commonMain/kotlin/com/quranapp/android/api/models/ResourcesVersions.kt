@@ -13,4 +13,5 @@ data class ResourcesVersions(
     @SerialName("wbw") val wbwVersion: Long,
     @SerialName("wbw_audio") val wbwAudioVersion: Long = 0L,
     @SerialName("templates") val templatesVersion: Long = 0L,
+    @SerialName("fonts") val fontsVersion: Long = 0L,
 )

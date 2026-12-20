@@ -12,11 +12,9 @@ import com.quranapp.android.utils.mediaplayer.RecitationModelManager
 import com.quranapp.android.utils.mediaplayer.RecitationVersionStore
 import com.quranapp.android.utils.miscellenous.Keys
 import com.quranapp.android.utils.reader.QuranScriptUtils
-import com.quranapp.android.utils.reader.QuranScriptVariant
 import com.quranapp.android.utils.reader.ReaderTextSizeUtils
 import com.quranapp.android.utils.reader.TranslUtils
-import com.quranapp.android.utils.reader.isKFQPCScript
-import com.quranapp.android.utils.reader.isQuranAtlasScript
+import com.quranapp.android.utils.reader.isScriptReady
 import com.quranapp.android.utils.tafsir.TafsirUtils
 import com.quranapp.android.utils.translation.TranslationVersionStore
 import com.quranapp.android.utils.wbw.WbwVersionStore
@@ -183,27 +181,27 @@ private suspend fun ReaderPreferences.repairStoredPreferencesIfNeeded() {
     val storedTranslations = DataStoreManager.read(KEY_TRANSLATIONS)
 
     var working = QuranScriptUtils.validatePreferredScript(storedScript)
+    val catalogScripts = QuranScriptUtils.availableScripts()
 
-    if (working.isKFQPCScript()) {
-        if (QuranScriptUtils.getKFQPCFontDownloadedCount(working).remaining > 0) {
-            working = QuranScriptUtils.SCRIPT_DEFAULT
-        }
+    if (catalogScripts.isNotEmpty() && working !in catalogScripts) {
+        working = QuranScriptUtils.SCRIPT_DEFAULT
     }
 
-    if (working.isQuranAtlasScript()) {
-        val installed = DatabaseProvider.getExternalQuranDatabase()
-            .atlasWordShapeDao()
-            .getBundleByKey(working) != null
-
-        if (!installed) {
-            working = QuranScriptUtils.SCRIPT_DEFAULT
-        }
+    if (!working.isScriptReady()) {
+        working = QuranScriptUtils.SCRIPT_DEFAULT
     }
 
-    val allowedVariants = QuranScriptUtils.availableScripts()[working].orEmpty()
-    val parsedVariant = QuranScriptVariant.fromValue(storedVariant)
+    val allowedVariants = catalogScripts[working].orEmpty()
     val targetVariant = when {
-        parsedVariant != null && parsedVariant in allowedVariants -> storedVariant
+        catalogScripts.isEmpty() -> storedVariant
+        storedVariant.isNotBlank() && storedVariant in allowedVariants -> storedVariant
+        allowedVariants.isNotEmpty() -> {
+            val registry = DatabaseProvider.getScriptRegistry()
+            when {
+                registry.hasExactMap(working, "") -> ""
+                else -> allowedVariants.firstOrNull { registry.hasExactMap(working, it) }.orEmpty()
+            }
+        }
         else -> ""
     }
 

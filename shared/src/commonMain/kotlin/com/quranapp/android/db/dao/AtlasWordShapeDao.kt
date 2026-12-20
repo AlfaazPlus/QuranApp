@@ -12,6 +12,9 @@ interface AtlasWordShapeDao {
     @Query("SELECT * FROM atlas_bundles WHERE bundle_key = :bundleKey LIMIT 1")
     suspend fun getBundleByKey(bundleKey: String): AtlasBundleEntity?
 
+    @Query("SELECT EXISTS(SELECT 1 FROM atlas_bundles WHERE bundle_key = :bundleKey LIMIT 1)")
+    suspend fun hasBundle(bundleKey: String): Boolean
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertBundle(row: AtlasBundleEntity)
 
@@ -44,4 +47,7 @@ interface AtlasWordShapeDao {
 
     @Query("DELETE FROM atlas_word_shapes WHERE bundle_key = :bundleKey")
     suspend fun deleteShapesForBundle(bundleKey: String)
+
+    @Query("DELETE FROM atlas_bundles WHERE bundle_key = :bundleKey")
+    suspend fun deleteBundle(bundleKey: String)
 }

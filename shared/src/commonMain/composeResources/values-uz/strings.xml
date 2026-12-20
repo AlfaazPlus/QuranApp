@@ -51,7 +51,6 @@
     <string name="strLabelOpenInReader">O‘qish oynasida ochish</string>
     <string name="strLabelRead">O‘qish »</string>
     <string name="strLabelViewAll">Barchasini ko‘rish</string>
-    <string name="strLabelAll">Barchasi</string>
     <string name="strLabelSkip">O‘tkazib yuborish</string>
     <string name="strLabelNext">Keyingi</string>
     <string name="strLabelPrevious">Oldingi</string>
@@ -59,7 +58,6 @@
     <string name="labelDownload">Yuklab olish</string>
     <string name="strLabelUpdate">Yangilash</string>
     <string name="create">Yaratish</string>
-    <string name="strLabelManage">Boshqarish</string>
     <string name="strLabelOn">Yoqilgan</string>
     <string name="strLabelOff">O‘chirilgan</string>
     <string name="strLabelThemeDark">Tungi</string>
@@ -77,7 +75,6 @@
     <string name="previousHizb">Oldingi hizb</string>
     <string name="strLabelSurah" formatted="false">%1$s surasi</string>
     <string name="strLabelPageNo" formatted="false">%1$d-bet</string>
-    <string name="strLabelRukuNo" formatted="false">%1$d-ruku</string>
     <string name="strLabelJuzNo" formatted="false">%1$d-juz</string>
     <string name="endOfPageNo" formatted="false">%1$d-betning oxiri</string>
     <string name="endOfRukuNo" formatted="false">%1$d-rukuning oxiri</string>
@@ -107,16 +104,12 @@
     <string name="strTitleVerseOptions">Oyat sozlamalari</string>
     <string name="strTitleVerseRecitation">Oyat tilovati</string>
     <string name="strTitleReaderVerseInformation" formatted="false">%1$s surasi : %2$d</string>
-    <string name="strTitleGotoVerseNo" formatted="false">%1$d-oyatga o‘tish</string>
-    <string name="strTitleReadVerseRange" formatted="false">%1$d - %2$d-oyatlarni o‘qish</string>
-    <string name="strTitleReadTafsirOfVerse" formatted="false">%1$d-oyat tafsirini o‘qish</string>
     <string name="tafsirForVerse" formatted="false">%1$d:%2$d-oyat tafsiri</string>
     <string name="textSizes">Matn o‘lchamlari</string>
     <string name="strTitleReaderTextSizeArabic">Arabcha matn o‘lchami</string>
     <string name="strTitleReaderTextSizeTransl">Tarjima matni o‘lchami</string>
     <string name="titleReaderTextSizeTafsir">Tafsir matni o‘lchami</string>
     <string name="strTitleSettings">Sozlamalar</string>
-    <string name="strTitleBookmark">Xatcho‘p</string>
     <string name="strTitleSendFeedback">Fikr-mulohaza yuborish</string>
     <string name="strTitleHelpSupport">Yordam va qo‘llab-quvvatlash</string>
     <string name="strTitleAboutUs">Biz haqimizda</string>
@@ -154,12 +147,8 @@
     <string name="updateAvailable">Yangilanish mavjud</string>
     <string name="recitationDownloadUpdateConfirmTitle">Tilovatlarni yangilash</string>
     <string name="recitationDownloadUpdateConfirmMessage">Ushbu qori uchun yangiroq audio versiyasi mavjud. Yangilash yuklab olingan suralarni almashtiradi.</string>
-    <string name="recitationDownloadBannerUpdateAvailable">Yuklab olingan tilovat audiolari uchun yangilanish mavjud.</string>
-    <string name="recitationDownloadSomeFailed">Ba’zi suralar yuklanmadi. Qolgan suralarni navbatga qo‘yish uchun qayta urinishni bosing.</string>
     <string name="recitationDownloadWaitForOtherReciter">Boshqa qorining tilovati yuklanmoqda. Yangisini boshlashdan oldin uning tugashini kuting yoki bekor qiling.</string>
     <string name="recitationBulkDownloadNotifProgress" formatted="false">%1$d / %2$d sura yuklab olindi</string>
-    <string name="recitationBulkEnqueueNotifTitle">Tilovat yuklamalari tayyorlanmoqda</string>
-    <string name="recitationBulkEnqueueNotifText" formatted="false">%1$s — %3$d tadan %2$d tasi navbatga qo‘yildi</string>
     <string name="audioOption">Audio sozlamasi</string>
     <string name="playbackSpeed">Ijro tezligi</string>
     <string name="playbackCount">Takrorlash soni</string>
@@ -205,17 +194,14 @@
     <string name="strTitleChapInfoPages">Betlar</string>
     <string name="strTitleChapInfoRevOrder">Nozil bo‘lish tartibi</string>
     <string name="strTitleChapInfoRevType">Nozil bo‘lish turi</string>
-    <string name="strMsgChapInfoFailedLoad">Sura ma’lumotlarini yuklab bo‘lmadi. Keyinroq qayta urinib ko‘ring.</string>
     <string name="strTitleAppSettings">Ilova sozlamalari</string>
     <string name="strTitleReaderSettings">O‘quvchi sozlamalari</string>
     <string name="titleOtherSettings">Boshqa sozlamalar</string>
     <string name="strTitleAppLanguage">Ilova tili</string>
     <string name="strTitleTheme">Mavzu</string>
-    <string name="strTitleNoInternet">Internet yo‘q</string>
     <string name="strLabelPlay">Ijro etish</string>
     <string name="strLabelPause">Pauza</string>
     <string name="strLabelBookmark">Xatcho‘p</string>
-    <string name="strLabelRemoveBookmark">Xatcho‘pdan olish</string>
     <string name="strLabelShare">Ulashish</string>
     <string name="strLabelReport">Shikoyat qilish</string>
     <string name="continue_reading">O‘qishni davom ettirish</string>
@@ -226,18 +212,14 @@
     <string name="readingLayoutFlow">Aylantirish</string>
     <string name="strLabelOrder">Tartib</string>
     <string name="strLabelSelectedCount" formatted="false">%1$d ta tanlandi</string>
-    <string name="strLabelMoreTranslations" formatted="false">+%1$d ta boshqa tarjima</string>
     <string name="strLabelSelectVerse">Oyatlarni tanlash</string>
     <string name="strLabelCurrentVerse">Joriy oyat</string>
     <string name="strLabelVerseRange">Oyatlar oralig‘i</string>
     <string name="strLabelSelectTranslations">Tarjimalarni tanlash</string>
-    <string name="strLabelSelectTranslation">Tarjimani tanlash</string>
     <string name="strLabelWhatsappStyling">WhatsApp uslubi</string>
     <string name="strLabelIncludeArabic">Arabchasini qo‘shish</string>
     <string name="strLabelIncludeFootnotes">Izohlarni qo‘shish</string>
     <string name="includeBookmarkNote">Xatcho‘p eslatmasini qo‘shish (agar bo‘lsa)</string>
-    <string name="strLabelQuickLinks">Tezkor havolalar</string>
-    <string name="strLabelLater">Keyinroq</string>
     <string name="titleGlobalSearch">Umumiy qidiruv</string>
     <string name="searchIndexingInProgress">Qidiruv tayyorlanmoqda. Indekslash tugamaguncha natijalar to‘liq bo‘lmasligi mumkin.</string>
     <string name="search_match">Moslik</string>
@@ -277,22 +259,14 @@
     <string name="strMsgReadHistoryDeleteAll">Barcha o‘qish tarixi olib tashlanadi.</string>
     <string name="strMsgBookmarkDate" formatted="false">%1$s, %2$s</string>
     <string name="strMsgBookmarkDateToday" formatted="false">Bugun, %1$s</string>
-    <string name="strMsgHistoryRemove">Bu tarix olib tashlansinmi?</string>
-    <string name="strMsgHistoryRemoved" formatted="false">“%1$s” tarixdan olib tashlandi</string>
-    <string name="strMsgSearchMultResultsFound" formatted="false">%1$s ichida jami %2$d ta natija topildi</string>
-    <string name="strMsgSearchOneResultFoundIn" formatted="false">%1$s ichida faqat 1 ta natija topildi</string>
-    <string name="strMsgSearchNoResultsFoundIn" formatted="false">%1$s ichida natija topilmadi. Qidiruv filtrlarini tekshiring yoki boshqa tarjimadan qidiring.</string>
     <string name="strMsgSearchNoResultsFound">Natija topilmadi. Qidiruv filtrlarini tekshiring yoki boshqa tarjimadan qidiring.</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">Natija topilmadi. Qidiruv filtrlarini tekshiring.</string>
-    <string name="strMsgSearchWordPart">So‘z qismini qidirish</string>
-    <string name="strMsgSearchWordPartExample">Masalan: ‘insoniyat’ so‘zidagi ‘inson’</string>
     <string name="strMsgShareRange" formatted="false">%1$d–%2$d oralig‘ini kiriting</string>
     <string name="strMsgEnterValidRange">Iltimos, to‘g‘ri oraliqni kiriting</string>
     <string name="strMsgTranslFailedToDownload" formatted="false">“%1$s”ni yuklab olib bo‘lmadi.</string>
     <string name="strMsgTranslDownloaded" formatted="false">Yuklab olindi: “%1$s”.</string>
     <string name="strMsgTranslNoneSelected">Tarjima tanlanmagan. Tarjimalarni topish uchun sozlamalarga o‘ting.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">Bir vaqtning o‘zida ko‘pi bilan %1$d ta tarjima tanlash mumkin. Boshqasini tanlashdan oldin birortasini bekor qiling. Bu unumdorlik pasayishining oldini olish uchun.</string>
-    <string name="strDescAddToBookmarks">Xatcho‘plarga qo‘shish</string>
     <string name="strDescGoBack">Orqaga qaytish</string>
     <string name="strDescClose">Yopish</string>
     <string name="strDescVerseNoWithChapter" formatted="false">%1$s surasi, %2$d-oyat.</string>
@@ -308,7 +282,6 @@
     <string name="strTextPleaseWait">Iltimos, kuting…</string>
     <string name="strAyatulKursi">Oyatul Kursiy</string>
     <string name="strTitleInfo">Ma’lumot!</string>
-    <string name="strTitleOops">Voy!</string>
     <string name="strMsgUpdateAvailable2Continue">Davom etish uchun ilovani yangilang.</string>
     <string name="whats_new">Yangiliklar</string>
     <plurals name="nUpdates">
@@ -354,8 +327,6 @@
     <string name="msgRecitationCleanup" formatted="false">%1$s ning barcha saqlangan tilovatlari o‘chiriladi. Tilovatlarni sura bo‘yicha alohida o‘chirish uchun sozlamalarga o‘ting.</string>
     <string name="titleScriptCleanup">Xat o‘chirilsinmi?</string>
     <string name="msgScriptCleanup" formatted="false">%1$s xati va uning barcha saqlangan shriftlari o‘chiriladi. Qayta foydalanish uchun ularni yana yuklab olishingiz kerak bo‘ladi.</string>
-    <string name="nFiles" formatted="false">%1$d ta fayl</string>
-    <string name="nScriptsAndFonts" formatted="false">%1$d ta xat va %2$d ta shrift</string>
     <string name="nothingToCleanup">Tozalanadigan hech narsa yo‘q.</string>
     <string name="noItems">Elementlar yo‘q</string>
     <string name="noResults">Natijalar yo‘q</string>
@@ -369,7 +340,6 @@
     <string name="onboardDescTafsir">Oyatlar bilan birga o‘qish uchun tafsir tanlang. Tafsirlarni sozlamalarda yuklab olishingiz va boshqarishingiz mumkin.</string>
     <string name="labelArabic">Arabcha</string>
     <string name="labelTranslation">Tarjima</string>
-    <string name="labelTransliteration">Transliteratsiya</string>
     <string name="favourites">Sevimlilar</string>
     <string name="titleRemoveFromFavourites">Sevimlilardan olib tashlash</string>
     <string name="msgNoFavouriteChapters">Bu yerda ko‘rish uchun surani sevimlilarga qo‘shing.</string>
@@ -417,7 +387,6 @@
     <string name="backupFailed">Bu zaxirani o‘qib bo‘lmadi.</string>
     <string name="backupUnsupportedVersion">Bu zaxira ilovaning yangiroq versiyasida yaratilgan.</string>
     <string name="backupTooLarge">Bu zaxira fayli ochish uchun juda katta.</string>
-    <string name="desc_votd_widget">Har kuni yangi oyat oling</string>
     <string name="autoScroll">Avto-aylantirish</string>
     <string name="startAutoScroll">Avto-aylantirishni boshlash</string>
     <string name="stopAutoScroll">Avto-aylantirishni to‘xtatish</string>
@@ -504,7 +473,6 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="wbwAudioTimingsCouldNotLoad">So‘z vaqtlarini yuklab bo‘lmadi. Aloqani tekshirib, qayta urinib ko‘ring.</string>
     <string name="wbwAudioCouldNotPlay">So‘z audiosini ijro etib bo‘lmadi.</string>
-    <string name="wbwAudioDownloadHint">Oflayn tinglash va ravon ijro uchun so‘zma-so‘z audiolarni yuklab oling.</string>
     <string name="wbwAudio">So‘zma-so‘z audio</string>
     <string name="wbwAudioDownloadAll">Barchasini yuklab olish</string>
     <string name="wbwAudioDownloadAllConfirm">Barcha suralarning so‘zma-so‘z tilovat audiosi yuklab olinsinmi? Bu katta xotira va mobil trafik talab qilishi mumkin.</string>
@@ -515,8 +483,6 @@
     <string name="englishContentOnly">Ushbu sahifadagi kontent faqat ingliz tilida mavjud.</string>
     <string name="estimatedSize" formatted="false">Taxminiy hajmi: %1$s</string>
     <string name="msgPreparingPrebuiltAtlas">Qur’on xati birinchi marta tayyorlanmoqda. Bu bir necha soniya davom etadi.</string>
-    <string name="recitationPlayer">Tilovat pleyeri</string>
-    <string name="desc_recitation_player_widget">Qur’on tilovatini bosh ekrandan boshqaring</string>
     <string name="my_collections">Mening to‘plamlarim</string>
     <string name="add_to_collection">To‘plamga qo‘shish</string>
     <string name="remove_from_collection">To‘plamdan olib tashlash</string>
@@ -575,11 +541,4 @@
     <string name="tajweed_tafkhim">Tafxim (yo‘g‘on)</string>
     <string name="appearance">Ko‘rinish</string>
     <string name="startHomeTab">Ilova ochilgandagi boshlang‘ich bo‘lim</string>
-    <string name="script_indopak">IndoPak</string>
-    <string name="script_uthmani_hafs">Usmoniy Hafs</string>
-    <string name="script_kfqpc_v1">Qirol Fahd majmuasi V1</string>
-    <string name="script_kfqpc_v2">Qirol Fahd majmuasi V2</string>
-    <string name="script_kfqpc_v4">Qirol Fahd majmuasi V4 (Tajvid)</string>
-    <string name="script_variant_indopak_15">Indopak 15 qator</string>
-    <string name="script_variant_indopak_16">Indopak 16 qator</string>
 </resources>

@@ -43,12 +43,10 @@ import com.quranapp.android.generated.resources.strTitleTranslations
 import com.quranapp.android.generated.resources.tafseerCanBeFreedUp
 import com.quranapp.android.generated.resources.translationCanBeFreedUp
 import com.quranapp.android.theme.alpha
-import com.quranapp.android.utils.app.AppFiles
 import com.quranapp.android.utils.mediaplayer.RecitationModelManager
-import com.quranapp.android.utils.reader.QuranScriptUtils
+import com.quranapp.android.utils.reader.ScriptStorageCleanup
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import okio.FileSystem
 import org.jetbrains.compose.resources.stringResource
 
 private data class HubMetrics(
@@ -75,8 +73,7 @@ fun StorageCleanupMainScreen(
                 it.getDownloadedBooks().size
             }
             val (recFiles, recReciters) = RecitationModelManager.getDownloadedAudioStats()
-            val scripts = FileSystem.SYSTEM.listOrNull(QuranScriptUtils.fontDir())
-                ?.count { AppFiles.metadata(it)?.isDirectory == true } ?: 0
+            val scripts = ScriptStorageCleanup.listRemovable().size
             val tafsirCount = run {
                 val helper = QuranTafsirDBHelper()
                 try {

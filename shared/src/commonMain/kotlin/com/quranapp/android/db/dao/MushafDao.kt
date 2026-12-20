@@ -1,17 +1,41 @@
 package com.quranapp.android.db.dao
 
+import androidx.room3.ColumnInfo
 import androidx.room3.Dao
+import androidx.room3.Insert
+import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
-import com.quranapp.android.db.entities.quran.MushafEntity
 import com.quranapp.android.db.entities.quran.MushafMapEntity
-import com.quranapp.android.db.projections.AyahPageProjection
-import com.quranapp.android.db.projections.PageHizbProjection
-import com.quranapp.android.db.projections.PageJuzProjection
+
+data class PageAyahIdProjection(
+    @ColumnInfo(name = "page_number")
+    val pageNumber: Int,
+    @ColumnInfo(name = "start_ayah_id")
+    val startAyahId: Int,
+)
 
 @Dao
 interface MushafDao {
-    @Query("SELECT * FROM mushafs WHERE mushaf_id = :mushafId LIMIT 1")
-    suspend fun getMushaf(mushafId: Int): MushafEntity?
+    @Query("SELECT MAX(page_number) FROM mushaf_map WHERE mushaf_id = :mushafId")
+    suspend fun getNumberOfPages(mushafId: Int): Int?
+
+    @Query(
+        """
+        SELECT EXISTS(
+            SELECT 1
+            FROM mushaf_map
+            WHERE mushaf_id = :mushafId
+            LIMIT 1
+        )
+        """
+    )
+    suspend fun hasMap(mushafId: Int): Boolean
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertMapRows(rows: List<MushafMapEntity>)
+
+    @Query("DELETE FROM mushaf_map WHERE mushaf_id = :mushafId")
+    suspend fun deleteMap(mushafId: Int)
 
     @Query(
         """
@@ -43,39 +67,11 @@ interface MushafDao {
     @Query(
         """
         SELECT MIN(m.page_number) FROM mushaf_map AS m
-        INNER JOIN ayahs AS a ON m.start_ayah_id = a.ayah_id
-        WHERE m.mushaf_id = :mushafId AND a.juz_no = :juzNo
-          AND m.start_ayah_id IS NOT NULL
+        WHERE m.mushaf_id = :mushafId
+          AND m.start_ayah_id IN (:ayahIds)
         """
     )
-    suspend fun getFirstPageOfJuz(mushafId: Int, juzNo: Int): Int?
-
-    @Query(
-        """
-        SELECT MIN(m.page_number) FROM mushaf_map AS m
-        INNER JOIN ayahs AS a ON m.start_ayah_id = a.ayah_id
-        WHERE m.mushaf_id = :mushafId AND a.hizb_no = :hizbNo
-          AND m.start_ayah_id IS NOT NULL
-        """
-    )
-    suspend fun getFirstPageOfHizb(mushafId: Int, hizbNo: Int): Int?
-
-    @Query(
-        """
-        SELECT MIN(
-            CASE
-                WHEN m.start_ayah_id > :surahBase
-                THEN m.start_ayah_id - :surahBase
-                ELSE 1
-            END
-        ) FROM mushaf_map AS m
-        WHERE m.mushaf_id = :mushafId AND m.page_number = :pageNo
-          AND m.end_ayah_id > :surahBase
-          AND m.start_ayah_id < :surahBase + 1000
-          AND m.start_ayah_id IS NOT NULL AND m.end_ayah_id IS NOT NULL
-        """
-    )
-    suspend fun getFirstVerseOnPage(mushafId: Int, pageNo: Int, surahBase: Int): Int?
+    suspend fun getFirstPageForAyahIds(mushafId: Int, ayahIds: List<Int>): Int?
 
     @Query(
         """
@@ -98,14 +94,10 @@ interface MushafDao {
         pageNumbers: List<Int>,
     ): List<MushafMapEntity>
 
-    /**
-     * Juz from the first ayah line per page (by [MushafMapEntity.lineNumber]).
-     */
     @Query(
         """
-        SELECT m.page_number, a.juz_no
+        SELECT m.page_number, m.start_ayah_id
         FROM mushaf_map m
-        INNER JOIN ayahs a ON m.start_ayah_id = a.ayah_id
         WHERE m.mushaf_id = :mushafId AND m.page_number IN (:pageNumbers)
           AND m.start_ayah_id IS NOT NULL
           AND m.line_number = (
@@ -115,41 +107,39 @@ interface MushafDao {
           )
         """
     )
-    suspend fun getJuzForPages(
+    suspend fun getFirstStartAyahIdForPages(
         mushafId: Int,
         pageNumbers: List<Int>,
-    ): List<PageJuzProjection>
+    ): List<PageAyahIdProjection>
 
-    /**
-     * All hizb numbers present on each mushaf page.
-     */
     @Query(
         """
-        SELECT DISTINCT m.page_number, a.hizb_no
+        SELECT DISTINCT m.page_number, m.start_ayah_id
         FROM mushaf_map m
-        INNER JOIN ayahs a ON m.start_ayah_id = a.ayah_id
         WHERE m.mushaf_id = :mushafId AND m.page_number IN (:pageNumbers)
           AND m.start_ayah_id IS NOT NULL
-        ORDER BY m.page_number ASC, a.hizb_no ASC
+        ORDER BY m.page_number ASC, m.start_ayah_id ASC
         """
     )
-    suspend fun getHizbForPages(
+    suspend fun getDistinctStartAyahIdsForPages(
         mushafId: Int,
         pageNumbers: List<Int>,
-    ): List<PageHizbProjection>
+    ): List<PageAyahIdProjection>
 
     @Query(
         """
-        SELECT a.ayah_id AS ayah_id, MIN(m.page_number) AS page_number
-        FROM ayahs a
-        INNER JOIN mushaf_map m ON m.mushaf_id = :mushafId
-            AND a.ayah_id BETWEEN m.start_ayah_id AND m.end_ayah_id
-        WHERE a.ayah_id IN (:ayahIds)
-        GROUP BY a.ayah_id
+        SELECT * FROM mushaf_map
+        WHERE mushaf_id = :mushafId
+          AND start_ayah_id IS NOT NULL
+          AND end_ayah_id IS NOT NULL
+          AND start_ayah_id <= :maxAyahId
+          AND end_ayah_id >= :minAyahId
+        ORDER BY page_number ASC
         """
     )
-    suspend fun getPagesForAyahIds(
+    suspend fun getMapRowsOverlappingAyahRange(
         mushafId: Int,
-        ayahIds: List<Int>,
-    ): List<AyahPageProjection>
+        minAyahId: Int,
+        maxAyahId: Int,
+    ): List<MushafMapEntity>
 }

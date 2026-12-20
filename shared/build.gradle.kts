@@ -8,8 +8,8 @@ plugins {
     alias(libs.plugins.androidx.room3)
     alias(libs.plugins.jetbrains.compose)
     alias(libs.plugins.kotlin.compose.compiler)
-    // Mirrors values-id/he/yi .cvr files to legacy in/iw/ji for Android <= 14 (CMP-4197 / CMP-6614).
-    id("compose-locale-aliases")
+    // Project-owned :shared build steps. Add new shared plugins in quranapp.shared.
+    id("quranapp.shared")
 }
 
 val sharedBuildConfigDir = layout.buildDirectory.dir("generated/sharedBuildConfig/kotlin")

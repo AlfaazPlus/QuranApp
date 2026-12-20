@@ -31,7 +31,6 @@
     <string name="labelNextTafsir">அடுத்த தஃப்சிர்</string>
     <string name="strLabelSurah" formatted="false">சூரா %1$s</string>
     <string name="strLabelJuzNo" formatted="false">சூச் %1$d</string>
-    <string name="strLabelRemoveBookmark">புத்தகக்குறியை அகற்று</string>
     <string name="strLabelWhatsappStyling">வாட்ச்அப் ச்டைலிங்</string>
     <string name="strLabelIncludeArabic">அரபு சேர்க்கவும்</string>
     <string name="strHintToVerse">வசனத்திற்கு</string>
@@ -43,7 +42,6 @@
     <string name="strMsgEnterValidRange">சரியான வரம்பை உள்ளிடவும்</string>
     <string name="strDescGoBack">திரும்பிச் செல்லுங்கள்</string>
     <string name="translationCanBeFreedUp" formatted="false">%1$d பதிவிறக்கம் செய்யப்பட்ட மொழிபெயர்ப்புகளை விடுவிக்க முடியும்.</string>
-    <string name="nFiles" formatted="false">%1$d கோப்புகள்</string>
     <string name="strTitleAppVersion">பயன்பாட்டு பதிப்பு</string>
     <string name="strMsgShareApp" formatted="false">குர்ஆனாப் என்பது மொழிபெயர்ப்புகளுடன் உன்னத குர்ஆனைப் படித்து ஆராய ஒரு இலவச மற்றும் திறந்த மூல பயன்பாடாகும். இந்த பயன்பாடு தஃப்சிர், பாராயணம், நினைவூட்டல் மற்றும் பல அம்சங்களுடன் ஒரு நல்ல மற்றும் தூய்மையான இடைமுகத்தைக் கொண்டுள்ளது.\n\n இப்போது பதிவிறக்கவும்:\n %1$s</string>
     <string name="strLabelClose">மூடு</string>
@@ -98,14 +96,10 @@
     <string name="strTitleVerseOptions">உரையாடல் விருப்பங்கள்</string>
     <string name="strTitleVerseRecitation">உரையாடல் பாராயணம்</string>
     <string name="strTitleReaderVerseInformation" formatted="false">சூரா %1$s: %2$d</string>
-    <string name="strTitleGotoVerseNo" formatted="false">%1$d வசனத்திற்குச் செல்லுங்கள்</string>
-    <string name="strTitleReadVerseRange" formatted="false">வசனங்களைப் படியுங்கள் %1$d - %2$d</string>
-    <string name="strTitleReadTafsirOfVerse" formatted="false">%1$d வசனத்தின் தஃப்சீரைப் படியுங்கள்</string>
     <string name="strTitleReaderTextSizeArabic">அரபு உரை அளவு</string>
     <string name="strTitleReaderTextSizeTransl">மொழிபெயர்ப்பு உரை அளவு</string>
     <string name="titleReaderTextSizeTafsir">தஃப்சிர் உரை அளவு</string>
     <string name="strTitleSettings">அமைப்புகள்</string>
-    <string name="strTitleBookmark">புத்தககுறி</string>
     <string name="strTitleSendFeedback">கருத்துக்களை அனுப்பவும்</string>
     <string name="strTitleHelpSupport">உதவி &amp; உதவி</string>
     <string name="strTitleAboutUs">எங்களைப் பற்றி</string>
@@ -155,11 +149,9 @@
     <string name="strTitleChapInfoRevType">வெளிப்பாடு வகை</string>
     <string name="strTitleAppSettings">பயன்பாட்டு அமைப்புகள்</string>
     <string name="strTitleReaderSettings">வாசகர் அமைப்புகள்</string>
-    <string name="strMsgChapInfoFailedLoad">சூரா தகவல்களை ஏற்றுவதில் தோல்வி. தயவுசெய்து பின்னர் மீண்டும் முயற்சிக்கவும்.</string>
     <string name="titleOtherSettings">பிற அமைப்புகள்</string>
     <string name="strTitleAppLanguage">பயன்பாட்டு மொழி</string>
     <string name="strTitleTheme">கருப்பொருள்</string>
-    <string name="strTitleNoInternet">இணையம் இல்லை</string>
     <string name="strLabelPlay">விளையாடுங்கள்</string>
     <string name="strLabelPause">இடைநிறுத்தம்</string>
     <string name="strLabelBookmark">புத்தககுறி</string>
@@ -167,19 +159,15 @@
     <string name="strLabelReport">அறிக்கை</string>
     <string name="continue_reading_2">தொடர்ந்து படிக்க »</string>
     <string name="strLabelOrder">ஒழுங்கு</string>
-    <string name="strLabelMoreTranslations" formatted="false">+%1$d மேலும் மொழிபெயர்ப்புகள்</string>
     <string name="strLabelSelectedCount" formatted="false">%1$d தேர்ந்தெடுக்கப்பட்டது</string>
     <string name="strLabelSelectVerse">வசனங்களைத் தேர்ந்தெடுக்கவும்</string>
     <string name="strLabelCurrentVerse">தற்போதைய உரையாடல்</string>
     <string name="strLabelVerseRange">உரையாடல் வரம்பு</string>
     <string name="strLabelSelectTranslations">மொழிபெயர்ப்புகளைத் தேர்ந்தெடுக்கவும்</string>
-    <string name="strLabelSelectTranslation">மொழிபெயர்ப்பைத் தேர்ந்தெடுக்கவும்</string>
     <string name="strLabelIncludeFootnotes">அடிக்குறிப்புகளைச் சேர்க்கவும்</string>
     <string name="includeBookmarkNote">புத்தகக்குறி குறிப்பை சேர்க்கவும் (இருந்தால்)</string>
-    <string name="strLabelQuickLinks">விரைவான இணைப்புகள்</string>
-    <string name="strLabelLater">பின்னர்</string>
     <string name="strHintSearch">தேடல்</string>
-    <string name="strHintSearchQuran">எ.கா., \"வாழ்க்கை\" என்ற வார்த்தையைத் தட்டச்சு செய்க</string>
+    <string name="strHintSearchQuran">எ.கா., "வாழ்க்கை" என்ற வார்த்தையைத் தட்டச்சு செய்க</string>
     <string name="strHintSearchProphet">தீர்க்கதரிசியைத் தேடுங்கள்</string>
     <string name="strHintSearchChapter">சூராவைத் தேடுங்கள்</string>
     <string name="strHintFromVerse">வசனத்திலிருந்து</string>
@@ -198,20 +186,12 @@
     <string name="strMsgReadHistoryNoItems">வரலாறு இல்லை</string>
     <string name="strMsgReadHistoryDeleteAll">அனைத்து வாசிப்பு வரலாறுகளும் அகற்றப்படும்.</string>
     <string name="strMsgBookmarkDateToday" formatted="false">இன்று %1$s</string>
-    <string name="strMsgHistoryRemove">இந்த வரலாற்றை அகற்றவா?</string>
-    <string name="strMsgHistoryRemoved" formatted="false">\"%1$s\" வரலாற்றிலிருந்து அகற்றப்பட்டது</string>
-    <string name="strMsgSearchMultResultsFound" formatted="false">மொத்த முடிவுகள் %1$s இல் காணப்படுகின்றன: %2$d</string>
-    <string name="strMsgSearchOneResultFoundIn" formatted="false">%1$s இல் 1 முடிவு மட்டுமே காணப்படுகிறது</string>
-    <string name="strMsgSearchNoResultsFoundIn" formatted="false">%1$s இல் எந்த முடிவுகளும் காணப்படவில்லை. தேடல் வடிப்பான்களைச் சரிபார்க்கவும் அல்லது மற்றொரு மொழிபெயர்ப்பில் தேடவும்.</string>
     <string name="strMsgSearchNoResultsFound">முடிவுகள் எதுவும் கிடைக்கவில்லை. தேடல் வடிப்பான்களைச் சரிபார்க்கவும் அல்லது மற்றொரு மொழிபெயர்ப்பில் தேடவும்.</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">முடிவுகள் எதுவும் கிடைக்கவில்லை. தேடல் வடிப்பான்களை சரிபார்க்கவும்.</string>
-    <string name="strMsgSearchWordPart">சொல் பகுதியைத் தேடுங்கள்</string>
-    <string name="strMsgSearchWordPartExample">உதாரணமாக: \'மனிதகுலத்தில்\' மனிதன் \'</string>
-    <string name="strMsgTranslFailedToDownload" formatted="false">\"%1$s\" ஐ பதிவிறக்குவதில் தோல்வி.</string>
-    <string name="strMsgTranslDownloaded" formatted="false">பதிவிறக்கம்: \"%1$s\".</string>
+    <string name="strMsgTranslFailedToDownload" formatted="false">"%1$s" ஐ பதிவிறக்குவதில் தோல்வி.</string>
+    <string name="strMsgTranslDownloaded" formatted="false">பதிவிறக்கம்: "%1$s".</string>
     <string name="strMsgTranslNoneSelected">மொழிபெயர்ப்பு எதுவும் தேர்ந்தெடுக்கப்படவில்லை. மொழிபெயர்ப்புகளைக் கண்டறிய அமைப்புகளுக்குச் செல்லவும்.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">அதிகபட்சம் %1$d மொழிபெயர்ப்புகளை ஒரே நேரத்தில் தேர்ந்தெடுக்கலாம். மற்றொன்றைத் தேர்ந்தெடுப்பதற்கு முன் ஒன்றைத் தேர்ந்தெடுக்கவும். செயல்திறன் இழப்பைத் தவிர்ப்பது இது.</string>
-    <string name="strDescAddToBookmarks">புக்மார்க்குகளில் சேர்க்கவும்</string>
     <string name="strDescClose">மூடு</string>
     <string name="strDescVerseNoWithChapter" formatted="false">சூரா %1$s, உரையாடல் எண் %2$d.</string>
     <string name="strMsgNoInternet">உங்கள் இணைய இணைப்பை சரிபார்க்கவும்.</string>
@@ -225,7 +205,6 @@
     <string name="strTextPleaseWait">தயவுசெய்து காத்திருங்கள்…</string>
     <string name="strAyatulKursi">அயதுல் நாற்காலிகள்</string>
     <string name="strTitleInfo">தகவல்!</string>
-    <string name="strTitleOops">அச்சச்சோ!</string>
     <string name="strMsgUpdateAvailable2Continue">தொடர பயன்பாட்டைப் புதுப்பிக்கவும்.</string>
     <string name="whats_new">புதியது என்ன</string>
     <plurals name="nUpdates">
@@ -265,7 +244,6 @@
     <string name="msgRecitationCleanup" formatted="false">%1$s இலிருந்து சேமிக்கப்பட்ட அனைத்து பாராயணங்களும் நீக்கப்படும். தனிப்பட்ட முறையில் சூரா வாரியாக பாராயணங்களை நீக்க, அமைப்புகளுக்குச் செல்லவும்।</string>
     <string name="titleScriptCleanup">ச்கிரிப்டை நீக்கவா?</string>
     <string name="msgScriptCleanup" formatted="false">%1$s ஸ்கிரிப்ட் மற்றும் அதன் சேமிக்கப்பட்ட அனைத்து எழுத்துருக்களும் நீக்கப்படும். அவற்றைப் பயன்படுத்த நீங்கள் மீண்டும் பதிவிறக்க வேண்டும்.</string>
-    <string name="nScriptsAndFonts" formatted="false">%1$d ச்கிரிப்டுகள் மற்றும் %2$d எழுத்துருக்கள்</string>
     <string name="nothingToCleanup">தூய்மை செய்ய எதுவும் இல்லை.</string>
     <string name="noItems">உருப்படிகள் இல்லை</string>
     <string name="verseSyncOn">உரையாடல் ஒத்திசைவு: ஆன்</string>
@@ -295,7 +273,6 @@
     <string name="strLabelDownloaded">பதிவிறக்கம் செய்யப்பட்டது</string>
     <string name="strTitleDeleteTafsir">விரிவுரையை நீக்கவா?</string>
     <string name="strMsgDeleteTafsir" formatted="false">“%1$s”-ஐ நீக்க விரும்புகிறீர்களா? இது உங்கள் சாதனத்திலிருந்து பதிவிறக்கம் செய்யப்பட்ட விரிவுரைத் தரவை அகற்றும்.</string>
-    <string name="strLabelAll">அனைத்தும்</string>
     <string name="strLabelPrevious">முந்தைய</string>
     <string name="nextChapter">அடுத்த அத்தியாயம்</string>
     <string name="previousChapter">முந்தைய அத்தியாயம்</string>
@@ -303,7 +280,6 @@
     <string name="previousJuz">முந்தைய ஜூஸ்உ</string>
     <string name="nextHizb">அடுத்த ஹிஸ்பு</string>
     <string name="previousHizb">முந்தைய ஹிஸ்பு</string>
-    <string name="strLabelRukuNo" formatted="false">ருகூ %1$d</string>
     <string name="endOfPageNo" formatted="false">பக்கம் %1$d-ன் முடிவு</string>
     <string name="endOfRukuNo" formatted="false">ருகூ %1$d-ன் முடிவு</string>
     <string name="endOfRubNo" formatted="false">ருபு %1$d-ன் முடிவு</string>
@@ -327,11 +303,8 @@
     <string name="recitationDownloadAllComplete">அனைத்து அத்தியாயங்களும் பதிவிறக்கம் செய்யப்பட்டன</string>
     <string name="recitationDownloadConfirmTitle">பதிவிறக்கு</string>
     <string name="recitationDownloadConfirmMessage">இந்த ஓதுகருக்கான அனைத்து அத்தியாயங்களையும் பதிவிறக்கவா? இதற்கு அதிக சேமிப்புத்திறனும் தரவுகளும் தேவைப்படலாம்.</string>
-    <string name="recitationDownloadSomeFailed">சில அத்தியாயங்கள் தோல்வியடைந்தன. மீண்டும் முயற்சி செய்து விடுபட்ட அத்தியாயங்களைப் பதிவிறக்கவும்.</string>
     <string name="recitationDownloadWaitForOtherReciter">மற்றொரு ஓதுதலின் பதிவிறக்கம் நடைபெற்றுக் கொண்டிருக்கிறது. அது முடியும் வரை காத்திருக்கவும்.</string>
     <string name="recitationBulkDownloadNotifProgress" formatted="false">%1$d / %2$d அத்தியாயங்கள் பதிவிறக்கம் செய்யப்பட்டன</string>
-    <string name="recitationBulkEnqueueNotifTitle">தயாராகிறது</string>
-    <string name="recitationBulkEnqueueNotifText" formatted="false">%1$s — %3$d-ல் %2$d வரிசையில் உள்ளது</string>
     <string name="playbackCount">மீண்டும் ஒலிக்கும் எண்ணிக்கை</string>
     <string name="titleRecitationGroupSize">குர்ஆன் வசனக் குழு அளவு</string>
     <string name="msgRecitationGroupSize">மொழிபெயர்ப்பு தொடங்குவதற்கு முன் எத்தனை வசனங்கள் ஒலிக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும். உதாரணமாக: 3-ஐத் தேர்ந்தெடுத்தால், 3 அரபு வசனங்களுக்குப் பிறகு அவற்றின் மொழிபெயர்ப்பு ஒலிக்கும்.</string>
@@ -362,7 +335,6 @@
     <string name="titleExportData">ஏற்றுமதி மற்றும் இறக்குமதி</string>
     <string name="noResults">முடிவுகள் இல்லை</string>
     <string name="onboardDescTafsir">வசனங்களுடன் விரிவுரைகளைப் படிக்க ஒன்றைத் தேர்ந்தெடுக்கவும். தப்சீர்களை அமைப்புகளில் பதிவிறக்கம் செய்து நிர்வகிக்கலாம்.</string>
-    <string name="labelTransliteration">ஒலிபெயர்ப்பு</string>
     <string name="favourites">விருப்பமானவை</string>
     <string name="strMsgSearchHistoryDeleteAll">அனைத்துத் தேடல் வரலாறுகளும் நீக்கப்படும்.</string>
     <string name="labelExport">ஏற்றுமதி</string>
@@ -396,7 +368,6 @@
     <string name="backupFailed">இந்தக் காப்பைப் படிக்க முடியவில்லை.</string>
     <string name="backupUnsupportedVersion">இந்தக் காப்பு செயலியின் புதிய பதிப்பிலிருந்து வந்தது.</string>
     <string name="backupTooLarge">இந்தக் காப்புக் கோப்பைத் திறக்க முடியாத அளவுக்குப் பெரியது.</string>
-    <string name="desc_votd_widget">தினமும் ஒரு புதிய வசனத்தைப் பெறுக</string>
     <string name="autoScroll">தானியங்கி நகர்வு</string>
     <string name="startAutoScroll">தானியங்கி நகர்வைத் தொடங்கு</string>
     <string name="stopAutoScroll">தானியங்கி நகர்வை நிறுத்து</string>
@@ -484,7 +455,6 @@
     <string name="filterTranslationsEmpty">இதுவரை மொழிபெயர்ப்புகள் எதுவும் பதிவிறக்கப்படவில்லை.</string>
     <string name="wbwAudioTimingsCouldNotLoad">சொல் நேர அட்டவணையை ஏற்ற முடியவில்லை. இணைப்பை சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
     <string name="wbwAudioCouldNotPlay">சொல் ஒலியை இயக்க முடியவில்லை.</string>
-    <string name="wbwAudioDownloadHint">ஆஃப்லைனில் கேட்கவும் சீரான இயக்கத்திற்கும் சொல்-சொல்லாக ஒலியைப் பதிவிறக்கவும்.</string>
     <string name="wbwAudio">சொல்-சொல்லாக ஒலி</string>
     <string name="wbwAudioDownloadAll">அனைத்தையும் பதிவிறக்கவும்</string>
     <string name="wbwAudioDownloadAllConfirm">அனைத்து ஸூராக்களுக்கும் சொல்-சொல்லாக திலாவத் ஒலியைப் பதிவிறக்கவா? இது அதிக சேமிப்பு மற்றும் மொபைல் டேட்டாவை பயன்படுத்தலாம்.</string>
@@ -496,15 +466,11 @@
     <string name="estimatedSize" formatted="false">மதிப்பிடப்பட்ட அளவு: %1$s</string>
     <string name="msgPreparingPrebuiltAtlas">குர்ஆன் உரை முதல் முறையாக தயார் செய்யப்படுகிறது. இதற்கு சில விநாடிகள் ஆகலாம்.</string>
     <string name="create">உருவாக்கு</string>
-    <string name="strLabelManage">நிர்வகி</string>
     <string name="update_note">குறிப்பைப் புதுப்பி</string>
     <string name="updateAvailable">புதுப்பிப்பு உள்ளது</string>
     <string name="recitationDownloadUpdateConfirmTitle">பாராயணத்தைப் புதுப்பி</string>
     <string name="recitationDownloadUpdateConfirmMessage">இந்த ஓதுகருக்கு புதிய ஒலிக்கோப்பு உள்ளது. புதுப்பித்தால் பதிவிறக்கிய அத்தியாயங்கள் மாறும்.</string>
-    <string name="recitationDownloadBannerUpdateAvailable">பதிவிறக்கிய பாராயணத்திற்கு புதுப்பிப்பு உள்ளது.</string>
     <string name="continue_reading">தொடர்ந்து படிக்க</string>
-    <string name="recitationPlayer">பாராயண இயக்கி</string>
-    <string name="desc_recitation_player_widget">முகப்புத் திரையிலிருந்து குர்ஆன் பாராயணத்தை இயக்குங்கள்</string>
     <string name="my_collections">என் தொகுப்புகள்</string>
     <string name="add_to_collection">தொகுப்பில் சேர்</string>
     <string name="remove_from_collection">தொகுப்பிலிருந்து நீக்கு</string>
@@ -575,11 +541,4 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">தோற்றம்</string>
     <string name="startHomeTab">தொடக்கத்தில் திறக்கும் தாவல்</string>
-    <string name="script_indopak">இந்தோபாக்</string>
-    <string name="script_uthmani_hafs">உஸ்மானி ஹஃப்ஸ்</string>
-    <string name="script_kfqpc_v1">கிங் ஃபஹத் காம்ப்ளக்ஸ் V1</string>
-    <string name="script_kfqpc_v2">கிங் ஃபஹத் காம்ப்ளக்ஸ் V2</string>
-    <string name="script_kfqpc_v4">கிங் ஃபஹத் காம்ப்ளக்ஸ் V4 (Tajweed)</string>
-    <string name="script_variant_indopak_15">இந்தோபாக் 15 வரிகள்</string>
-    <string name="script_variant_indopak_16">இந்தோபாக் 16 வரிகள்</string>
 </resources>

@@ -12,7 +12,7 @@
     <string name="prophetIbrahim">Ibrahîm</string>
     <string name="prophetIdrees">Idrîss</string>
     <string name="prophetIliyas">Élie</string>
-    <string name="prophetIsa">\'Isa fils de Maryam</string>
+    <string name="prophetIsa">'Isa fils de Maryam</string>
     <string name="prophetIshaq">Isaac</string>
     <string name="prophetIsmail">Ismaël</string>
     <string name="prophetLut">Lut</string>
@@ -27,9 +27,9 @@
     <string name="prophetYunus">Younès</string>
     <string name="prophetYusuf">Yusef</string>
     <string name="prophetZakariyya">Zakariyā</string>
-    <string name="strTitleAppVersion">Version de l\'application</string>
+    <string name="strTitleAppVersion">Version de l'application</string>
     <string name="strLabelClose">Fermer</string>
-    <string name="strLabelGotIt">J\'ai compris</string>
+    <string name="strLabelGotIt">J'ai compris</string>
     <string name="strLabelCancel">Annuler</string>
     <string name="strLabelApply">Appliquer</string>
     <string name="strLabelRemove">Enlever</string>
@@ -75,25 +75,23 @@
     <string name="strTitleVerseOptions">Options de verset</string>
     <string name="strTitleVerseRecitation">Récitation de versets</string>
     <string name="strTitleReaderVerseInformation" formatted="false">Sourate %1$s : %2$d</string>
-    <string name="strTitleGotoVerseNo" formatted="false">Aller au verset %1$d</string>
     <string name="strTitleReaderTextSizeTransl">Taille du texte de traduction</string>
     <string name="strTitleSettings">Paramètres</string>
-    <string name="strTitleBookmark">Marque-page</string>
     <string name="strTitleSendFeedback">Envoyer des commentaires</string>
     <string name="strTitleHelpSupport">Aide &amp; Support</string>
     <string name="strTitleAboutUs">À propos de nous</string>
     <string name="strTitleBookmarks">Marques-pages</string>
-    <string name="strTitleShareApp">Partager l\'application</string>
+    <string name="strTitleShareApp">Partager l'application</string>
     <string name="strTitleAddNote">Ajouter une note</string>
     <string name="strTitleNote">Note</string>
-    <string name="strTitleRateApp">Evaluer l\'application</string>
+    <string name="strTitleRateApp">Evaluer l'application</string>
     <string name="strTitleMenu">Menu</string>
     <string name="strTitleTafsir">Tafsîr</string>
     <string name="strTitleAboutSurah">À propos de la sourate</string>
     <string name="strTitleDownloadTranslations">Télécharger</string>
-    <string name="strTitleBookmarkDeleteThis">Supprimer ce marque-page \?</string>
-    <string name="strTitleBookmarkDeleteAll">Supprimer tous les marques-pages \?</string>
-    <string name="strTitleTranslDelete">Supprimer la traduction \?</string>
+    <string name="strTitleBookmarkDeleteThis">Supprimer ce marque-page ?</string>
+    <string name="strTitleBookmarkDeleteAll">Supprimer tous les marques-pages ?</string>
+    <string name="strTitleTranslDelete">Supprimer la traduction ?</string>
     <string name="strTitleShareVerse">Partager le verset</string>
     <string name="strTitleFeaturedQuran">Lecture en vedette</string>
     <string name="strTitleProphets">Prophètes</string>
@@ -101,7 +99,7 @@
     <string name="strTitleFeaturedProphets">Prophètes dans le Coran</string>
     <string name="strTitleFailed">Échoué</string>
     <string name="strTitleSuccess">Succès</string>
-    <string name="strChapInfoSeeMore">Voir plus d\'informations ›</string>
+    <string name="strChapInfoSeeMore">Voir plus d'informations ›</string>
     <string name="strTitleChapInfoChapterNo">Numéro de chapitre</string>
     <string name="strTitleChapInfoJuzNo">Juz n°</string>
     <string name="verses">Versets</string>
@@ -109,16 +107,13 @@
     <string name="strTitleChapInfoPages">Pages</string>
     <string name="strTitleChapInfoRevOrder">Ordre de révélation</string>
     <string name="strTitleChapInfoRevType">Type de révélation</string>
-    <string name="strMsgChapInfoFailedLoad">Échec du chargement des informations sur les sourates. Veuillez réessayer plus tard.</string>
-    <string name="strTitleAppSettings">Paramètres de l\'application</string>
+    <string name="strTitleAppSettings">Paramètres de l'application</string>
     <string name="strTitleReaderSettings">Paramètres du lecteur</string>
-    <string name="strTitleAppLanguage">Langue de l\'application</string>
+    <string name="strTitleAppLanguage">Langue de l'application</string>
     <string name="strTitleTheme">Thème</string>
-    <string name="strTitleNoInternet">Pas d\'Internet</string>
     <string name="strLabelPlay">Jouer</string>
     <string name="strLabelPause">Pause</string>
     <string name="strLabelBookmark">Marque-page</string>
-    <string name="strLabelRemoveBookmark">Supprimer le marque-page</string>
     <string name="strLabelShare">Partager</string>
     <string name="strLabelReport">Signaler</string>
     <string name="continue_reading_2">Continuer la lecture »</string>
@@ -127,63 +122,53 @@
     <string name="strLabelSelectVerse">Sélectionner des versets</string>
     <string name="strLabelCurrentVerse">Verset actuel</string>
     <string name="strLabelWhatsappStyling">Style Whatsapp</string>
-    <string name="strLabelIncludeArabic">Inclure l\'arabe</string>
+    <string name="strLabelIncludeArabic">Inclure l'arabe</string>
     <string name="strLabelIncludeFootnotes">Inclure des notes de bas de page</string>
     <string name="includeBookmarkNote">Inclure la note du signet (le cas échéant)</string>
-    <string name="strLabelQuickLinks">Liens rapides</string>
-    <string name="strHintSearchQuran">Saisissez un terme, ex. : \"Vie\"</string>
+    <string name="strHintSearchQuran">Saisissez un terme, ex. : "Vie"</string>
     <string name="strHintSearchChapter">Chercher une sourate</string>
     <string name="strHintFromVerse">Du verset</string>
     <string name="strHintToVerse">Au verset</string>
-    <string name="strMsgThemeDark">Le mode sombre réduit la consommation d\'énergie.</string>
+    <string name="strMsgThemeDark">Le mode sombre réduit la consommation d'énergie.</string>
     <string name="strMsgThemeDefault">Régler en fonction des paramètres du système.</string>
-    <string name="strMsgInvalidJuzNo" formatted="false">%1$d n\'est pas un numéro de Juz (Para) valide.</string>
+    <string name="strMsgInvalidJuzNo" formatted="false">%1$d n'est pas un numéro de Juz (Para) valide.</string>
     <string name="strMsgBookmarkAddedAlready">Le verset est déjà ajouté aux marques-pages</string>
     <string name="strMsgBookmarkRemoved">Verset enlevé avec succès des marques-pages</string>
-    <string name="strMsgBookmarkRemoveFailed">Le verset n\'a pas pu être enlevé des marques-pages</string>
+    <string name="strMsgBookmarkRemoveFailed">Le verset n'a pas pu être enlevé des marques-pages</string>
     <string name="strMsgBookmarkNoItems">Aucun marque-page</string>
     <string name="strMsgBookmarkDeleteAll">Tous les marques-pages seront enlevés.</string>
-    <string name="strTitleReadHistory">Lire l\'historique</string>
-    <string name="strMsgReadShowupHere">Votre historique de lecture s\'affichera ici.</string>
-    <string name="strMsgReadHistoryNoItems">Pas d\'historique de lecture</string>
+    <string name="strTitleReadHistory">Lire l'historique</string>
+    <string name="strMsgReadShowupHere">Votre historique de lecture s'affichera ici.</string>
+    <string name="strMsgReadHistoryNoItems">Pas d'historique de lecture</string>
     <string name="strMsgReadHistoryDeleteAll">Tous les historiques de lecture seront supprimés.</string>
-    <string name="strMsgHistoryRemove">Supprimer cet historique \?</string>
-    <string name="strMsgHistoryRemoved" formatted="false">\"%1$s\" supprimé de l\'historique</string>
-    <string name="strMsgSearchMultResultsFound" formatted="false">Total des résultats trouvés dans %1$s : %2$d</string>
-    <string name="strMsgSearchNoResultsFoundIn" formatted="false">Aucun résultat trouvé dans %1$s. Veuillez vérifier les filtres de recherche ou rechercher dans une autre traduction.</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">Aucun résultat trouvé. Veuillez vérifier les filtres de recherche.</string>
-    <string name="strMsgSearchWordPart">Rechercher une partie de mot</string>
-    <string name="strMsgSearchWordPartExample">Par exemple : \'juge\' dans \'jugement\'</string>
     <string name="strMsgShareRange" formatted="false">Saisissez une plage entre %1$d–%2$d</string>
     <string name="strMsgEnterValidRange">Veuillez entrer une plage valide</string>
-    <string name="strMsgTranslFailedToDownload" formatted="false">Échec du téléchargement de \"%1$s\".</string>
-    <string name="strMsgTranslDownloaded" formatted="false">Téléchargé : \"%1$s\".</string>
-    <string name="strDescAddToBookmarks">Ajouter aux marques-pages</string>
+    <string name="strMsgTranslFailedToDownload" formatted="false">Échec du téléchargement de "%1$s".</string>
+    <string name="strMsgTranslDownloaded" formatted="false">Téléchargé : "%1$s".</string>
     <string name="strDescGoBack">Retourner</string>
     <string name="strDescClose">Fermer</string>
     <string name="strDescVerseNoWithChapter" formatted="false">Sourate %1$s, verset numéro %2$d.</string>
     <string name="strMsgNoInternet">Veuillez vérifier votre connexion internet.</string>
-    <string name="strMsgSomethingWrong">Quelque chose s\'est mal passé !</string>
+    <string name="strMsgSomethingWrong">Quelque chose s'est mal passé !</string>
     <string name="strLabelNavSearch">Recherche</string>
     <string name="strAyatulKursi">Âyatul Kursî</string>
     <string name="strTitleInfo">Info !</string>
     <string name="strLabelAllChapters">Tous les chapitres</string>
     <string name="strMsgReferenceInQuran" formatted="false">%1$s dans Le Coran</string>
     <string name="strMsgReferenceDuas">Quelques invocations provenant du Coran.</string>
-    <string name="strTitleBookmarkDeleteCount" formatted="false">Supprimer %1$d marques-pages \?</string>
+    <string name="strTitleBookmarkDeleteCount" formatted="false">Supprimer %1$d marques-pages ?</string>
     <string name="strTitleVOTD">Verset du jour</string>
     <string name="strTitlePrivacyPolicy">Politique de confidentialité</string>
-    <string name="strLabelMoreTranslations" formatted="false">+%1$d traductions supplémentaires</string>
     <string name="strLabelSelectTranslations">Sélectionner des traductions</string>
     <string name="strHintBookmarkViewerNote">Écrivez ici une note supplémentaire sur le marque-page…</string>
     <string name="strLabelVerseRange">Plage de versets</string>
-    <string name="strLabelLater">Plus tard</string>
     <string name="strHintSearchProphet">Chercher un prophète</string>
-    <string name="strMsgInvalidChapterNo" formatted="false">%1$d n\'est pas un numéro de sourate valide.</string>
+    <string name="strMsgInvalidChapterNo" formatted="false">%1$d n'est pas un numéro de sourate valide.</string>
     <string name="strMsgBookmarkAdded">Verset ajouté avec succès aux marques-pages</string>
-    <string name="strMsgBookmarkAddFailed">Le verset n\'a pas pu être ajouté aux marques-pages</string>
+    <string name="strMsgBookmarkAddFailed">Le verset n'a pas pu être ajouté aux marques-pages</string>
     <string name="strMsgBookmarkDeleteSelected">Les marques-pages sélectionnés seront enlevés.</string>
-    <string name="strMsgBookmarkDateToday" formatted="false">Aujourd\'hui à %1$s</string>
+    <string name="strMsgBookmarkDateToday" formatted="false">Aujourd'hui à %1$s</string>
     <string name="strMsgSearchNoResultsFound">Aucun résultat trouvé. Veuillez vérifier les filtres de recherche ou rechercher dans une autre traduction.</string>
     <string name="strMsgNoInternetLong">Pas de connexion internet. Assurez-vous que le Wi-Fi ou les données cellulaires sont activés, puis réessayez.</string>
     <string name="strLabelRemoveAll">Enlever tout</string>
@@ -193,72 +178,65 @@
     <string name="strLabelVerseNo" formatted="false">Verset %1$d</string>
     <string name="strHintSearch">Recherche</string>
     <string name="strTitleMakki">Mecquoise</string>
-    <string name="strTitleReadVerseRange" formatted="false">Lire les versets %1$d - %2$d</string>
-    <string name="strLabelSelectTranslation">Sélectionner la traduction</string>
     <string name="strTitleReaderTextSizeArabic">Taille du texte arabe</string>
     <string name="strTitleTranslations">Traductions</string>
     <string name="strTitleFilters">Filtres</string>
     <string name="strTitleSelectReciter">Sélectionner le récitateur</string>
-    <string name="strMsgUpdateAvailable2Continue">Veuillez mettre à jour l\'application pour continuer.</string>
+    <string name="strMsgUpdateAvailable2Continue">Veuillez mettre à jour l'application pour continuer.</string>
     <string name="whats_new">Nouveautés</string>
     <plurals name="nUpdates">
         <item quantity="one">%1$d mise à jour</item>
         <item quantity="other">%1$d mises à jour</item>
     </plurals>
-    <string name="strMsgSearchOneResultFoundIn" formatted="false">Un seul résultat trouvé dans %1$s</string>
-    <string name="strMsgTranslNoneSelected">Aucune traduction n\'est sélectionnée. Accédez aux paramètres pour rechercher des traductions.</string>
-    <string name="strMsgTranslSelectionLimit" formatted="false">Un maximum de %1$d traductions peuvent être sélectionnés en même temps. Veuillez en désélectionner une avant d\'en sélectionner une autre. Ceci est fait afin d\'éviter une perte de performances.</string>
-    <string name="strMsgCouldNotOpenPage">Impossible d\'ouvrir la page.</string>
+    <string name="strMsgTranslNoneSelected">Aucune traduction n'est sélectionnée. Accédez aux paramètres pour rechercher des traductions.</string>
+    <string name="strMsgTranslSelectionLimit" formatted="false">Un maximum de %1$d traductions peuvent être sélectionnés en même temps. Veuillez en désélectionner une avant d'en sélectionner une autre. Ceci est fait afin d'éviter une perte de performances.</string>
+    <string name="strMsgCouldNotOpenPage">Impossible d'ouvrir la page.</string>
     <string name="strLabelNavHome">Accueil</string>
     <string name="library">Bibliothèque</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">Versets liés à %1$s trouvés à %2$d endroits au total.</string>
     <string name="strMsgTryLater">Veuillez réessayer plus tard.</string>
     <string name="strTextPleaseWait">Veuillez patienter…</string>
-    <string name="strTitleOops">Oups !</string>
-    <string name="strTitleScripts">Types d\'écriture</string>
-    <string name="msgDownloadFontsSize" formatted="false">Taille du téléchargement : ~%1$dMB\nAprès le téléchargement, l\'application utilisera ~%2$dMB.</string>
+    <string name="strTitleScripts">Types d'écriture</string>
+    <string name="msgDownloadFontsSize" formatted="false">Taille du téléchargement : ~%1$dMB\nAprès le téléchargement, l'application utilisera ~%2$dMB.</string>
     <string name="copiedToClipboard">Copié dans le presse-papiers.</string>
     <string name="labelDownload">Téléchargement</string>
     <string name="strTitleRecitations">Récitations</string>
-    <string name="msgDownloadingFonts">Téléchargement des polices d\'écriture</string>
+    <string name="msgDownloadingFonts">Téléchargement des polices d'écriture</string>
     <string name="textDownloading">Téléchargement…</string>
     <string name="lastCrashLog">Dernier rapport de crash</string>
     <string name="createIssue">Créer un problème</string>
-    <string name="pasteCrashLogGithubIssue">Rapport de plantage copié dans le presse-papiers. Veuillez le coller dans l\'onglet issue du GitHub.</string>
+    <string name="pasteCrashLogGithubIssue">Rapport de plantage copié dans le presse-papiers. Veuillez le coller dans l'onglet issue du GitHub.</string>
     <string name="github">GitHub</string>
-    <string name="titleDownloadScriptResources">Télécharger les ressources pour ce type d\'écriture \?</string>
-    <string name="msgDownloadKFQPCResources">Les ressources suivantes doivent être téléchargées avant que vous puissiez utiliser ce type d\'écriture :</string>
+    <string name="titleDownloadScriptResources">Télécharger les ressources pour ce type d'écriture ?</string>
+    <string name="msgDownloadKFQPCResources">Les ressources suivantes doivent être téléchargées avant que vous puissiez utiliser ce type d'écriture :</string>
     <string name="msgVerseReminderNotifPermission">La permission de notification est nécessaire pour activer le rappel de verset.</string>
-    <string name="titleStorageCleanup">Libérer de l\'espace</string>
-    <string name="storageCleanupMessage">Libérez de l\'espace en supprimant des ressources téléchargées non utilisées. Ceci ne supprimera pas de marque-page ou paramètres.
+    <string name="titleStorageCleanup">Libérer de l'espace</string>
+    <string name="storageCleanupMessage">Libérez de l'espace en supprimant des ressources téléchargées non utilisées. Ceci ne supprimera pas de marque-page ou paramètres.
     \n
     \nLes ressources suivantes peuvent être libérées :</string>
     <string name="translationCanBeFreedUp" formatted="false">%1$d traductions téléchargées peuvent être libérées.</string>
     <string name="recitationCanBeFreedUp" formatted="false">%1$d fichiers de récitations sauvegardées de %2$d récitateurs peuvent être libérés.</string>
-    <string name="scriptCanBeFreedUp" formatted="false">%1$d types d\'écritures et leurs polices d\'écriture peuvent être libérés.</string>
+    <string name="scriptCanBeFreedUp" formatted="false">%1$d types d'écritures et leurs polices d'écriture peuvent être libérés.</string>
     <string name="verseSyncOn">Synchronisation de verset : ACTIVEE</string>
-    <string name="nFiles" formatted="false">%1$d fichiers</string>
     <string name="verseSyncOff">Synchronisation de verset : DESACTIVEE</string>
     <string name="tafseerCanBeFreedUp" formatted="false">%1$d tafsirs sauvegardés peuvent être libérés.</string>
-    <string name="labelFreeUpSpace">Libérer de l\'espace</string>
+    <string name="labelFreeUpSpace">Libérer de l'espace</string>
     <string name="msgDeleteTranslation" formatted="false">%1$s
     \n%2$s
     \n
     \nVous devrez le retélécharger.</string>
-    <string name="titleScriptCleanup">Supprimer le type d\'écriture \?</string>
-    <string name="msgScriptCleanup" formatted="false">Le type d\'écriture %1$s et toutes ses polices d\'écriture sauvegardées seront supprimées. Vous devrez les retéléchargez pour les utiliser à nouveau.</string>
+    <string name="titleScriptCleanup">Supprimer le type d'écriture ?</string>
+    <string name="msgScriptCleanup" formatted="false">Le type d'écriture %1$s et toutes ses polices d'écriture sauvegardées seront supprimées. Vous devrez les retéléchargez pour les utiliser à nouveau.</string>
     <string name="msgRecitationCleanup" formatted="false">Toutes les récitations sauvegardées de %1$s seront supprimées. Pour supprimer individuellement des récitations par sourate, allez dans les paramètres.</string>
-    <string name="titleRecitationCleanup">Supprimer la récitation \?</string>
-    <string name="nScriptsAndFonts" formatted="false">%1$d types d\'écriture et %2$d polices d\'écriture</string>
-    <string name="nothingToCleanup">Il n\'y a rien à effacer.</string>
-    <string name="strPreviewTextTransl">Au nom d\'Allah, le Tout Miséricordieux, le Très Miséricordieux</string>
+    <string name="titleRecitationCleanup">Supprimer la récitation ?</string>
+    <string name="nothingToCleanup">Il n'y a rien à effacer.</string>
+    <string name="strPreviewTextTransl">Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux</string>
     <string name="inPlaces" formatted="false">en %1$s</string>
     <string name="inPlacesMore" formatted="false">dans %1$s et %2$d de plus</string>
-    <string name="onboardDescLanguage">Configure l\'application dans ta langue. Tu peux modifier ça à tout moment.</string>
+    <string name="onboardDescLanguage">Configure l'application dans ta langue. Tu peux modifier ça à tout moment.</string>
     <string name="strTitleSelectTafsir">Sélectionner le tafsir</string>
-    <string name="strTitleReadTafsirOfVerse" formatted="false">Lire le tafsir du verset %1$d</string>
     <string name="onboardDescTheme">Tu peux modifier ça à tout moment.</string>
-    <string name="noFootnotesForThisVerse">Il n\'y a pas de notes de bas de page pour ce verset.</string>
+    <string name="noFootnotesForThisVerse">Il n'y a pas de notes de bas de page pour ce verset.</string>
     <string name="onboardDescTranslations">Tu peux télécharger plus de traductions depuis les paramètres et en sélectionner une autre à tout moment.</string>
     <string name="titleReaderTextSizeTafsir">Taille de la police du tafsir</string>
     <string name="titleRemoveFromFavourites">Supprimer des favoris</string>
@@ -273,17 +251,17 @@
     <string name="audioOnlyTranslation">Lire la traduction uniquement</string>
     <string name="downloadRecitations">Télécharger des récitations</string>
     <string name="titleOtherSettings">Autres paramètres</string>
-    <string name="appLogs">Journaux de l\'application</string>
+    <string name="appLogs">Journaux de l'application</string>
     <string name="suppressedLogs">Journaux supprimés</string>
     <string name="audioOption">Options du son</string>
     <string name="audioOnlyArabic">Lire en arabe uniquement</string>
-    <string name="audioBothArabicTranslation">Lire l\'arabe et la traduction</string>
+    <string name="audioBothArabicTranslation">Lire l'arabe et la traduction</string>
     <string name="crashLogs">Journaux de plantage</string>
     <string name="logRemoved">Journal supprimé</string>
     <string name="strMsgDuaFor" formatted="false">Invocation pour %1$s</string>
     <string name="labelPreviousTafsir">Tafsir précédent</string>
     <string name="labelNextTafsir">Tafsir suivant</string>
-    <string name="strMsgShareApp" formatted="false">QuranApp est une application gratuite et open-source pour lire et explorer le Coran avec une interface pure et agréable et des fonctionnalités comme les traductions, le tafsir, les rappels et bien d\'autres.
+    <string name="strMsgShareApp" formatted="false">QuranApp est une application gratuite et open-source pour lire et explorer le Coran avec une interface pure et agréable et des fonctionnalités comme les traductions, le tafsir, les rappels et bien d'autres.
     \n
     \nTélécharge dès maintenant :
     \n%1$s</string>
@@ -292,12 +270,12 @@
     <string name="strMsgPropheticDuaInQuran" formatted="false">Invocation de %1$s dans le Coran</string>
     <string name="strMsgDuaOf" formatted="false">Invocation de %1$s</string>
     <string name="titleArabicTextToggle">Afficher le texte du verset arabe</string>
-    <string name="msgClearReadHistory">Effacer l\'historique de lecture</string>
-    <string name="msgClearSearchHistory">Effacer l\'historique de recherche</string>
-    <string name="msgArabicTextToggle">Désactiver cette fonction masquera le texte des versets arabes dans l\'ensemble de l\'application.</string>
-    <string name="titleKeepScreenOnWhileReading">Garder l\'écran allumé pendant la lecture</string>
-    <string name="msgKeepScreenOnWhileReading">Empêche l\'écran de s\'éteindre lorsque le lecteur est ouvert. Désactivez pour économiser la batterie.</string>
-    <string name="msgResourceDownloadSource">Utilisez cette option pour télécharger les données du Coran à partir d\'une autre source si l\'une d\'entre elles ne fonctionne pas</string>
+    <string name="msgClearReadHistory">Effacer l'historique de lecture</string>
+    <string name="msgClearSearchHistory">Effacer l'historique de recherche</string>
+    <string name="msgArabicTextToggle">Désactiver cette fonction masquera le texte des versets arabes dans l'ensemble de l'application.</string>
+    <string name="titleKeepScreenOnWhileReading">Garder l'écran allumé pendant la lecture</string>
+    <string name="msgKeepScreenOnWhileReading">Empêche l'écran de s'éteindre lorsque le lecteur est ouvert. Désactivez pour économiser la batterie.</string>
+    <string name="msgResourceDownloadSource">Utilisez cette option pour télécharger les données du Coran à partir d'une autre source si l'une d'entre elles ne fonctionne pas</string>
     <string name="titleResourceDownloadSource">Source de téléchargement des ressources</string>
     <string name="titleExportData">Importer &amp; Exporter</string>
     <string name="msgExportSuccess">Exporté avec succès</string>
@@ -309,13 +287,13 @@
     <string name="autoBackupNoFile">Aucun fichier choisi</string>
     <string name="viewFile">Voir le fichier</string>
     <string name="changeFile">Changer de fichier</string>
-    <string name="autoBackupOpenFailed">Impossible d\'ouvrir ce fichier</string>
+    <string name="autoBackupOpenFailed">Impossible d'ouvrir ce fichier</string>
     <string name="autoBackupSaved">Sauvegarde enregistrée</string>
-    <string name="autoBackupFailed">Impossible d\'enregistrer la sauvegarde</string>
-    <string name="autoBackupFileDeleted">Le fichier que vous aviez choisi pour la sauvegarde automatique a été supprimé. Vos signets, collections et paramètres ne seront plus enregistrés tant que vous n\'aurez pas choisi un nouveau fichier.</string>
+    <string name="autoBackupFailed">Impossible d'enregistrer la sauvegarde</string>
+    <string name="autoBackupFileDeleted">Le fichier que vous aviez choisi pour la sauvegarde automatique a été supprimé. Vos signets, collections et paramètres ne seront plus enregistrés tant que vous n'aurez pas choisi un nouveau fichier.</string>
     <string name="importSummary" formatted="false">Importation terminée. %1$d ajoutés, %2$d mis à jour, %3$d inchangés, %4$d ignorés, %5$d en conflit et %6$d paramètres non pris en charge.</string>
     <string name="backupFailed">Impossible de lire cette sauvegarde.</string>
-    <string name="backupUnsupportedVersion">Cette sauvegarde provient d\'une version plus récente de l\'application.</string>
+    <string name="backupUnsupportedVersion">Cette sauvegarde provient d'une version plus récente de l'application.</string>
     <string name="backupTooLarge">Ce fichier de sauvegarde est trop volumineux pour être ouvert.</string>
     <string name="labelImport">Importer</string>
     <string name="labelExport">Exporter</string>
@@ -331,7 +309,6 @@
     <string name="msgImportCollections">Fusionne les collections du même nom et conserve les versets et notes existants</string>
     <string name="labelSelectFile">Choisir un fichier</string>
     <string name="titleConfirmImport">Importer la sélection ?</string>
-    <string name="desc_votd_widget">Obtenez un nouveau verset quotidiennement</string>
     <string name="autoScroll">Défilement automatique</string>
     <string name="startAutoScroll">Démarrer le défilement automatique</string>
     <string name="autoScrollSpeed">Régler la vitesse</string>
@@ -340,7 +317,6 @@
     <string name="strTitleDeleteTafsir">Supprimer le tafsir ?</string>
     <string name="clear">Effacer</string>
     <string name="strMsgDeleteTafsir" formatted="false">Êtes-vous sûr de vouloir supprimer « %1$s » ? Cela supprimera les données du tafsir téléchargé de votre appareil.</string>
-    <string name="strLabelAll">Tout</string>
     <string name="strLabelPrevious">Précédent</string>
     <string name="nextChapter">Sourate suivante</string>
     <string name="previousChapter">Sourate précédente</string>
@@ -348,7 +324,6 @@
     <string name="previousJuz">Juz précédent</string>
     <string name="nextHizb">Hizb suivant</string>
     <string name="previousHizb">Hizb précédent</string>
-    <string name="strLabelRukuNo" formatted="false">Ruku %1$d</string>
     <string name="endOfPageNo" formatted="false">Fin de la page %1$d</string>
     <string name="endOfRukuNo" formatted="false">Fin du ruku %1$d</string>
     <string name="endOfRubNo" formatted="false">Fin du rub %1$d</string>
@@ -359,7 +334,7 @@
     <string name="textSizes">Tailles du texte</string>
     <string name="sajda">Sajda</string>
     <string name="filterSectionLength">Longueur de la sourate</string>
-    <string name="any">N\'importe lequel</string>
+    <string name="any">N'importe lequel</string>
     <string name="withSajda">Avec sajda</string>
     <string name="withoutSajda">Sans sajda</string>
     <string name="chapterFilterLengthShort">Courte (&lt;50 versets)</string>
@@ -367,16 +342,13 @@
     <string name="chapterFilterLengthLong">Longue (150+ versets)</string>
     <string name="clearFilters">Effacer les filtres</string>
     <string name="chapterFilters">Filtres de sourates</string>
-    <string name="strMsgReciterDownloadHint">Téléchargez l\'audio de la récitation pour une écoute hors ligne et une lecture plus fluide.</string>
+    <string name="strMsgReciterDownloadHint">Téléchargez l'audio de la récitation pour une écoute hors ligne et une lecture plus fluide.</string>
     <string name="recitationDownloadChaptersProgress" formatted="false">%1$d / %2$d sourates</string>
     <string name="recitationDownloadAllComplete">Toutes les sourates téléchargées</string>
     <string name="recitationDownloadConfirmTitle">Télécharger les récitations</string>
-    <string name="recitationDownloadConfirmMessage">Télécharger toutes les sourates pour ce récitateur ? Cela peut consommer beaucoup d\'espace et de données.</string>
-    <string name="recitationDownloadSomeFailed">Certaines sourates ont échoué. Appuyez sur réessayer pour remettre les sourates manquantes en attente.</string>
-    <string name="recitationDownloadWaitForOtherReciter">Un autre récitateur est déjà en cours de téléchargement. Attendez qu\'il se termine ou annulez-le avant d\'en commencer un nouveau.</string>
+    <string name="recitationDownloadConfirmMessage">Télécharger toutes les sourates pour ce récitateur ? Cela peut consommer beaucoup d'espace et de données.</string>
+    <string name="recitationDownloadWaitForOtherReciter">Un autre récitateur est déjà en cours de téléchargement. Attendez qu'il se termine ou annulez-le avant d'en commencer un nouveau.</string>
     <string name="recitationBulkDownloadNotifProgress" formatted="false">%1$d / %2$d sourates téléchargées</string>
-    <string name="recitationBulkEnqueueNotifTitle">Préparation des téléchargements de récitations</string>
-    <string name="recitationBulkEnqueueNotifText" formatted="false">%1$s — %2$d sur %3$d en file d\'attente</string>
     <string name="playbackCount">Nombre de lectures</string>
     <string name="titleRecitationGroupSize">Taille du groupe de versets du Coran</string>
     <string name="msgRecitationGroupSize">Choisissez le nombre de versets du Coran à lire avant le début de la traduction. Exemple : si vous sélectionnez 3, cela lit 3 versets du Coran suivis de leurs traductions.</string>
@@ -401,13 +373,12 @@
     <string name="noNoteProvided">Aucune note fournie…</string>
     <string name="dailyReminderMsg">Recevez une notification de rappel quotidien.</string>
     <string name="strMsgNoVerseTiming">Lecture audio de la sourate complète sans synchronisation des versets</string>
-    <string name="textPreparingAudio">Préparation de l\'audio…</string>
+    <string name="textPreparingAudio">Préparation de l'audio…</string>
     <string name="notification_permission">Autorisation de notification</string>
     <string name="noResults">Aucun résultat</string>
     <string name="onboardDescTafsir">Sélectionnez un commentaire à lire à côté des versets. Vous pouvez télécharger et gérer les tafsirs dans les paramètres.</string>
-    <string name="labelTransliteration">Translittération</string>
     <string name="favourites">Favoris</string>
-    <string name="strMsgSearchHistoryDeleteAll">Tout l\'historique de recherche sera supprimé.</string>
+    <string name="strMsgSearchHistoryDeleteAll">Tout l'historique de recherche sera supprimé.</string>
     <string name="stopAutoScroll">Arrêter le défilement automatique</string>
     <string name="titleCancelDownload">Annuler le téléchargement ?</string>
     <string name="yesCancelDownload">Oui, annuler</string>
@@ -422,7 +393,7 @@
     <string name="once">Une seule fois</string>
     <string name="twice">Deux fois</string>
     <string name="nTimes" formatted="false">%1$d fois</string>
-    <string name="msgRepeat">Définissez combien de fois chaque verset doit être lu avant de passer au suivant. Disponible uniquement lorsque \"Lire uniquement le Coran\" est activé.</string>
+    <string name="msgRepeat">Définissez combien de fois chaque verset doit être lu avant de passer au suivant. Disponible uniquement lorsque "Lire uniquement le Coran" est activé.</string>
     <string name="notSupported">Non pris en charge</string>
     <string name="missingTimingData" formatted="false">Missing timing data for %1$s — cannot play.</string>
     <string name="expandedPlayerModeControls">Commandes</string>
@@ -439,11 +410,11 @@
     <string name="theme_mode">Mode thème</string>
     <string name="dynamic_color">Couleur dynamique</string>
     <string name="dynamic_color_description">Change la couleur du thème en fonction des couleurs du système</string>
-    <string name="textSizeVerseByVerseOnly">Ce paramètre n\'est pas appliqué en mode mushaf.</string>
+    <string name="textSizeVerseByVerseOnly">Ce paramètre n'est pas appliqué en mode mushaf.</string>
     <string name="sortBy">Trier par</string>
     <string name="alphabetically">Alphabétique</string>
     <string name="chronological">Ordre chronologique</string>
-    <string name="translationHelp">Vous ne voyez pas votre langue ? Aidez à traduire ou à améliorer l\'appli pour la rendre accessible à plus de personnes !</string>
+    <string name="translationHelp">Vous ne voyez pas votre langue ? Aidez à traduire ou à améliorer l'appli pour la rendre accessible à plus de personnes !</string>
     <string name="learnMore">En savoir plus</string>
     <string name="wordByWord">Mot à mot</string>
     <string name="selectWbwLanguage">Sélectionner la langue</string>
@@ -451,7 +422,7 @@
     <string name="wbwShowTransliteration">Afficher la translittération</string>
     <string name="wbwShowTransliterationMgs">Si disponible pour la langue sélectionnée</string>
     <string name="wbwRecitation">Récitation</string>
-    <string name="wbwRecitationMsg">Lire l\'audio lorsqu\'on clique sur un mot</string>
+    <string name="wbwRecitationMsg">Lire l'audio lorsqu'on clique sur un mot</string>
     <string name="wbwTextSize">Taille du texte</string>
     <string name="noWbwAvailable">Téléchargez un pack de langue ci-dessous pour activer les fonctionnalités mot à mot.</string>
     <string name="deleteData">Supprimer les données ?</string>
@@ -472,7 +443,7 @@
     <string name="enterFullscreen">Plein écran</string>
     <string name="exitFullscreen">Quitter le plein écran</string>
     <string name="belowWord">Sous le mot</string>
-    <string name="inTooltip">Dans l\'infobulle</string>
+    <string name="inTooltip">Dans l'infobulle</string>
     <string name="discord">Discord</string>
     <string name="strTitleDownloadSunnahApp">Télécharger SunnahApp</string>
     <string name="tajweedColors">Couleurs du Tajwid</string>
@@ -490,12 +461,11 @@
     <string name="selectAll">Tout sélectionner</string>
     <string name="filterTranslationsDisabledNote">Les traductions ne sont pas recherchées tant que la recherche en arabe est activée.</string>
     <string name="filterTranslationsEmpty">Aucune traduction téléchargée pour le moment.</string>
-    <string name="wbwAudioTimingsCouldNotLoad">Les timings mot à mot n\'ont pas pu être chargés. Vérifiez votre connexion et réessayez.</string>
-    <string name="wbwAudioCouldNotPlay">Impossible de lire l\'audio du mot.</string>
-    <string name="wbwAudioDownloadHint">Téléchargez l\'audio mot à mot pour une écoute hors ligne et une lecture plus fluide.</string>
+    <string name="wbwAudioTimingsCouldNotLoad">Les timings mot à mot n'ont pas pu être chargés. Vérifiez votre connexion et réessayez.</string>
+    <string name="wbwAudioCouldNotPlay">Impossible de lire l'audio du mot.</string>
     <string name="wbwAudio">Audio mot à mot</string>
     <string name="wbwAudioDownloadAll">Tout télécharger</string>
-    <string name="wbwAudioDownloadAllConfirm">Télécharger l\'audio de récitation mot à mot de toutes les sourates ? Cela peut consommer beaucoup de stockage et de données mobiles.</string>
+    <string name="wbwAudioDownloadAllConfirm">Télécharger l'audio de récitation mot à mot de toutes les sourates ? Cela peut consommer beaucoup de stockage et de données mobiles.</string>
     <string name="wbwAudioBulkWaitForChapterDownloads">Attendez la fin des téléchargements de sourates individuelles avant de tout télécharger.</string>
     <string name="wbwAudioChapterWaitForBulk">Attendez la fin du téléchargement complet avant de télécharger une seule sourate.</string>
     <string name="ontologyExplorer">Explorateur de thèmes</string>
@@ -504,15 +474,11 @@
     <string name="estimatedSize" formatted="false">Taille estimée : %1$s</string>
     <string name="msgPreparingPrebuiltAtlas">Préparation du texte du Coran pour la première fois. Cela prendra quelques secondes.</string>
     <string name="create">Créer</string>
-    <string name="strLabelManage">Gérer</string>
     <string name="update_note">Modifier la note</string>
     <string name="updateAvailable">Mise à jour disponible</string>
     <string name="recitationDownloadUpdateConfirmTitle">Mettre à jour les récitations</string>
     <string name="recitationDownloadUpdateConfirmMessage">Une version audio plus récente est disponible pour ce récitateur. La mise à jour remplacera les sourates téléchargées.</string>
-    <string name="recitationDownloadBannerUpdateAvailable">Des mises à jour sont disponibles pour les récitations téléchargées.</string>
     <string name="continue_reading">Continuer la lecture</string>
-    <string name="recitationPlayer">Lecteur de récitation</string>
-    <string name="desc_recitation_player_widget">Contrôlez la récitation du Coran depuis l\'écran d\'accueil</string>
     <string name="my_collections">Mes collections</string>
     <string name="add_to_collection">Ajouter à une collection</string>
     <string name="remove_from_collection">Retirer de la collection</string>
@@ -530,10 +496,10 @@
     <string name="collection_description_hint">Saisissez une description</string>
     <string name="msg_collection_deleted">Collection supprimée.</string>
     <string name="delete_collection">Supprimer la collection</string>
-    <string name="msg_delete_collection">La collection et les versets qu\'elle contient seront supprimés. Vos marques-pages ne seront pas affectés.</string>
+    <string name="msg_delete_collection">La collection et les versets qu'elle contient seront supprimés. Vos marques-pages ne seront pas affectés.</string>
     <string name="collection_note_hint">Écrivez ici une note supplémentaire sur ce verset…</string>
     <string name="collection_updated">Collections mises à jour</string>
-    <string name="updated_just_now">Mis à jour à l\'instant</string>
+    <string name="updated_just_now">Mis à jour à l'instant</string>
     <plurals name="verse_count">
         <item quantity="one">%1$d verset</item>
         <item quantity="many">%1$d versets</item>
@@ -571,8 +537,8 @@
     <string name="customize">Personnaliser</string>
     <string name="templates">Modèles</string>
     <string name="image_saved">Image enregistrée</string>
-    <string name="image_save_failed">Impossible d\'enregistrer l\'image</string>
-    <string name="image_share_failed">Impossible de partager l\'image</string>
+    <string name="image_save_failed">Impossible d'enregistrer l'image</string>
+    <string name="image_share_failed">Impossible de partager l'image</string>
     <string name="content">Contenu</string>
     <string name="arabic_only">Arabe uniquement</string>
     <string name="translation_only">Traduction uniquement</string>
@@ -589,11 +555,4 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">Apparence</string>
     <string name="startHomeTab">Onglet de démarrage</string>
-    <string name="script_indopak">IndoPak</string>
-    <string name="script_uthmani_hafs">Uthmani Hafs</string>
-    <string name="script_kfqpc_v1">King Fahd Complex V1</string>
-    <string name="script_kfqpc_v2">King Fahd Complex V2</string>
-    <string name="script_kfqpc_v4">King Fahd Complex V4 (Tajweed)</string>
-    <string name="script_variant_indopak_15">Indopak 15 lignes</string>
-    <string name="script_variant_indopak_16">Indopak 16 lignes</string>
 </resources>

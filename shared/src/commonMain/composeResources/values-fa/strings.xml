@@ -80,12 +80,9 @@
     <string name="strTitleVerseOptions">گزینه های آیه</string>
     <string name="strTitleVerseRecitation">تلاوت آیه</string>
     <string name="strTitleReaderVerseInformation" formatted="false">سوره %1$s: %2$d</string>
-    <string name="strTitleGotoVerseNo" formatted="false">به آیه %1$d بروید</string>
-    <string name="strTitleReadVerseRange" formatted="false">آیات %1$d - %2$d را بخوانید</string>
     <string name="strTitleReaderTextSizeArabic">اندازه متن عربی</string>
     <string name="strTitleReaderTextSizeTransl">اندازه متن ترجمه</string>
     <string name="strTitleSettings">تنظیمات</string>
-    <string name="strTitleBookmark">نشانک</string>
     <string name="strTitleSendFeedback">ارسال بازخورد</string>
     <string name="strTitleHelpSupport">کمک &amp; پشتیبانی</string>
     <string name="strTitleAboutUs">درباره ما</string>
@@ -118,17 +115,13 @@
     <string name="strTitleAppSettings">تنظیمات برنامه</string>
     <string name="strTitleReaderSettings">تنظیمات خواندن</string>
     <string name="strTitleAppLanguage">زبان برنامه</string>
-    <string name="strTitleNoInternet">اینترنت وصل نیست</string>
     <string name="strLabelPlay">پخش</string>
     <string name="strLabelPause">مکث</string>
     <string name="strLabelBookmark">نشانک</string>
-    <string name="strLabelRemoveBookmark">حذف نشانک</string>
     <string name="strLabelShare">اشتراک گذاری</string>
     <string name="strLabelReport">گزارش کردن</string>
     <string name="strLabelOrder">سفارش</string>
     <string name="strHintSearch">جستجو</string>
-    <string name="strLabelLater">بعدا</string>
-    <string name="strLabelQuickLinks">لینک های سریع</string>
     <string name="strHintSearchQuran">عبارتی را تایپ کنید، مثلاً «زندگی»</string>
     <string name="strHintSearchProphet">جستجوی پیامبر</string>
     <string name="strHintSearchChapter">جستجو سوره</string>
@@ -142,7 +135,6 @@
     <string name="strTitleTafsir">تفسیر</string>
     <string name="strTitleShareVerse">اشتراک گذاری آیه</string>
     <string name="strTitleFailed">ناموفق</string>
-    <string name="strMsgChapInfoFailedLoad">اطلاعات سوره بارگیری نشد. لطفاً بعداً دوباره امتحان کنید.</string>
     <string name="strTitleTheme">تم</string>
     <string name="continue_reading_2">ادامه مطلب »</string>
     <string name="strTitleChapInfoRevOrder">دستور وحی</string>
@@ -155,12 +147,10 @@
     <string name="strMsgSearchNoResultsFound">نتیجه ای پیدا نشد. لطفاً فیلترهای جستجو را بررسی کنید یا در ترجمه دیگری جستجو کنید.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">حداکثر %1$d ترجمه را می توان همزمان انتخاب کرد. لطفاً قبل از انتخاب دیگری، یکی را لغو انتخاب کنید. این برای جلوگیری از افت عملکرد است.</string>
     <string name="strLabelSelectedCount" formatted="false">%1$d انتخاب شد</string>
-    <string name="strLabelMoreTranslations" formatted="false">+%1$d ترجمه های بیشتر</string>
     <string name="strLabelSelectVerse">آیات را انتخاب کنید</string>
     <string name="strLabelCurrentVerse">آیه فعلی</string>
     <string name="strLabelVerseRange">محدوده آیه</string>
     <string name="strLabelSelectTranslations">انتخاب ترجمه ها</string>
-    <string name="strLabelSelectTranslation">انتخاب ترجمه</string>
     <string name="strLabelWhatsappStyling">استایل واتساپ</string>
     <string name="strLabelIncludeArabic">شامل عربی</string>
     <string name="strLabelIncludeFootnotes">شامل پاورقی ها</string>
@@ -180,18 +170,11 @@
     <string name="strMsgReadHistoryDeleteAll">همه تاریخچه های خوانده شده حذف خواهند شد.</string>
     <string name="strMsgBookmarkDate" formatted="false">%1$s در %2$s</string>
     <string name="strMsgBookmarkDateToday" formatted="false">امروز در %1$s</string>
-    <string name="strMsgHistoryRemove">این سابقه حذف شود؟</string>
-    <string name="strMsgHistoryRemoved" formatted="false">\"%1$s\" از سابقه حذف شد</string>
-    <string name="strMsgSearchMultResultsFound" formatted="false">کل نتایج یافت شده در %1$s: %2$d</string>
-    <string name="strMsgSearchOneResultFoundIn" formatted="false">فقط 1 نتیجه در %1$s یافت شد</string>
-    <string name="strMsgSearchNoResultsFoundIn" formatted="false">هیچ نتیجه ای در %1$s یافت نشد. لطفاً فیلترهای جستجو را بررسی کنید یا در ترجمه دیگری جستجو کنید.</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">نتیجه ای پیدا نشد. لطفا فیلترهای جستجو را بررسی کنید.</string>
-    <string name="strMsgSearchWordPart">قسمتی از کلمه را جستجو کنید</string>
-    <string name="strMsgSearchWordPartExample">به عنوان مثال: \"انسان\" در \"انسانیت\"</string>
     <string name="strMsgShareRange" formatted="false">محدوده بین %1$d–%2$d را وارد کنید</string>
     <string name="strMsgEnterValidRange">لطفاً یک محدوده معتبر وارد کنید</string>
-    <string name="strMsgTranslFailedToDownload" formatted="false">\"%1$s\" دانلود نشد.</string>
-    <string name="strMsgTranslDownloaded" formatted="false">دانلود شده: \"%1$s\".</string>
+    <string name="strMsgTranslFailedToDownload" formatted="false">"%1$s" دانلود نشد.</string>
+    <string name="strMsgTranslDownloaded" formatted="false">دانلود شده: "%1$s".</string>
     <string name="strDescClose">بستن</string>
     <string name="strMsgNoInternetLong">اینترنت وصل نیست. مطمئن شوید Wi-Fi یا داده تلفن همراه روشن است، سپس دوباره امتحان کنید.</string>
     <string name="strMsgSomethingWrong">مشکلی پیش آمد!</string>
@@ -201,7 +184,6 @@
     <string name="library">کتابخانه</string>
     <string name="strTextPleaseWait">لطفا صبر کنید…</string>
     <string name="strAyatulKursi">آیت الکرسی</string>
-    <string name="strTitleOops">اوه!</string>
     <string name="strMsgUpdateAvailable2Continue">برای ادامه، لطفاً برنامه را به‌روزرسانی کنید.</string>
     <string name="whats_new">تغییرات جدید</string>
     <plurals name="nUpdates">
@@ -210,7 +192,6 @@
     </plurals>
     <string name="strLabelAllChapters">همه فصل ها</string>
     <string name="strMsgTranslNoneSelected">ترجمه ای انتخاب نشده است. برای یافتن ترجمه ها به تنظیمات بروید.</string>
-    <string name="strDescAddToBookmarks">افزودن به نشانک ها</string>
     <string name="strDescGoBack">برگرد</string>
     <string name="strMsgReferenceInQuran" formatted="false">%1$s در قرآن</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">آیات مربوط به %1$s در %2$d مکان یافت شد.</string>
@@ -227,7 +208,6 @@
     <string name="strTitleSelectTafsir">انتخاب تفسیر</string>
     <string name="strPreviewTextTransl">به نام الله بخشندۀ مهربان</string>
     <string name="onboardDescTranslations">همیشه می توانید بعداً این را تغییر دهید. می توانید ترجمه های بیشتری را از تنظیمات دانلود کنید.</string>
-    <string name="strTitleReadTafsirOfVerse" formatted="false">تفسیر آیه %1$d را بخوانید</string>
     <string name="lastCrashLog">آخرین گزارش خرابی</string>
     <string name="msgDeleteTranslation" formatted="false">%1$s
     \n %2$s
@@ -248,7 +228,6 @@
     <string name="recitationCanBeFreedUp" formatted="false">%1$d فایل تلاوت ذخیره شده از %2$d تلاوت کننده را می توان آزاد کرد.</string>
     <string name="tafseerCanBeFreedUp" formatted="false">%1$d تفسیر ذخیره شده قابل پاکسازی است.</string>
     <string name="msgRecitationCleanup" formatted="false">تمام تلاوت ذخیره شده از %1$s حذف خواهد شد. برای حذف جداگانه تلاوت‌ها بر اساس سوره، به تنظیمات بروید.</string>
-    <string name="nScriptsAndFonts" formatted="false">%1$d اسکریپت و %2$d قلم</string>
     <string name="noFootnotesForThisVerse">هیچ پاورقی برای این آیه وجود ندارد.</string>
     <string name="github">گیتهاب</string>
     <string name="msgVerseReminderNotifPermission">برای فعال کردن یادآوری آیه، مجوز اعلان لازم است.</string>
@@ -256,7 +235,6 @@
     <string name="titleStorageCleanup">پاکسازی ذخیره سازی</string>
     <string name="labelFreeUpSpace">فضا را آزاد کنید</string>
     <string name="titleRecitationCleanup">تلاوت حذف شود؟</string>
-    <string name="nFiles" formatted="false">%1$d فایل ها</string>
     <string name="nothingToCleanup">چیزی برای تمیز کردن وجود ندارد.</string>
     <string name="titleScriptCleanup">اسکریپت حذف شود؟</string>
     <string name="msgScriptCleanup" formatted="false">اسکریپت %1$s و تمام فونت های ذخیره شده آن حذف خواهند شد. برای استفاده از آنها باید دوباره دانلود کنید.</string>
@@ -300,7 +278,6 @@
     <string name="strLabelDownloaded">دانلود شده</string>
     <string name="strTitleDeleteTafsir">حذف تفسیر؟</string>
     <string name="strMsgDeleteTafsir" formatted="false">آیا مطمئن هستید که می‌خواهید «%1$s» را حذف کنید؟ این کار داده‌های تفسیر دانلود شده را از دستگاه شما پاک می‌کند.</string>
-    <string name="strLabelAll">همه</string>
     <string name="strLabelPrevious">قبلی</string>
     <string name="nextChapter">سوره بعدی</string>
     <string name="previousChapter">سوره قبلی</string>
@@ -308,7 +285,6 @@
     <string name="previousJuz">جزء قبلی</string>
     <string name="nextHizb">حزب بعدی</string>
     <string name="previousHizb">حزب قبلی</string>
-    <string name="strLabelRukuNo" formatted="false">رکوع %1$d</string>
     <string name="endOfPageNo" formatted="false">پایان صفحه %1$d</string>
     <string name="endOfRukuNo" formatted="false">پایان رکوع %1$d</string>
     <string name="endOfRubNo" formatted="false">پایان ربع %1$d</string>
@@ -332,11 +308,8 @@
     <string name="recitationDownloadAllComplete">تمامی سوره‌ها دانلود شدند</string>
     <string name="recitationDownloadConfirmTitle">دانلود قرائت‌ها</string>
     <string name="recitationDownloadConfirmMessage">آیا می‌خواهید تمام سوره‌ها را برای این قاری دانلود کنید؟ این کار ممکن است فضای ذخیره‌سازی و داده قابل توجهی مصرف کند.</string>
-    <string name="recitationDownloadSomeFailed">برخی سوره‌ها دانلود نشدند. برای تلاش مجدد جهت دانلود سوره‌های باقی‌مانده، روی «تلاش مجدد» بزنید.</string>
     <string name="recitationDownloadWaitForOtherReciter">قاری دیگری در حال دانلود است. قبل از شروع دانلود جدید، منتظر بمانید تا تمام شود یا آن را لغو کنید.</string>
     <string name="recitationBulkDownloadNotifProgress" formatted="false">%1$d / %2$d سوره دانلود شد</string>
-    <string name="recitationBulkEnqueueNotifTitle">آماده‌سازی دانلود قرائت‌ها</string>
-    <string name="recitationBulkEnqueueNotifText" formatted="false">%1$s — %2$d از %3$d در صف قرار گرفت</string>
     <string name="playbackCount">تعداد پخش</string>
     <string name="titleRecitationGroupSize">تعداد آیات در هر گروه</string>
     <string name="msgRecitationGroupSize">انتخاب کنید که چه تعداد آیه قرآن قبل از شروع ترجمه پخش شود. مثال: اگر عدد ۳ را انتخاب کنید، ۳ آیه قرآن پخش شده و سپس ترجمه‌های آن‌ها پخش می‌شود.</string>
@@ -367,7 +340,6 @@
     <string name="titleExportData">پشتیبان‌گیری و بازیابی</string>
     <string name="noResults">بدون نتیجه</string>
     <string name="onboardDescTafsir">یک تفسیر را برای مطالعه در کنار آیات انتخاب کنید. می‌توانید تفاسیر را در تنظیمات مدیریت و دانلود کنید.</string>
-    <string name="labelTransliteration">نویسه‌گردانی (فینگلیش)</string>
     <string name="favourites">علاقه‌مندی‌ها</string>
     <string name="strMsgSearchHistoryDeleteAll">تمامی تاریخچه جستجو حذف خواهد شد.</string>
     <string name="labelExport">خروجی گرفتن</string>
@@ -401,7 +373,6 @@
     <string name="backupFailed">این پشتیبان خوانده نشد.</string>
     <string name="backupUnsupportedVersion">این پشتیبان از نسخهٔ جدیدتر برنامه است.</string>
     <string name="backupTooLarge">این فایل پشتیبان برای باز کردن خیلی بزرگ است.</string>
-    <string name="desc_votd_widget">دریافت یک آیه جدید در هر روز</string>
     <string name="autoScroll">پیمایش خودکار</string>
     <string name="startAutoScroll">شروع پیمایش خودکار</string>
     <string name="stopAutoScroll">توقف پیمایش خودکار</string>
@@ -489,7 +460,6 @@
     <string name="filterTranslationsEmpty">هنوز ترجمه‌ای دانلود نشده است.</string>
     <string name="wbwAudioTimingsCouldNotLoad">زمان‌بندی کلمات بارگذاری نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.</string>
     <string name="wbwAudioCouldNotPlay">پخش صوت کلمه ممکن نشد.</string>
-    <string name="wbwAudioDownloadHint">برای گوش‌دادن آفلاین و پخش روان‌تر، صوت کلمه‌به‌کلمه را دانلود کنید.</string>
     <string name="wbwAudio">صوت کلمه‌به‌کلمه</string>
     <string name="wbwAudioDownloadAll">دانلود همه</string>
     <string name="wbwAudioDownloadAllConfirm">صوت تلاوت کلمه‌به‌کلمه همه سوره‌ها دانلود شود؟ این کار ممکن است حجم زیادی از حافظه و دیتای موبایل مصرف کند.</string>
@@ -501,15 +471,11 @@
     <string name="estimatedSize" formatted="false">حجم تخمینی: %1$s</string>
     <string name="msgPreparingPrebuiltAtlas">در حال آماده‌سازی متن قرآن برای اولین بار. این کار چند ثانیه طول می‌کشد.</string>
     <string name="create">ایجاد</string>
-    <string name="strLabelManage">مدیریت</string>
     <string name="update_note">ویرایش یادداشت</string>
     <string name="updateAvailable">به‌روزرسانی موجود است</string>
     <string name="recitationDownloadUpdateConfirmTitle">به‌روزرسانی تلاوت‌ها</string>
     <string name="recitationDownloadUpdateConfirmMessage">نسخهٔ جدیدتری از صوت این قاری موجود است. با به‌روزرسانی، سوره‌های دانلودشده جایگزین می‌شوند.</string>
-    <string name="recitationDownloadBannerUpdateAvailable">برای تلاوت‌های دانلودشده به‌روزرسانی موجود است.</string>
     <string name="continue_reading">ادامهٔ مطالعه</string>
-    <string name="recitationPlayer">پخش‌کنندهٔ تلاوت</string>
-    <string name="desc_recitation_player_widget">تلاوت قرآن را از صفحهٔ اصلی کنترل کنید</string>
     <string name="my_collections">مجموعه‌های من</string>
     <string name="add_to_collection">افزودن به مجموعه</string>
     <string name="remove_from_collection">حذف از مجموعه</string>
@@ -580,11 +546,4 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">ظاهر</string>
     <string name="startHomeTab">زبانه شروع هنگام اجرا</string>
-    <string name="script_indopak">هند پاک</string>
-    <string name="script_uthmani_hafs">عثمانی حفص</string>
-    <string name="script_kfqpc_v1">کینگ فهد کمپلکس V1</string>
-    <string name="script_kfqpc_v2">کینگ فهد کمپلکس V2</string>
-    <string name="script_kfqpc_v4">کینگ فهد کمپلکس V4 (Tajweed)</string>
-    <string name="script_variant_indopak_15">هند پاک ۱۵ خط</string>
-    <string name="script_variant_indopak_16">هند پاک ۱۶ خط</string>
 </resources>

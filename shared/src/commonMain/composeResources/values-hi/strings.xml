@@ -2,7 +2,7 @@
 <resources>
     <string name="honorificMuhammad">ﷺ</string>
     <string name="honorificProphet">अलैहिस सलाम</string>
-    <string name="prophetAdam">\'आदम</string>
+    <string name="prophetAdam">'आदम</string>
     <string name="prophetAlyasaa">अल-यासा</string>
     <string name="prophetAyyub">अय्यूब</string>
     <string name="prophetDawud">दाऊद</string>
@@ -80,12 +80,9 @@
     <string name="strTitleVerseOptions">आयत विकल्प</string>
     <string name="strTitleVerseRecitation">आयत की तिलावत</string>
     <string name="strTitleReaderVerseInformation" formatted="false">सूरह %1$s : %2$d</string>
-    <string name="strTitleGotoVerseNo" formatted="false">आयत %1$d पर जाएं</string>
-    <string name="strTitleReadVerseRange" formatted="false">%1$d से %2$d आयतें पढ़ें</string>
     <string name="strTitleReaderTextSizeArabic">अरबी का आकार</string>
     <string name="strTitleReaderTextSizeTransl">अनुवाद का आकार</string>
     <string name="strTitleSettings">सेटिंग्स</string>
-    <string name="strTitleBookmark">बुकमार्क</string>
     <string name="strTitleSendFeedback">फीडबैक भेजें</string>
     <string name="strTitleHelpSupport">मदद एवं सहायता</string>
     <string name="strTitleAboutUs">हमारे बारे में</string>
@@ -101,7 +98,7 @@
     <string name="strTitleTranslations">अनुवाद</string>
     <string name="strTitleDownloadTranslations">डाउनलोड</string>
     <string name="strTitleSelectReciter">क़ारी चुनें</string>
-    <string name="strTitleBookmarkDeleteAll">सभी बुकमार्क्स हटायें\?</string>
+    <string name="strTitleBookmarkDeleteAll">सभी बुकमार्क्स हटायें?</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">%1$d बुकमार्क्स हटायें?</string>
     <string name="strTitleTranslDelete">अनुवाद डिलीट करें?</string>
     <string name="strTitleShareVerse">आयत साझा करें</string>
@@ -121,27 +118,22 @@
     <string name="strTitleChapInfoPages">पन्ने</string>
     <string name="strTitleChapInfoRevOrder">रहस्योद्घाटन क्रम</string>
     <string name="strTitleChapInfoRevType">रहस्योद्घाटन प्रकार</string>
-    <string name="strMsgChapInfoFailedLoad">सूरा जानकारी लोड करने में विफल। बाद में पुन: प्रयास करें।</string>
     <string name="strTitleAppSettings">एप्प सेटिंग्स</string>
     <string name="strTitleReaderSettings">रीडर सेटिंग्स</string>
     <string name="strTitleAppLanguage">एप्प भाषा</string>
     <string name="strTitleTheme">थीम</string>
-    <string name="strTitleNoInternet">इंटरनेट नहीं है</string>
     <string name="strLabelPlay">प्ले</string>
     <string name="strLabelPause">पाऊस</string>
     <string name="strLabelBookmark">बुकमार्क करें</string>
-    <string name="strLabelRemoveBookmark">बुकमार्क हटायें</string>
     <string name="strLabelShare">साझा करें</string>
     <string name="strLabelReport">रिपोर्ट</string>
     <string name="continue_reading_2">पढ़ना जारी करें »</string>
     <string name="strLabelOrder">क्रम</string>
     <string name="strLabelSelectedCount" formatted="false">%1$d चुना गया</string>
-    <string name="strLabelMoreTranslations" formatted="false">+%1$d और अनुवाद</string>
     <string name="strLabelSelectVerse">आयत चुनें</string>
     <string name="strLabelCurrentVerse">वर्तमान आयत</string>
     <string name="strLabelVerseRange">आयत रेंज</string>
     <string name="strLabelSelectTranslations">अनुवाद चुनें</string>
-    <string name="strLabelSelectTranslation">अनुवाद चुनें</string>
     <string name="strLabelWhatsappStyling">व्हाट्सप्प स्टाइलिंग</string>
     <string name="strLabelIncludeArabic">अरबी शामिल करें</string>
     <string name="strLabelIncludeFootnotes">फुटनोट शामिल करें</string>
@@ -167,21 +159,13 @@
     <string name="strMsgBookmarkDeleteAll">सभी बुकमार्क्स हटायें जाएंगे।</string>
     <string name="strMsgBookmarkDate" formatted="false">%1$s %2$s बजे</string>
     <string name="strMsgBookmarkDateToday" formatted="false">आज %1$s बजे</string>
-    <string name="strMsgHistoryRemove">हिस्ट्री से हटायें?</string>
-    <string name="strMsgHistoryRemoved" formatted="false">“%1$s” इतिहास से हटा दिया गया</string>
-    <string name="strMsgSearchMultResultsFound" formatted="false">%1$s मे कुल परिणाम मिलें: %2$d</string>
-    <string name="strMsgSearchOneResultFoundIn" formatted="false">%1$s मे सिर्फ एक परिणाम मिला</string>
-    <string name="strMsgSearchNoResultsFoundIn" formatted="false">%1$s मे कोई परिणाम नहीं मिला। कृपया सर्च फिलटर्स की जांच करें या किसी अन्य अनुवाद में खोजें।</string>
     <string name="strMsgSearchNoResultsFound">कोई परिणाम नहीं मिला। कृपया सर्च फिलटर्स की जांच करें या किसी अन्य अनुवाद में खोजें।</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">कोई परिणाम नहीं मिला। कृपया सर्च फिलटर्स की जांच करें।</string>
-    <string name="strMsgSearchWordPart">शब्द भाग भी खोजें</string>
-    <string name="strMsgSearchWordPartExample">उदाहरण: \'इंसानियत\' में \'इंसान\'</string>
     <string name="strMsgShareRange" formatted="false">%1$d–%2$d के बीच का रेंज लिखे</string>
     <string name="strMsgEnterValidRange">कृपया एक मान्य रेंज दर्ज करें</string>
     <string name="strMsgTranslFailedToDownload" formatted="false">“%1$s” डाउनलोड करने में विफल।</string>
     <string name="strMsgTranslDownloaded" formatted="false">डाउनलोड किया गया: “%1$s”।</string>
     <string name="strMsgTranslNoneSelected">कोई अनुवाद नहीं चुना गया है। अनुवाद ढूंढने के लिए सेटिंग में जाएं।</string>
-    <string name="strDescAddToBookmarks">बुकमार्क्स में जोड़ें</string>
     <string name="strDescGoBack">पीछे जाएं</string>
     <string name="strDescClose">बंद करें</string>
     <string name="strDescVerseNoWithChapter" formatted="false">सूरह संख्या %1$s, आयत संख्या %2$d।</string>
@@ -196,7 +180,6 @@
     <string name="strTextPleaseWait">कृपया प्रतीक्षा करें…</string>
     <string name="strAyatulKursi">आयतुल कुर्सी</string>
     <string name="strTitleInfo">सूचना!</string>
-    <string name="strTitleOops">उफ़!</string>
     <string name="strMsgUpdateAvailable2Continue">जारी रखने के लिए कृपया ऐप को अपडेट करें।</string>
     <string name="whats_new">नया क्या है</string>
     <plurals name="nUpdates">
@@ -204,8 +187,6 @@
         <item quantity="other">%1$d अपडेट</item>
     </plurals>
     <string name="strLabelAllChapters">सभी सूरह</string>
-    <string name="strLabelQuickLinks">क्विक लिंक</string>
-    <string name="strLabelLater">बाद में</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">एक बार में अधिकतम %1$d अनुवादों का चयन किया जा सकता है। कृपया दूसरे को चुनने से पहले एक को अचयनित करें। यह प्रदर्शन में कमी से बचने के लिए है।।</string>
     <string name="strTitleBookmarkDeleteThis">यह बुकमार्क हटाएं?</string>
     <string name="strTitleReadHistory">हाल ही में पढ़ा</string>
@@ -216,7 +197,7 @@
     <string name="strMsgReferenceFoundPlaces" formatted="false">%1$s से सम्बंधित आयात कुल %2$d स्थानों पर मिले।</string>
     <string name="strMsgReferenceDuas">क़ुरआन से कुछ दुआएं इकट्ठी की हैं।</string>
     <string name="strTitleRecitations">तिलावत</string>
-    <string name="titleDownloadScriptResources">इस स्क्रिप्ट के लिए संसाधन डाउनलोड करें\?</string>
+    <string name="titleDownloadScriptResources">इस स्क्रिप्ट के लिए संसाधन डाउनलोड करें?</string>
     <string name="msgDownloadKFQPCResources">इस स्क्रिप्ट का उपयोग करने से पहले निम्नलिखित संसाधनों को डाउनलोड करने की आवश्यकता है:</string>
     <string name="msgDownloadFontsSize" formatted="false">डाउनलोड आकार: ~%1$dMB\nडाउनलोड के बाद, ऐप लगभग ~%2$dMB उपयोग करेगा।</string>
     <string name="msgDownloadingFonts">फोंट्स डाउनलोड हो रही है</string>
@@ -247,10 +228,8 @@
     <string name="verseSyncOff">आयत सिंक: बंद</string>
     <string name="msgScriptCleanup" formatted="false">%1$s स्क्रिप्ट और इसके सभी डाउनलोड किए गए फ़ॉन्ट हटा दिए जाएँगे। इनका उपयोग करने के लिए आपको पुनः डाउनलोड करना होगा।</string>
     <string name="msgRecitationCleanup" formatted="false">%1$s के सभी डाउनलोड किए तिलावत हटा दिए जाएंगे। सूरह द्वारा व्यक्तिगत रूप से तिलावत को हटाने के लिए, सेटिंग्स में जाएं।</string>
-    <string name="titleRecitationCleanup">तिलावत हटाना चाहते हैं\?</string>
-    <string name="titleScriptCleanup">स्क्रिप्ट मिटाना चाहते हैं\?</string>
-    <string name="nFiles" formatted="false">%1$d फ़ाइलें</string>
-    <string name="nScriptsAndFonts" formatted="false">%1$d स्क्रिप्ट और %2$d फ़ॉन्ट</string>
+    <string name="titleRecitationCleanup">तिलावत हटाना चाहते हैं?</string>
+    <string name="titleScriptCleanup">स्क्रिप्ट मिटाना चाहते हैं?</string>
     <string name="nothingToCleanup">साफ करने के लिए कुछ भी नहीं है।</string>
     <string name="inPlaces" formatted="false">%1$s में</string>
     <string name="inPlacesMore" formatted="false">%1$s और %2$d अधिक में</string>
@@ -258,7 +237,6 @@
     <string name="onboardDescTheme">आप इसे बाद में कभी भी बदल सकते हैं।</string>
     <string name="onboardDescTranslations">आप इसे बाद में कभी भी बदल सकते हैं। आप सेटिंग से और अनुवाद डाउनलोड कर सकते हैं।</string>
     <string name="noFootnotesForThisVerse">इस आयत के लिए कोई पादटिप्पणी नहीं है।</string>
-    <string name="strTitleReadTafsirOfVerse" formatted="false">आयत %1$d की तफ़सीर पढ़ें</string>
     <string name="strTitleSelectTafsir">तफ़सीर का चयन करें</string>
     <string name="titleReaderTextSizeTafsir">तफ़सीर टेक्स्ट साइज</string>
     <string name="labelArabic">अरबी</string>
@@ -299,7 +277,6 @@
     <string name="msgArabicTextToggle">इस सुविधा को अक्षम करने से कुरान की आयतें पूरे ऐप से छिप जाएंगी।</string>
     <string name="titleKeepScreenOnWhileReading">पढ़ते समय स्क्रीन चालू रखें</string>
     <string name="msgKeepScreenOnWhileReading">रीडर खुला होने पर स्क्रीन बंद नहीं होगी। बैटरी बचाने के लिए इसे बंद करें।</string>
-    <string name="desc_votd_widget">हर दिन एक नया आयात प्राप्त करें</string>
     <string name="autoScroll">स्वतः स्क्रॉल</string>
     <string name="startAutoScroll">स्वतः स्क्रॉल प्रारंभ करें</string>
     <string name="autoScrollSpeed">गति सेट करें</string>
@@ -351,11 +328,8 @@
     <string name="recitationDownloadAllComplete">सभी अध्याय डाउनलोड हो गए</string>
     <string name="recitationDownloadConfirmTitle">तिलावत डाउनलोड करें</string>
     <string name="recitationDownloadConfirmMessage">क्या आप इस कारी के सभी अध्याय डाउनलोड करना चाहते हैं? इसमें काफी स्टोरेज और डेटा इस्तेमाल हो सकता है।</string>
-    <string name="recitationDownloadSomeFailed">कुछ चैप्टर फ़ेल हो गए। छूटे हुए चैप्टर को फिर से लाइन में लगाने के लिए \'रिट्राई\' पर टैप करें।</string>
     <string name="recitationDownloadWaitForOtherReciter">एक दूसरा कारी पहले से ही डाउनलोड हो रहा है। नया डाउनलोड शुरू करने से पहले, उसके पूरा होने का इंतज़ार करें या उसे रद्द कर दें।</string>
     <string name="recitationBulkDownloadNotifProgress" formatted="false">%1$d / %2$d अध्याय डाउनलोड किए गए</string>
-    <string name="recitationBulkEnqueueNotifTitle">तिलावत की डाउनलोडिंग तैयार किए जा रहे हैं</string>
-    <string name="recitationBulkEnqueueNotifText" formatted="false">%1$s — %3$d में से %2$d कतार में</string>
     <string name="playbackCount">प्लेबैक गिनती</string>
     <string name="titleRecitationGroupSize">कुरान की आयतों के समूह का आकार</string>
     <string name="msgRecitationGroupSize">चुनें कि अनुवाद शुरू होने से पहले कुरान की कितनी आयतें चलेंगी। उदाहरण: यदि आप 3 चुनते हैं, तो कुरान की 3 आयतें बजेंगी, और उसके बाद उनका अनुवाद होगा।</string>
@@ -406,7 +380,6 @@
     <string name="translationHelp">क्या आपको अपनी भाषा नहीं दिख रही? इसे अनुवाद करने या बेहतर बनाने में मदद करें, और इसे ज़्यादा लोगों तक पहुँचाएँ!</string>
     <string name="learnMore">और अधिक जानें</string>
     <string name="clear">साफ़ करें</string>
-    <string name="strLabelAll">सभी</string>
     <string name="strLabelPrevious">पिछला</string>
     <string name="nextChapter">अगली सूरह</string>
     <string name="previousChapter">पिछली सूरह</string>
@@ -414,7 +387,6 @@
     <string name="previousJuz">पिछला पारा</string>
     <string name="nextHizb">अगला हिज़्ब</string>
     <string name="previousHizb">पिछला हिज़्ब</string>
-    <string name="strLabelRukuNo" formatted="false">रुकू %1$d</string>
     <string name="endOfPageNo" formatted="false">पृष्ठ %1$d का अंत</string>
     <string name="endOfRukuNo" formatted="false">रुकू %1$d का अंत</string>
     <string name="endOfRubNo" formatted="false">रूब %1$d का अंत</string>
@@ -443,7 +415,6 @@
     <string name="search_match_exact_phrase_desc">शब्दों को उसी क्रम में खोजें, जैसे “पुनरुत्थान का दिन”।</string>
     <string name="textPreparingAudio">ऑडियो तैयार हो रहा है…</string>
     <string name="noResults">कोई परिणाम नहीं</string>
-    <string name="labelTransliteration">लिप्यंतरण</string>
     <string name="strMsgSearchHistoryDeleteAll">सभी सर्च हिस्ट्री हटा दी जाएगी।</string>
     <string name="wordByWord">शब्द-दर-शब्द</string>
     <string name="selectWbwLanguage">भाषा चुने</string>
@@ -492,7 +463,6 @@
     <string name="filterTranslationsEmpty">अभी तक कोई अनुवाद डाउनलोड नहीं हुआ।</string>
     <string name="wbwAudioTimingsCouldNotLoad">शब्दों की टाइमिंग लोड नहीं हो सकी। कनेक्शन जांचें और फिर कोशिश करें।</string>
     <string name="wbwAudioCouldNotPlay">शब्द का ऑडियो चलाया नहीं जा सका।</string>
-    <string name="wbwAudioDownloadHint">ऑफलाइन सुनने और ज्यादा स्मूथ प्लेबैक के लिए शब्द-दर-शब्द ऑडियो डाउनलोड करें।</string>
     <string name="wbwAudio">शब्द-दर-शब्द ऑडियो</string>
     <string name="wbwAudioDownloadAll">सब डाउनलोड करें</string>
     <string name="wbwAudioDownloadAllConfirm">क्या सभी सूरह का शब्द-दर-शब्द तिलावत ऑडियो डाउनलोड करना है? इससे काफी स्टोरेज और मोबाइल डेटा खर्च हो सकता है।</string>
@@ -504,15 +474,11 @@
     <string name="estimatedSize" formatted="false">अनुमानित आकार: %1$s</string>
     <string name="msgPreparingPrebuiltAtlas">पहली बार क़ुरआन की लिपि तैयार की जा रही है। इसमें कुछ सेकंड लग सकते हैं।</string>
     <string name="create">बनाएँ</string>
-    <string name="strLabelManage">प्रबंधित करें</string>
     <string name="update_note">नोट अपडेट करें</string>
     <string name="updateAvailable">अपडेट उपलब्ध है</string>
     <string name="recitationDownloadUpdateConfirmTitle">तिलावत अपडेट करें</string>
     <string name="recitationDownloadUpdateConfirmMessage">इस क़ारी की नई ऑडियो उपलब्ध है। अपडेट करने पर डाउनलोड किए अध्याय बदल जाएँगे।</string>
-    <string name="recitationDownloadBannerUpdateAvailable">डाउनलोड की गई तिलावत के लिए अपडेट उपलब्ध है।</string>
     <string name="continue_reading">पढ़ना जारी रखें</string>
-    <string name="recitationPlayer">तिलावत प्लेयर</string>
-    <string name="desc_recitation_player_widget">होम स्क्रीन से क़ुरआन की तिलावत चलाएँ</string>
     <string name="my_collections">मेरे संग्रह</string>
     <string name="add_to_collection">संग्रह में जोड़ें</string>
     <string name="remove_from_collection">संग्रह से हटाएँ</string>
@@ -583,11 +549,4 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">दिखावट</string>
     <string name="startHomeTab">लॉन्च पर शुरुआती टैब</string>
-    <string name="script_indopak">इंडो पाक</string>
-    <string name="script_uthmani_hafs">उशमानी हफ्स</string>
-    <string name="script_kfqpc_v1">किंग फहद कॉम्प्लेक्स V1</string>
-    <string name="script_kfqpc_v2">किंग फहद कॉम्प्लेक्स V2</string>
-    <string name="script_kfqpc_v4">किंग फहद कॉम्प्लेक्स V4 (Tajweed)</string>
-    <string name="script_variant_indopak_15">इंडोपाक 15 पंक्तियाँ</string>
-    <string name="script_variant_indopak_16">इंडोपाक 16 पंक्तियाँ</string>
 </resources>

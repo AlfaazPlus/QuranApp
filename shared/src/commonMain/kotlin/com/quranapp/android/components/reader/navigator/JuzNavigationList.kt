@@ -65,20 +65,20 @@ fun JuzNavigationList(
 
     val mushafSession by readerVm.mushafSession.collectAsState()
     val currentPageNo = mushafSession.currentPageNo
-    val currentMushafId = mushafSession.layout.toMushafId()
+    val currentLayoutId = mushafSession.layout.layoutId()
 
     val activeJuzNo by produceState<Int?>(
         juzViewState?.juzNo,
         juzViewState?.juzNo,
         currentPageNo,
-        currentMushafId
+        currentLayoutId
     ) {
         value = when {
             juzViewState?.juzNo != null && readerMode == ReaderMode.VerseByVerse -> juzViewState.juzNo
 
             currentPageNo != null -> {
                 readerVm.repository.getJuzForMushafPages(
-                    currentMushafId,
+                    currentLayoutId,
                     listOf(currentPageNo)
                 )[currentPageNo]
                     ?.takeIf { it > 0 }

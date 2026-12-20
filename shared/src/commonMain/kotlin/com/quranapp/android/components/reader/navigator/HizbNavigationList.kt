@@ -49,19 +49,19 @@ fun HizbNavigationList(
 
     val mushafSession by readerVm.mushafSession.collectAsState()
     val currentPageNo = mushafSession.currentPageNo
-    val currentMushafId = mushafSession.layout.toMushafId()
+    val currentLayoutId = mushafSession.layout.layoutId()
     val activeHizbNo by produceState<Int?>(
         hizbViewState?.hizbNo,
         hizbViewState?.hizbNo,
         currentPageNo,
-        currentMushafId
+        currentLayoutId
     ) {
         value = when {
             hizbViewState?.hizbNo != null && readerMode == ReaderMode.VerseByVerse -> hizbViewState.hizbNo
 
             currentPageNo != null -> {
                 readerVm.repository.getHizbForMushafPages(
-                    currentMushafId,
+                    currentLayoutId,
                     listOf(currentPageNo)
                 )[currentPageNo]
                     ?.lastOrNull()

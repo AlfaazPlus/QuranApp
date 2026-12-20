@@ -356,12 +356,7 @@
               "minLength": 1
             },
             "scriptVariantId": {
-              "type": "string",
-              "enum": [
-                "",
-                "indopak_16",
-                "indopak_15"
-              ]
+              "type": "string"
             }
           }
         },

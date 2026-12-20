@@ -74,21 +74,21 @@ fun ChapterNavigatorList(
         readerVm.uiState.collectAsState().value.viewType as? ReaderViewType.Chapter
 
     val mushafSession by readerVm.mushafSession.collectAsState()
-    val currentMushafId = mushafSession.layout.toMushafId()
+    val currentLayoutId = mushafSession.layout.layoutId()
     val currentPageNo = mushafSession.currentPageNo
 
     val activeChapterNo by produceState<Int?>(
         chapterViewState?.chapterNo,
         chapterViewState?.chapterNo,
         currentPageNo,
-        currentMushafId
+        currentLayoutId
     ) {
         value = when {
             chapterViewState?.chapterNo != null && readerMode == ReaderMode.VerseByVerse -> chapterViewState.chapterNo
 
             currentPageNo != null -> {
                 val firstAyahId = readerVm.repository.getFirstAyahIdOnPage(
-                    currentMushafId, currentPageNo
+                    currentLayoutId, currentPageNo
                 )
 
                 firstAyahId?.let { QuranMeta.getVerseNoFromAyahId(it).first }

@@ -10,6 +10,7 @@ import com.quranapp.android.db.entities.quran.MushafMapEntity
 import com.quranapp.android.db.entities.quran.NavigationType
 import com.quranapp.android.db.entities.quran.SurahEntity
 import com.quranapp.android.db.entities.wbw.WbwWordEntity
+import com.quranapp.android.db.quran.ScriptRegistry
 import com.quranapp.android.db.relations.NavigationUnit
 import com.quranapp.android.db.relations.NavigationUnitRange
 import com.quranapp.android.db.relations.SurahWithLocalizations
@@ -18,7 +19,7 @@ import com.quranapp.android.locale.appFallbackLanguageCodes
 import com.quranapp.android.preferences.ReaderPreferences
 import com.quranapp.android.search.SearchNormalizer
 import com.quranapp.android.utils.quran.QuranMeta
-import com.quranapp.android.utils.reader.toQuranMushafId
+import com.quranapp.android.utils.reader.layoutScriptId
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 
@@ -27,54 +28,116 @@ private val SURAH_WHITESPACE_REGEX = Regex("\\s+")
 
 class QuranRepository(
     private val database: QuranDatabase,
-    private val extDatabase: ExternalQuranDatabase
+    private val extDatabase: ExternalQuranDatabase,
+    private val scriptRegistry: ScriptRegistry,
 ) {
     companion object {
         private const val ARBITRARY_BATCH_CHUNK_SIZE = 400
         private const val MAX_SURAH_SEARCH_RESULTS = 20
     }
 
-    private val mushafDao get() = database.mushafDao()
+    private val mushafDao get() = extDatabase.mushafDao()
     private val arabicSearchDao get() = database.arabicSearchDao()
     private val ayahDao get() = database.ayahDao()
-    private val ayahWordDao get() = database.ayahWordDao()
+    private val ayahWordDao get() = extDatabase.ayahWordDao()
     private val surahDao get() = database.surahDao()
     private val surahSearchDao get() = database.surahSearchDao()
     private val navigationDao get() = database.navigationDao()
     private val wbwDao get() = extDatabase.wbwDao()
     val extrasDao get() = database.extrasDao()
 
-    suspend fun getNumberOfPages(mushafId: Int): Int {
-        if (mushafId <= 0) return 0
-        return mushafDao.getMushaf(mushafId)?.noOfPages ?: 0
+    suspend fun resolveWordKey(scriptId: String): Int? =
+        scriptRegistry.wordKey(scriptId, create = false)
+
+    suspend fun resolveMushafId(scriptId: String): Int? =
+        scriptRegistry.mushafIdForLayoutKey(scriptId, create = false)
+
+    suspend fun getNumberOfPages(scriptId: String): Int {
+        val mushafId = resolveMushafId(scriptId) ?: return 0
+        return mushafDao.getNumberOfPages(mushafId) ?: 0
     }
 
-    suspend fun getPageLines(mushafId: Int, pageNo: Int): List<MushafMapEntity> {
-        if (mushafId <= 0 || pageNo <= 0) return emptyList()
+    suspend fun getPageLines(scriptId: String, pageNo: Int): List<MushafMapEntity> {
+        if (pageNo <= 0) return emptyList()
+        val mushafId = resolveMushafId(scriptId) ?: return emptyList()
         return mushafDao.getPageLines(mushafId, pageNo)
     }
 
     suspend fun getJuzForMushafPages(
-        mushafId: Int,
+        scriptId: String,
         pageNumbers: List<Int>,
     ): Map<Int, Int> {
-        if (mushafId <= 0 || pageNumbers.isEmpty()) return emptyMap()
+        if (pageNumbers.isEmpty()) return emptyMap()
 
-        return mushafDao.getJuzForPages(mushafId, pageNumbers)
-            .associate { it.pageNumber to it.juzNo }
+        val mushafId = resolveMushafId(scriptId) ?: return emptyMap()
+        val firstAyahs = mushafDao.getFirstStartAyahIdForPages(mushafId, pageNumbers)
+        if (firstAyahs.isEmpty()) return emptyMap()
+
+        val juzByAyahId = firstAyahs.map { it.startAyahId }.distinct()
+            .chunked(ARBITRARY_BATCH_CHUNK_SIZE)
+            .flatMap { ayahDao.getAyahsByIds(it) }
+            .associate { it.ayahId to it.juzNo }
+
+        val out = HashMap<Int, Int>(firstAyahs.size)
+        for (row in firstAyahs) {
+            juzByAyahId[row.startAyahId]?.let { out[row.pageNumber] = it }
+        }
+        return out
     }
 
     suspend fun getHizbForMushafPages(
-        mushafId: Int,
+        scriptId: String,
         pageNumbers: List<Int>,
     ): Map<Int, List<Int>> {
-        if (mushafId <= 0 || pageNumbers.isEmpty()) return emptyMap()
+        if (pageNumbers.isEmpty()) return emptyMap()
 
-        return mushafDao.getHizbForPages(mushafId, pageNumbers)
+        val mushafId = resolveMushafId(scriptId) ?: return emptyMap()
+        val pageAyahs = mushafDao.getDistinctStartAyahIdsForPages(
+            mushafId,
+            pageNumbers,
+        )
+        if (pageAyahs.isEmpty()) return emptyMap()
+
+        val hizbByAyahId = pageAyahs.map { it.startAyahId }.distinct()
+            .chunked(ARBITRARY_BATCH_CHUNK_SIZE)
+            .flatMap { ayahDao.getAyahsByIds(it) }
+            .associate { it.ayahId to it.hizbNo }
+
+        return pageAyahs
             .groupBy { it.pageNumber }
             .mapValues { (_, rows) ->
-                rows.map { it.hizbNo }.distinct().sorted()
+                rows.mapNotNull { hizbByAyahId[it.startAyahId] }.distinct().sorted()
             }
+    }
+
+    private suspend fun getPagesForAyahIds(
+        scriptId: String,
+        ayahIds: List<Int>,
+    ): Map<Int, Int> {
+        if (ayahIds.isEmpty()) return emptyMap()
+
+        val mushafId = resolveMushafId(scriptId) ?: return emptyMap()
+        val minAyahId = ayahIds.min()
+        val maxAyahId = ayahIds.max()
+        val mapRows = mushafDao.getMapRowsOverlappingAyahRange(
+            mushafId,
+            minAyahId,
+            maxAyahId,
+        )
+        if (mapRows.isEmpty()) return emptyMap()
+
+        val result = HashMap<Int, Int>(ayahIds.size)
+        for (ayahId in ayahIds) {
+            for (row in mapRows) {
+                val start = row.startAyahId ?: continue
+                val end = row.endAyahId ?: continue
+                if (ayahId in start..end) {
+                    result[ayahId] = row.pageNumber
+                    break
+                }
+            }
+        }
+        return result
     }
 
     suspend fun getSurah(
@@ -136,13 +199,12 @@ class QuranRepository(
 
         if (ayahs.isEmpty()) return null
 
-        val mushafId = scriptCode.toQuranMushafId(ReaderPreferences.getQuranScriptVariant())
+        val layoutId = layoutIdForScript(scriptCode)
         val ayahByVerse = ayahs.associateBy { it.ayahNo }
         val verseIds = ayahs.map { it.ayahId }
 
         val pageByAyahId = if (verseIds.isNotEmpty()) {
-            mushafDao.getPagesForAyahIds(mushafId, verseIds)
-                .associate { it.ayahId to it.pageNumber }
+            getPagesForAyahIds(layoutId, verseIds)
         } else {
             emptyMap()
         }
@@ -153,8 +215,9 @@ class QuranRepository(
             pageByVerse[a.ayahNo] = pageByAyahId[a.ayahId] ?: -1
         }
 
-        val wordsFlat = if (arabicEnabled && verseIds.isNotEmpty()) {
-            ayahWordDao.getWordsForAyahs(verseIds, scriptCode)
+        val wordKey = resolveWordKey(scriptCode)
+        val wordsFlat = if (arabicEnabled && verseIds.isNotEmpty() && wordKey != null) {
+            ayahWordDao.getWordsForAyahs(verseIds, wordKey)
         } else {
             emptyList()
         }
@@ -209,24 +272,21 @@ class QuranRepository(
 
         val surah = surahDao.getSurahWithLocalization(chapterNo) ?: return null
 
-        val mushafId = scriptCode.toQuranMushafId(ReaderPreferences.getQuranScriptVariant())
+        val layoutId = layoutIdForScript(scriptCode)
         val ayahByVerse = ayahs.associateBy { it.ayahNo }
         val verseIds = ayahs.map { it.ayahId }
 
-        val wordsFlat = if (arabicEnabled) {
+        val wordKey = resolveWordKey(scriptCode)
+        val wordsFlat = if (arabicEnabled && wordKey != null) {
             verseIds.chunked(ARBITRARY_BATCH_CHUNK_SIZE).flatMap { verseIdChunk ->
-                ayahWordDao.getWordsForAyahs(verseIdChunk, scriptCode)
+                ayahWordDao.getWordsForAyahs(verseIdChunk, wordKey)
             }
         } else emptyList()
 
         val wordsByAyahId = groupWordsByAyahIdWithLastFlags(wordsFlat)
 
         val pageByAyahId = if (verseIds.isNotEmpty()) {
-            verseIds.chunked(ARBITRARY_BATCH_CHUNK_SIZE)
-                .flatMap { verseIdChunk ->
-                    mushafDao.getPagesForAyahIds(mushafId, verseIdChunk)
-                }
-                .associate { it.ayahId to it.pageNumber }
+            getPagesForAyahIds(layoutId, verseIds)
         } else {
             emptyMap()
         }
@@ -256,20 +316,13 @@ class QuranRepository(
         verseNo: Int,
         scriptCode: String
     ): List<AyahWordEntity> {
-        val words = ayahWordDao.getWordsForAyah(chapterNo, verseNo, scriptCode)
-            .sortedBy { it.wordIndex }
-
-        val lastWordIndex = words.lastOrNull()?.wordIndex
-
-        return words.map {
-            it.apply {
-                isLastWordOfAyah = it.wordIndex == lastWordIndex
-            }
-        }
+        val ayahId = QuranMeta.getAyahId(chapterNo, verseNo)
+        return getWordsForAyahById(ayahId, scriptCode)
     }
 
     suspend fun getWordsForAyahById(ayahId: Int, scriptCode: String): List<AyahWordEntity> {
-        val words = ayahWordDao.getWordsForAyahById(ayahId, scriptCode)
+        val wordKey = resolveWordKey(scriptCode) ?: return emptyList()
+        val words = ayahWordDao.getWordsForAyahById(ayahId, wordKey)
             .sortedBy { it.wordIndex }
 
         val lastWordIndex = words.lastOrNull()?.wordIndex
@@ -319,12 +372,14 @@ class QuranRepository(
 
         if (startAyah > endAyah) return emptyList()
 
+        val wordKey = resolveWordKey(scriptCode) ?: return emptyList()
+
         if (startAyah == endAyah) {
             val lastWordIndex = if (wordCache != null) {
                 (wordCache[startAyah] ?: getWordsForAyahById(startAyah, scriptCode))
                     .lastOrNull()?.wordIndex
             } else {
-                ayahWordDao.getLastWordIndexForAyah(startAyah, scriptCode)
+                ayahWordDao.getLastWordIndexForAyah(startAyah, wordKey)
             }
 
             val words = if (wordCache != null) {
@@ -336,7 +391,7 @@ class QuranRepository(
             } else {
                 ayahWordDao.getWordsForAyahByIndexRange(
                     startAyah,
-                    scriptCode,
+                    wordKey,
                     startWi,
                     endWi,
                 )
@@ -376,7 +431,7 @@ class QuranRepository(
             } else {
                 val middleIds = middle.map { it.ayahId }
                 if (middleIds.isNotEmpty()) {
-                    val flat = ayahWordDao.getWordsForAyahs(middleIds, scriptCode)
+                    val flat = ayahWordDao.getWordsForAyahs(middleIds, wordKey)
                     val byId = groupWordsByAyahIdWithLastFlags(flat)
                     for (ayah in middle) {
                         byId[ayah.ayahId]?.mapTo(out) { it }
@@ -440,10 +495,10 @@ class QuranRepository(
             }
     }
 
-    suspend fun getOrderedSurahNosOnMushafPage(mushafId: Int, pageNo: Int): List<Int> {
-        if (mushafId <= 0 || pageNo <= 0) return emptyList()
+    suspend fun getOrderedSurahNosOnMushafPage(scriptId: String, pageNo: Int): List<Int> {
+        if (scriptId.isEmpty() || pageNo <= 0) return emptyList()
 
-        val rows = getPageLines(mushafId, pageNo)
+        val rows = getPageLines(scriptId, pageNo)
 
         val idsNeedingLookup = rows.mapNotNull { row ->
             if (row.surahNo != null && row.surahNo > 0) null
@@ -470,10 +525,10 @@ class QuranRepository(
     }
 
     suspend fun getChapterNamesOnMushafPage(
-        mushafId: Int,
+        scriptId: String,
         pageNo: Int,
     ): String {
-        val surahNos = getOrderedSurahNosOnMushafPage(mushafId, pageNo)
+        val surahNos = getOrderedSurahNosOnMushafPage(scriptId, pageNo)
         if (surahNos.isEmpty()) return ""
 
         val withLocs = surahDao.getSurahsWithLocalizationsByNos(surahNos)
@@ -488,10 +543,11 @@ class QuranRepository(
     }
 
     suspend fun getPageLinesGroupedForPages(
-        mushafId: Int,
+        scriptId: String,
         pageNumbers: List<Int>,
     ): Map<Int, List<MushafMapEntity>> {
-        if (mushafId <= 0 || pageNumbers.isEmpty()) return emptyMap()
+        if (pageNumbers.isEmpty()) return emptyMap()
+        val mushafId = resolveMushafId(scriptId) ?: return emptyMap()
         val rows = mushafDao.getPageLinesForPages(mushafId, pageNumbers)
         return rows.groupBy { it.pageNumber }
     }
@@ -602,7 +658,8 @@ class QuranRepository(
         }
 
         if (ids.isEmpty()) return emptyMap()
-        val flat = ayahWordDao.getWordsForAyahs(ids.toList(), scriptCode)
+        val wordKey = resolveWordKey(scriptCode) ?: return emptyMap()
+        val flat = ayahWordDao.getWordsForAyahs(ids.toList(), wordKey)
         return groupWordsByAyahIdWithLastFlags(flat)
     }
 
@@ -755,35 +812,55 @@ class QuranRepository(
         return result
     }
 
-    suspend fun getFirstPageOfChapter(chapterNo: Int, scriptCode: String? = null): Int? {
-        val mushafId = (scriptCode ?: ReaderPreferences.getQuranScript())
-            .toQuranMushafId(ReaderPreferences.getQuranScriptVariant())
+    suspend fun currentLayoutScriptId(scriptCode: String? = null): String {
+        val script = scriptCode ?: ReaderPreferences.getQuranScript()
+        return layoutIdForScript(script)
+    }
 
-        if (mushafId <= 0 || chapterNo <= 0) return null
+    private suspend fun layoutIdForScript(scriptCode: String): String {
+        val currentScript = ReaderPreferences.getQuranScript()
+        val variant = ReaderPreferences.getQuranScriptVariant()
+            ?.takeIf { scriptCode == currentScript }
+        return scriptCode.layoutScriptId(variant)
+    }
+
+    suspend fun getFirstPageOfChapter(chapterNo: Int, scriptCode: String? = null): Int? {
+        if (chapterNo <= 0) return null
+        val mushafId = resolveMushafId(currentLayoutScriptId(scriptCode)) ?: return null
 
         return mushafDao.getFirstPageOfChapter(mushafId, chapterNo)
     }
 
-    suspend fun getPageForVerse(surahNo: Int, ayahNo: Int, mushafId: Int): Int? {
-        if (mushafId <= 0 || surahNo <= 0 || ayahNo <= 0) return null
+    suspend fun getPageForVerse(surahNo: Int, ayahNo: Int, scriptId: String): Int? {
+        if (surahNo <= 0 || ayahNo <= 0) return null
+        val mushafId = resolveMushafId(scriptId) ?: return null
 
-        return mushafDao.getPageForVerse(mushafId, ayahId = QuranMeta.getAyahId(surahNo, ayahNo))
+        return mushafDao.getPageForVerse(
+            mushafId,
+            ayahId = QuranMeta.getAyahId(surahNo, ayahNo),
+        )
     }
 
     suspend fun getFirstPageOfJuz(juzNo: Int, scriptCode: String? = null): Int? {
-        val mushafId = (scriptCode ?: ReaderPreferences.getQuranScript())
-            .toQuranMushafId(ReaderPreferences.getQuranScriptVariant())
+        if (juzNo <= 0) return null
+        val mushafId = resolveMushafId(currentLayoutScriptId(scriptCode)) ?: return null
+        val ayahIds = ayahDao.getAyahsByJuz(juzNo).map { it.ayahId }
+        if (ayahIds.isEmpty()) return null
 
-        if (mushafId <= 0 || juzNo <= 0) return null
-        return mushafDao.getFirstPageOfJuz(mushafId, juzNo)
+        return ayahIds.chunked(ARBITRARY_BATCH_CHUNK_SIZE)
+            .mapNotNull { mushafDao.getFirstPageForAyahIds(mushafId, it) }
+            .minOrNull()
     }
 
     suspend fun getFirstPageOfHizb(hizbNo: Int, scriptCode: String? = null): Int? {
-        val mushafId = (scriptCode ?: ReaderPreferences.getQuranScript())
-            .toQuranMushafId(ReaderPreferences.getQuranScriptVariant())
+        if (hizbNo <= 0) return null
+        val mushafId = resolveMushafId(currentLayoutScriptId(scriptCode)) ?: return null
+        val ayahIds = ayahDao.getAyahsByHizb(hizbNo).map { it.ayahId }
+        if (ayahIds.isEmpty()) return null
 
-        if (mushafId <= 0 || hizbNo <= 0) return null
-        return mushafDao.getFirstPageOfHizb(mushafId, hizbNo)
+        return ayahIds.chunked(ARBITRARY_BATCH_CHUNK_SIZE)
+            .mapNotNull { mushafDao.getFirstPageForAyahIds(mushafId, it) }
+            .minOrNull()
     }
 
     suspend fun getChapterVerseRangesInHizb(hizbNo: Int): List<Pair<Int, IntRange>> {
@@ -803,14 +880,12 @@ class QuranRepository(
     }
 
     suspend fun getFirstAyahIdOnPage(pageNo: Int): Int? {
-        val mushafId = ReaderPreferences.getQuranScript()
-            .toQuranMushafId(ReaderPreferences.getQuranScriptVariant())
-
-        return getFirstAyahIdOnPage(mushafId, pageNo)
+        return getFirstAyahIdOnPage(currentLayoutScriptId(), pageNo)
     }
 
-    suspend fun getFirstAyahIdOnPage(mushafId: Int, pageNo: Int): Int? {
-        if (mushafId <= 0 || pageNo <= 0) return null
+    suspend fun getFirstAyahIdOnPage(scriptId: String, pageNo: Int): Int? {
+        if (pageNo <= 0) return null
+        val mushafId = resolveMushafId(scriptId) ?: return null
         return mushafDao.getFirstAyahIdOnPage(mushafId, pageNo)
     }
 

@@ -98,7 +98,7 @@ import com.quranapp.android.reader.ReaderMode
 import com.quranapp.android.reader.ReadingLayout
 import com.quranapp.android.theme.alpha
 import com.quranapp.android.utils.miscellenous.Keys
-import com.quranapp.android.utils.reader.toQuranMushafId
+import com.quranapp.android.utils.reader.layoutScriptId
 import com.quranapp.android.viewmodel.ReaderUiState
 import com.quranapp.android.viewmodel.ReaderViewModel
 import com.quranapp.android.viewmodel.ReaderViewType
@@ -495,13 +495,13 @@ private fun StickyHeaderModeMushaf(
             value = ""
             return@produceState
         }
-        val mushafId = scriptCode.toQuranMushafId(scriptVariant)
-        if (mushafId <= 0) {
+        val layoutId = scriptCode.layoutScriptId(scriptVariant)
+        if (layoutId.isEmpty()) {
             value = ""
             return@produceState
         }
         value = readerVm.repository.getChapterNamesOnMushafPage(
-            mushafId,
+            layoutId,
             pageNo,
         )
     }
@@ -519,16 +519,16 @@ private fun StickyHeaderModeMushaf(
             return@produceState
         }
 
-        val mushafId = scriptCode.toQuranMushafId(scriptVariant)
+        val layoutId = scriptCode.layoutScriptId(scriptVariant)
 
-        if (mushafId <= 0) {
+        if (layoutId.isEmpty()) {
             value = ""
             return@produceState
         }
 
-        val juzNo = readerVm.repository.getJuzForMushafPages(mushafId, listOf(pageNo))[pageNo]
+        val juzNo = readerVm.repository.getJuzForMushafPages(layoutId, listOf(pageNo))[pageNo]
             ?: 0
-        val hizbNos = readerVm.repository.getHizbForMushafPages(mushafId, listOf(pageNo))[pageNo]
+        val hizbNos = readerVm.repository.getHizbForMushafPages(layoutId, listOf(pageNo))[pageNo]
             .orEmpty()
             .filter { it > 0 }
             .distinct()
@@ -750,13 +750,13 @@ fun FullscreenReaderHeader(
             return@produceState
         }
 
-        val mushafId = scriptCode.toQuranMushafId(scriptVariant)
-        if (mushafId <= 0) {
+        val layoutId = scriptCode.layoutScriptId(scriptVariant)
+        if (layoutId.isEmpty()) {
             value = ""
             return@produceState
         }
 
-        value = readerVm.repository.getChapterNamesOnMushafPage(mushafId, pageNo)
+        value = readerVm.repository.getChapterNamesOnMushafPage(layoutId, pageNo)
     }
 
     val juzHizb by produceState(
@@ -771,14 +771,14 @@ fun FullscreenReaderHeader(
             return@produceState
         }
 
-        val mushafId = scriptCode.toQuranMushafId(scriptVariant)
-        if (mushafId <= 0) {
+        val layoutId = scriptCode.layoutScriptId(scriptVariant)
+        if (layoutId.isEmpty()) {
             value = ""
             return@produceState
         }
 
-        val juzNo = readerVm.repository.getJuzForMushafPages(mushafId, listOf(pageNo))[pageNo] ?: 0
-        val hizbNos = readerVm.repository.getHizbForMushafPages(mushafId, listOf(pageNo))[pageNo]
+        val juzNo = readerVm.repository.getJuzForMushafPages(layoutId, listOf(pageNo))[pageNo] ?: 0
+        val hizbNos = readerVm.repository.getHizbForMushafPages(layoutId, listOf(pageNo))[pageNo]
             .orEmpty()
             .filter { it > 0 }
             .distinct()

@@ -1,20 +1,9 @@
 package com.quranapp.android.utils.reader
 
 import androidx.compose.runtime.Composable
+import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.generated.resources.Res
-import com.quranapp.android.generated.resources.preview_dk_indopak
-import com.quranapp.android.generated.resources.preview_kfqpc_v1
-import com.quranapp.android.generated.resources.preview_kfqpc_v2
-import com.quranapp.android.generated.resources.preview_kfqpc_v4_tajweed
-import com.quranapp.android.generated.resources.preview_kfqpc_v4_tajweed_dark
 import com.quranapp.android.generated.resources.preview_uthmani_hafs
-import com.quranapp.android.generated.resources.script_indopak
-import com.quranapp.android.generated.resources.script_kfqpc_v1
-import com.quranapp.android.generated.resources.script_kfqpc_v2
-import com.quranapp.android.generated.resources.script_kfqpc_v4
-import com.quranapp.android.generated.resources.script_uthmani_hafs
-import com.quranapp.android.generated.resources.script_variant_indopak_15
-import com.quranapp.android.generated.resources.script_variant_indopak_16
 import com.quranapp.android.generated.resources.uthmanic_hafs
 import com.quranapp.android.utils.app.AppFiles
 import com.quranapp.android.utils.miscellenous.toFormatted
@@ -22,8 +11,6 @@ import okio.FileSystem
 import okio.Path
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.FontResource
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 
 object QuranScriptUtils {
     private const val FONTS_DIR_NAME = "script_fonts"
@@ -31,33 +18,20 @@ object QuranScriptUtils {
 
     fun fontDir(): Path = AppFiles.savedDir(FONTS_DIR_NAME)
 
-    fun kfqpcFontDir(scriptSlug: String): Path = AppFiles.savedDir(FONTS_DIR_NAME, scriptSlug)
+    fun kfqpcFontDir(scriptSlug: String, create: Boolean = true): Path =
+        AppFiles.savedDir(FONTS_DIR_NAME, scriptSlug, create = create)
 
-    fun scriptFile(scriptKey: String): Path {
-        return AppFiles.savedFile(SCRIPTS_DIR_NAME, "$scriptKey.json")
+    fun scriptFile(scriptKey: String, createDirs: Boolean = true): Path {
+        return AppFiles.savedFile(SCRIPTS_DIR_NAME, "$scriptKey.json", createDirs = createDirs)
     }
 
     const val KEY_SCRIPT = "key.script"
 
     const val SCRIPT_UTHMANI = QuranScripts.UTHMANI
-    const val SCRIPT_DK_INDOPAK = QuranScripts.DK_INDOPAK
-    const val SCRIPT_NASTALEEQ_INDOPAK = QuranScripts.NASTALEEQ_INDOPAK
-    const val SCRIPT_KFQPC_V1 = QuranScripts.KFQPC_V1
-    const val SCRIPT_KFQPC_V2 = QuranScripts.KFQPC_V2
-    const val SCRIPT_KFQPC_V4 = QuranScripts.KFQPC_V4
-
     const val SCRIPT_DEFAULT = QuranScripts.DEFAULT
 
-    fun availableScripts() = mapOf(
-        SCRIPT_UTHMANI to listOf(),
-        SCRIPT_KFQPC_V1 to listOf(),
-        SCRIPT_KFQPC_V2 to listOf(),
-        SCRIPT_KFQPC_V4 to listOf(),
-        SCRIPT_DK_INDOPAK to listOf(
-            QuranScriptVariant.INDOPAK_15,
-            QuranScriptVariant.INDOPAK_16
-        ),
-    )
+    fun availableScripts(): Map<String, List<String>> =
+        FontsManifestManager.availableScripts()
 
     fun validatePreferredScript(scriptCode: String): String = QuranScripts.coerce(scriptCode)
 
@@ -69,170 +43,129 @@ object QuranScriptUtils {
 
     /**
      * Get the summary of the KFQPC font download.
-     * @return A triple containing counts of the total pages, total downloaded, and the remaining.
      */
     fun getKFQPCFontDownloadedCount(kfqpcScriptSlug: String): DownloadedFontsInfo {
-        val kfqpcScriptFontDir = kfqpcFontDir(kfqpcScriptSlug)
-        val totalPages = 604
-        val hasDark = kfqpcScriptSlug.getQuranScriptFontHasDark()
+        val totalPages = FontsManifestManager.pageCount(kfqpcScriptSlug)
+        val kfqpcScriptFontDir = kfqpcFontDir(kfqpcScriptSlug, create = false)
+        if (!AppFiles.exists(kfqpcScriptFontDir)) {
+            return DownloadedFontsInfo(totalPages, 0, totalPages)
+        }
 
+        val present = BooleanArray(totalPages + 1)
         var downloaded = 0
 
-        for (pageNo in 1..totalPages) {
-            val lightFile = kfqpcScriptFontDir / pageNo.toKFQPCFontFilename(false)
-            val darkFile = if (hasDark) {
-                kfqpcScriptFontDir / pageNo.toKFQPCFontFilename(true)
-            } else {
-                null
-            }
-            val fontFileOld = kfqpcScriptFontDir / pageNo.toKFQPCFontFilenameOld()
+        for (file in FileSystem.SYSTEM.listOrNull(kfqpcScriptFontDir).orEmpty()) {
+            val pageNo = file.name.kfqpcFontPageNo() ?: continue
+            if (pageNo !in 1..totalPages || present[pageNo] || !file.hasBytes()) continue
 
-            if (lightFile.hasBytes() || darkFile.hasBytes() || fontFileOld.hasBytes()) {
-                downloaded++
-            }
+            present[pageNo] = true
+            downloaded++
         }
 
         return DownloadedFontsInfo(totalPages, downloaded, totalPages - downloaded)
     }
 }
 
-fun String.isKFQPCScript(): Boolean = when (this) {
-    QuranScriptUtils.SCRIPT_KFQPC_V1,
-    QuranScriptUtils.SCRIPT_KFQPC_V2,
-    QuranScriptUtils.SCRIPT_KFQPC_V4 -> true
+fun String.isKFQPCScript(): Boolean = FontsManifestManager.isPageTtf(this)
 
-    else -> false
-}
+fun String.isQuranAtlasScript(): Boolean = FontsManifestManager.isAtlas(this)
 
-fun String.isQuranAtlasScript(): Boolean = when (this) {
-    QuranScriptUtils.SCRIPT_UTHMANI,
-    QuranScriptUtils.SCRIPT_DK_INDOPAK -> true
+fun String.isPrebuiltAtlas(): Boolean = FontsManifestManager.isPrebuilt(this)
 
-    else -> false
-}
+suspend fun String.isScriptReady(): Boolean {
+    val registry = DatabaseProvider.getScriptRegistry()
 
-fun String.isPrebuiltAtlas(): Boolean = when (this) {
-    QuranScriptUtils.SCRIPT_UTHMANI -> true
-    else -> false
-}
+    if (isPrebuiltAtlas()) {
+        return registry.hasWords(this) && registry.hasAnyMap(this)
+    }
 
-fun String.toAtlasBundleDownloadKey(): String = when (this) {
-    QuranScriptUtils.SCRIPT_DK_INDOPAK -> "dk_indopak_v2"
-    else -> this
+    if (isQuranAtlasScript()) {
+        val hasBundle = DatabaseProvider.getExternalQuranDatabase()
+            .atlasWordShapeDao()
+            .hasBundle(this)
+        return hasBundle && registry.hasWords(this) && registry.hasAnyMap(this)
+    }
+
+    if (isKFQPCScript()) {
+        return QuranScriptUtils.getKFQPCFontDownloadedCount(this).remaining == 0 &&
+            registry.hasWords(this) &&
+            registry.hasAnyMap(this)
+    }
+
+    return FontsManifestManager.getCachedFontInfo(this) != null
 }
 
 /**
  * When true, page mode draws a thin frame around the mushaf text block and horizontal rules between
  * lines.
  */
-fun String.mushafShowsRuledPageDecoration(): Boolean = when (this) {
-    QuranScriptUtils.SCRIPT_NASTALEEQ_INDOPAK,
-    QuranScriptUtils.SCRIPT_DK_INDOPAK -> true
-
-    else -> false
-}
-
-fun String.getQuranScriptNameRes(): StringResource? = when (this) {
-    QuranScriptUtils.SCRIPT_NASTALEEQ_INDOPAK,
-    QuranScriptUtils.SCRIPT_DK_INDOPAK -> Res.string.script_indopak
-
-    QuranScriptUtils.SCRIPT_UTHMANI -> Res.string.script_uthmani_hafs
-    QuranScriptUtils.SCRIPT_KFQPC_V1 -> Res.string.script_kfqpc_v1
-    QuranScriptUtils.SCRIPT_KFQPC_V2 -> Res.string.script_kfqpc_v2
-    QuranScriptUtils.SCRIPT_KFQPC_V4 -> Res.string.script_kfqpc_v4
-    else -> null
-}
+fun String.mushafShowsRuledPageDecoration(): Boolean = FontsManifestManager.ruledPage(this)
 
 @Composable
-fun String.getQuranScriptName(): String =
-    getQuranScriptNameRes()?.let { stringResource(it) } ?: ""
+fun String.getQuranScriptName(): String = FontsManifestManager.localizedName(this)
 
-fun String.getQuranScriptVerseTextSizeSmallSp(): Float = when (this) {
-    QuranScriptUtils.SCRIPT_NASTALEEQ_INDOPAK,
-    QuranScriptUtils.SCRIPT_DK_INDOPAK -> 23f
+fun String.getQuranScriptVerseTextSizeSmallSp(): Float =
+    FontsManifestManager.textSizeSp(this)?.small ?: 23f
 
-    QuranScriptUtils.SCRIPT_KFQPC_V1 -> 24f
-    QuranScriptUtils.SCRIPT_KFQPC_V2,
-    QuranScriptUtils.SCRIPT_KFQPC_V4 -> 17f
-
-    else -> 23f
-}
-
-fun String.getQuranScriptVerseTextSizeMediumSp(): Float = when (this) {
-    QuranScriptUtils.SCRIPT_NASTALEEQ_INDOPAK,
-    QuranScriptUtils.SCRIPT_DK_INDOPAK -> 28f
-
-    QuranScriptUtils.SCRIPT_KFQPC_V1 -> 30f
-    QuranScriptUtils.SCRIPT_KFQPC_V2,
-    QuranScriptUtils.SCRIPT_KFQPC_V4 -> 22f
-
-    else -> 28f
-}
+fun String.getQuranScriptVerseTextSizeMediumSp(): Float =
+    FontsManifestManager.textSizeSp(this)?.medium ?: 28f
 
 fun String.getQuranScriptFontRes(isDark: Boolean): FontResource {
     return Res.font.uthmanic_hafs
 }
 
-fun String.getQuranScriptPreview(isDark: Boolean): DrawableResource = when (this) {
-    QuranScriptUtils.SCRIPT_DK_INDOPAK -> Res.drawable.preview_dk_indopak
-    QuranScriptUtils.SCRIPT_KFQPC_V1 -> Res.drawable.preview_kfqpc_v1
-    QuranScriptUtils.SCRIPT_KFQPC_V2 -> Res.drawable.preview_kfqpc_v2
-    QuranScriptUtils.SCRIPT_KFQPC_V4 -> if (isDark) Res.drawable.preview_kfqpc_v4_tajweed_dark
-    else Res.drawable.preview_kfqpc_v4_tajweed
-
-    else -> Res.drawable.preview_uthmani_hafs
+fun String.getQuranScriptPreview(isDark: Boolean): DrawableResource? = when (this) {
+    QuranScriptUtils.SCRIPT_UTHMANI -> Res.drawable.preview_uthmani_hafs
+    else -> null
 }
 
 /**
  * In KBs
  * Download size -> Uncompressed size
  */
-fun String.getQuranScriptFontPackSizeMb(): Pair<Int, Int> = when (this) {
-    QuranScriptUtils.SCRIPT_DK_INDOPAK -> Pair(1213, 1213)
-    QuranScriptUtils.SCRIPT_KFQPC_V1 -> Pair(52000, 90000)
-    QuranScriptUtils.SCRIPT_KFQPC_V2 -> Pair(129000, 200000)
-    QuranScriptUtils.SCRIPT_KFQPC_V4 -> Pair(132000, 320000)
-    else -> Pair(0, 0)
-}
+fun String.getQuranScriptFontPackSizeMb(): Pair<Int, Int> =
+    FontsManifestManager.packSizeKb(this)
 
-fun String.getQuranScriptFontHasDark(): Boolean = when (this) {
-    QuranScriptUtils.SCRIPT_KFQPC_V4 -> true
-    else -> false
-}
+fun String.getQuranScriptFontHasDark(): Boolean =
+    FontsManifestManager.hasDarkTheme(this)
 
-fun String.toQuranMushafId(
-    variant: QuranScriptVariant?
-): Int = when (this) {
-    QuranScriptUtils.SCRIPT_NASTALEEQ_INDOPAK,
-    QuranScriptUtils.SCRIPT_DK_INDOPAK -> {
-        when (variant) {
-            QuranScriptVariant.INDOPAK_15 -> 3
-            else -> 4
-        }
-    }
-
-    QuranScriptUtils.SCRIPT_KFQPC_V2,
-    QuranScriptUtils.SCRIPT_KFQPC_V4,
-    QuranScriptUtils.SCRIPT_UTHMANI -> 1
-
-    QuranScriptUtils.SCRIPT_KFQPC_V1 -> 5
-
-    else -> 0
-}
-
-fun QuranScriptVariant.getQuranScriptVariantNameRes(): StringResource = when (this) {
-    QuranScriptVariant.INDOPAK_15 -> Res.string.script_variant_indopak_15
-    QuranScriptVariant.INDOPAK_16 -> Res.string.script_variant_indopak_16
+fun String.layoutScriptId(variant: String?): String {
+    val variantId = variant?.takeIf { it.isNotBlank() } ?: return this
+    return "$this:$variantId"
 }
 
 @Composable
-fun QuranScriptVariant.getQuranScriptVariantName(): String =
-    stringResource(getQuranScriptVariantNameRes())
+fun String.getQuranScriptVariantName(): String =
+    FontsManifestManager.localizedVariantName(this)
 
 fun Int.toKFQPCFontFilename(isDark: Boolean): String {
     val format = if (isDark) "qpc_page_%03d_dark.ttf" else "qpc_page_%03d.ttf"
     return format.toFormatted(this)
 }
+
+internal fun String.kfqpcFontPageNo(): Int? {
+    if (!startsWith(KFQPC_FONT_PREFIX)) return null
+
+    var index = KFQPC_FONT_PREFIX.length
+    var pageNo = 0
+    var digits = 0
+
+    while (index < length && this[index].isDigit()) {
+        pageNo = pageNo * 10 + (this[index] - '0')
+        digits++
+        index++
+    }
+
+    if (digits == 0) return null
+
+    val suffixLength = length - index
+    return pageNo.takeIf {
+        (suffixLength == 4 && regionMatches(index, ".ttf", 0, 4, ignoreCase = true)) ||
+            (suffixLength == 9 && regionMatches(index, "_dark.ttf", 0, 9, ignoreCase = true))
+    }
+}
+
+private const val KFQPC_FONT_PREFIX = "qpc_page_"
 
 /**
  * For backward compatibility with old KFQPC font filenames.
@@ -249,11 +182,9 @@ private fun Path?.hasBytes(): Boolean {
 
 data class QuranScript(
     val scriptCode: String,
-    var variant: QuranScriptVariant?
+    var variant: String?
 ) {
-    fun toMushafId(): Int {
-        return scriptCode.toQuranMushafId(variant)
-    }
+    fun layoutId(): String = scriptCode.layoutScriptId(variant)
 
     companion object {
         fun fromRawValues(
@@ -262,7 +193,7 @@ data class QuranScript(
         ): QuranScript {
             return QuranScript(
                 script,
-                QuranScriptVariant.fromValue(variant)
+                variant?.takeIf { it.isNotBlank() },
             )
         }
     }

@@ -56,7 +56,7 @@ import com.quranapp.android.utils.reader.atlas.rememberQuranAtlasBundle
 import com.quranapp.android.utils.reader.getQuranTextStyle
 import com.quranapp.android.utils.reader.isQuranAtlasScript
 import com.quranapp.android.utils.reader.quranTextStyleParams
-import com.quranapp.android.utils.reader.toQuranMushafId
+import com.quranapp.android.utils.reader.layoutScriptId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -165,13 +165,13 @@ private fun ArabicTextPreview(textSizeMult: Float) {
         value = withContext(Dispatchers.IO) {
             val repo = DatabaseProvider.getQuranRepository()
             val variant = ReaderPreferences.getQuranScriptVariant()
-            val mushafId = script.toQuranMushafId(variant)
+            val layoutId = script.layoutScriptId(variant)
 
             val words = repo.getWordsForAyah(PREVIEW_SURAH, PREVIEW_AYAH, script)
 
             if (words.isEmpty()) return@withContext null
 
-            val pageNo = repo.getPageForVerse(PREVIEW_SURAH, PREVIEW_AYAH, mushafId) ?: 1
+            val pageNo = repo.getPageForVerse(PREVIEW_SURAH, PREVIEW_AYAH, layoutId) ?: 1
 
             val placements = if (script.isQuranAtlasScript()) {
                 val b =

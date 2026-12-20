@@ -39,15 +39,19 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import com.quranapp.android.api.resolveInventoryUrl
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.quranapp.android.components.common.AppBar
 import com.quranapp.android.components.common.Chip
+import com.quranapp.android.components.common.IconButton
 import com.quranapp.android.components.common.Loader
 import com.quranapp.android.components.common.dialogs.AlertDialog
 import com.quranapp.android.components.common.dialogs.AlertDialogAction
 import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
 import com.quranapp.android.extensions.appViewModel
 import com.quranapp.android.generated.resources.Res
+import com.quranapp.android.generated.resources.dr_icon_refresh
 import com.quranapp.android.generated.resources.estimatedSize
 import com.quranapp.android.generated.resources.labelDownload
 import com.quranapp.android.generated.resources.msgDownloadFontsSize
@@ -55,6 +59,7 @@ import com.quranapp.android.generated.resources.msgDownloadKFQPCResources
 import com.quranapp.android.generated.resources.msgDownloadingFonts
 import com.quranapp.android.generated.resources.msgExtractingFonts
 import com.quranapp.android.generated.resources.strLabelCancel
+import com.quranapp.android.generated.resources.strLabelUpdate
 import com.quranapp.android.generated.resources.strTitleScripts
 import com.quranapp.android.generated.resources.textDownloading
 import com.quranapp.android.generated.resources.titleDownloadScriptResources
@@ -65,17 +70,19 @@ import com.quranapp.android.theme.ThemeUtils
 import com.quranapp.android.theme.alpha
 import com.quranapp.android.theme.observeDarkTheme
 import com.quranapp.android.utils.miscellenous.formatFileSize
+import com.quranapp.android.utils.reader.FontsManifestManager
 import com.quranapp.android.utils.reader.QuranScriptUtils
-import com.quranapp.android.utils.reader.QuranScriptVariant
 import com.quranapp.android.utils.reader.getQuranScriptFontPackSizeMb
 import com.quranapp.android.utils.reader.getQuranScriptName
 import com.quranapp.android.utils.reader.getQuranScriptPreview
 import com.quranapp.android.utils.reader.getQuranScriptVariantName
-import com.quranapp.android.utils.reader.isKFQPCScript
 import com.quranapp.android.utils.reader.isQuranAtlasScript
+import com.quranapp.android.utils.reader.isScriptReady
 import com.quranapp.android.viewmodel.ScriptEvent
 import com.quranapp.android.viewmodel.ScriptsViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -106,7 +113,20 @@ fun ScriptsScreen() {
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
         topBar = {
-            AppBar(stringResource(Res.string.strTitleScripts))
+            AppBar(
+                title = stringResource(Res.string.strTitleScripts),
+                actions = {
+                    if (uiState.isRefreshing) {
+                        Loader(size = 20.dp)
+                    } else {
+                        IconButton(
+                            painterResource(Res.drawable.dr_icon_refresh),
+                        ) {
+                            viewModel.onEvent(ScriptEvent.Refresh)
+                        }
+                    }
+                },
+            )
         }
     ) { paddingValues ->
         LazyColumn(
@@ -123,23 +143,32 @@ fun ScriptsScreen() {
                     selectedScript = selectedScript,
                     selectedVariant = selectedVariant,
                     downloadStates = uiState.downloadStates,
+                    hasUpdate = script in uiState.availableUpdates,
                     onCancelDownload = { key ->
                         viewModel.onEvent(ScriptEvent.CancelDownload(key))
-                    }
-                ) { newScript, newVariant ->
-                    if (script.isKFQPCScript()) {
-                        val fontDownloadedCount =
-                            QuranScriptUtils.getKFQPCFontDownloadedCount(script)
-
-                        if (fontDownloadedCount.remaining > 0) {
-                            showDownloadAlert = script to fontDownloadedCount
-                            return@ScriptItem
+                    },
+                    onUpdate = { key ->
+                        if (key.isQuranAtlasScript()) {
+                            FontsManifestManager.preferredScale(key)?.let { scale ->
+                                viewModel.onEvent(ScriptEvent.DownloadAtlas(key, scale))
+                            }
+                        } else {
+                            viewModel.onEvent(ScriptEvent.DownloadScript(key))
                         }
-                    }
-
+                    },
+                ) { newScript, newVariant ->
                     scope.launch {
-                        if (script.isQuranAtlasScript() && !viewModel.isAtlasInstalled(script)) {
-                            showAtlasDownloadAlert = script
+                        val ready = withContext(Dispatchers.IO) { script.isScriptReady() }
+                        if (!ready) {
+                            if (script.isQuranAtlasScript()) {
+                                showAtlasDownloadAlert = script
+                            } else {
+                                val downloaded = withContext(Dispatchers.IO) {
+                                    QuranScriptUtils.getKFQPCFontDownloadedCount(script)
+                                }
+                                showDownloadAlert = script to downloaded
+                            }
+                            
                             return@launch
                         }
 
@@ -167,12 +196,14 @@ fun ScriptsScreen() {
 @Composable
 private fun ScriptItem(
     script: String,
-    variants: List<QuranScriptVariant>,
+    variants: List<String>,
     selectedScript: String,
-    selectedVariant: QuranScriptVariant?,
+    selectedVariant: String?,
     downloadStates: Map<String, TaskState>,
+    hasUpdate: Boolean,
     onCancelDownload: (String) -> Unit,
-    onSelect: (String, QuranScriptVariant?) -> Unit,
+    onUpdate: (String) -> Unit,
+    onSelect: (String, String?) -> Unit,
 ) {
     val appLocale = LocalAppLocale.current
     val isDark = ThemeUtils.observeDarkTheme()
@@ -180,7 +211,8 @@ private fun ScriptItem(
     val isSelected = script == selectedScript
     val downloadState = downloadStates[script]
     val isDownloading = downloadState?.isEnqueued == true || downloadState?.isRunning == true
-    val applyTint = script != QuranScriptUtils.SCRIPT_KFQPC_V4
+    val applyTint = !FontsManifestManager.hasDarkTheme(script) &&
+        !FontsManifestManager.supportsTajweed(script)
 
     Surface(
         Modifier
@@ -197,16 +229,35 @@ private fun ScriptItem(
             modifier = Modifier
                 .fillMaxWidth(),
         ) {
-            Image(
-                painter = painterResource(script.getQuranScriptPreview(isDark)),
-                contentDescription = script.getQuranScriptName(),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(64.dp)
-                    .padding(12.dp),
-                contentScale = ContentScale.Fit,
-                colorFilter = if (applyTint) ColorFilter.tint(colorScheme.onSurface) else null
-            )
+            val previewUrl = remember(script, isDark) {
+                FontsManifestManager.previewUrl(script, isDark)?.let(::resolveInventoryUrl)
+            }
+            val fallbackPainter = script.getQuranScriptPreview(isDark)?.let { painterResource(it) }
+            val previewModifier = Modifier
+                .fillMaxWidth()
+                .height(64.dp)
+                .padding(12.dp)
+            val previewTint = if (applyTint) ColorFilter.tint(colorScheme.onSurface) else null
+
+            if (previewUrl != null) {
+                AsyncImage(
+                    model = previewUrl,
+                    contentDescription = script.getQuranScriptName(),
+                    modifier = previewModifier,
+                    placeholder = fallbackPainter,
+                    error = fallbackPainter,
+                    contentScale = ContentScale.Fit,
+                    colorFilter = previewTint,
+                )
+            } else if (fallbackPainter != null) {
+                Image(
+                    painter = fallbackPainter,
+                    contentDescription = script.getQuranScriptName(),
+                    modifier = previewModifier,
+                    contentScale = ContentScale.Fit,
+                    colorFilter = previewTint,
+                )
+            }
 
             HorizontalDivider(
                 color = colorScheme.outline.alpha(0.2f),
@@ -229,7 +280,12 @@ private fun ScriptItem(
                             selected = isSelected,
                             onClick = {
                                 if (!isDownloading) {
-                                    onSelect(script, null)
+                                    val variant = if (isSelected) {
+                                        selectedVariant
+                                    } else {
+                                        null
+                                    }
+                                    onSelect(script, variant)
                                 }
                             },
                             modifier = Modifier.size(24.dp)
@@ -284,6 +340,12 @@ private fun ScriptItem(
                         TextButton(onClick = { onCancelDownload(script) }) {
                             Text(stringResource(Res.string.strLabelCancel))
                         }
+                    }
+                }
+
+                if (hasUpdate && !isDownloading) {
+                    TextButton(onClick = { onUpdate(script) }) {
+                        Text(stringResource(Res.string.strLabelUpdate))
                     }
                 }
 
@@ -372,9 +434,8 @@ private fun ScriptAtlasDownloadRequestAlert(
                 style = AlertDialogActionStyle.Primary,
                 onClick = {
                     val key = scriptKey ?: return@AlertDialogAction
-                    viewModel.onEvent(
-                        ScriptEvent.DownloadAtlas(key, 6)
-                    )
+                    val scale = FontsManifestManager.preferredScale(key) ?: return@AlertDialogAction
+                    viewModel.onEvent(ScriptEvent.DownloadAtlas(key, scale))
                 }
             )
         )

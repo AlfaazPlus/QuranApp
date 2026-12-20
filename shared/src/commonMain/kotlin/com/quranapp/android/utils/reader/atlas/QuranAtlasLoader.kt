@@ -13,7 +13,7 @@ import kotlinx.coroutines.withContext
 import okio.Path
 
 object QuranAtlasLoader {
-    private val bundleCache = ConcurrentCache<String, QuranAtlasBundle>()
+    private val bundleCache = ConcurrentCache<String, QuranAtlasBundle>(maxSize = 2)
     private val bundleMutex = Mutex()
     val isImporting = MutableStateFlow(false)
 
@@ -51,18 +51,20 @@ object QuranAtlasLoader {
 
                 if (ent == null && bundleKey.isPrebuiltAtlas()) {
                     val assetPath = AtlasManager.getPrebuiltAtlasAssetPath(bundleKey)
-                    val tmpFile = Platform.files.cacheDirectory / "${bundleKey}_atlas_import.zip"
+                    if (assetPath != null) {
+                        val tmpFile = Platform.files.cacheDirectory / "${bundleKey}_atlas_import.zip"
 
-                    try {
-                        withContext(Dispatchers.Main) { isImporting.value = true }
+                        try {
+                            withContext(Dispatchers.Main) { isImporting.value = true }
 
-                        Platform.assets.copyAssetToFile(assetPath, tmpFile)
-                        ent = AtlasManager.importAtlasFromZip(tmpFile, bundleKey, db)
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                    } finally {
-                        AppFiles.delete(tmpFile)
-                        withContext(Dispatchers.Main) { isImporting.value = false }
+                            Platform.assets.copyAssetToFile(assetPath, tmpFile)
+                            ent = AtlasManager.importAtlasFromZip(tmpFile, bundleKey, db)
+                        } catch (e: Exception) {
+                            e.printStackTrace()
+                        } finally {
+                            AppFiles.delete(tmpFile)
+                            withContext(Dispatchers.Main) { isImporting.value = false }
+                        }
                     }
                 }
 
@@ -108,7 +110,11 @@ object QuranAtlasLoader {
                         }
                     }
 
-                    bundleCache.put(bundleKey, bundle)
+                    val previous = bundleCache.put(bundleKey, bundle)
+                    
+                    if (previous != null && previous !== bundle) {
+                        previous.clearTextureCache()
+                    }
 
                     bundle
                 } catch (e: Exception) {
@@ -116,6 +122,12 @@ object QuranAtlasLoader {
                 }
             }
         }
+
+    suspend fun dropBundle(bundleKey: String) {
+        bundleMutex.withLock {
+            bundleCache.remove(bundleKey)?.clearTextureCache()
+        }
+    }
 
     suspend fun clearCache() {
         bundleCache.values().forEach { it.clearTextureCache() }

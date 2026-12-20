@@ -30,27 +30,23 @@ import com.quranapp.android.components.common.dialogs.AlertDialogAction
 import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_delete
+import com.quranapp.android.generated.resources.item_count
 import com.quranapp.android.generated.resources.msgScriptCleanup
-import com.quranapp.android.generated.resources.nScriptsAndFonts
 import com.quranapp.android.generated.resources.nothingToCleanup
 import com.quranapp.android.generated.resources.strLabelCancel
 import com.quranapp.android.generated.resources.strLabelDelete
 import com.quranapp.android.generated.resources.titleScriptCleanup
 import com.quranapp.android.preferences.ReaderPreferences
-import com.quranapp.android.utils.app.AppFiles
 import com.quranapp.android.utils.reader.QuranScriptUtils
+import com.quranapp.android.utils.reader.ScriptCleanupItem
+import com.quranapp.android.utils.reader.ScriptStorageCleanup
 import com.quranapp.android.utils.reader.getQuranScriptName
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import okio.FileSystem
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
-
-private data class ScriptCleanupRow(
-    val scriptKey: String,
-    val fontCount: Int,
-)
 
 @Composable
 fun StorageCleanupScriptsScreen(
@@ -59,23 +55,12 @@ fun StorageCleanupScriptsScreen(
 ) {
     val scope = rememberCoroutineScope()
 
-    var rows by remember { mutableStateOf<List<ScriptCleanupRow>>(emptyList()) }
+    var rows by remember { mutableStateOf<List<ScriptCleanupItem>>(emptyList()) }
     var rowsLoaded by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         withContext(Dispatchers.IO) {
-            val list = mutableListOf<ScriptCleanupRow>()
-
-            FileSystem.SYSTEM.listOrNull(QuranScriptUtils.fontDir())
-                ?.filter { AppFiles.metadata(it)?.isDirectory == true }
-                ?.forEach { dir ->
-                    val key = dir.name
-                    val info = QuranScriptUtils.getKFQPCFontDownloadedCount(key)
-
-                    if (info.downloaded > 0) {
-                        list.add(ScriptCleanupRow(scriptKey = key, fontCount = info.downloaded))
-                    }
-                }
+            val list = ScriptStorageCleanup.listRemovable()
 
             withContext(Dispatchers.Main) {
                 rows = list
@@ -84,7 +69,7 @@ fun StorageCleanupScriptsScreen(
         }
     }
 
-    var pendingDelete by remember { mutableStateOf<ScriptCleanupRow?>(null) }
+    var pendingDelete by remember { mutableStateOf<ScriptCleanupItem?>(null) }
 
     val innerModifier = modifier.padding(contentPadding)
 
@@ -133,15 +118,17 @@ fun StorageCleanupScriptsScreen(
                                 text = row.scriptKey.getQuranScriptName(),
                                 style = MaterialTheme.typography.titleSmall,
                             )
-                            Text(
-                                text = stringResource(
-                                    Res.string.nScriptsAndFonts,
-                                    0,
-                                    row.fontCount,
-                                ),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-                            )
+                            if (row.fontCount > 0) {
+                                Text(
+                                    text = pluralStringResource(
+                                        Res.plurals.item_count,
+                                        row.fontCount,
+                                        row.fontCount,
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                                )
+                            }
                         }
                         IconButton(onClick = { pendingDelete = row }) {
                             Icon(
@@ -175,10 +162,12 @@ fun StorageCleanupScriptsScreen(
                                     null,
                                 )
                             }
-                            AppFiles.delete(QuranScriptUtils.scriptFile(row.scriptKey))
-                            AppFiles.deleteRecursively(QuranScriptUtils.kfqpcFontDir(row.scriptKey))
+                            
+                            ScriptStorageCleanup.delete(row.scriptKey)
+                            
+                            val list = ScriptStorageCleanup.listRemovable()
                             withContext(Dispatchers.Main) {
-                                rows = rows.filterNot { it.scriptKey == row.scriptKey }
+                                rows = list
                             }
                         }
                     }

@@ -5,6 +5,7 @@ import com.quranapp.android.api.models.AppUrls
 import com.quranapp.android.api.models.ResourcesVersions
 import com.quranapp.android.api.models.tafsir.ChapterInfoApiResponse
 import com.quranapp.android.api.models.tafsir.TafsirResponseModel
+import com.quranapp.android.api.models.fonts.AvailableFontsInfoModel
 import com.quranapp.android.api.models.wbw.AvailableWbwInfoModel
 import com.quranapp.android.utils.app.APP_VERSION_CODE
 import com.quranapp.android.utils.app.Logger
@@ -62,6 +63,9 @@ object ApiClient {
 
     suspend fun getAvailableWbwInfo(): AvailableWbwInfoModel =
         getJson(ghRepoUrl("inventory/wbw/available_wbw_info_v2.json"))
+
+    suspend fun getAvailableFontsInfo(): AvailableFontsInfoModel =
+        getJson(ghRepoUrl("inventory/fonts/available_fonts_info.json"))
 
     suspend fun getAvailableTranslations(): String =
         getText(ghRepoUrl("inventory/translations/available_translations_info.json"))
@@ -173,9 +177,11 @@ object ApiClient {
             throw Exception("Download failed: HTTP ${it.code}")
         },
         onProgress: (suspend (downloaded: Long, total: Long?) -> Unit)? = null,
+        validate: ((Path) -> Unit)? = null,
     ) {
         withStream(url) { body ->
             body.downloadTo(path, onFailed = onFailed, onProgress = onProgress)
+            validate?.invoke(path)
         }
     }
 }

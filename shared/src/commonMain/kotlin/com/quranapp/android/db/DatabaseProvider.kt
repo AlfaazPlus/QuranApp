@@ -3,12 +3,16 @@ package com.quranapp.android.db
 import androidx.room3.RoomDatabase
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.quranapp.android.db.migrations.ExternalQuranDatabaseMigrations
+import com.quranapp.android.db.quran.ScriptLegacyCopy
+import com.quranapp.android.db.quran.ScriptRegistry
+import com.quranapp.android.utils.reader.atlas.AtlasManager
 import com.quranapp.android.db.searchindex.SearchIndexDatabase
 import com.quranapp.android.platform.Platform
 import com.quranapp.android.repository.QuranRepository
 import com.quranapp.android.repository.TopicsRepository
 import com.quranapp.android.repository.TranslationRepository
 import com.quranapp.android.repository.UserRepository
+import com.quranapp.android.utils.reader.FontsManifestManager
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -42,6 +46,7 @@ object DatabaseProvider {
         val userRepository: UserRepository,
         val translationRepository: TranslationRepository,
         val quranRepository: QuranRepository,
+        val scriptRegistry: ScriptRegistry,
     )
 
     @Volatile
@@ -49,6 +54,9 @@ object DatabaseProvider {
 
     @Volatile
     private var coreInstances: CoreInstances? = null
+
+    @Volatile
+    private var scriptRegistry: ScriptRegistry? = null
 
     @Volatile
     private var corePrewarmJob: CompletableDeferred<CoreInstances>? = null
@@ -115,15 +123,42 @@ object DatabaseProvider {
             }
 
             val newInstances = withContext(Dispatchers.IO) {
-                installBundledDatabase(
-                    QURAN_DATABASE_NAME,
-                    "db/quranapp.db",
-                    QURAN_DATABASE_VERSION,
-                )
-
                 val opened = mutableListOf<RoomDatabase>()
 
                 try {
+                    // Catalog metadata must be in memory before migrations, legacy copy, and parent lookup.
+                    checkNotNull(FontsManifestManager.getAvailable()) {
+                        "Fonts catalog is required before opening databases."
+                    }
+
+                    val externalDb = configured.externalQuran
+                        .setDriver(BundledSQLiteDriver())
+                        .setQueryCoroutineContext(Dispatchers.IO)
+                        .addMigrations(
+                            ExternalQuranDatabaseMigrations.MIGRATION_1_2,
+                            ExternalQuranDatabaseMigrations.MIGRATION_2_3,
+                            ExternalQuranDatabaseMigrations.MIGRATION_3_4,
+                            ExternalQuranDatabaseMigrations.MIGRATION_4_5,
+                            ExternalQuranDatabaseMigrations.MIGRATION_5_6,
+                        )
+                        .fallbackToDestructiveMigration(false)
+                        .build()
+                        .also { opened.add(it) }
+
+                    val registry = ScriptRegistry(externalDb)
+                    scriptRegistry = registry
+
+                    // Copy legacy words/maps before the bundled quranapp DB can replace the old file.
+                    // A failed copy must abort so the old file stays available for the next launch.
+                    ScriptLegacyCopy(externalDb, registry).copyIfPresent()
+
+                    installBundledDatabase(
+                        QURAN_DATABASE_NAME,
+                        "db/quranapp.db",
+                        QURAN_DATABASE_VERSION,
+                        replaceLegacyScriptTables = true,
+                    )
+
                     val userDb = configured.user
                         .setDriver(BundledSQLiteDriver())
                         .setQueryCoroutineContext(Dispatchers.IO)
@@ -144,18 +179,8 @@ object DatabaseProvider {
                         .build()
                         .also { opened.add(it) }
 
-                    val externalDb = configured.externalQuran
-                        .setDriver(BundledSQLiteDriver())
-                        .setQueryCoroutineContext(Dispatchers.IO)
-                        .addMigrations(
-                            ExternalQuranDatabaseMigrations.MIGRATION_1_2,
-                            ExternalQuranDatabaseMigrations.MIGRATION_2_3,
-                            ExternalQuranDatabaseMigrations.MIGRATION_3_4,
-                            ExternalQuranDatabaseMigrations.MIGRATION_4_5,
-                        )
-                        .fallbackToDestructiveMigration(false)
-                        .build()
-                        .also { opened.add(it) }
+                    AtlasManager.importPrebuiltScriptTables(externalDb, registry)
+                    registry.preload()
 
                     val translationRepository = TranslationRepository(externalDb)
 
@@ -168,12 +193,15 @@ object DatabaseProvider {
                         quranRepository = QuranRepository(
                             quranDb,
                             externalDb,
+                            registry,
                         ),
+                        scriptRegistry = registry,
                     )
                 } catch (error: Throwable) {
                     opened.asReversed().forEach {
                         runCatching { it.close() }
                     }
+                    scriptRegistry = null
                     throw error
                 }
             }
@@ -247,6 +275,9 @@ object DatabaseProvider {
 
     fun getExternalQuranDatabase() = requireCore().externalDatabase
 
+    fun getScriptRegistry(): ScriptRegistry =
+        scriptRegistry ?: requireCore().scriptRegistry
+
     fun getTranslationRepository() = requireCore().translationRepository
 
     fun getQuranRepository() = requireCore().quranRepository
@@ -274,6 +305,7 @@ object DatabaseProvider {
         name: String,
         assetPath: String,
         expectedVersion: Int,
+        replaceLegacyScriptTables: Boolean = false,
     ) {
         val directory = Platform.files.databaseDirectory
         fs.createDirectories(directory)
@@ -282,8 +314,11 @@ object DatabaseProvider {
 
         if (fs.exists(destination)) {
             val currentVersion = readSqliteUserVersion(destination)
+            val keepCurrent = currentVersion == expectedVersion &&
+                !(replaceLegacyScriptTables && hasLegacyScriptTables(destination)) &&
+                !(replaceLegacyScriptTables && !hasSurahAliasRoomIndex(destination))
 
-            if (currentVersion == expectedVersion) return
+            if (keepCurrent) return
 
             deleteDatabaseFiles(name)
         }
@@ -306,6 +341,45 @@ object DatabaseProvider {
                 it.readInt()
             }
         }.getOrNull()
+
+    private fun hasLegacyScriptTables(path: Path): Boolean =
+        runCatching {
+            val connection = BundledSQLiteDriver().open(path.toString())
+            try {
+                connection.prepare(
+                    """
+                    SELECT 1
+                    FROM sqlite_master
+                    WHERE type = 'table' AND name IN ('ayah_words', 'mushaf_map', 'scripts', 'mushafs')
+                    LIMIT 1
+                    """.trimIndent(),
+                ).use { statement ->
+                    statement.step()
+                }
+            } finally {
+                connection.close()
+            }
+        }.getOrDefault(false)
+
+    private fun hasSurahAliasRoomIndex(path: Path): Boolean =
+        runCatching {
+            val connection = BundledSQLiteDriver().open(path.toString())
+            try {
+                connection.prepare(
+                    """
+                    SELECT 1
+                    FROM sqlite_master
+                    WHERE type = 'index'
+                      AND name = 'index_surah_search_aliases_surah_no_lang_code_alias'
+                    LIMIT 1
+                    """.trimIndent(),
+                ).use { statement ->
+                    statement.step()
+                }
+            } finally {
+                connection.close()
+            }
+        }.getOrDefault(false)
 
     private fun deleteDatabaseFiles(name: String) {
         val directory = Platform.files.databaseDirectory

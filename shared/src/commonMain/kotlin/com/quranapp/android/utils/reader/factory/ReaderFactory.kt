@@ -5,7 +5,6 @@ import com.quranapp.android.models.ChapterVersePair
 import com.quranapp.android.preferences.ReaderPreferences
 import com.quranapp.android.reader.ReaderMode
 import com.quranapp.android.utils.quran.QuranMeta
-import com.quranapp.android.utils.reader.QuranScriptVariant
 import com.quranapp.android.utils.reader.ReadType
 import com.quranapp.android.utils.reader.ReaderIntentData
 import com.quranapp.android.utils.reader.ReaderLaunchParams
@@ -86,7 +85,7 @@ object ReaderFactory {
 
     fun mushafPage(
         mushafCode: String,
-        mushafVariant: QuranScriptVariant?,
+        mushafVariant: String?,
         pageNo: Int,
         initialVerse: ChapterVersePair? = null,
         configure: ReaderLaunchBuilder.() -> Unit = {},
@@ -157,7 +156,7 @@ object ReaderFactory {
         ) {
             return mushafPage(
                 mushafCode = entity.mushafCode,
-                mushafVariant = QuranScriptVariant.fromValue(entity.mushafVariant),
+                mushafVariant = entity.mushafVariant?.takeIf { it.isNotBlank() },
                 pageNo = pageNo,
                 initialVerse = verse,
                 configure = configureHistory,
