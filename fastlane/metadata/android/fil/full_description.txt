@@ -4,6 +4,8 @@ Ang QuranApp ay isang pribado at offline-ready na mobile application para sa pag
 
 <h3>Mga tampok ng QuranApp</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 Ang mga sumusunod na tampok ang dahilan kung bakit dapat mong gamitin ang QuranApp.
 
 <b>🛡️ Privacy</b>

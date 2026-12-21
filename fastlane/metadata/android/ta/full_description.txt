@@ -4,6 +4,8 @@ QuranApp என்பது எப்போதும், எங்கும் �
 
 <h3>QuranApp அம்சங்கள்</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 பின்வரும் அம்சங்களே நீங்கள் QuranApp-ஐப் பயன்படுத்த வேண்டிய காரணம்.
 
 <b>🛡️ தனியுரிமை</b>

@@ -4,6 +4,8 @@ QuranApp es una aplicación móvil privada y lista para usar sin conexión para 
 
 <h3>Funciones de QuranApp</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 Las siguientes funciones son el motivo por el que deberías usar QuranApp.
 
 <b>🛡️ Privacidad</b>

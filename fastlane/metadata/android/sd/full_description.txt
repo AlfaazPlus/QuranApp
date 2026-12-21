@@ -4,6 +4,8 @@ QuranApp هڪ ذاتي، آف لائن تيار موبائل ايپليڪيشن 
 
 <h3>QuranApp جون خاصيتون</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 هيٺيون خاصيتون ئي QuranApp استعمال ڪرڻ جو سبب آهن.
 
 <b>🛡️ رازداري</b>

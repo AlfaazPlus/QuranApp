@@ -4,6 +4,8 @@ QuranApp adalah aplikasi seluler privat yang dapat digunakan secara offline untu
 
 <h3>Fitur QuranApp</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 Fitur-fitur berikut adalah alasan Anda sebaiknya menggunakan QuranApp.
 
 <b>🛡️ Privasi</b>

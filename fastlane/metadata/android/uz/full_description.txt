@@ -4,6 +4,8 @@ QuranApp — Qur’oni Karimni istalgan vaqtda va joyda o‘qish, tinglash hamda
 
 <h3>QuranApp imkoniyatlari</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 Quyidagi imkoniyatlar QuranApp ilovasidan foydalanishingiz uchun asosiy sababdir.
 
 <b>🛡️ Maxfiylik</b>

@@ -4,6 +4,8 @@ QuranApp بەرنامەیەکی مۆبایلی تایبەت و ئامادەی د
 
 <h3>تایبەتمەندییەکانی QuranApp</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 ئەم تایبەتمەندییانە هۆکارن بۆ ئەوەی کە بۆچی دەبێت QuranApp بەکاربهێنیت.
 
 <b>🛡️ نهێنیپارێزی</b>

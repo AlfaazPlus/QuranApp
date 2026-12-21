@@ -4,6 +4,8 @@ QuranApp 是一款私密、可离线使用的移动应用，可随时随地阅�
 
 <h3>QuranApp 功能</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 以下功能正是您应使用 QuranApp 的原因。
 
 <b>🛡️ 隐私</b>

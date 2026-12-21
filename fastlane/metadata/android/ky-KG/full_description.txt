@@ -4,6 +4,8 @@ QuranApp — Ыйык Куранды каалаган убакытта жана 
 
 <h3>QuranApp тиркемесинин өзгөчөлүктөрү</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 Төмөнкү өзгөчөлүктөр QuranAppти колдонууңуздун себеби.
 
 <b>🛡️ Купуялык</b>

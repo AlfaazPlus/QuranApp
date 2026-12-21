@@ -4,6 +4,8 @@ QuranApp একটি ব্যক্তিগত, অফলাইন-রেড�
 
 <h3>QuranApp-এর বৈশিষ্ট্যসমূহ</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 নিম্নলিখিত বৈশিষ্ট্যগুলোই QuranApp ব্যবহার করার কারণ।
 
 <b>🛡️ গোপনীয়তা</b>

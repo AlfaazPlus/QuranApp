@@ -4,6 +4,8 @@ QuranApp ni programu ya simu ya faragha na inayofanya kazi nje ya mtandao kwa aj
 
 <h3>Vipengele vya QuranApp</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 Vipengele vifuatavyo ndivyo sababu za kutumia QuranApp.
 
 <b>🛡️ Faragha</b>

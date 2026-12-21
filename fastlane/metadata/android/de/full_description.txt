@@ -4,6 +4,8 @@ Die QuranApp ist eine private, offline-fähige mobile Anwendung zum Lesen, Höre
 
 <h3>Funktionen der QuranApp</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 Die folgenden Funktionen sind der Grund, warum Sie die QuranApp nutzen sollten.
 
 <b>🛡️ Datenschutz</b>

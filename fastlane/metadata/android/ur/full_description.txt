@@ -4,6 +4,8 @@ QuranApp ایک نجی، آف لائن ریڈی موبائل ایپلیکیشن 
 
 <h3>QuranApp کی خصوصیات</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 درج ذیل خصوصیات ہی QuranApp استعمال کرنے کی وجہ ہیں۔
 
 <b>🛡️ رازداری</b>

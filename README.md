@@ -49,7 +49,7 @@ height="80">](https://github.com/alfaazplus/quranapp/releases/latest)
 - [Screenshots](#screenshots)
 - Features
     - [Highlights](#features)
-    - [All features](/FEATURES.md)
+    - [All features](https://quran.alfaazplus.com/features/)
 - [Custom imports](#custom-imports)
 - [Credits](#credits)
 - Contribute
@@ -87,11 +87,11 @@ height="80">](https://github.com/alfaazplus/quranapp/releases/latest)
 | 📄 Mushaf Mode                             | ✅   |
 | 🎨 Material Colors                         | ✅   |
 | ❤️ Verse Reminder                          | ✅   |
-| ⚡ [Many more...](/FEATURES.md)             | ✅   |
+| ⚡ [Many more...](https://quran.alfaazplus.com/features/)             | ✅   |
 
 <sub>_* Privacy-sensitive permissions such as storage, location, and camera are not required._</sub>
 
-A full overview of the features is in [FEATURES.md](/FEATURES.md).
+A full overview of the features can be found [here](https://quran.alfaazplus.com/features/).
 
 ## Custom imports
 
@@ -125,7 +125,7 @@ App translations are hosted at Weblate. If you want to translate the app in your
 
 ## AI usage
 
-AI tools are occasionally used for coding assistance, writing tests, and drafting app interface translations. Code is thoroughly reviewed before release, and community improvements to translations are welcome on [Weblate](https://hosted.weblate.org/projects/QuranApp).
+AI tools may be occasionally used for coding assistance, writing tests, and drafting app interface translations. Code is thoroughly reviewed before release, and community improvements to translations are welcome on [Weblate](https://hosted.weblate.org/projects/QuranApp).
 
 ## Support the project
 

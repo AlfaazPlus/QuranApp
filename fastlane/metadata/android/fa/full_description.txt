@@ -4,6 +4,8 @@ QuranApp یک برنامهٔ موبایل خصوصی و آمادهٔ آفلای�
 
 <h3>ویژگی‌های QuranApp</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 ویژگی‌های زیر دلایلی هستند که باید از QuranApp استفاده کنید.
 
 <b>🛡️ حریم خصوصی</b>

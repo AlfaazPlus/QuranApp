@@ -10,6 +10,11 @@ on:
       - "repo_assets/**"
       - ".github/**"
       - "kotlin_code_style.xml"
+      - "scripts/**"
+      - "**/.gitignore"
+      - ".gitattributes"
+      - ".editorconfig"
+      - "LICENSE"
   push:
     branches:
       - master
@@ -21,6 +26,11 @@ on:
       - "repo_assets/**"
       - ".github/**"
       - "kotlin_code_style.xml"
+      - "scripts/**"
+      - "**/.gitignore"
+      - ".gitattributes"
+      - ".editorconfig"
+      - "LICENSE"
   workflow_dispatch:
 
 jobs:

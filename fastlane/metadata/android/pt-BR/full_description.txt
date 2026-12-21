@@ -4,6 +4,8 @@ O QuranApp é um aplicativo móvel privado e pronto para uso offline para ler, o
 
 <h3>Recursos do QuranApp</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 Os seguintes recursos são o motivo pelo qual você deve usar o QuranApp.
 
 <b>🛡️ Privacidade</b>

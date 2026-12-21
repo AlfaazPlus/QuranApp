@@ -4,6 +4,8 @@ QuranApp એક ખાનગી, ઑફલાઇન-તૈયાર મોબા
 
 <h3>QuranAppની વિશેષતાઓ</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 નીચેની વિશેષતાઓ જ QuranApp વાપરવાનું કારણ છે.
 
 <b>🛡️ ગોપનીયતા</b>

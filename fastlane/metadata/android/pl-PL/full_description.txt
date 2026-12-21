@@ -4,6 +4,8 @@ QuranApp to nastawiona na prywatność i gotowa do pracy offline aplikacja mobil
 
 <h3>Funkcje aplikacji QuranApp</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 Poniższe funkcje są powodem, dla którego warto korzystać z QuranApp.
 
 <b>🛡️ Prywatność</b>

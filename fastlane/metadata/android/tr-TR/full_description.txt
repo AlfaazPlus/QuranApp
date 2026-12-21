@@ -4,6 +4,8 @@ QuranApp, Kutsal Kur’an’ı her an ve her yerde okumak, dinlemek ve incelemek
 
 <h3>QuranApp’in Özellikleri</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 Aşağıdaki özellikler, QuranApp’i kullanmanızın nedenleridir.
 
 <b>🛡️ Gizlilik</b>

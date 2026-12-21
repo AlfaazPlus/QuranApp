@@ -4,6 +4,8 @@ QuranApp ഒരു സ്വകാര്യ, ഓഫ്‌ലൈൻ-റെഡി 
 
 <h3>QuranApp-ന്റെ സവിശേഷതകൾ</h3>
 
+🌐 <a href='https://quran.alfaazplus.com/features/'>quran.alfaazplus.com/features</a>
+
 താഴെ പറയുന്ന സവിശേഷതകളാണ് നിങ്ങൾ QuranApp ഉപയോഗിക്കേണ്ടതിന്റെ കാരണം.
 
 <b>🛡️ സ്വകാര്യത</b>

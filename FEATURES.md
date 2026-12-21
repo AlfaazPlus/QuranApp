@@ -3,6 +3,8 @@
 ## Features of QuranApp
 A private, offline-ready app for reading, listening to, and studying the Quran.
 
+🌐 See all features at [quran.alfaazplus.com/features](https://quran.alfaazplus.com/features/)
+
 ### 🛡️ Privacy
 - Free of advertisements and in-app purchases
 - No phone permission required
