@@ -23,6 +23,7 @@ data class ScriptsUiState(
     val scripts: Map<String, List<String>> = QuranScriptUtils.availableScripts(),
     val downloadStates: Map<String, TaskState> = emptyMap(),
     val availableUpdates: Set<String> = emptySet(),
+    val downloadedScripts: Set<String>? = null,
     val isRefreshing: Boolean = false,
 )
 
@@ -40,7 +41,11 @@ class ScriptsViewModel() : AppViewModel() {
     private var initialized = false
 
     fun initialize() {
-        if (initialized) return
+        if (initialized) {
+            viewModelScope.launch { refreshDownloadedScripts() }
+            return
+        }
+        
         initialized = true
 
         ScriptFontsDownloadManager.initialize()
@@ -75,6 +80,16 @@ class ScriptsViewModel() : AppViewModel() {
                 .map { it.id }
             FontVersionManager.refreshUpdates(installed)
         }
+
+        refreshDownloadedScripts()
+    }
+
+    private suspend fun refreshDownloadedScripts() {
+        val keys = _uiState.value.scripts.keys
+        val downloaded = withContext(Dispatchers.IO) {
+            keys.filter { it.isScriptReady() }.toSet()
+        }
+        _uiState.update { it.copy(downloadedScripts = downloaded) }
     }
 
     private fun refreshCatalog() {
@@ -152,11 +167,7 @@ class ScriptsViewModel() : AppViewModel() {
             val newDownloadStates = state.downloadStates.toMutableMap()
 
             when (status) {
-                is TaskState.Succeeded -> {
-                    newDownloadStates.remove(key)
-                }
-
-                TaskState.Cancelled -> {
+                is TaskState.Succeeded, TaskState.Cancelled -> {
                     newDownloadStates.remove(key)
                 }
 
@@ -168,6 +179,10 @@ class ScriptsViewModel() : AppViewModel() {
             state.copy(
                 downloadStates = newDownloadStates,
             )
+        }
+
+        if (status is TaskState.Succeeded) {
+            viewModelScope.launch { refreshDownloadedScripts() }
         }
     }
 }

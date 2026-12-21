@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.typography
@@ -51,6 +52,7 @@ import com.quranapp.android.components.common.dialogs.AlertDialogAction
 import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
 import com.quranapp.android.extensions.appViewModel
 import com.quranapp.android.generated.resources.Res
+import com.quranapp.android.generated.resources.dr_icon_download
 import com.quranapp.android.generated.resources.dr_icon_refresh
 import com.quranapp.android.generated.resources.estimatedSize
 import com.quranapp.android.generated.resources.labelDownload
@@ -143,6 +145,7 @@ fun ScriptsScreen() {
                     selectedScript = selectedScript,
                     selectedVariant = selectedVariant,
                     downloadStates = uiState.downloadStates,
+                    downloadedScripts = uiState.downloadedScripts,
                     hasUpdate = script in uiState.availableUpdates,
                     onCancelDownload = { key ->
                         viewModel.onEvent(ScriptEvent.CancelDownload(key))
@@ -200,6 +203,7 @@ private fun ScriptItem(
     selectedScript: String,
     selectedVariant: String?,
     downloadStates: Map<String, TaskState>,
+    downloadedScripts: Set<String>?,
     hasUpdate: Boolean,
     onCancelDownload: (String) -> Unit,
     onUpdate: (String) -> Unit,
@@ -211,6 +215,7 @@ private fun ScriptItem(
     val isSelected = script == selectedScript
     val downloadState = downloadStates[script]
     val isDownloading = downloadState?.isEnqueued == true || downloadState?.isRunning == true
+    val showDownloadIcon = downloadedScripts != null && script !in downloadedScripts && !isDownloading
     val applyTint = !FontsManifestManager.hasDarkTheme(script) &&
         !FontsManifestManager.supportsTajweed(script)
 
@@ -298,6 +303,15 @@ private fun ScriptItem(
                         style = typography.labelLarge,
                         color = if (isSelected) colorScheme.primary else colorScheme.onSurface
                     )
+
+                    if (showDownloadIcon) {
+                        Icon(
+                            painter = painterResource(Res.drawable.dr_icon_download),
+                            contentDescription = stringResource(Res.string.labelDownload),
+                            modifier = Modifier.size(20.dp),
+                            tint = colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
 
                 if (isDownloading) {

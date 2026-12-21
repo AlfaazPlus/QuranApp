@@ -19,11 +19,8 @@ import com.quranapp.android.utils.mediaplayer.RecitationAudioFileDownloader
 import com.quranapp.android.utils.mediaplayer.WbwAudioDownloadProgressBus
 import com.quranapp.android.utils.mediaplayer.WbwAudioRepository
 import com.quranapp.android.utils.quran.QuranMeta
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okio.Path.Companion.toPath
@@ -55,17 +52,20 @@ class WbwAudioBulkDownloadWorker() : TaskWorker {
         }
 
         val total = pendingChapters.size
-        context.setForeground(createEnqueueForegroundInfo(0, total.coerceAtLeast(1)))
+        if (total == 0) {
+            return TaskResult.Success()
+        }
 
-        val completed = AtomicInteger(0)
-        val limitedDispatcher = Dispatchers.IO.limitedParallelism(MAX_PARALLEL_DOWNLOADS)
+        val completedCount = AtomicInteger(0)
         val notificationMutex = kotlinx.coroutines.sync.Mutex()
         var lastNotificationTime = 0L
 
-        suspend fun updateForeground(done: Int) {
+        suspend fun updateForeground(force: Boolean = false) {
             notificationMutex.withLock {
                 val now = System.currentTimeMillis()
-                if (now - lastNotificationTime >= 2000L || done == total) {
+                val done = completedCount.get()
+
+                if (force || now - lastNotificationTime >= NOTIFICATION_THROTTLE_MS || done == total) {
                     lastNotificationTime = now
                     context.setForeground(createEnqueueForegroundInfo(done, total))
                     context.setProgress(TaskProgress.of(done, total.coerceAtLeast(1)))
@@ -73,13 +73,24 @@ class WbwAudioBulkDownloadWorker() : TaskWorker {
             }
         }
 
-        return try {
-            withContext(limitedDispatcher) {
-                pendingChapters.map { pending ->
-                    async {
-                        currentCoroutineContext().ensureActive()
-                        if (context.isCancelled) return@async
+        updateForeground(force = true)
 
+        val downloader = AdaptiveBulkDownloader()
+
+        return try {
+            val summary = withContext(Dispatchers.IO) {
+                downloader.run(
+                    items = pendingChapters,
+                    isCancelled = { context.isCancelled },
+                    onItemCompleted = { done, _ ->
+                        completedCount.set(done)
+                        updateForeground(force = true)
+                    },
+                    onItemError = { pending, error ->
+                        AppFiles.delete(pending.outputPath.toPath())
+                        Logger.saveError(error, "WbwAudioBulkDownload: ${pending.chapterNo}")
+                    },
+                    downloadItem = { pending ->
                         val outputFile = pending.outputPath.toPath()
 
                         try {
@@ -101,22 +112,30 @@ class WbwAudioBulkDownloadWorker() : TaskWorker {
                                     totalBytes,
                                 )
                             }
-                        } catch (e: Exception) {
-                            AppFiles.delete(outputFile)
-                            Logger.saveError(e, "WbwAudioBulkDownload: ${pending.chapterNo}")
                         } finally {
                             WbwAudioDownloadProgressBus.clear(audioId, pending.chapterNo)
                         }
-
-                        updateForeground(completed.incrementAndGet())
-                    }
-                }.awaitAll()
+                    },
+                )
             }
 
-            updateForeground(completed.get())
-            TaskResult.Success()
+            if (summary.cancelled) {
+                return TaskResult.Cancelled
+            }
+
+            completedCount.set(summary.completedCount)
+            updateForeground(force = true)
+
+            if (summary.hasRetryableFailures) {
+                TaskResult.Failure(retry = true)
+            } else {
+                TaskResult.Success()
+            }
+        } catch (_: CancellationException) {
+            TaskResult.Cancelled
         } catch (e: Exception) {
-            TaskResult.Failure()
+            Logger.saveError(e, "WbwAudioBulkDownload: $audioId")
+            TaskResult.Failure(retry = true)
         }
     }
 
@@ -153,8 +172,7 @@ class WbwAudioBulkDownloadWorker() : TaskWorker {
     companion object {
         const val TAG = "wbw_audio_bulk_download"
         private const val BULK_TAG_PREFIX = "wbw_audio_bulk:"
-
-        private const val MAX_PARALLEL_DOWNLOADS = 6
+        private const val NOTIFICATION_THROTTLE_MS = 2000L
 
         private const val KEY_AUDIO_ID = "wbw_bulk_audio_id"
 
