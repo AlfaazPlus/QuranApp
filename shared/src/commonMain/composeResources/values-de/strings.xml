@@ -168,7 +168,7 @@
     <string name="library">Bibliothek</string>
     <string name="strAyatulKursi">Ayatul Kurs</string>
     <string name="strTitleInfo">Info!</string>
-    <string name="strMsgUpdateAvailable2Continue">Bitte aktualisieren Sie die App, um fortzufahren.</string>
+    <string name="strMsgUpdateAvailable2Continue">Bitte die App aktualisieren, um fortzufahren.</string>
     <string name="whats_new">Neuigkeiten</string>
     <plurals name="nUpdates">
         <item quantity="one">%1$d Update</item>
@@ -237,10 +237,7 @@
     <string name="onboardDescTranslations">Sie können dies später jederzeit ändern. Sie können weitere Übersetzungen in den Einstellungen herunterladen.</string>
     <string name="noFootnotesForThisVerse">Für diesen Vers gibt es keine Fußnoten.</string>
     <string name="strTitleSelectTafsir">Erläuterung auswählen</string>
-    <string name="strMsgShareApp" formatted="false">QuranApp ist eine kostenlose Open-Source-App zum Lesen und Erkunden des edlen Korans mit Übersetzungen. Diese App hat eine schöne und übersichtliche Benutzeroberfläche mit Funktionen wie Tafsir, Rezitation, Erinnerung und vielem mehr.
-    \n
-    \nJETZT HERUNTERLADEN:
-    \n%1$s</string>
+    <string name="strMsgShareApp" formatted="false">QuranApp ist eine kostenlose Open-Source-App zum Lesen und Erkunden des Heiligen Korans mit Übersetzungen. Die App bietet eine ansprechende und übersichtliche Benutzeroberfläche mit Funktionen wie Tafsir, Rezitation, Erinnerungsfunktion und vielem mehr.\n\nJETZT HERUNTERLADEN:\n%1$s</string>
     <string name="noItems">keine Einträge</string>
     <string name="titleRemoveFromFavourites">Aus Favoriten entfernen</string>
     <string name="audioOnlyArabic">Nur Koran abspielen</string>
@@ -458,7 +455,7 @@
     <string name="repeatCurrentSurah">Aktuelle Sure wiederholen</string>
     <string name="reset">Zurücksetzen</string>
     <string name="selectAll">Alle auswählen</string>
-    <string name="filterTranslationsDisabledNote">Übersetzungen werden nicht durchsucht, solange die arabische Suche aktiv ist.</string>
+    <string name="filterTranslationsDisabledNote">Übersetzungen werden nicht durchsucht, solange die arabische Suche aktiviert ist.</string>
     <string name="filterTranslationsEmpty">Noch keine Übersetzungen heruntergeladen.</string>
     <string name="wbwAudioTimingsCouldNotLoad">Wort-Timings konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="wbwAudioCouldNotPlay">Wort-Audio konnte nicht abgespielt werden.</string>

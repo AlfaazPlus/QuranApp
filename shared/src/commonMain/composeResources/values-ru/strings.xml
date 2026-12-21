@@ -28,10 +28,7 @@
     <string name="prophetYusuf">Юсуф</string>
     <string name="prophetZakariyya">Закария</string>
     <string name="strTitleAppVersion">Версия приложения</string>
-    <string name="strMsgShareApp" formatted="false">QuranApp – бесплатное open-source приложение для чтения и изучения Священного Корана с переводами. Приложение имеет удобный и чистый интерфейс с такими функциями, как толкование, декламация, напоминания и многое другое.
-    \n
-    \nСКАЧАТЬ СЕЙЧАС:
-    \n%1$s</string>
+    <string name="strMsgShareApp" formatted="false">QuranApp – бесплатное open-source приложение для чтения и изучения Священного Корана с переводами. Приложение имеет удобный и чистый интерфейс с такими функциями, как толкование, декламация, напоминания и многое другое. \n \nСКАЧАТЬ СЕЙЧАС: \n%1$s</string>
     <string name="strLabelRemove">Убрать</string>
     <string name="strLabelDelete">Удалить</string>
     <string name="strLabelRemoveAll">Удалить все</string>
