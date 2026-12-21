@@ -12,6 +12,16 @@ Short notes on non-obvious issues. Each entry lists what breaks, why, where it i
 
 - **Native Android strings for Indonesian:** `shared/src/androidMain/res/values-in/strings.xml` holds native widget/search strings under legacy `values-in`. Android's native `AssetManager` resolves it for both `in` and `id`.
 
+## Release obfuscation
+
+Play Store builds use the `play` build type (`bundlePlay` / `assemblePlay`) and R8 obfuscation. GitHub/IzzyOnDroid `release` keeps `-dontobfuscate` in `androidApp/proguard-rules-reproducible.pro` because obfuscated rebuilds were not byte-identical. On `play`, anything looked up by original name, persisted as a name, or decoded from JSON/Room/WorkManager can break unless it is kept or encoded with a stable `@SerialName`. Rules live in `androidApp/proguard-rules.pro` and `shared/consumer-rules.pro`. Upload `mapping.txt` to retrace Play crashes.
+
+- **kotlinx.serialization:** R8 full mode can strip `@Serializable` / `@SerialName` and serializer metadata. Keep `RuntimeVisibleAnnotations`, `InnerClasses`, and `Signature`. Prefer `@SerialName` on persisted JSON fields, sealed subclasses, and enum entries (`ReaderChapterIndexFilters`, `PlayerInterationSource` still use raw names). kotlinx.serialization ships consumer rules for generated serializers.
+- **Enum names:** Room converters, `valueOf`, and some JSON use enum constant names (`RevelationType`, `RecitationAudioKind`). Keep enum fields in `proguard-rules.pro`.
+- **Class names at runtime:** `TaskWorker` implementations are created with `Class.forName` from WorkManager input; keep them in `consumer-rules.pro`. Activities, services, and receivers used by `setClassName` stay because they are in the manifest. Do not hardcode other class names.
+- **Coroutines:** keep `kotlin.coroutines.Continuation` with `allowobfuscation` so suspend type arguments survive R8 full mode.
+- **R8 rebuild drift:** R8 9.5 can type the same synthetic helper as `Object` in one rebuild and `AutoCloseable` in another, which changes `classes.dex` and `baseline.prof`. Keep `android.r8.threadPoolSize=1` and the deterministic R8 JVM flags in `gradle.properties` (`com.android.tools.r8.deterministicdebugging`, `-XX:hashCode=3`).
+
 ## Resources
 
 - **`composeResources` strings are not Android-escaped:** Compose Multiplatform only unescapes `\n`, `\t`, `\uXXXX`, and `\\`; anything else (`\'`, `\"`, `\?`, `\@`) renders with a literal backslash, and quote-wrapping is kept verbatim. Write `'`, `"`, `?`, `@` plainly in `shared/src/commonMain/composeResources/**/strings.xml` (only XML escapes like `&amp;`/`&lt;` are needed). Native `shared/src/androidMain/res/` strings still need Android escaping, so don't copy strings between the two without converting.

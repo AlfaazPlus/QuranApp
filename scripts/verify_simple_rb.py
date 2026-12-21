@@ -50,7 +50,12 @@ SIGNING_ENV = (
 REQUIRED_PROPERTIES = {
     "android.nonFinalResIds": "true",
     "android.r8.optimizedResourceShrinking": "true",
+    "android.r8.threadPoolSize": "1",
 }
+REQUIRED_JVMARGS = (
+    "-Dcom.android.tools.r8.deterministicdebugging=true",
+    "-XX:hashCode=3",
+)
 
 
 def run(
@@ -213,10 +218,16 @@ def check_release_optimizations(repo: Path, *, required: bool) -> None:
         for key, expected in REQUIRED_PROPERTIES.items()
         if props.get(key) != expected
     ]
-    proguard_path = repo / "androidApp" / "proguard-rules.pro"
-    if not proguard_path.is_file():
-        proguard_path = repo / "app" / "proguard-rules.pro"
-    has_dontobfuscate = proguard_path.is_file() and "-dontobfuscate" in proguard_path.read_text()
+    jvmargs = props.get("org.gradle.jvmargs", "")
+    missing.extend(flag for flag in REQUIRED_JVMARGS if flag not in jvmargs)
+    rule_files = (
+        repo / "androidApp" / "proguard-rules-reproducible.pro",
+        repo / "androidApp" / "proguard-rules.pro",
+        repo / "app" / "proguard-rules.pro",
+    )
+    has_dontobfuscate = any(
+        path.is_file() and "-dontobfuscate" in path.read_text() for path in rule_files
+    )
 
     problems = missing[:]
     if not has_dontobfuscate:
@@ -254,7 +265,10 @@ def prepare_clone(source: Path, dest: Path, ref: str, allow_dirty: bool) -> None
 
 def overlay_worktree(source: Path, dest: Path) -> None:
     tracked = git_output("ls-files", "-z", cwd=source).split("\0")
-    for relative in tracked:
+    untracked = git_output(
+        "ls-files", "-z", "--others", "--exclude-standard", cwd=source
+    ).split("\0")
+    for relative in tracked + untracked:
         if not relative:
             continue
         src = source / relative
@@ -458,6 +472,8 @@ def main() -> int:
     print(f"JDK 17: {jdk}", flush=True)
     print(f"Android SDK: {sdk}", flush=True)
     print(f"Ref: {ref} ({commit})", flush=True)
+    if args.allow_dirty:
+        print("Dirty overlay: uncommitted tracked and untracked files applied on top of that ref", flush=True)
     print(f"Output: {out}", flush=True)
 
     first_clone = out / "src-a"

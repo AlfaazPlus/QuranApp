@@ -82,6 +82,7 @@ android {
 
             // Code shrinking, resource shrinking, and R8 optimization.
             // Default Android keep rules (proguard-android-optimize.txt) are included.
+            // Obfuscation stays off so GitHub/IzzyOnDroid APKs remain reproducible.
             optimization {
                 enable = true
             }
@@ -97,10 +98,18 @@ android {
                 signingConfig = signingConfigs.getByName("release")
             }
 
-            proguardFiles("proguard-rules.pro")
+            proguardFiles("proguard-rules.pro", "proguard-rules-reproducible.pro")
 
             /* ---------------------------------------------------------------- */
             resValue("string", "cleartextTrafficPermitted", "false")
+        }
+
+        // Play Store build: same as release, plus R8 obfuscation for DEX vitals.
+        create("play") {
+            initWith(getByName("release"))
+            matchingFallbacks += "release"
+            // initWith copies release ProGuard files, including -dontobfuscate.
+            setProguardFiles(listOf(file("proguard-rules.pro")))
         }
     }
 
@@ -126,7 +135,13 @@ androidComponents {
     onVariants { variant ->
         variant.outputs.forEach { output ->
             output.outputFileName.set(
-                output.versionName.map { versionName -> "QuranApp-$versionName.apk" },
+                output.versionName.map { versionName ->
+                    if (variant.buildType == "play") {
+                        "QuranApp-$versionName-play.apk"
+                    } else {
+                        "QuranApp-$versionName.apk"
+                    }
+                },
             )
         }
     }
