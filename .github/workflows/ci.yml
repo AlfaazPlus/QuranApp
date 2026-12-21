@@ -37,8 +37,11 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
+      - name: Check generated inventory catalog translations
+        run: chmod +x gradlew && ./gradlew :shared:checkI18n
+
       - name: Build with Gradle
-        run: chmod +x gradlew && ./gradlew assembleDebug
+        run: ./gradlew assembleDebug
 
       - name: Find generated APK
         id: find_apk

@@ -1,7 +1,8 @@
 import groovy.json.JsonGenerator
 import groovy.json.JsonSlurper
 
-// inventory/fonts/available_fonts_info.json is the catalog source of truth.
+// inventory/fonts/available_fonts_info.json is the catalog metadata source of truth.
+// Display names come from i18n/catalog/*.json and are assembled into that JSON first.
 // The APK copy includes every script so first launch and offline use do not need
 // the network. `prebuilt` is derived from packaged atlas zips under
 // composeResources/files/atlas/<scriptId>/.

@@ -16,7 +16,9 @@ Short notes on non-obvious issues. Each entry lists what breaks, why, where it i
 
 - **`composeResources` strings are not Android-escaped:** Compose Multiplatform only unescapes `\n`, `\t`, `\uXXXX`, and `\\`; anything else (`\'`, `\"`, `\?`, `\@`) renders with a literal backslash, and quote-wrapping is kept verbatim. Write `'`, `"`, `?`, `@` plainly in `shared/src/commonMain/composeResources/**/strings.xml` (only XML escapes like `&amp;`/`&lt;` are needed). Native `shared/src/androidMain/res/` strings still need Android escaping, so don't copy strings between the two without converting.
 
-- **Packaged `available_fonts_info.json` is generated:** edit `inventory/fonts/available_fonts_info.json`. The APK copy is overwritten by `syncPackagedFontsCatalog`.
+- **Catalog and verse copy live in `i18n/`:** edit `i18n/catalog/{lang}.json` and `i18n/verses/{collection}/{lang}.json`. Domains, inventory catalogs, and language aliases are declared in `i18n/config.json`. Add a language by adding `{lang}.json` files. Add a verse collection by adding `i18n/verses/{collection}/`. `assembleI18n` writes inventory `translations` maps, which installed apps fetch from `master`, and generates asset `lang_*.json` files under `shared/build/generated/`. `prepareI18nResources` packs those files with the rest of `composeResources`. Do not hand-edit the generated files.
+
+- **Packaged `available_fonts_info.json` is generated:** edit catalog metadata in `inventory/fonts/available_fonts_info.json` and display names in `i18n/catalog`. The APK copy is overwritten by `syncPackagedFontsCatalog` after `assembleI18n`.
 
 - **jsDelivr `@master` can serve a stale script pack:** atlas zips on `ghraw://.../master/...` may still be the previous file after the inventory repo is updated. A pack without `ayah_words.tsv` / `mushaf_map.tsv` must fail download so another mirror can be tried. Handled in `AtlasDownloadWorker` via `downloadTo(..., validate)`. Remove when inventory URLs are pinned to a commit or content hash.
 

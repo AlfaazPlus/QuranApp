@@ -1,0 +1,46 @@
+{
+  "defaultLanguage": "en",
+  "languageAliases": {
+    "id": ["in"]
+  },
+  "assetDomains": [
+    {
+      "id": "verses",
+      "output": "files/verses"
+    }
+  ],
+  "inventorySource": "catalog",
+  "inventoryCatalogs": [
+    {
+      "file": "inventory/fonts/available_fonts_info.json",
+      "collections": [
+        {
+          "items": "fonts",
+          "keyPrefix": "font.",
+          "children": {
+            "items": "variants",
+            "keyPrefix": "font.variant."
+          }
+        }
+      ]
+    },
+    {
+      "file": "inventory/recitations/available_recitations_info_v2.json",
+      "collections": [
+        {
+          "items": "reciters",
+          "keyPrefix": "reciter."
+        }
+      ]
+    },
+    {
+      "file": "inventory/recitations/available_recitation_translations_info_v2.json",
+      "collections": [
+        {
+          "items": "reciters",
+          "keyPrefix": "recitation_audio."
+        }
+      ]
+    }
+  ]
+}
