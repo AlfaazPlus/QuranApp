@@ -15,9 +15,12 @@ import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
@@ -36,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -150,6 +154,10 @@ fun RecitationPlayerSheet(
         expanded = false
     }
 
+    val navBarBottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    // Keep the mini player above the system bar; fill any remaining gap with a cover.
+    val navBarCover = (navBarBottomInset - collapsedBottomInset).coerceAtLeast(0.dp)
+    val collapsedPlayerBottomInset = collapsedBottomInset + navBarCover
     val miniPlayerTotalHeight = MINI_PLAYER_HEIGHT
 
     val expandInsetFraction by animateFloatAsState(
@@ -157,13 +165,14 @@ fun RecitationPlayerSheet(
         animationSpec = spring(dampingRatio = 0.82f, stiffness = Spring.StiffnessLow),
         label = "playerBottomInset",
     )
-    val animatedBottomInset = collapsedBottomInset * expandInsetFraction
+    val animatedBottomInset = collapsedPlayerBottomInset * expandInsetFraction
+    val animatedNavBarCover = navBarCover * expandInsetFraction
 
     val hideOnScrollOffset =
         if (expanded) {
             0.dp
         } else {
-            (MINI_PLAYER_HEIGHT + collapsedBottomInset) * barsCollapsedFraction.coerceIn(
+            (miniPlayerTotalHeight + collapsedPlayerBottomInset) * barsCollapsedFraction.coerceIn(
                 0f,
                 1f
             )
@@ -171,6 +180,18 @@ fun RecitationPlayerSheet(
 
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val fullHeight = maxHeight
+
+        if (isVisible && animatedNavBarCover > 0.dp) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .height(animatedNavBarCover)
+                    .offset(y = hideOnScrollOffset)
+                    .background(Color.Black)
+                    .pointerInput(Unit) {},
+            )
+        }
 
         AnimatedVisibility(
             visible = isVisible,

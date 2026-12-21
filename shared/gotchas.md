@@ -22,6 +22,11 @@ Play Store builds use the `play` build type (`bundlePlay` / `assemblePlay`) and 
 - **Coroutines:** keep `kotlin.coroutines.Continuation` with `allowobfuscation` so suspend type arguments survive R8 full mode.
 - **R8 rebuild drift:** R8 9.5 can type the same synthetic helper as `Object` in one rebuild and `AutoCloseable` in another, which changes `classes.dex` and `baseline.prof`. Keep `android.r8.threadPoolSize=1` and the deterministic R8 JVM flags in `gradle.properties` (`com.android.tools.r8.deterministicdebugging`, `-XX:hashCode=3`).
 
+## Edge-to-edge bottom chrome
+
+- **Mini player vs system navigation bar:** `RecitationPlayerSheet` lifts the collapsed player by `collapsedBottomInset` (bottom tabs or other chrome) and by any remaining navigation-bar inset. The leftover system-bar gap is a black cover, so list content cannot show through the gesture area. Keep the mini player itself above that cover: extending the dismissible player into the gesture inset makes a downward swipe hide it. Pass only the visible chrome height. Main tabs keep a background scrim on the navigation bar so content stays covered when the tab bar hides and the player is closed.
+  - Handled in `RecitationPlayerSheet`, `MainScreen`, `ReaderScreen`, and `ReferenceScreen`.
+
 ## Resources
 
 - **`composeResources` strings are not Android-escaped:** Compose Multiplatform only unescapes `\n`, `\t`, `\uXXXX`, and `\\`; anything else (`\'`, `\"`, `\?`, `\@`) renders with a literal backslash, and quote-wrapping is kept verbatim. Write `'`, `"`, `?`, `@` plainly in `shared/src/commonMain/composeResources/**/strings.xml` (only XML escapes like `&amp;`/`&lt;` are needed). Native `shared/src/androidMain/res/` strings still need Android escaping, so don't copy strings between the two without converting.

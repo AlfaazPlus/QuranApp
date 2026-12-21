@@ -3,11 +3,15 @@ package com.quranapp.android.screens.main
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
@@ -127,7 +131,7 @@ fun MainScreen() {
     }
 
     val collapseOffsetDp = with(density) { (-bottomBarOffsetPx.value).coerceAtLeast(0f).toDp() }
-    val effectiveBottomInset = (bottomBarHeight - collapseOffsetDp).coerceAtLeast(navBarBottomInset)
+    val visibleBottomBarHeight = (bottomBarHeight - collapseOffsetDp).coerceAtLeast(0.dp)
 
     LastCrashReportDialog()
 
@@ -152,6 +156,14 @@ fun MainScreen() {
             }
         }
 
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .height(navBarBottomInset)
+                .background(colorScheme.background),
+        )
+
         MainBottomNavigationBar(
             currentTab = currentTab,
             onSelectTab = { tab ->
@@ -168,7 +180,7 @@ fun MainScreen() {
         )
 
         RecitationPlayerSheet(
-            collapsedBottomInset = effectiveBottomInset,
+            collapsedBottomInset = visibleBottomBarHeight,
         )
     }
 }

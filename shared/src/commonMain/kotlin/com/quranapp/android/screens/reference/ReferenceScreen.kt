@@ -485,7 +485,6 @@ private fun ReferenceScreenContent(
         }
 
         RecitationPlayerSheet(
-            collapsedBottomInset = navBarBottomInset,
             barsCollapsedFraction = chromeCollapsedFraction,
             playerVisibilityState = playerVisibilityState,
         )

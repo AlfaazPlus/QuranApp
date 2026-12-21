@@ -383,7 +383,6 @@ private fun BoxScope.ReaderCollapsedChrome(
     )
 
     RecitationPlayerSheet(
-        collapsedBottomInset = navBarBottomInset,
         barsCollapsedFraction = chromeCollapsedFraction,
         playerVisibilityState = playerVisibilityState,
         isSyncing = isSyncing,
