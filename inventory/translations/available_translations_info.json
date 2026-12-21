@@ -188,6 +188,26 @@
         "downloadPath": "inventory/translations/fa/fa_ghomshei.json",
         "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/fa/fa_ghomshei.json.gz",
         "version": 1
+      },
+      "fa_makarem": {
+        "book": "ناصر مکارم شیرازی",
+        "author": "ناصر مکارم شیرازی",
+        "displayName": "ناصر مکارم شیرازی",
+        "langCode": "fa",
+        "langName": "فارسی",
+        "downloadPath": "inventory/translations/fa/fa_makarem.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/fa/fa_makarem.json.gz",
+        "version": 1
+      },
+      "fa_hossein_ansarian": {
+        "book": "حسین انصاریان",
+        "author": "حسین انصاریان",
+        "displayName": "حسین انصاریان",
+        "langCode": "fa",
+        "langName": "فارسی",
+        "downloadPath": "inventory/translations/fa/fa_hossein_ansarian.json",
+        "downloadUrl": "ghraw://AlfaazPlus/QuranAppInventory/master/translations/fa/fa_hossein_ansarian.json.gz",
+        "version": 1
       }
     },
     "fil": {
