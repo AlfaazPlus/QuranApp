@@ -265,10 +265,7 @@
     <string name="strMsgDuaFor" formatted="false">%1$s માટે દુઆ</string>
     <string name="titleSolutionVerses">કુરાનમાંથી ઉકેલો</string>
     <string name="titleEtiquetteVerses">કુરાનમાં શિષ્ટાચાર</string>
-    <string name="strMsgShareApp" formatted="false">કુરાન એપ અનુવાદો સાથે નોબલ કુરાન વાંચવા અને અન્વેષણ કરવા માટે એક મફત અને ઓપન સોર્સ એપ્લિકેશન છે. આ એપમાં તફસીર, પઠન, રીમાઇન્ડર અને બીજી ઘણી સુવિધાઓ સાથે સરસ અને સ્વચ્છ ઈન્ટરફેસ છે.
-    \n
-    \nડાઉનલોડ કરો:
-    \n%1$s</string>
+    <string name="strMsgShareApp" formatted="false">કુરાન એપ અનુવાદો સાથે નોબલ કુરાન વાંચવા અને અન્વેષણ કરવા માટે એક મફત અને ઓપન સોર્સ એપ્લિકેશન છે. આ એપમાં તફસીર, પઠન, રીમાઇન્ડર અને બીજી ઘણી સુવિધાઓ સાથે સરસ અને સ્વચ્છ ઈન્ટરફેસ છે. \n \nડાઉનલોડ કરો: \n%1$s</string>
     <string name="clear">સાફ કરો</string>
     <string name="strLabelDownloaded">ડાઉનલોડ કરેલ</string>
     <string name="strTitleDeleteTafsir">તફસીર કાઢી નાખવી છે?</string>

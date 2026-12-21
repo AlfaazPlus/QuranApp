@@ -261,10 +261,7 @@
     <string name="titleSolutionVerses">Soluciones del Corán</string>
     <string name="labelPreviousTafsir">interpretación (tafsir) anterior</string>
     <string name="labelNextTafsir">Interpretación (tafsir) siguiente</string>
-    <string name="strMsgShareApp" formatted="false">QuranApp es una aplicación gratuita y de código abierto para leer y explorar el Noble Corán con traducciones. Esta aplicación tiene una interfaz agradable y limpio con características como tafsir, recitación, recordatorio y muchos más.
-    \n
-    \nDESCARGAR AHORA:
-    \n%1$s</string>
+    <string name="strMsgShareApp" formatted="false">QuranApp es una aplicación gratuita y de código abierto para leer y explorar el Noble Corán con traducciones. Esta aplicación tiene una interfaz agradable y limpio con características como tafsir, recitación, recordatorio y muchos más. \n \nDESCARGAR AHORA: \n%1$s</string>
     <string name="titleEtiquetteVerses">Etiqueta en el Corán</string>
     <string name="strMsgDuaOf" formatted="false">Súplica de %1$s</string>
     <string name="strMsgPropheticDuaInQuran" formatted="false">Dua de %1$s en el Corán</string>

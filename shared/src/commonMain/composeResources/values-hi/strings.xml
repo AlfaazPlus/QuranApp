@@ -262,10 +262,7 @@
     <string name="titleSolutionVerses">क़ुरआन से समाधान</string>
     <string name="strMsgDuaFor" formatted="false">%1$s के लिए दुआ</string>
     <string name="titleEtiquetteVerses">क़ुरआन में शिष्टाचार</string>
-    <string name="strMsgShareApp" formatted="false">QuranApp अनुवाद के साथ क़ुरआन करीम को पढ़ने और एक्सप्लोर करने के लिए एक नि: शुल्क और ओपन-सोर्स ऐप है। इस ऐप में तफ़सीर, तिलावात, रिमाइंडर और कई अन्य सुविधाओं के साथ एक अच्छा और साफ इंटरफ़ेस है।
-    \n
-    \nअभी डाउनलोड करो:
-    \n%1$s</string>
+    <string name="strMsgShareApp" formatted="false">QuranApp अनुवाद के साथ क़ुरआन करीम को पढ़ने और एक्सप्लोर करने के लिए एक नि: शुल्क और ओपन-सोर्स ऐप है। इस ऐप में तफ़सीर, तिलावात, रिमाइंडर और कई अन्य सुविधाओं के साथ एक अच्छा और साफ इंटरफ़ेस है। \n \nअभी डाउनलोड करो: \n%1$s</string>
     <string name="strMsgDuaOf" formatted="false">%1$s की दुआ</string>
     <string name="strMsgPropheticDuaInQuran" formatted="false">कुरान में %1$s की दुआ</string>
     <string name="titleArabicTextToggle">कुरान की आयत सक्षम करें</string>

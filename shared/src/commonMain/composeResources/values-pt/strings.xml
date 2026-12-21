@@ -192,10 +192,7 @@
     <string name="labelPreviousTafsir">Tafsir anterior</string>
     <string name="labelNextTafsir">Próximo tafsir</string>
     <string name="strTitleScripts">Scripts</string>
-    <string name="strMsgShareApp" formatted="false">A QuranApp é uma aplicação gratuita e de código aberto para ler e explorar o Nobre Alcorão com traduções. Esta aplicação tem uma interface agradável e limpa com funcionalidades como tafsir, recitação, lembrete e muito mais.
-    \n
-    \nDESCARREGUE AGORA:
-    \n%1$s</string>
+    <string name="strMsgShareApp" formatted="false">A QuranApp é uma aplicação gratuita e de código aberto para ler e explorar o Nobre Alcorão com traduções. Esta aplicação tem uma interface agradável e limpa com funcionalidades como tafsir, recitação, lembrete e muito mais. \n \nDESCARREGUE AGORA: \n%1$s</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">Encontrou versos relacionados com %1$s num total de %2$d locais.</string>
     <string name="strTitleInfo">Informação!</string>
     <string name="strMsgDuaOf" formatted="false">Dua de %1$s</string>

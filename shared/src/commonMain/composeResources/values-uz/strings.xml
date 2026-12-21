@@ -28,55 +28,55 @@
     <string name="prophetYusuf">Yusuf</string>
     <string name="prophetZakariyya">Zakariyo</string>
     <string name="strTitleAppVersion">Ilova versiyasi</string>
-    <string name="strMsgShareApp" formatted="false">QuranApp — Qur’oni Karimni tarjimalari bilan o‘qish va o‘rganish uchun bepul hamda ochiq kodli ilova. Ilova qulay interfeysga ega bo‘lib, tafsir, tilovat, eslatma va boshqa ko‘plab imkoniyatlarni o‘z ichiga oladi.\n\nHOZIROQ YUKLAB OLING:\n%1$s</string>
+    <string name="strMsgShareApp" formatted="false">QuranApp — bu tarjimalar yordamida Qur’oni Karimni o‘qish va o‘rganish uchun mo‘ljallangan bepul va ochiq kodli ilova. Ushbu ilova tafsir, qiroat, eslatma va boshqa ko‘plab imkoniyatlarga ega chiroyli hamda toza interfeysga ega.\n\nHOZIR YUKLAB OLING:\n%1$s</string>
     <string name="strTitleDownloadSunnahApp">SunnahApp ilovasini yuklab olish</string>
     <string name="strLabelClose">Yopish</string>
     <string name="clear">Tozalash</string>
-    <string name="strLabelGotIt">Tushundim</string>
-    <string name="strLabelCancel">Bekor qilish</string>
+    <string name="strLabelGotIt">Tushunarli</string>
+    <string name="strLabelCancel">bekor qilish</string>
     <string name="strLabelApply">Qo‘llash</string>
-    <string name="strLabelRemove">Olib tashlash</string>
+    <string name="strLabelRemove">O‘chirish</string>
     <string name="strLabelDelete">O‘chirish</string>
-    <string name="strLabelDownloaded">Yuklab olingan</string>
+    <string name="strLabelDownloaded">yuklash</string>
     <string name="strTitleDeleteTafsir">Tafsir o‘chirilsinmi?</string>
-    <string name="strMsgDeleteTafsir" formatted="false">“%1$s”ni o‘chirishga ishonchingiz komilmi? Bu qurilmangizdan yuklab olingan tafsir ma’lumotlarini olib tashlaydi.</string>
-    <string name="strLabelRemoveAll">Barchasini olib tashlash</string>
+    <string name="strMsgDeleteTafsir" formatted="false">“%1$s”ni o‘chirib tashlashga ishonchingiz komilmi? Bu qurilmangizdagi yuklab olingan tafsir ma’lumotlarini o‘chiradi.</string>
+    <string name="strLabelRemoveAll">Hammasini o‘chirish</string>
     <string name="strLabelCopy">Nusxalash</string>
     <string name="strLabelBack">Orqaga</string>
     <string name="strLabelTop">Yuqoriga</string>
-    <string name="strLabelRetry">Qayta urinish</string>
-    <string name="strLabelEdit">Tahrirlash</string>
-    <string name="strLabelDone">Tayyor</string>
-    <string name="strLabelOpen">Ochish</string>
+    <string name="strLabelRetry">qayta urinish</string>
+    <string name="strLabelEdit">tahrirlash</string>
+    <string name="strLabelDone">bajarildi</string>
+    <string name="strLabelOpen">ochiq</string>
     <string name="strLabelOpenInReader">O‘qish oynasida ochish</string>
     <string name="strLabelRead">O‘qish »</string>
-    <string name="strLabelViewAll">Barchasini ko‘rish</string>
+    <string name="strLabelViewAll">hammasini ko'rish</string>
     <string name="strLabelSkip">O‘tkazib yuborish</string>
-    <string name="strLabelNext">Keyingi</string>
-    <string name="strLabelPrevious">Oldingi</string>
-    <string name="strLabelStart">Boshlash</string>
-    <string name="labelDownload">Yuklab olish</string>
-    <string name="strLabelUpdate">Yangilash</string>
-    <string name="create">Yaratish</string>
+    <string name="strLabelNext">keyingi</string>
+    <string name="strLabelPrevious">oldingi</string>
+    <string name="strLabelStart">boshlash</string>
+    <string name="labelDownload">yuklash</string>
+    <string name="strLabelUpdate">yangilash</string>
+    <string name="create">yaratish</string>
     <string name="strLabelOn">Yoqilgan</string>
     <string name="strLabelOff">O‘chirilgan</string>
-    <string name="strLabelThemeDark">Tungi</string>
-    <string name="strLabelThemeLight">Kunduzgi</string>
-    <string name="strLabelSystemDefault">Tizim sozlamasi</string>
-    <string name="strLabelPreviousVerse">Oldingi oyat</string>
-    <string name="strLabelNextVerse">Keyingi oyat</string>
-    <string name="labelPreviousTafsir">Oldingi tafsir</string>
-    <string name="labelNextTafsir">Keyingi tafsir</string>
-    <string name="nextChapter">Keyingi sura</string>
-    <string name="previousChapter">Oldingi sura</string>
-    <string name="nextJuz">Keyingi juz</string>
-    <string name="previousJuz">Oldingi juz</string>
+    <string name="strLabelThemeDark">Qorong‘i</string>
+    <string name="strLabelThemeLight">Yorug‘</string>
+    <string name="strLabelSystemDefault">Tizim standarti</string>
+    <string name="strLabelPreviousVerse">oldingi versiya</string>
+    <string name="strLabelNextVerse">keyingi versiya</string>
+    <string name="labelPreviousTafsir">oldingi tafsir</string>
+    <string name="labelNextTafsir">keyingi tafsir</string>
+    <string name="nextChapter">keyingi bob</string>
+    <string name="previousChapter">oldingi bob</string>
+    <string name="nextJuz">keyingi juz</string>
+    <string name="previousJuz">oldingi juz</string>
     <string name="nextHizb">Keyingi hizb</string>
     <string name="previousHizb">Oldingi hizb</string>
     <string name="strLabelSurah" formatted="false">%1$s surasi</string>
-    <string name="strLabelPageNo" formatted="false">%1$d-bet</string>
+    <string name="strLabelPageNo" formatted="false">%1$d-sahifa</string>
     <string name="strLabelJuzNo" formatted="false">%1$d-juz</string>
-    <string name="endOfPageNo" formatted="false">%1$d-betning oxiri</string>
+    <string name="endOfPageNo" formatted="false">%1$d-sahifaning oxiri</string>
     <string name="endOfRukuNo" formatted="false">%1$d-rukuning oxiri</string>
     <string name="endOfRubNo" formatted="false">%1$d-rubning oxiri</string>
     <string name="endOfManzilNo" formatted="false">%1$d-manzilning oxiri</string>
