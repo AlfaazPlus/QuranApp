@@ -40,6 +40,20 @@
       "translations": {}
     },
     {
+      "id": "english_rwwad",
+      "lang_code": "en",
+      "lang_name": "English",
+      "reciter": "English Quran translation audio",
+      "book": "Rowwad Translation Center",
+      "url_template": "https://github.com/dabatase/english_rwwad/releases/download/v1/{chapNo:%03d}.mp3",
+      "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/english_rwwad.json.gz",
+      "timing_version": 2,
+      "audio_version": 1,
+      "translations": {
+        "en": "English Quran translation audio"
+      }
+    },
+    {
       "id": "spanish",
       "lang_code": "es",
       "lang_name": "Español",
@@ -72,9 +86,24 @@
       "reciter": "Persian Quran translation audio",
       "book": "مرکز ترجمه رواد",
       "translation_id": "fa_islamhouse",
-      "url_template": "https://d.quranenc.com/data/audio/persian_ih/{chapNo:%03d}{verseNo:%03d}.mp3",
+      "url_template": "https://github.com/dabatase/persian_ih/releases/download/v1/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/persian_ih.json.gz",
-      "timing_version": 1,
+      "timing_version": 2,
+      "audio_version": 2,
+      "translations": {
+        "fa": "ترجمه صوتی قرآن به فارسی"
+      }
+    },
+    {
+      "id": "persian_makarem",
+      "lang_code": "fa",
+      "lang_name": "فارسی",
+      "reciter": "Persian Quran translation audio",
+      "book": "ناصر مکارم شیرازی",
+      "translation_id": "fa_makarem",
+      "url_template": "https://github.com/dabatase/persian_makarem/releases/download/v1/{chapNo:%03d}.mp3",
+      "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/persian_makarem.json.gz",
+      "timing_version": 2,
       "audio_version": 1,
       "translations": {
         "fa": "ترجمه صوتی قرآن به فارسی"
@@ -87,10 +116,10 @@
       "reciter": "Filipino Quran translation audio",
       "book": "Rowwad Translation Center",
       "translation_id": "fil_rowwad",
-      "url_template": "https://d.quranenc.com/data/audio/tagalog_rwwad/{chapNo:%03d}{verseNo:%03d}.mp3",
+      "url_template": "https://github.com/dabatase/fil_rwwad/releases/download/v1/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/fil_rwwad.json.gz",
-      "timing_version": 1,
-      "audio_version": 1,
+      "timing_version": 2,
+      "audio_version": 2,
       "translations": {
         "fil": "Audio ng pagsasalin ng Quran sa Filipino"
       }
@@ -116,10 +145,10 @@
       "reciter": "French Quran translation audio",
       "book": "Rachid Maach",
       "translation_id": "fr_rashid",
-      "url_template": "https://d.quranenc.com/data/audio/french_rashid/{chapNo:%03d}{verseNo:%03d}.mp3",
+      "url_template": "https://github.com/dabatase/french_rashid/releases/download/v1/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/french_rashid.json.gz",
-      "timing_version": 1,
-      "audio_version": 1,
+      "timing_version": 2,
+      "audio_version": 2,
       "translations": {
         "fr": "Traduction audio du Coran en français"
       }
@@ -142,10 +171,10 @@
       "reciter": "Portuguese Quran translation audio",
       "book": "Dr. Helmi Nasr",
       "translation_id": "pt_nasr",
-      "url_template": "https://d.quranenc.com/data/audio/portuguese_nasr/{chapNo:%03d}{verseNo:%03d}.mp3",
+      "url_template": "https://github.com/dabatase/portuguese_nasr/releases/download/v1/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/portuguese_nasr.json.gz",
-      "timing_version": 1,
-      "audio_version": 1,
+      "timing_version": 2,
+      "audio_version": 2,
       "translations": {
         "pt": "Áudio da tradução do Alcorão em português"
       }
@@ -170,10 +199,10 @@
       "reciter": "Tamil Quran translation audio",
       "book": "ஷேக் உமர் ஷெரீப் பின் அப்துல் சலாம்",
       "translation_id": "ta_omar-sharif",
-      "url_template": "https://d.quranenc.com/data/audio/tamil_omar_brief/{chapNo:%03d}{verseNo:%03d}.mp3",
+      "url_template": "https://github.com/dabatase/tamil_omar_brief/releases/download/v1/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/tamil_omar_brief.json.gz",
-      "timing_version": 1,
-      "audio_version": 1,
+      "timing_version": 2,
+      "audio_version": 2,
       "translations": {
         "ta": "தமிழ் குர்ஆன் மொழிபெயர்ப்பு ஆடியோ"
       }
@@ -225,10 +254,10 @@
       "reciter": "Chinese Quran translation audio",
       "book": "马坚和苏莱曼译本",
       "translation_id": "zh_suliman",
-      "url_template": "https://d.quranenc.com/data/audio/chinese_suliman/{chapNo:%03d}{verseNo:%03d}.mp3",
+      "url_template": "https://github.com/dabatase/chinese_suliman/releases/download/v1/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/chinese_suliman.json.gz",
-      "timing_version": 1,
-      "audio_version": 1,
+      "timing_version": 2,
+      "audio_version": 2,
       "translations": {
         "zh": "中文《古兰经》译本音频"
       }

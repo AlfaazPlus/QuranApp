@@ -33,7 +33,7 @@ Quran translations use a UTF-8 JSON format found in [inventory/translations](/in
 Key points when preparing a translation:
 
 1. **Valid JSON & Escaping**: Escape quotes (`\"`) and backslashes (`\\`) in JSON strings, and escape literal `&` (`&amp;`) or `<` (`&lt;`) in text.
-2. **Footnotes**: Mark footnote references in verse text using `<fn index="[index]">[display_text]</fn>` (no `id` attribute is needed).
+2. **Footnotes**: Mark footnote references in verse text using `<fn index="[index]">[display_text]</fn>`.
    - `[index]` is a positive integer, unique within that verse, matching the corresponding entry in the verse's `footnotes` array.
    - Example: `<fn index="1">1</fn>` links to footnote `1` of that verse.
 3. **Verse References**: Mark cross-references using `<reference chapter="[chapter_no]" verses="[verses]">[display_text]</reference>` (`verses` is optional):
