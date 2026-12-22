@@ -1,8 +1,8 @@
 [
   {
-    "version": 231111148,
-    "version_name": "2026.12.15.1",
+    "version": 231111149,
+    "version_name": "2026.12.21.1",
     "update_priority": 3,
-    "update_notes": "## Highlights\n- Option to set default homepage tab\n- Faster resouce downloads\n- New app translations - Polish, Hausa, Uzbek and Kiswahili\n- New tafsirs and Quran translations\n- Ui improvements and bug fixes\n\n> Update to get the latest improvements and fixes."
+    "update_notes": "## Highlights\n- Smaller app: Quran fonts now download when you need them, cutting the app size by about 20%\n- App and resource updates now show up together in one place\n- Storage cleanup now shows the real size of each download\n- Faster word-by-word audio downloads\n- Refreshed reciters screen and menus\n- Fixed Indonesian language on older Android versions\n- Fixed home screen widgets, the mini player and the search bar\n\n[See full release notes](https://github.com/AlfaazPlus/QuranApp/releases/tag/2026.12.21.1)"
   }
 ]
