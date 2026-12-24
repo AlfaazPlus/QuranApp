@@ -183,6 +183,14 @@ room3 {
 compose.resources {
     publicResClass = true
     packageOfResClass = "com.quranapp.android.generated.resources"
+    
+    customDirectory(
+        sourceSetName = "commonMain",
+        
+        directoryProvider = tasks.named<Sync>("prepareI18nResources").map {
+            layout.buildDirectory.dir("generated/composeResources/commonMain").get()
+        },
+    )
 }
 
 dependencies {
