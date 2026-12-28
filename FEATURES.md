@@ -1,4 +1,4 @@
-<img src="/repo_assets/banner2.jpg" alt='QuranApp banner' />
+<img src="fastlane/metadata/android/en-US/images/featureGraphic.png" alt='QuranApp banner' />
 
 ## Features of QuranApp
 A private, offline-ready app for reading, listening to, and studying the Quran.
