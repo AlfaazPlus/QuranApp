@@ -1,0 +1,116 @@
+{
+  "screenshots": [
+    {
+      "id": "01-home",
+      "name": "Home",
+      "title": "Read and Explore the Quran",
+      "description": "Verse of the Day, quick access, and offline study",
+      "image": "01-home.png"
+    },
+    {
+      "id": "02-index",
+      "name": "Surah, Juz & Hizb index",
+      "title": "Navigate Every Chapter",
+      "description": "Browse by surah, juz, hizb, or favourites",
+      "image": "02-index.png"
+    },
+    {
+      "id": "03-reader",
+      "name": "Reader (translation & WBW)",
+      "title": "Read with Clarity",
+      "description": "Arabic scripts, multiple translations, and word by word",
+      "image": "03-reader.png"
+    },
+    {
+      "id": "04-mushaf",
+      "name": "Mushaf mode",
+      "title": "Classic Mushaf Layout",
+      "description": "Line-by-line pages with adjustable lines per page",
+      "image": "04-mushaf.png"
+    },
+    {
+      "id": "05-audio",
+      "name": "Audio player",
+      "title": "Listen with Recitations",
+      "description": "22 reciters, translation audio, repeat, and speed control",
+      "image": "05-audio.png"
+    },
+    {
+      "id": "06-spotlight",
+      "name": "Spotlight mode",
+      "title": "Focus on Every Verse",
+      "description": "Distraction-free playback that follows each ayah",
+      "image": "06-spotlight.png"
+    },
+    {
+      "id": "07-tafsir",
+      "name": "Tafsir view",
+      "title": "Understand Every Ayah",
+      "description": "17 tafsirs in 11 languages, ready offline",
+      "image": "07-tafsir.png"
+    },
+    {
+      "id": "08-search",
+      "name": "Global search",
+      "title": "Find Any Verse Fast",
+      "description": "Search Arabic text, translations, chapters, or by voice",
+      "image": "08-search.png"
+    },
+    {
+      "id": "09-guidance",
+      "name": "From the Quran",
+      "title": "Guidance for Daily Life",
+      "description": "Duas, solutions, etiquette, prophets, and science",
+      "image": "09-guidance.png"
+    },
+    {
+      "id": "10-topics",
+      "name": "Topics & ontology",
+      "title": "Explore by Topic",
+      "description": "Discover connected themes across the Quran",
+      "image": "10-topics.png"
+    },
+    {
+      "id": "11-bookmarks",
+      "name": "Bookmarks & collections",
+      "title": "Save and Organize",
+      "description": "Bookmark ranges, add notes, and build collections",
+      "image": "11-bookmarks.png"
+    },
+    {
+      "id": "12-reader-settings",
+      "name": "Reader settings",
+      "title": "Make Reading Your Own",
+      "description": "Choose scripts, fonts, sizes, and reading layout",
+      "image": "12-reader-settings.png"
+    },
+    {
+      "id": "13-translations",
+      "name": "Translations manager",
+      "title": "Read in Your Language",
+      "description": "60 translations in 29 languages, offline after download",
+      "image": "13-translations.png"
+    },
+    {
+      "id": "14-theme",
+      "name": "Theme",
+      "title": "Choose Your Appearance",
+      "description": "Light, dark, 8 Material colors, and dynamic color",
+      "image": "14-theme.png"
+    },
+    {
+      "id": "15-language",
+      "name": "App language",
+      "title": "Available in 27 Languages",
+      "description": "Use the interface in your preferred language",
+      "image": "15-language.png"
+    },
+    {
+      "id": "16-widget",
+      "name": "Home screen widget",
+      "title": "A Daily Verse Reminder",
+      "description": "Home screen widget and gentle daily notifications",
+      "image": "16-widget.png"
+    }
+  ]
+}

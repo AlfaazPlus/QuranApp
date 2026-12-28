@@ -1,0 +1,53 @@
+{
+  "en-US": {
+    "feature_graphic": {
+      "headline": [
+        "Read and Explore",
+        "the Quran"
+      ],
+      "subtitle": "Private, ad-free, and offline"
+    },
+    "screenshots": [
+      {
+        "id": "01-home",
+        "title": "Read and Explore",
+        "subtitle": "Private, ad-free, and offline"
+      },
+      {
+        "id": "03-reader",
+        "title": "Read with Clarity",
+        "subtitle": "Multiple translations & word by word"
+      },
+      {
+        "id": "04-mushaf",
+        "title": "Classic Mushaf Mode",
+        "subtitle": "Line-by-line pages with custom fonts"
+      },
+      {
+        "id": "05-audio",
+        "title": "Listen Anywhere",
+        "subtitle": "22 reciters, repeat & speed control"
+      },
+      {
+        "id": "07-tafsir",
+        "title": "Understand Every Ayah",
+        "subtitle": "17 tafsirs in 11 languages offline"
+      },
+      {
+        "id": "08-search",
+        "title": "Find Any Verse Fast",
+        "subtitle": "Arabic, translations & voice search"
+      },
+      {
+        "id": "09-guidance",
+        "title": "From the Quran",
+        "subtitle": "Duas, solutions, etiquette & prophets"
+      },
+      {
+        "id": "11-bookmarks",
+        "title": "Save and Organize",
+        "subtitle": "Bookmarks, notes & collections"
+      }
+    ]
+  }
+}
