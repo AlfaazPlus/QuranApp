@@ -1,0 +1,99 @@
+[
+  {
+    "id": "01-home",
+    "name": "Home",
+    "title": "Read and Explore the Quran",
+    "subtitle": "Verse of the Day, quick access, and offline study"
+  },
+  {
+    "id": "02-index",
+    "name": "Surah, Juz & Hizb index",
+    "title": "Navigate Every Chapter",
+    "subtitle": "Browse by surah, juz, hizb, or favourites"
+  },
+  {
+    "id": "03-reader",
+    "name": "Reader (translation & WBW)",
+    "title": "Read with Clarity",
+    "subtitle": "Arabic scripts, multiple translations, and word by word"
+  },
+  {
+    "id": "04-mushaf",
+    "name": "Mushaf mode",
+    "title": "Classic Mushaf Layout",
+    "subtitle": "Line-by-line pages with adjustable lines per page"
+  },
+  {
+    "id": "05-audio",
+    "name": "Audio player",
+    "title": "Listen with Recitations",
+    "subtitle": "22 reciters, translation audio, repeat, and speed control"
+  },
+  {
+    "id": "06-spotlight",
+    "name": "Spotlight mode",
+    "title": "Focus on Every Verse",
+    "subtitle": "Distraction-free playback that follows each ayah"
+  },
+  {
+    "id": "07-tafsir",
+    "name": "Tafsir view",
+    "title": "Understand Every Ayah",
+    "subtitle": "17 tafsirs in 11 languages, ready offline"
+  },
+  {
+    "id": "08-search",
+    "name": "Global search",
+    "title": "Find Any Verse Fast",
+    "subtitle": "Search Arabic text, translations, chapters, or by voice"
+  },
+  {
+    "id": "09-guidance",
+    "name": "From the Quran",
+    "title": "Guidance for Daily Life",
+    "subtitle": "Duas, solutions, etiquette, prophets, and science"
+  },
+  {
+    "id": "10-topics",
+    "name": "Topics & ontology",
+    "title": "Explore by Topic",
+    "subtitle": "Discover connected themes across the Quran"
+  },
+  {
+    "id": "11-bookmarks",
+    "name": "Bookmarks & collections",
+    "title": "Save and Organize",
+    "subtitle": "Bookmark ranges, add notes, and build collections"
+  },
+  {
+    "id": "12-reader-settings",
+    "name": "Reader settings",
+    "title": "Make Reading Your Own",
+    "subtitle": "Choose scripts, fonts, sizes, and reading layout"
+  },
+  {
+    "id": "13-translations",
+    "name": "Translations manager",
+    "title": "Read in Your Language",
+    "subtitle": "60 translations in 29 languages, offline after download"
+  },
+  {
+    "id": "14-theme",
+    "name": "Theme",
+    "title": "Choose Your Appearance",
+    "subtitle": "Light, dark, 8 Material colors, and dynamic color"
+  },
+  {
+    "id": "15-language",
+    "name": "App language",
+    "title": "Available in 27 Languages",
+    "subtitle": "Use the interface in your preferred language"
+  },
+  {
+    "id": "16-widget",
+    "name": "Home screen widget",
+    "title": "A Daily Verse Reminder",
+    "subtitle": "Home screen widget and gentle daily notifications",
+    "allow_launcher": true
+  }
+]
