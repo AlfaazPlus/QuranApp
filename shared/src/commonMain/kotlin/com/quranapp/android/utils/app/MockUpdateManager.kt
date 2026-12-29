@@ -14,6 +14,7 @@ object MockUpdateManager {
         val recitations: Int = 0,
         val translations: Int = 0,
         val wbw: Int = 0,
+        val fonts: Int = 0,
     )
 
     enum class Scenario {
@@ -105,6 +106,7 @@ object MockUpdateManager {
                 recitations = 2,
                 translations = 1,
                 wbw = 1,
+                fonts = 1,
             )
 
             Scenario.AppOnlyWithNotes,

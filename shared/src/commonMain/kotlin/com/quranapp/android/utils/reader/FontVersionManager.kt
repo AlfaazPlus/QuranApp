@@ -1,11 +1,13 @@
 package com.quranapp.android.utils.reader
 
 import com.quranapp.android.api.models.fonts.FontResourceInfo
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 object FontVersionManager {
     private val lock = Mutex()
@@ -80,11 +82,32 @@ object FontVersionManager {
         return updates
     }
 
-    suspend fun reconcileAfterManifestRefresh() {
-        val storedIds = lock.withLock { FontVersionStore.loadAll().keys }
-        if (storedIds.isEmpty()) return
-        refreshUpdates(storedIds, forceRefresh = false)
+    suspend fun refreshOutdatedState() = withContext(Dispatchers.IO) {
+        val manifest = FontsManifestManager.getAvailable(forceRefresh = false) ?: return@withContext
+        val stored = lock.withLock { FontVersionStore.loadAll() }
+        if (stored.isEmpty()) {
+            _availableUpdates.value = emptySet()
+            return@withContext
+        }
+
+        val candidates = manifest.fonts.filter { info ->
+            val storedEntry = stored[info.id] ?: return@filter false
+            !info.prebuilt && info.version > storedEntry.version
+        }
+
+        if (candidates.isEmpty()) {
+            _availableUpdates.value = emptySet()
+            return@withContext
+        }
+
+        val updates = candidates
+            .filter { it.id.isScriptReady() }
+            .mapTo(LinkedHashSet()) { it.id }
+
+        _availableUpdates.value = updates
     }
+
+    suspend fun reconcileAfterManifestRefresh() = refreshOutdatedState()
 
     fun hasUpdate(scriptId: String): Boolean = scriptId in _availableUpdates.value
 }
