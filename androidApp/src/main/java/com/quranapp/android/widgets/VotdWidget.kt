@@ -88,18 +88,11 @@ import com.quranapp.android.utils.reader.toIntent
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.debounce
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
-import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
-import kotlin.time.Duration.Companion.milliseconds
 
 private data class VotdWidgetUiState(
     val verseInfo: String,
@@ -136,7 +129,7 @@ class VotdWidgetReceiver : GlanceAppWidgetReceiver() {
     }
 }
 
-private class VotdGlanceWidget : GlanceAppWidget() {
+internal class VotdGlanceWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Exact
     override val stateDefinition = PreferencesGlanceStateDefinition
 
@@ -294,56 +287,6 @@ private fun VotdGlanceContent(
                 )
             }
         }
-    }
-}
-
-fun updateAllVotdWidgets(context: Context) {
-    val manager = GlanceAppWidgetManager(context)
-    val widget = VotdGlanceWidget()
-
-    CoroutineScope(Dispatchers.Default).launch {
-        val glanceIds = manager.getGlanceIds(widget.javaClass)
-
-        glanceIds.forEach { glanceId ->
-            updateAppWidgetState(context, PreferencesGlanceStateDefinition, glanceId) { prefs ->
-                prefs.toMutablePreferences().apply {
-                    this[longPreferencesKey("last_update")] = System.currentTimeMillis()
-                }
-            }
-
-            widget.update(context, glanceId)
-        }
-    }
-}
-
-private val votdWidgetPrefsScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-private val votdObserverStarted = AtomicBoolean(false)
-
-@OptIn(FlowPreview::class)
-fun startVotdWidgetPreferenceObserver(context: Context) {
-    if (!votdObserverStarted.compareAndSet(false, true)) return
-
-    val app = context.applicationContext ?: context
-
-    votdWidgetPrefsScope.launch {
-        combine(
-            DataStoreManager.flowMultiple(
-                ReaderPreferences.KEY_SCRIPT,
-                ReaderPreferences.KEY_SCRIPT_VARIANT,
-                ReaderPreferences.KEY_TEXT_SIZE_MULT_ARABIC,
-                ReaderPreferences.KEY_TRANSLATIONS,
-                ReaderPreferences.KEY_ARABIC_TEXT_ENABLED,
-            ),
-            ThemeUtils.widgetAppearancePreferencesFlow(),
-            VersePreferences.votdStorageFlow(),
-        ) { prefs, theme, votd ->
-            "${prefs.toKey()}|${theme.first}|${theme.second}|${theme.third}|${votd.first}|${votd.second}|${votd.third}"
-        }
-            .distinctUntilChanged()
-            .debounce(1000.milliseconds)
-            .collect {
-                updateAllVotdWidgets(app)
-            }
     }
 }
 

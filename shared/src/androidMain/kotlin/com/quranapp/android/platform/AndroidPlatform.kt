@@ -19,6 +19,7 @@ import com.quranapp.android.platform.files.AndroidExternalFiles
 import com.quranapp.android.platform.mediaplayer.AndroidMediaPlayer
 import com.quranapp.android.platform.notification.AndroidNotificationManager
 import com.quranapp.android.platform.shortcut.AndroidShortcutManager
+import com.quranapp.android.platform.widget.AndroidWidgetManager
 import com.quranapp.android.resources.ComposeResourceFiles
 import com.quranapp.android.task.AndroidTaskManager
 import com.quranapp.platform.AppImageLoader
@@ -500,5 +501,9 @@ class AndroidSystemServices(private val app: Context) : SystemServices {
 
     override val clipboardManager by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
         AndroidClipboardManager(app)
+    }
+
+    override val widgetManager by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        AndroidWidgetManager(app)
     }
 }

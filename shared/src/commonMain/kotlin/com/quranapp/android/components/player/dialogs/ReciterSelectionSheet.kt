@@ -70,6 +70,7 @@ import com.quranapp.android.generated.resources.strHintSearch
 import com.quranapp.android.generated.resources.strMsgReciterDownloadHint
 import com.quranapp.android.generated.resources.strTitleQuran
 import com.quranapp.android.generated.resources.strTitleSelectReciter
+import com.quranapp.android.locale.LocalAppLocale
 import com.quranapp.android.navigation.SettingRoutes
 import com.quranapp.android.platform.Platform
 import com.quranapp.android.preferences.RecitationPreferences
@@ -243,6 +244,7 @@ private fun QuranReciters(
     searchQuery: String,
 ) {
     val coroutineScope = rememberCoroutineScope()
+    val appLocale = LocalAppLocale.current
     val selectedQuranReciter = RecitationPreferences.observeReciterId()
     val quranReciters by viewModel.quranReciters.collectAsState()
 
@@ -265,10 +267,7 @@ private fun QuranReciters(
         if (query.isEmpty()) {
             list
         } else {
-            list.filter { reciter ->
-                reciter.matchesQuery(query) ||
-                        reciter.getStyleName()?.contains(query, ignoreCase = true) == true
-            }
+            list.filter { reciter -> reciter.matchesSearch(query) }
         }
     }
 
@@ -285,10 +284,11 @@ private fun QuranReciters(
             },
         ) { index ->
             val reciter = reciters[index]
+            val subtitle = remember(reciter, appLocale) { reciter.getSubtitle() }
 
             RadioItem(
                 titleStr = reciter.getReciterName(),
-                subtitleStr = reciter.getStyleName(),
+                subtitleStr = subtitle,
                 selected = reciter.id == selectedQuranReciter,
                 onClick = {
                     if (reciter.id != selectedQuranReciter) {

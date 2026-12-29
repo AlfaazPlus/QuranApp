@@ -22,8 +22,7 @@ import com.quranapp.android.utils.app.FeatureBadgeManager
 import com.quranapp.android.utils.exceptions.CustomExceptionHandler
 import com.quranapp.android.utils.mediaplayer.RecitationModelManager
 import com.quranapp.android.utils.mediaplayer.WbwAudioRepository
-import com.quranapp.android.widgets.startRecitationPlayerWidgetObserver
-import com.quranapp.android.widgets.startVotdWidgetPreferenceObserver
+import com.quranapp.android.widgets.AppWidgets
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -74,8 +73,7 @@ class QuranApp : Application() {
             // Ensure notification channels exist without blocking main-thread startup.
             Platform.system.notificationManager
 
-            startVotdWidgetPreferenceObserver(this@QuranApp)
-            startRecitationPlayerWidgetObserver(this@QuranApp)
+            AppWidgets.startObservers(this@QuranApp)
 
             DatabaseProvider.initialize(builders)
             migrateLegacySharedPreferencesIfNeeded(this@QuranApp)

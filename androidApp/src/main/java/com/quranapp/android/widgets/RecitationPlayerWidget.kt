@@ -84,23 +84,11 @@ import com.quranapp.android.utils.reader.toIntent
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
-import java.util.concurrent.atomic.AtomicBoolean
-
-private data class RecitationWidgetRefreshTrigger(
-    val service: RecitationServiceState,
-    val controllerPlaying: Boolean,
-    val controllerBuffering: Boolean,
-    val controllerConnected: Boolean,
-    val appearance: Triple<String, String, Boolean>,
-)
 
 private data class RecitationPlayerWidgetUiState(
     val artwork: Bitmap,
@@ -136,7 +124,7 @@ class RecitationPlayerWidgetReceiver : GlanceAppWidgetReceiver() {
     }
 }
 
-private class RecitationPlayerGlanceWidget : GlanceAppWidget() {
+internal class RecitationPlayerGlanceWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Exact
     override val stateDefinition = PreferencesGlanceStateDefinition
 
@@ -419,52 +407,6 @@ private suspend fun buildRecitationPlayerWidgetState(
     )
 }
 
-fun updateAllRecitationPlayerWidgets(context: Context) {
-    val manager = GlanceAppWidgetManager(context)
-    val widget = RecitationPlayerGlanceWidget()
-
-    CoroutineScope(Dispatchers.Default).launch {
-        val glanceIds = manager.getGlanceIds(widget.javaClass)
-
-        glanceIds.forEach { glanceId ->
-            updateAppWidgetState(context, PreferencesGlanceStateDefinition, glanceId) { prefs ->
-                prefs.toMutablePreferences().apply {
-                    this[longPreferencesKey("recitation_player_last_update")] =
-                        System.currentTimeMillis()
-                }
-            }
-
-            widget.update(context, glanceId)
-        }
-    }
-}
-
-private val recitationPlayerWidgetScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-private val recitationPlayerObserverStarted = AtomicBoolean(false)
-
-fun startRecitationPlayerWidgetObserver(context: Context) {
-    if (!recitationPlayerObserverStarted.compareAndSet(false, true)) return
-
-    val app = context.applicationContext ?: context
-
-    recitationPlayerWidgetScope.launch {
-        val controller = AndroidRecitationController.getInstance(app)
-        combine(
-            RecitationService.sharedState,
-            controller.isPlayingState,
-            controller.isBufferingState,
-            controller.isConnectedState,
-            ThemeUtils.widgetAppearancePreferencesFlow(),
-        ) { service, playing, buffering, connected, appearance ->
-            RecitationWidgetRefreshTrigger(service, playing, buffering, connected, appearance)
-        }
-            .distinctUntilChanged()
-            .collect {
-                updateAllRecitationPlayerWidgets(app)
-            }
-    }
-}
-
 private suspend fun runRecitationControls(
     context: Context,
     block: suspend RecitationController.() -> Unit,
@@ -481,7 +423,7 @@ class RecitationPlayerToggleAction : ActionCallback {
         parameters: ActionParameters,
     ) {
         runRecitationControls(context) { playPause() }
-        updateAllRecitationPlayerWidgets(context)
+        AppWidgets.updateRecitationPlayer(context)
     }
 }
 
@@ -492,7 +434,7 @@ class RecitationPlayerPreviousAction : ActionCallback {
         parameters: ActionParameters,
     ) {
         runRecitationControls(context) { previousVerse() }
-        updateAllRecitationPlayerWidgets(context)
+        AppWidgets.updateRecitationPlayer(context)
     }
 }
 
@@ -503,6 +445,6 @@ class RecitationPlayerNextAction : ActionCallback {
         parameters: ActionParameters,
     ) {
         runRecitationControls(context) { nextVerse() }
-        updateAllRecitationPlayerWidgets(context)
+        AppWidgets.updateRecitationPlayer(context)
     }
 }

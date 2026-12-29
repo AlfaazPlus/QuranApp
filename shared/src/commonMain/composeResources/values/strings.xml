@@ -543,4 +543,7 @@
     <string name="tajweed_tafkhim">Tafkhim (heavy)</string>
     <string name="appearance">Appearance</string>
     <string name="startHomeTab">Start tab at launch</string>
+    <string name="add">Add</string>
+    <string name="widgets">Widgets</string>
+    <string name="widget_pin_unsupported">Your launcher doesn\'t support adding widgets automatically. Add them from your home screen.</string>
 </resources>

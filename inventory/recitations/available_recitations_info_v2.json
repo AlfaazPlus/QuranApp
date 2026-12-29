@@ -5,6 +5,22 @@
       "is_default": true,
       "reciter": "Abdul Basit 'Abd us-Samad",
       "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://audio-cdn.tarteel.ai/quran/surah/abdulBasit/murattal/mp3/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/abdul_basit.json.gz",
       "timing_version": 2,
@@ -40,6 +56,22 @@
       "id": "abdul_basit_mujawwad",
       "reciter": "Abdul Basit 'Abd us-Samad",
       "style": "Mujawwad",
+      "meta": {
+        "style": {
+          "id": "mujawwad",
+          "label": {
+            "en": "Mujawwad",
+            "ar": "مجود"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://audio-cdn.tarteel.ai/quran/surah/abdulBasit/mujawwad/mp3/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/abdul_basit_mujawwad.json.gz",
       "timing_version": 1,
@@ -74,7 +106,23 @@
     {
       "id": "as_sudais",
       "reciter": "Abdur-Rahman as-Sudais",
-      "style": null,
+      "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://audio-cdn.tarteel.ai/quran/surah/abdulrahmanAlSudais/murattal/mp3/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/as_sudais.json.gz",
       "timing_version": 2,
@@ -109,7 +157,23 @@
     {
       "id": "al_shatri",
       "reciter": "Abu Bakr al-Shatri",
-      "style": null,
+      "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://audio-cdn.tarteel.ai/quran/surah/abuBakrAlShatri/murattal/mp3/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/al_shatri.json.gz",
       "timing_version": 2,
@@ -144,7 +208,23 @@
     {
       "id": "al_ajmi",
       "reciter": "Ahmad bin Ali Al-Ajmi",
-      "style": null,
+      "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://download.quranicaudio.com/quran/ahmed_ibn_3ali_al-3ajamy/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/al_ajmi.json.gz",
       "timing_version": 2,
@@ -179,7 +259,23 @@
     {
       "id": "al_hudhaify",
       "reciter": "Ali ibn Abdur-Rahman al Hudhaify",
-      "style": null,
+      "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://cdn.mp3quran.net/audio/ali-hudhaifi/r1/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/al_hudhaify.json.gz",
       "timing_version": 3,
@@ -214,7 +310,23 @@
     {
       "id": "fares_abbad",
       "reciter": "Fares Abbad",
-      "style": null,
+      "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://cdn.mp3quran.net/audio/fares-abbad/r1/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/fares_abbad.json.gz",
       "timing_version": 2,
@@ -249,7 +361,23 @@
     {
       "id": "ar_rifai",
       "reciter": "Hani ar-Rifai",
-      "style": null,
+      "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://download.quranicaudio.com/qdc/hani_ar_rifai/murattal/{chapNo:%01d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/ar_rifai.json.gz",
       "timing_version": 2,
@@ -284,7 +412,23 @@
     {
       "id": "al_tunaiji",
       "reciter": "Khalifa Al Tunaiji",
-      "style": null,
+      "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://audio-cdn.tarteel.ai/quran/surah/khalifaAlTunaiji/murattal/mp3/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/al_tunaiji.json.gz",
       "timing_version": 2,
@@ -320,6 +464,22 @@
       "id": "al_afasy",
       "reciter": "Mishari Rashid al-Afasy",
       "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://cdn.mp3quran.net/audio/mishary-alafasy/r1/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/al_afasy.json.gz",
       "timing_version": 2,
@@ -354,7 +514,23 @@
     {
       "id": "al_qatami",
       "reciter": "Nasser Al Qatami",
-      "style": null,
+      "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://cdn.mp3quran.net/audio/nasser-qatami/r1/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/al_qatami.json.gz",
       "timing_version": 4,
@@ -389,7 +565,23 @@
     {
       "id": "al_ghamdi",
       "reciter": "Saad Al-Ghamdi",
-      "style": null,
+      "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://audio-cdn.tarteel.ai/quran/surah/ghamadi/murattal/mp3/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/al_ghamdi.json.gz",
       "timing_version": 2,
@@ -424,7 +616,23 @@
     {
       "id": "sahl_yassin",
       "reciter": "Sahl Yassin",
-      "style": null,
+      "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://cdn.mp3quran.net/audio/sahl-yassin/r1/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/sahl_yassin.json.gz",
       "timing_version": 2,
@@ -460,6 +668,22 @@
       "id": "as_shuraym",
       "reciter": "Saud Al-Shuraim",
       "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://audio-cdn.tarteel.ai/quran/surah/saudAlShuraim/murattal/mp3/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/as_shuraym.json.gz",
       "timing_version": 2,
@@ -494,7 +718,23 @@
     {
       "id": "ad_dussary",
       "reciter": "Yasser ad-Dussary",
-      "style": null,
+      "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://audio-cdn.tarteel.ai/quran/surah/yasserAlDosari/murattal/mp3/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/ad_dussary.json.gz",
       "timing_version": 3,
@@ -530,6 +770,22 @@
       "id": "al_minshawi",
       "reciter": "Muhammad Siddiq Al-Minshawi",
       "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/al_minshawi.json.gz",
       "timing_version": 2,
@@ -565,6 +821,22 @@
       "id": "al_husary",
       "reciter": "Mahmoud Khalil Al-Husary",
       "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://download.quranicaudio.com/quran/mahmood_khaleel_al-husaree_iza3a/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/al_husary.json.gz",
       "timing_version": 2,
@@ -600,6 +872,14 @@
       "id": "al_husary_muallim",
       "reciter": "Mahmoud Khalil Al-Husary",
       "style": "Muallim",
+      "meta": {
+        "style": {
+          "id": "muallim",
+          "label": {
+            "en": "Muallim"
+          }
+        }
+      },
       "url_template": "https://download.quranicaudio.com/qdc/khalil_al_husary/muallim/{chapNo:%01d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/al_husary_muallim.json.gz",
       "timing_version": 1,
@@ -634,7 +914,23 @@
     {
       "id": "aziz_alili",
       "reciter": "Aziz Alili",
-      "style": null,
+      "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://download.quranicaudio.com/quran/aziz_alili/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/aziz_alili.json.gz",
       "timing_version": 2,
@@ -670,6 +966,22 @@
       "id": "muhammad_jibreel",
       "reciter": "Muhammad Jibreel",
       "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://download.quranicaudio.com/quran/muhammad_jibreel/complete/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/muhammad_jibreel.json.gz",
       "timing_version": 2,
@@ -704,7 +1016,23 @@
     {
       "id": "al_luhaidan",
       "reciter": "Muhammad Al-Luhaidan",
-      "style": null,
+      "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://cdn.mp3quran.net/audio/muhammad-luhaidan/r1/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/al_luhaidan.json.gz",
       "timing_version": 3,
@@ -739,7 +1067,23 @@
     {
       "id": "al_kurdi",
       "reciter": "Raad Mohammad Al Kurdi",
-      "style": null,
+      "style": "Murattal",
+      "meta": {
+        "style": {
+          "id": "murattal",
+          "label": {
+            "en": "Murattal",
+            "ar": "مرتل"
+          }
+        },
+        "riwayah": {
+          "id": "hafs_an_asim",
+          "label": {
+            "en": "Hafs 'an 'Asim",
+            "ar": "حفص عن عاصم"
+          }
+        }
+      },
       "url_template": "https://cdn.mp3quran.net/audio/raad-kurdi/r1/{chapNo:%03d}.mp3",
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/al_kurdi.json.gz",
       "timing_version": 2,

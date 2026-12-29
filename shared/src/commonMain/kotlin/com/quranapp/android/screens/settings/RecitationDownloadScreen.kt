@@ -110,6 +110,7 @@ import com.quranapp.android.generated.resources.titleCancelDownload
 import com.quranapp.android.generated.resources.titleRecitationCleanup
 import com.quranapp.android.generated.resources.updateAvailable
 import com.quranapp.android.generated.resources.yesCancelDownload
+import com.quranapp.android.locale.LocalAppLocale
 import com.quranapp.android.theme.alpha
 import com.quranapp.android.utils.mediaplayer.RecitationAudioKind
 import com.quranapp.android.utils.mediaplayer.RecitationDownloadProgressBus
@@ -175,10 +176,7 @@ fun RecitationDownloadScreen() {
         if (query.isEmpty()) {
             uiState.quranReciters
         } else {
-            uiState.quranReciters.filter { reciter ->
-                reciter.matchesQuery(query) ||
-                        reciter.getStyleName()?.contains(query, ignoreCase = true) == true
-            }
+            uiState.quranReciters.filter { reciter -> reciter.matchesSearch(query) }
         }
     }
 
@@ -469,7 +467,7 @@ private fun RecitationDownloadContent(
                 0 -> ReciterList(
                     reciters = quranReciters,
                     audioKind = RecitationAudioKind.QURAN,
-                    getSubtitle = { it.getStyleName() },
+                    getSubtitle = { it.getSubtitle() },
                     downloadStates = downloadStates,
                     busyDownloadKey = busyDownloadKey,
                     onDownload = { id, name ->
@@ -521,6 +519,8 @@ private fun <T : RecitationModelBase> ReciterList(
     onUpdate: (String, String) -> Unit,
     onOpenChapterSheet: (String, String) -> Unit,
 ) {
+    val appLocale = LocalAppLocale.current
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 48.dp),
@@ -537,6 +537,7 @@ private fun <T : RecitationModelBase> ReciterList(
 
         items(reciters, key = { it.id }, contentType = { "reciter" }) { reciter ->
             val key = RecitationDownloadViewModel.stateKey(audioKind, reciter.id)
+            val subtitle = remember(reciter, appLocale) { getSubtitle(reciter) }
             val state = downloadStates[key] ?: RecitationBatchDownloadState(
                 downloadedCount = 0,
                 inProgressCount = 0,
@@ -547,7 +548,7 @@ private fun <T : RecitationModelBase> ReciterList(
             ReciterDownloadCardContainer {
                 ReciterDownloadCard(
                     title = reciter.getReciterName(),
-                    subtitle = getSubtitle(reciter),
+                    subtitle = subtitle,
                     state = state,
                     downloadBlockedByOther = downloadBlockedByOther,
                     onOpenChapters = {

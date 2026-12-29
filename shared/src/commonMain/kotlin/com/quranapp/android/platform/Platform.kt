@@ -5,6 +5,7 @@ import com.quranapp.android.platform.files.ExternalFiles
 import com.quranapp.android.platform.mediaplayer.MediaPlayer
 import com.quranapp.android.platform.notification.NotificationManager
 import com.quranapp.android.platform.shortcut.ShortcutManager
+import com.quranapp.android.platform.widget.WidgetManager
 import com.quranapp.android.task.TaskManager
 import com.quranapp.platform.AppImageLoader
 import kotlin.concurrent.Volatile
@@ -83,6 +84,7 @@ interface SystemServices {
     val notificationManager: NotificationManager
     val shortcutManager: ShortcutManager
     val clipboardManager: ClipboardManager
+    val widgetManager: WidgetManager
 }
 
 object Platform {

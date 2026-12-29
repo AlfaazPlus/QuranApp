@@ -11,7 +11,7 @@ import com.quranapp.android.screens.main.MainScreen
 import com.quranapp.android.theme.QuranAppTheme
 import com.quranapp.android.utils.app.AppActions
 import com.quranapp.android.utils.app.UpdateManager
-import com.quranapp.android.widgets.updateAllVotdWidgets
+import com.quranapp.android.widgets.AppWidgets
 
 class MainActivity : BaseActivity() {
     override fun getLayoutResource() = 0
@@ -19,7 +19,7 @@ class MainActivity : BaseActivity() {
     override fun onResume() {
         super.onResume()
 
-        updateAllVotdWidgets(this)
+        AppWidgets.updateVotd(this)
     }
 
     override fun initCreate(savedInstanceState: Bundle?) {

@@ -24,6 +24,7 @@ import com.quranapp.android.components.settings.DailyReminderSheet
 import com.quranapp.android.components.settings.ListItemCategoryLabel
 import com.quranapp.android.components.settings.SettingsItem
 import com.quranapp.android.components.settings.TextSizeSheet
+import com.quranapp.android.components.settings.WidgetsSheet
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.advanced_settings
 import com.quranapp.android.generated.resources.downloadRecitations
@@ -35,6 +36,7 @@ import com.quranapp.android.generated.resources.dr_icon_translations
 import com.quranapp.android.generated.resources.ic_bell
 import com.quranapp.android.generated.resources.ic_bell_ring
 import com.quranapp.android.generated.resources.ic_book_open_text
+import com.quranapp.android.generated.resources.ic_layout_grid
 import com.quranapp.android.generated.resources.ic_verse_end
 import com.quranapp.android.generated.resources.ic_wrench
 import com.quranapp.android.generated.resources.icon_font_size
@@ -59,11 +61,13 @@ import com.quranapp.android.generated.resources.textSizes
 import com.quranapp.android.generated.resources.titleArabicTextToggle
 import com.quranapp.android.generated.resources.titleKeepScreenOnWhileReading
 import com.quranapp.android.generated.resources.titleOtherSettings
+import com.quranapp.android.generated.resources.widgets
 import com.quranapp.android.generated.resources.wordByWord
 import com.quranapp.android.locale.LocalAppLocale
 import com.quranapp.android.locale.appLanguageOptions
 
 import com.quranapp.android.navigation.SettingRoutes
+import com.quranapp.android.platform.Platform
 import com.quranapp.android.preferences.ReaderPreferences
 import com.quranapp.android.preferences.VersePreferences
 import com.quranapp.android.theme.ThemeUtils
@@ -88,6 +92,8 @@ fun SettingsMainScreen(
 
     var showDailyReminderSheet by rememberSaveable { mutableStateOf(false) }
     var showTextSizesSheet by rememberSaveable { mutableStateOf(false) }
+    var showWidgetsSheet by rememberSaveable { mutableStateOf(false) }
+    val availableWidgets = remember { Platform.system.widgetManager.getAvailableWidgets() }
 
     val systemDefaultName = stringResource(Res.string.strLabelSystemDefault)
     val selectedLanguage = remember(appLocale, systemDefaultName) {
@@ -236,6 +242,15 @@ fun SettingsMainScreen(
                 ) {
                     navController.navigate(SettingRoutes.ADVANCED_SETTINGS)
                 }
+
+                if (availableWidgets.isNotEmpty()) {
+                    SettingsItem(
+                        title = Res.string.widgets,
+                        icon = Res.drawable.ic_layout_grid,
+                    ) {
+                        showWidgetsSheet = true
+                    }
+                }
             }
 
             TextSizeSheet(isOpen = showTextSizesSheet) {
@@ -248,6 +263,16 @@ fun SettingsMainScreen(
                     showDailyReminderSheet = false
                 },
             )
+
+            if (availableWidgets.isNotEmpty()) {
+                WidgetsSheet(
+                    isOpen = showWidgetsSheet,
+                    widgets = availableWidgets,
+                    onClose = {
+                        showWidgetsSheet = false
+                    },
+                )
+            }
         }
     }
 }
