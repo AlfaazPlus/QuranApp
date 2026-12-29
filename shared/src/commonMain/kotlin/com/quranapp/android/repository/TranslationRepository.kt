@@ -1,5 +1,7 @@
 package com.quranapp.android.repository
 
+import androidx.room3.withWriteTransaction
+import com.alfaazplus.peacedesign.device.runBoundedPipeline
 import com.quranapp.android.api.JsonHelper
 import com.quranapp.android.api.models.translation.TranslationBookInfoModel
 import com.quranapp.android.api.safeInt
@@ -70,16 +72,104 @@ class TranslationRepository(
     suspend fun store(bookInfo: TranslationBookInfoModel, input: InputStream) {
         val targetDao = dao()
 
-        val parsed = try {
-            val root = JsonHelper.json.decodeFromStream(JsonElement.serializer(), input).jsonObject
-            parseTranslationObject(bookInfo.slug, root)
+        val root = try {
+            JsonHelper.json.decodeFromStream(JsonElement.serializer(), input).jsonObject
         } catch (error: Exception) {
             Logger.saveError(error, "TranslationRepository.store")
             return
         }
 
-        targetDao.replaceSlug(bookInfo.toEntity(), parsed.verses, parsed.footnotes)
+        storeObjectPipelined(targetDao, bookInfo, root)
     }
+
+    private suspend fun storeObjectPipelined(
+        targetDao: TranslationDao,
+        bookInfo: TranslationBookInfoModel,
+        root: kotlinx.serialization.json.JsonObject,
+    ) {
+        val profile = Platform.environment.deviceProfile
+        val batchSize = profile.dbInsertBatchSize
+        val capacity = profile.importPipelineCapacity
+        val bookEntity = bookInfo.toEntity()
+
+        try {
+            database.withWriteTransaction {
+                targetDao.deleteVerses(bookEntity.slug)
+                targetDao.deleteFootnotes(bookEntity.slug)
+                targetDao.upsertBook(bookEntity)
+
+                runBoundedPipeline(
+                    capacity = capacity,
+                    produce = { emit -> emitTranslationChunks(bookEntity.slug, root, batchSize, emit) },
+                    consume = { chunk ->
+                        if (chunk.verses.isNotEmpty()) targetDao.insertVerses(chunk.verses)
+                        if (chunk.footnotes.isNotEmpty()) targetDao.insertFootnotes(chunk.footnotes)
+                    },
+                )
+            }
+        } catch (error: Exception) {
+            Logger.saveError(error, "TranslationRepository.store")
+        }
+    }
+
+    private suspend inline fun emitTranslationChunks(
+        slug: String,
+        root: kotlinx.serialization.json.JsonObject,
+        batchSize: Int,
+        onChunk: suspend (TranslationChunk) -> Unit,
+    ) {
+        val chapters = root.safeJsonArray(QuranConstants.KEY_CHAPTER_LIST) ?: return
+
+        var verses = ArrayList<TranslationVerseEntity>(batchSize)
+        var footnotes = ArrayList<TranslationFootnoteEntity>()
+
+        for (chapterIndex in 0 until chapters.size) {
+            val chapter = chapters.getOrNull(chapterIndex)?.jsonObject ?: continue
+            val chapterNo = chapter.safeInt(QuranConstants.KEY_NUMBER, -1)
+            val verseList = chapter.safeJsonArray(QuranConstants.KEY_VERSE_LIST) ?: continue
+
+            for (verseIndex in 0 until verseList.size) {
+                val verse = verseList.getOrNull(verseIndex)?.jsonObject ?: continue
+                val verseNo = verse.safeInt(QuranConstants.KEY_NUMBER, -1)
+                if (chapterNo <= 0 || verseNo <= 0) continue
+
+                val ayahId = QuranMeta.getAyahId(chapterNo, verseNo)
+                verses.add(
+                    TranslationVerseEntity(
+                        slug = slug,
+                        ayahId = ayahId,
+                        text = verse.safeString(QuranConstants.KEY_TRANSLATION_TEXT, ""),
+                    ),
+                )
+
+                val rawFootnotes = verse.safeJsonArray(QuranConstants.KEY_FOOTNOTE_LIST)
+                if (rawFootnotes != null) {
+                    footnotes.addAll(
+                        TranslationLegacyCopy.footnotesFromJsonArray(
+                            slug,
+                            ayahId,
+                            rawFootnotes,
+                        ),
+                    )
+                }
+
+                if (verses.size >= batchSize) {
+                    onChunk(TranslationChunk(verses, footnotes))
+                    verses = ArrayList(batchSize)
+                    footnotes = ArrayList()
+                }
+            }
+        }
+
+        if (verses.isNotEmpty() || footnotes.isNotEmpty()) {
+            onChunk(TranslationChunk(verses, footnotes))
+        }
+    }
+
+    private class TranslationChunk(
+        val verses: List<TranslationVerseEntity>,
+        val footnotes: List<TranslationFootnoteEntity>,
+    )
 
     private suspend fun storeParsed(
         targetDao: TranslationDao,

@@ -1,5 +1,7 @@
 package com.quranapp.android.utils.reader.atlas
 
+import com.alfaazplus.peacedesign.device.forEachBatch
+
 import com.quranapp.android.db.ExternalQuranDatabase
 import com.quranapp.android.db.entities.atlas.AtlasWordShapeEntity
 import com.quranapp.android.db.entities.quran.AyahWordEntity
@@ -34,7 +36,7 @@ class QuranAtlasBundle(
 
     private val glyphsByGid: Map<Int, AtlasGlyphJson> by lazy(LazyThreadSafetyMode.PUBLICATION) {
         HashMap<Int, AtlasGlyphJson>(layer.glyphs.size).also { out ->
-            for ((key, glyph) in layer.glyphs) {
+            for ([key, glyph] in layer.glyphs) {
                 val id = key.toIntOrNull() ?: continue
                 out[id] = glyph
             }
@@ -78,7 +80,7 @@ class QuranAtlasBundle(
         val distinct = pairs
             .asSequence()
             .filter { it.first.isNotEmpty() }
-            .map { (w, rp) -> w to resolveQueryPage(rp) }
+            .map { [w, rp] -> w to resolveQueryPage(rp) }
             .distinctBy { cacheKey(it.second, it.first) }
             .filter { !shapeCache.contains(cacheKey(it.second, it.first)) }
             .toList()
@@ -86,11 +88,11 @@ class QuranAtlasBundle(
         if (distinct.isEmpty()) return
 
         coroutineScope {
-            distinct.groupBy { it.second }.map { (page, group) ->
+            distinct.groupBy { it.second }.map { [page, group] ->
                 async(Dispatchers.IO) {
                     val words = group.map { it.first }.distinct()
 
-                    words.chunked(ATLAS_PREFETCH_CHUNK).forEach { chunk ->
+                    words.forEachBatch(ATLAS_PREFETCH_CHUNK) { chunk ->
                         val rows = db.atlasWordShapeDao().getShapesForWords(key, chunk, page)
 
                         val byWord = rows.associateBy { it.word }

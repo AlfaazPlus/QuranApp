@@ -1,5 +1,7 @@
 package com.quranapp.android.viewmodel
 
+import com.alfaazplus.peacedesign.device.localIoParallelism
+
 import androidx.lifecycle.viewModelScope
 import com.quranapp.android.api.models.recitation2.RecitationModelBase
 import com.quranapp.android.api.models.recitation2.RecitationQuranModel
@@ -47,7 +49,6 @@ import kotlin.time.Duration.Companion.milliseconds
 /** Task state emits often during batching; debounce expensive per-reciter disk scans. */
 private val WORK_INFO_DEBOUNCE_MS = 300.milliseconds
 
-private const val RECITER_STATS_PARALLELISM = 4
 
 private class ParsedWorkState {
     val activeChapters = mutableMapOf<String, MutableSet<Int>>()
@@ -330,42 +331,59 @@ class RecitationDownloadViewModel() : AppViewModel() {
                     pruneRecitationProgressStaleEntries(parsedState)
                 }
 
-                val io = Dispatchers.IO.limitedParallelism(RECITER_STATS_PARALLELISM)
+                val totalReciters = state.quranReciters.size + state.translationReciters.size
+                val parallelism = Platform.environment.deviceProfile.localIoParallelism
 
                 coroutineScope {
-                    val quranPairs = state.quranReciters.map { model ->
-                        async(io) {
-                            val key = stateKey(RecitationAudioKind.QURAN, model.id)
-
-                            key to computeStateForReciter(
-                                model.id,
-                                key,
-                                parsedState,
-                            )
-                        }
-                    }
-
-                    val transPairs = state.translationReciters.map { model ->
-                        async(io) {
-                            val key = stateKey(RecitationAudioKind.TRANSLATION, model.id)
-                            key to computeStateForReciter(
-                                model.id,
-                                key,
-                                parsedState,
-                            )
-                        }
-                    }
-
                     val newMap = mutableMapOf<String, RecitationBatchDownloadState>()
 
-                    quranPairs.forEach { deferred ->
-                        val [k, v] = deferred.await()
-                        newMap[k] = v
-                    }
+                    if (parallelism == 1 || totalReciters <= 2) {
+                        withContext(Dispatchers.IO) {
+                            for (model in state.quranReciters) {
+                                val key = stateKey(RecitationAudioKind.QURAN, model.id)
+                                newMap[key] = computeStateForReciter(model.id, key, parsedState)
+                            }
 
-                    transPairs.forEach { deferred ->
-                        val [k, v] = deferred.await()
-                        newMap[k] = v
+                            for (model in state.translationReciters) {
+                                val key = stateKey(RecitationAudioKind.TRANSLATION, model.id)
+                                newMap[key] = computeStateForReciter(model.id, key, parsedState)
+                            }
+                        }
+                    } else {
+                        val io = Dispatchers.IO.limitedParallelism(parallelism)
+
+                        val quranPairs = state.quranReciters.map { model ->
+                            async(io) {
+                                val key = stateKey(RecitationAudioKind.QURAN, model.id)
+
+                                key to computeStateForReciter(
+                                    model.id,
+                                    key,
+                                    parsedState,
+                                )
+                            }
+                        }
+
+                        val transPairs = state.translationReciters.map { model ->
+                            async(io) {
+                                val key = stateKey(RecitationAudioKind.TRANSLATION, model.id)
+                                key to computeStateForReciter(
+                                    model.id,
+                                    key,
+                                    parsedState,
+                                )
+                            }
+                        }
+
+                        quranPairs.forEach { deferred ->
+                            val [k, v] = deferred.await()
+                            newMap[k] = v
+                        }
+
+                        transPairs.forEach { deferred ->
+                            val [k, v] = deferred.await()
+                            newMap[k] = v
+                        }
                     }
 
                     val completedReciters = mutableSetOf<String>()

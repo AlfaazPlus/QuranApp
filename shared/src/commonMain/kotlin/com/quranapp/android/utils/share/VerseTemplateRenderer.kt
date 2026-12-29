@@ -1,5 +1,7 @@
 package com.quranapp.android.utils.share
 
+import com.alfaazplus.peacedesign.device.DeviceTier
+
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import coil3.Image
 import com.quranapp.android.db.entities.quran.AyahWordEntity
@@ -323,10 +325,12 @@ object VerseTemplateRenderer {
         return sb.toString().replace(MULTI_SPACE_REGEX, " ").trim()
     }
 
-    fun isLowRamDevice(): Boolean = Platform.environment.isLowRamDevice
-
     fun previewWidthCap(): Int {
-        return if (isLowRamDevice()) PREVIEW_WIDTH_LOW_RAM else PREVIEW_WIDTH
+        return when (Platform.environment.deviceProfile.tier) {
+            DeviceTier.LOW -> PREVIEW_WIDTH_LOW_RAM
+            DeviceTier.MEDIUM -> PREVIEW_WIDTH
+            DeviceTier.HIGH -> PREVIEW_WIDTH
+        }
     }
 
     fun computeExportDimensions(
@@ -339,7 +343,7 @@ object VerseTemplateRenderer {
         layout: VerseTemplateLayout,
         targetWidthPx: Int,
     ): Pair<Int, Int> {
-        val width = targetWidthPx.coerceIn(PREVIEW_WIDTH_MIN, PREVIEW_WIDTH)
+        val width = targetWidthPx.coerceIn(PREVIEW_WIDTH_MIN, previewWidthCap())
         val maxHeight = (width / 0.25f).roundToInt()
         return computeCanvasDimensions(layout, width, maxHeight)
     }

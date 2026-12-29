@@ -1,6 +1,6 @@
 package com.quranapp.android.api
 
-
+import com.quranapp.android.platform.Platform
 import com.quranapp.android.utils.miscellenous.DateUtils
 import io.ktor.client.statement.HttpResponse
 import io.ktor.utils.io.ByteReadChannel
@@ -63,7 +63,7 @@ suspend fun HttpBody.downloadTo(
         return
     }
 
-    val buffer = ByteArray(64 * 1024)
+    val buffer = ByteArray(Platform.environment.deviceProfile.ioBufferBytes)
     val total = contentLength
     var downloaded = 0L
     var lastEmitTime = 0L

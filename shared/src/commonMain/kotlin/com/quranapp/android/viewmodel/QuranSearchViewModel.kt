@@ -9,6 +9,7 @@ import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.db.relations.SurahWithLocalizations
 import com.quranapp.android.db.search.SearchHistoryDBHelper
 import com.quranapp.android.db.search.SearchHistoryEntry
+import com.quranapp.android.platform.Platform
 import com.quranapp.android.search.CollectionSearchResult
 import com.quranapp.android.search.ExclusiveVersesSearchProvider
 import com.quranapp.android.search.FtsQueryBuilder
@@ -42,7 +43,6 @@ import kotlin.time.Duration.Companion.milliseconds
 @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
 class QuranSearchViewModel() : AppViewModel() {
     companion object {
-        const val SEARCH_PAGE_SIZE = 10
     }
 
     private val repository get() = DatabaseProvider.getQuranRepository()
@@ -136,16 +136,18 @@ class QuranSearchViewModel() : AppViewModel() {
     ) { query, sourceQuran, filters, _ ->
         Triple(query, sourceQuran, filters)
     }
-        .flatMapLatest { (query, sourceQuran, filters) ->
+        .flatMapLatest { [query, sourceQuran, filters] ->
             if (query.isBlank()) {
                 return@flatMapLatest flowOf(PagingData.empty())
             }
 
+            val paging = Platform.environment.deviceProfile.paging
+
             Pager(
                 config = PagingConfig(
-                    pageSize = SEARCH_PAGE_SIZE,
-                    initialLoadSize = SEARCH_PAGE_SIZE,
-                    prefetchDistance = 1,
+                    pageSize = paging.searchPageSize,
+                    initialLoadSize = paging.searchPageSize,
+                    prefetchDistance = paging.searchPrefetchDistance,
                     enablePlaceholders = false,
                 )
             ) {

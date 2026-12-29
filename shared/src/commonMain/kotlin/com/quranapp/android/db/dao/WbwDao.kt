@@ -5,6 +5,9 @@ import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
 import androidx.room3.Transaction
+import com.alfaazplus.peacedesign.device.DeviceTier
+import com.alfaazplus.peacedesign.device.forEachBatch
+import com.quranapp.android.platform.Platform
 import com.quranapp.android.db.entities.wbw.WbwAudioTimingEntity
 import com.quranapp.android.db.entities.wbw.WbwWordEntity
 
@@ -82,8 +85,14 @@ interface WbwDao {
 
         if (timings.isEmpty()) return
 
-        timings.chunked(750).forEach { chunk ->
-            upsertTimings(chunk)
+        val profile = Platform.environment.deviceProfile
+        // Narrow timing rows (~77k records) can use larger batches on MEDIUM/HIGH.
+        val batchSize = when (profile.tier) {
+            DeviceTier.LOW -> profile.dbInsertBatchSize
+            DeviceTier.MEDIUM -> 750
+            DeviceTier.HIGH -> 1200
         }
+
+        timings.forEachBatch(batchSize) { upsertTimings(it) }
     }
 }

@@ -1,5 +1,7 @@
 package com.quranapp.android.platform
 
+import com.alfaazplus.peacedesign.device.DeviceProfile
+
 enum class AppThemeMode(val storageKey: String) {
     System("app.theme.default"),
     Light("app.theme.light"),
@@ -20,7 +22,7 @@ interface SystemEnvironment {
     val systemLanguageTag: String
     val isDarkTheme: Boolean
     val isDynamicColorSupported: Boolean
-    val isLowRamDevice: Boolean
+    val deviceProfile: DeviceProfile
 
     fun applyThemeMode(mode: AppThemeMode)
 

@@ -1,14 +1,13 @@
 package com.quranapp.android.utils.reader
 
 import androidx.compose.ui.text.font.FontFamily
+import com.alfaazplus.peacedesign.device.DeviceTier
 import com.quranapp.android.platform.Platform
 import com.quranapp.android.platform.PlatformTypeface
 import com.quranapp.android.platform.fontSynchronized
 import okio.FileSystem
 import okio.Path
 import okio.Source
-
-private const val KFQPC_FONT_CACHE_SIZE = 24
 
 object FontResolver {
     private data class ScriptFontKey(
@@ -31,10 +30,19 @@ object FontResolver {
     private val scriptFontCache = HashMap<ScriptFontKey, ResolvedFont>()
 
     private val kfqpcLock = Any()
-    private val kfqpcFontCache = LinkedHashMap<KfqpcFontKey, ResolvedFont>(
-        KFQPC_FONT_CACHE_SIZE,
-        0.75f,
-    )
+    private val kfqpcFontCacheSize: Int by lazy {
+        when (Platform.environment.deviceProfile.tier) {
+            DeviceTier.LOW -> 12
+            DeviceTier.MEDIUM -> 24
+            DeviceTier.HIGH -> 48
+        }
+    }
+    private val kfqpcFontCache by lazy {
+        LinkedHashMap<KfqpcFontKey, ResolvedFont>(
+            kfqpcFontCacheSize,
+            0.75f,
+        )
+    }
 
     /**
      * Opens a font stream for WebView `@font-face` interception.
@@ -85,7 +93,7 @@ object FontResolver {
 
         pages
             .distinct()
-            .take(KFQPC_FONT_CACHE_SIZE)
+            .take(kfqpcFontCacheSize)
             .forEach { pageNo ->
                 resolveKfqpcFont(KfqpcFontKey(script, pageNo, isDark))
             }
@@ -151,7 +159,7 @@ object FontResolver {
                 return existing
             }
 
-            if (kfqpcFontCache.size >= KFQPC_FONT_CACHE_SIZE) {
+            if (kfqpcFontCache.size >= kfqpcFontCacheSize) {
                 val eldestKey = kfqpcFontCache.keys.firstOrNull()
                 if (eldestKey != null) {
                     kfqpcFontCache.remove(eldestKey)

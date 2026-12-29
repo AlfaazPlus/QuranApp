@@ -8,6 +8,8 @@ import android.graphics.Rect
 import android.os.Handler
 import android.os.Looper
 import android.util.LruCache
+import com.alfaazplus.peacedesign.device.DeviceTier
+import com.quranapp.android.platform.Platform
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.createBitmap
@@ -57,7 +59,13 @@ internal actual fun AtlasBitmap.recycleAtlas() {
 }
 
 internal actual class PlacementCache actual constructor() {
-    private val cache = LruCache<String, List<AtlasGlyphPlacement>>(MAX_ENTRIES)
+    private val cache = LruCache<String, List<AtlasGlyphPlacement>>(
+        when (Platform.environment.deviceProfile.tier) {
+            DeviceTier.LOW -> LOW_MAX_ENTRIES
+            DeviceTier.MEDIUM -> MEDIUM_MAX_ENTRIES
+            DeviceTier.HIGH -> HIGH_MAX_ENTRIES
+        },
+    )
 
     actual fun get(key: String): List<AtlasGlyphPlacement>? = cache.get(key)
 
@@ -75,7 +83,9 @@ internal actual class PlacementCache actual constructor() {
     }
 
     private companion object {
-        const val MAX_ENTRIES = 4096
+        const val LOW_MAX_ENTRIES = 1536
+        const val MEDIUM_MAX_ENTRIES = 4096
+        const val HIGH_MAX_ENTRIES = 8192
     }
 }
 

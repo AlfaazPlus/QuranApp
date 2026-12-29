@@ -1,10 +1,15 @@
 package com.quranapp.android.utils.workers
 
+import androidx.room3.withWriteTransaction
+import com.alfaazplus.peacedesign.device.runBoundedPipeline
+import com.quranapp.android.platform.Platform
+
 import com.quranapp.android.api.JsonHelper
 import com.quranapp.android.api.downloadInventoryTo
 import com.quranapp.android.api.models.wbw.WbwLanguageInfo
 import com.quranapp.android.api.models.wbw.WbwPayloadModel
 import com.quranapp.android.db.DatabaseProvider
+import com.quranapp.android.db.ExternalQuranDatabase
 import com.quranapp.android.db.entities.wbw.WbwWordEntity
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.textDownloading
@@ -85,10 +90,8 @@ class WbwDownloadWorker() : TaskWorker {
             if (context.isCancelled) throw CancellationException("WBW download cancelled")
 
             val payload = decodePayload(tmpFile)
-            val entities = toEntities(payload, info.id)
-
             val db = DatabaseProvider.getExternalQuranDatabase()
-            db.wbwDao().replaceByWbwId(info.id, entities)
+            storePayloadPipelined(db, info.id, payload)
             ReaderPreferences.bumpWbwContentEpoch()
 
             WbwManager.markResourceVersion(
@@ -107,9 +110,14 @@ class WbwDownloadWorker() : TaskWorker {
         }
 
         val isGzipped = source.isGzip()
+        val profile = Platform.environment.deviceProfile
 
-        source.toFile().inputStream().buffered().use { raw ->
-            val stream = if (isGzipped) GZIPInputStream(raw) else raw
+        source.toFile().inputStream().buffered(profile.ioBufferBytes).use { raw ->
+            val stream = if (isGzipped) {
+                GZIPInputStream(raw, profile.decompressBufferBytes)
+            } else {
+                raw
+            }
 
             stream.use { input ->
                 JsonHelper.json.decodeFromStream(input)
@@ -133,10 +141,40 @@ class WbwDownloadWorker() : TaskWorker {
         )
     }
 
-    private fun toEntities(payload: WbwPayloadModel, wbwId: String): List<WbwWordEntity> {
-        if (payload.verses.isEmpty()) return emptyList()
+    private suspend fun storePayloadPipelined(
+        db: ExternalQuranDatabase,
+        wbwId: String,
+        payload: WbwPayloadModel,
+    ) {
+        val dao = db.wbwDao()
+        val profile = Platform.environment.deviceProfile
+        val batchSize = profile.dbInsertBatchSize
+        val capacity = profile.importPipelineCapacity
 
-        val out = ArrayList<WbwWordEntity>()
+        if (payload.verses.isEmpty()) {
+            dao.deleteByWbwId(wbwId)
+            return
+        }
+
+        db.withWriteTransaction {
+            dao.deleteByWbwId(wbwId)
+
+            runBoundedPipeline(
+                capacity = capacity,
+                produce = { emit -> emitWordBatches(payload, wbwId, batchSize, emit) },
+                consume = { batch -> dao.upsertWords(batch) },
+            )
+        }
+    }
+
+    private suspend inline fun emitWordBatches(
+        payload: WbwPayloadModel,
+        wbwId: String,
+        batchSize: Int,
+        onBatch: suspend (List<WbwWordEntity>) -> Unit,
+    ) {
+        var batch = ArrayList<WbwWordEntity>(batchSize)
+
         for ([ayahId, words] in payload.verses) {
             if (ayahId <= 0) continue
 
@@ -144,18 +182,25 @@ class WbwDownloadWorker() : TaskWorker {
                 val translation = pair.getOrNull(0)?.takeIf { it.isNotBlank() }
                 val transliteration = pair.getOrNull(1)?.takeIf { it.isNotBlank() }
 
-                out.add(
+                batch.add(
                     WbwWordEntity(
                         ayahId = ayahId,
                         wordIndex = wordIndex,
                         wbwId = wbwId,
                         translation = translation,
                         transliteration = transliteration,
-                    )
+                    ),
                 )
+
+                if (batch.size >= batchSize) {
+                    onBatch(batch)
+                    batch = ArrayList(batchSize)
+                }
             }
         }
 
-        return out
+        if (batch.isNotEmpty()) {
+            onBatch(batch)
+        }
     }
 }

@@ -19,6 +19,7 @@ import com.quranapp.android.db.entities.user.ReadHistoryEntity
 import com.quranapp.android.db.newStableId
 import com.quranapp.android.models.BookmarkMessage
 import com.quranapp.android.models.CollectionExportModel
+import com.quranapp.android.platform.Platform
 import com.quranapp.android.utils.miscellenous.DateUtils
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -135,14 +136,17 @@ class UserRepository(
     }
 
     fun getBookmarksPagingFlow(
-        pageSize: Int = 20
+        pageSize: Int = Platform.environment.deviceProfile.paging.listPageSize,
     ): Flow<PagingData<BookmarkEntity>> {
+        val paging = Platform.environment.deviceProfile.paging
+
         return Pager(
             config = PagingConfig(
                 pageSize = pageSize,
-                enablePlaceholders = false
+                prefetchDistance = paging.listPrefetchDistance,
+                enablePlaceholders = false,
             ),
-            pagingSourceFactory = { bookmarkDao.getBookmarksPaginated() }
+            pagingSourceFactory = { bookmarkDao.getBookmarksPaginated() },
         ).flow
     }
 
@@ -224,9 +228,14 @@ class UserRepository(
     }
 
     fun getHistoriesPaginated(): Flow<PagingData<ReadHistoryEntity>> {
+        val paging = Platform.environment.deviceProfile.paging
+
         return Pager(
-            config = PagingConfig(pageSize = 20),
-            pagingSourceFactory = { readHistoryDao.getNonMainPaginated() }
+            config = PagingConfig(
+                pageSize = paging.listPageSize,
+                prefetchDistance = paging.listPrefetchDistance,
+            ),
+            pagingSourceFactory = { readHistoryDao.getNonMainPaginated() },
         ).flow
     }
 
@@ -243,12 +252,15 @@ class UserRepository(
     }
 
     fun getCollectionsPaginated(query: String = ""): Flow<PagingData<CollectionWithCount>> {
+        val paging = Platform.environment.deviceProfile.paging
+
         return Pager(
             config = PagingConfig(
-                pageSize = 20,
+                pageSize = paging.listPageSize,
+                prefetchDistance = paging.listPrefetchDistance,
                 enablePlaceholders = false,
             ),
-            pagingSourceFactory = { collectionDao.getAllPaginated(query.trim()) }
+            pagingSourceFactory = { collectionDao.getAllPaginated(query.trim()) },
         ).flow
     }
 
@@ -265,14 +277,16 @@ class UserRepository(
     }
 
     fun getCollectionItems(collectionId: Long): Flow<PagingData<CollectionItemEntity>> {
+        val paging = Platform.environment.deviceProfile.paging
+
         return Pager(
             config = PagingConfig(
-                pageSize = 20,
-                initialLoadSize = 20,
-                prefetchDistance = 5,
+                pageSize = paging.listPageSize,
+                initialLoadSize = paging.listPageSize,
+                prefetchDistance = paging.listPrefetchDistance,
                 enablePlaceholders = false,
             ),
-            pagingSourceFactory = { collectionDao.getItemsPaginated(collectionId) }
+            pagingSourceFactory = { collectionDao.getItemsPaginated(collectionId) },
         ).flow
     }
 

@@ -105,7 +105,7 @@ private fun LazyPagingItems<SearchResult>.resultsCountLabel(): String? {
     if (loadState.refresh is LoadState.Loading) return null
 
     val count = itemCount
-    val initialLoadSize = QuranSearchViewModel.SEARCH_PAGE_SIZE
+    val initialLoadSize = Platform.environment.deviceProfile.paging.searchPageSize
     val hasMoreThanInitialLoad =
         count >= initialLoadSize && !loadState.append.endOfPaginationReached
     return if (hasMoreThanInitialLoad) "$initialLoadSize+" else count.toString()

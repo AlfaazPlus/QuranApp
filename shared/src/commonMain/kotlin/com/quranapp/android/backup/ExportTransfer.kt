@@ -34,8 +34,15 @@ fun readImportFileName(location: String): String {
 
 suspend fun importBackup(location: String, scopes: Map<String, Boolean>) {
     try {
+        val profile = Platform.environment.deviceProfile
         val bytes = try {
-            externalFiles.source(location).use { BackupFiles.readLimited(it) }
+            externalFiles.source(location).use {
+                BackupFiles.readLimited(
+                    input = it,
+                    maxBytes = profile.backup.maxPlainBytes,
+                    readBufferBytes = profile.ioBufferBytes.toLong(),
+                )
+            }
         } catch (_: FileUnavailableException) {
             throw BackupReadException(BackupReadFailure.UNREADABLE)
         }

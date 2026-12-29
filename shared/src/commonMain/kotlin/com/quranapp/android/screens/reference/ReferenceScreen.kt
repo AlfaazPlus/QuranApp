@@ -379,11 +379,25 @@ private fun ReferenceScreenContent(
                                 }
                             }
 
+                            val onOpenInReader = remember(translationSlugs) {
+                                { chapterNo: Int, range: IntRange ->
+                                    val params = ReaderFactory.verseRange(
+                                        chapterNo,
+                                        range.first,
+                                        range.last,
+                                    ) {
+                                        slugs = translationSlugs
+                                    }
+
+                                    Platform.navigator.navigate(AppRoute.Reader(params))
+                                }
+                            }
+
                             TextStyleProvider(referencePageTextStyles) {
                                 LazyColumn(
                                     state = listState,
                                     modifier = Modifier.fillMaxSize(),
-                                    contentPadding = PaddingValues(bottom = dynamicBottomPadding + 64.dp)
+                                    contentPadding = PaddingValues(bottom = dynamicBottomPadding + 64.dp),
                                 ) {
                                     items(
                                         items = rows,
@@ -394,6 +408,7 @@ private fun ReferenceScreenContent(
                                                 is ReferenceRow.VerseRow -> row.verseUi.key
                                             }
                                         },
+                                        contentType = { row -> row::class },
                                     ) { row ->
                                         when (row) {
                                             is ReferenceRow.Description -> ReferenceDescription(row)
@@ -407,21 +422,7 @@ private fun ReferenceScreenContent(
                                                         row.ref.range.last,
                                                     ),
                                                 ),
-                                                onOpenInReader = { chapterNo, range ->
-                                                    val params = ReaderFactory.verseRange(
-                                                        chapterNo,
-                                                        range.first,
-                                                        range.last,
-                                                    ) {
-                                                        slugs = translationSlugs
-                                                    }
-
-                                                    Platform.navigator.navigate(
-                                                        AppRoute.Reader(
-                                                            params
-                                                        )
-                                                    )
-                                                },
+                                                onOpenInReader = onOpenInReader,
                                             )
 
                                             is ReferenceRow.VerseRow -> ReferenceVerseViewWrapped(

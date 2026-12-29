@@ -1,6 +1,7 @@
 package com.quranapp.android.utils.reader.atlas
 
 import ConcurrentCache
+import com.alfaazplus.peacedesign.device.DeviceTier
 import com.quranapp.android.db.ExternalQuranDatabase
 import com.quranapp.android.platform.Platform
 import com.quranapp.android.utils.app.AppFiles
@@ -13,7 +14,15 @@ import kotlinx.coroutines.withContext
 import okio.Path
 
 object QuranAtlasLoader {
-    private val bundleCache = ConcurrentCache<String, QuranAtlasBundle>(maxSize = 2)
+    private val bundleCache by lazy {
+        val maxSize = when (Platform.environment.deviceProfile.tier) {
+            DeviceTier.LOW -> 1
+            DeviceTier.MEDIUM -> 2
+            DeviceTier.HIGH -> 3
+        }
+
+        ConcurrentCache<String, QuranAtlasBundle>(maxSize = maxSize)
+    }
     private val bundleMutex = Mutex()
     val isImporting = MutableStateFlow(false)
 
@@ -40,8 +49,8 @@ object QuranAtlasLoader {
         db: ExternalQuranDatabase,
         bundleKey: String,
     ): QuranAtlasBundle? =
-    // Single-flight so LocalQuranAtlasBundle and page builders share one instance.
-    // Parallel loads used to install a second twin and clear the first's textures,
+        // Single-flight so LocalQuranAtlasBundle and page builders share one instance.
+        // Parallel loads used to install a second twin and clear the first's textures,
         // leaving reserved glyph advance with no ink.
         bundleMutex.withLock {
             withContext(Dispatchers.IO) {

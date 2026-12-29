@@ -1,6 +1,5 @@
 package com.quranapp.android.platform
 
-import android.app.ActivityManager
 import android.content.Context
 import coil3.ImageLoader
 import coil3.memory.MemoryCache
@@ -8,6 +7,9 @@ import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import coil3.request.allowHardware
+import com.alfaazplus.peacedesign.device.DeviceProfile
+import com.alfaazplus.peacedesign.device.imageMemoryCachePercent
+import com.alfaazplus.peacedesign.device.of
 import com.quranapp.android.api.ApiClient
 import com.quranapp.platform.AppImageLoader
 import com.quranapp.platform.AppImageRequest
@@ -20,17 +22,13 @@ fun createAppImageLoader(
 ): AppImageLoader {
     return CoilAppImageLoader(
         loaderFactory = {
-            val isLowRam = context.getSystemService(ActivityManager::class.java)?.isLowRamDevice == true
+            val memoryCachePercent = DeviceProfile.of(context).imageMemoryCachePercent
 
             ImageLoader.Builder(context)
-                .apply {
-                    if (isLowRam) {
-                        memoryCache {
-                            MemoryCache.Builder()
-                                .maxSizePercent(context, 0.10)
-                                .build()
-                        }
-                    }
+                .memoryCache {
+                    MemoryCache.Builder()
+                        .maxSizePercent(context, memoryCachePercent)
+                        .build()
                 }
                 .components {
                     add(

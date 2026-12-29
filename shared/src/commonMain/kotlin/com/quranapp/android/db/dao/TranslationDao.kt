@@ -6,6 +6,8 @@ import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
 import androidx.room3.Transaction
+import com.alfaazplus.peacedesign.device.forEachBatch
+import com.quranapp.android.platform.Platform
 import com.quranapp.android.db.entities.translation.TranslationBookEntity
 import com.quranapp.android.db.entities.translation.TranslationFootnoteEntity
 import com.quranapp.android.db.entities.translation.TranslationVerseEntity
@@ -202,12 +204,10 @@ interface TranslationDao {
         deleteFootnotes(book.slug)
         upsertBook(book)
 
-        verses.chunked(INSERT_CHUNK).forEach { chunk ->
-            insertVerses(chunk)
-        }
-        footnotes.chunked(INSERT_CHUNK).forEach { chunk ->
-            insertFootnotes(chunk)
-        }
+        val batchSize = Platform.environment.deviceProfile.dbInsertBatchSize
+
+        verses.forEachBatch(batchSize) { insertVerses(it) }
+        footnotes.forEachBatch(batchSize) { insertFootnotes(it) }
     }
 
     @Transaction
@@ -215,9 +215,5 @@ interface TranslationDao {
         deleteVerses(slug)
         deleteFootnotes(slug)
         deleteBook(slug)
-    }
-
-    private companion object {
-        const val INSERT_CHUNK = 200
     }
 }

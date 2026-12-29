@@ -3,24 +3,19 @@ package com.quranapp.android.screens.reference
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Scaffold
@@ -34,18 +29,17 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.components.common.AppBar
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.place_count
 import com.quranapp.android.generated.resources.strHintSearch
-import com.quranapp.android.generated.resources.strMsgDuaFor
 import com.quranapp.android.generated.resources.strMsgSearchNoResultsFound
 import com.quranapp.android.locale.rememberLocalized
 import com.quranapp.android.models.ExclusiveVerse
-import com.quranapp.android.models.ExclusiveVersesDataset
 import com.quranapp.android.models.ExclusiveVersesScreenKind
 import com.quranapp.android.theme.alpha
 import com.quranapp.android.theme.tightTextStyle
@@ -56,6 +50,8 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
+
+private val ExclusiveVerseCardShape = RoundedCornerShape(12.dp)
 
 @Composable
 fun ExclusiveVersesListScreen(kind: ExclusiveVersesScreenKind) {
@@ -137,51 +133,59 @@ fun ExclusiveVersesListScreen(kind: ExclusiveVersesScreenKind) {
             }
 
             else -> {
-                BoxWithConstraints(
+                val scope = rememberCoroutineScope()
+                val cardColors = CardDefaults.cardColors(containerColor = colorScheme.surfaceContainer)
+                val outlineVariant = colorScheme.outlineVariant
+                val cardBorder = remember(outlineVariant) {
+                    BorderStroke(1.dp, outlineVariant.alpha(0.5f))
+                }
+                val baseLabelLarge = MaterialTheme.typography.labelLarge
+                val baseBodyMedium = MaterialTheme.typography.bodyMedium
+                val baseBodySmall = MaterialTheme.typography.bodySmall
+                val titleStyle = remember(baseLabelLarge) {
+                    baseLabelLarge.merge(tightTextStyle).copy(fontWeight = FontWeight.SemiBold)
+                }
+                val bodyStyle = remember(baseBodyMedium) {
+                    baseBodyMedium.merge(tightTextStyle)
+                }
+                val smallStyle = remember(baseBodySmall) {
+                    baseBodySmall.merge(tightTextStyle)
+                }
+
+                LazyVerticalGrid(
+                    columns = GridCells.Adaptive(minSize = 280.dp),
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(paddingValues),
+                    contentPadding = PaddingValues(
+                        start = 16.dp,
+                        end = 16.dp,
+                        top = 16.dp,
+                        bottom = 64.dp,
+                    ),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    val columns = if (maxWidth >= 960.dp) 3 else if (maxWidth >= 600.dp) 2 else 1
-
-                    val rows = filteredVerses.chunked(columns)
-
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(
-                            start = 16.dp,
-                            end = 16.dp,
-                            top = 16.dp,
-                            bottom = 64.dp,
-                        ),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        items(
-                            items = rows,
-                            key = { row ->
-                                row.joinToString(separator = "-") { "${it.id}_${it.title}" }
+                    items(
+                        items = filteredVerses,
+                        key = { it.id },
+                        contentType = { kind },
+                    ) { verse ->
+                        ExclusiveVerseCard(
+                            kind = kind,
+                            verse = verse,
+                            shape = ExclusiveVerseCardShape,
+                            colors = cardColors,
+                            border = cardBorder,
+                            titleStyle = titleStyle,
+                            bodyStyle = bodyStyle,
+                            smallStyle = smallStyle,
+                            onClick = {
+                                scope.launch {
+                                    ExclusiveVerseNavigator.open(kind.dataset, verse)
+                                }
                             },
-                        ) { row ->
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(IntrinsicSize.Min),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            ) {
-                                row.forEach { verse ->
-                                    Box(
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .fillMaxHeight(),
-                                    ) {
-                                        ExclusiveVerseListItem(kind = kind, verse = verse)
-                                    }
-                                }
-                                repeat(columns - row.size) {
-                                    Spacer(modifier = Modifier.weight(1f))
-                                }
-                            }
-                        }
+                        )
                     }
                 }
             }
@@ -189,198 +193,87 @@ fun ExclusiveVersesListScreen(kind: ExclusiveVersesScreenKind) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ExclusiveVerseListItem(
+private fun ExclusiveVerseCard(
     kind: ExclusiveVersesScreenKind,
     verse: ExclusiveVerse,
+    shape: Shape,
+    colors: CardColors,
+    border: BorderStroke,
+    titleStyle: TextStyle,
+    bodyStyle: TextStyle,
+    smallStyle: TextStyle,
+    onClick: () -> Unit,
 ) {
-    when (kind) {
-        ExclusiveVersesScreenKind.Dua -> DuaListItem(verse)
-        ExclusiveVersesScreenKind.Etiquette -> EtiquetteListItem(verse)
-        ExclusiveVersesScreenKind.MajorSins -> MajorSinsListItem(verse)
-        ExclusiveVersesScreenKind.Solution -> SolutionListItem(verse)
-    }
-}
+    val bodyText = when (kind) {
+        ExclusiveVersesScreenKind.Dua -> {
+            if (verse.id == 1) null
+            else pluralStringResource(Res.plurals.place_count, verse.verses.size, verse.verses.size)
+        }
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun DuaListItem(verse: ExclusiveVerse) {
-    val scope = rememberCoroutineScope()
-    val duaName = verse.title
-    val count = verse.verses.size
-    val placesLine = if (verse.id == 1) {
-        null
-    } else {
-        pluralStringResource(Res.plurals.place_count, count, count)
+        ExclusiveVersesScreenKind.Solution -> {
+            pluralStringResource(Res.plurals.place_count, verse.verses.size, verse.verses.size)
+        }
+
+        ExclusiveVersesScreenKind.MajorSins -> {
+            verse.description?.takeIf { it.isNotBlank() }
+        }
+
+        ExclusiveVersesScreenKind.Etiquette -> {
+            verse.inChapters.takeIf { verse.chapters.isNotEmpty() && it.isNotBlank() }
+        }
     }
-    val inChaptersLine = if (verse.id == 1) null else verse.inChapters.takeIf { it.isNotBlank() }
+
+    val footerText = when (kind) {
+        ExclusiveVersesScreenKind.Dua -> {
+            if (verse.id == 1) null else verse.inChapters.takeIf { it.isNotBlank() }
+        }
+
+        ExclusiveVersesScreenKind.MajorSins,
+        ExclusiveVersesScreenKind.Solution,
+        -> verse.inChapters.takeIf { it.isNotBlank() }
+
+        ExclusiveVersesScreenKind.Etiquette -> null
+    }
+
+    val bodyColor = when (kind) {
+        ExclusiveVersesScreenKind.Etiquette -> colorScheme.onSurfaceVariant
+        ExclusiveVersesScreenKind.MajorSins -> colorScheme.onSurface.copy(alpha = 0.8f)
+        ExclusiveVersesScreenKind.Dua,
+        ExclusiveVersesScreenKind.Solution,
+        -> colorScheme.onSurface.copy(alpha = 0.85f)
+    }
 
     Card(
-        onClick = {
-            scope.launch {
-                ExclusiveVerseNavigator.open(ExclusiveVersesDataset.Dua, verse)
-            }
-        },
-        modifier = Modifier.fillMaxSize(),
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = colorScheme.surfaceContainer),
-        border = BorderStroke(1.dp, colorScheme.outlineVariant.alpha(0.5f)),
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        shape = shape,
+        colors = colors,
+        border = border,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .fillMaxHeight()
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                text = duaName,
-                style = MaterialTheme.typography.labelLarge.merge(tightTextStyle),
-                fontWeight = FontWeight.SemiBold,
-                textAlign = TextAlign.Start,
+                text = verse.title,
+                style = titleStyle,
             )
-            placesLine?.let {
+
+            bodyText?.let {
                 Text(
                     text = it,
-                    style = MaterialTheme.typography.bodyMedium.merge(tightTextStyle),
-                    color = colorScheme.onSurface.copy(alpha = 0.85f),
+                    style = bodyStyle,
+                    color = bodyColor,
                 )
             }
-            inChaptersLine?.let {
+
+            footerText?.let {
                 Text(
                     text = it,
-                    style = MaterialTheme.typography.bodySmall.merge(tightTextStyle),
-                    color = colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun EtiquetteListItem(verse: ExclusiveVerse) {
-    val scope = rememberCoroutineScope()
-
-    Card(
-        onClick = {
-            scope.launch {
-                ExclusiveVerseNavigator.open(ExclusiveVersesDataset.Etiquette, verse)
-            }
-        },
-        modifier = Modifier.fillMaxSize(),
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = colorScheme.surfaceContainer),
-        border = BorderStroke(1.dp, colorScheme.outlineVariant.alpha(0.5f)),
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                text = verse.title,
-                style = MaterialTheme.typography.labelLarge.merge(tightTextStyle),
-                fontWeight = FontWeight.SemiBold,
-            )
-            if (verse.chapters.isNotEmpty() && verse.inChapters.isNotBlank()) {
-                Text(
-                    text = verse.inChapters,
-                    style = MaterialTheme.typography.bodyMedium.merge(tightTextStyle),
-                    color = colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun MajorSinsListItem(verse: ExclusiveVerse) {
-    val scope = rememberCoroutineScope()
-
-    Card(
-        onClick = {
-            scope.launch {
-                ExclusiveVerseNavigator.open(ExclusiveVersesDataset.MajorSins, verse)
-            }
-        },
-        modifier = Modifier.fillMaxSize(),
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = colorScheme.surfaceContainer),
-        border = BorderStroke(1.dp, colorScheme.outlineVariant.alpha(0.5f)),
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                text = verse.title,
-                style = MaterialTheme.typography.labelLarge.merge(tightTextStyle),
-                fontWeight = FontWeight.SemiBold,
-            )
-            verse.description?.takeIf { it.isNotBlank() }?.let { desc ->
-                Text(
-                    text = desc,
-                    style = MaterialTheme.typography.bodyMedium.merge(tightTextStyle),
-                    color = colorScheme.onSurface.copy(alpha = 0.8f),
-                )
-            }
-            if (verse.inChapters.isNotBlank()) {
-                Text(
-                    text = verse.inChapters,
-                    style = MaterialTheme.typography.bodySmall.merge(tightTextStyle),
-                    color = colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun SolutionListItem(verse: ExclusiveVerse) {
-    val scope = rememberCoroutineScope()
-    val count = verse.verses.size
-
-    Card(
-        onClick = {
-            scope.launch {
-                ExclusiveVerseNavigator.open(ExclusiveVersesDataset.Solution, verse)
-            }
-        },
-        modifier = Modifier.fillMaxSize(),
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = colorScheme.surfaceContainer),
-        border = BorderStroke(1.dp, colorScheme.outlineVariant.alpha(0.5f)),
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                text = verse.title,
-                style = MaterialTheme.typography.labelLarge.merge(tightTextStyle),
-                fontWeight = FontWeight.SemiBold,
-            )
-            Text(
-                text = pluralStringResource(Res.plurals.place_count, count, count),
-                style = MaterialTheme.typography.bodyMedium.merge(tightTextStyle),
-                color = colorScheme.onSurface.copy(alpha = 0.85f),
-            )
-            if (verse.inChapters.isNotBlank()) {
-                Text(
-                    text = verse.inChapters,
-                    style = MaterialTheme.typography.bodySmall.merge(tightTextStyle),
+                    style = smallStyle,
                     color = colorScheme.onSurfaceVariant,
                 )
             }

@@ -1,5 +1,7 @@
 package com.quranapp.android.components.reader
 
+import com.quranapp.android.platform.Platform
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -255,7 +257,7 @@ fun ReaderLayoutPageMode(
         ) {
             HorizontalPager(
                 state = pagerState,
-                beyondViewportPageCount = 1,
+                beyondViewportPageCount = Platform.environment.deviceProfile.readerBeyondViewportPages,
                 modifier = Modifier
                     .fillMaxWidth()
                     .fillMaxHeight(),

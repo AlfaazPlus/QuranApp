@@ -1,12 +1,13 @@
 package com.quranapp.android.platform
 
-import android.app.ActivityManager
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.app.LocaleManagerCompat
 import androidx.core.os.LocaleListCompat
+import com.alfaazplus.peacedesign.device.DeviceProfile
+import com.alfaazplus.peacedesign.device.of
 
 class AndroidSystemEnvironment(
     context: Context,
@@ -46,8 +47,8 @@ class AndroidSystemEnvironment(
     override val isDynamicColorSupported: Boolean
         get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
-    override val isLowRamDevice: Boolean
-        get() = (app.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager)?.isLowRamDevice == true
+    override val deviceProfile: DeviceProfile
+        get() = DeviceProfile.of(app)
 
     override fun applyThemeMode(mode: AppThemeMode) {
         AppCompatDelegate.setDefaultNightMode(

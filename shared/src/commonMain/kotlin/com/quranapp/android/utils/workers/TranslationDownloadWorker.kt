@@ -103,8 +103,13 @@ class TranslationDownloadWorker() : TaskWorker {
             if (context.isCancelled) throw CancellationException("Translation download cancelled")
 
             val isGzipped = tmpFile.isGzip()
-            tmpFile.toFile().inputStream().buffered().use { raw ->
-                val stream = if (isGzipped) GZIPInputStream(raw) else raw
+            val profile = Platform.environment.deviceProfile
+            tmpFile.toFile().inputStream().buffered(profile.ioBufferBytes).use { raw ->
+                val stream = if (isGzipped) {
+                    GZIPInputStream(raw, profile.decompressBufferBytes)
+                } else {
+                    raw
+                }
                 stream.use { input ->
                     DatabaseProvider.getTranslationRepository()
                         .store(bookInfo, input)

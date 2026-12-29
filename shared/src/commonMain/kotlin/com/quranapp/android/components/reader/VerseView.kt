@@ -141,7 +141,8 @@ private fun VerseActionBar(
     val recitationState = LocalRecitation.current
     val controller = recitationState.controller
 
-    val iconTint = colorScheme.onBackground.alpha(0.7f)
+    val onBackground = colorScheme.onBackground
+    val iconTint = remember(onBackground) { onBackground.alpha(0.7f) }
     val bookmarkTint = if (isBookmarked) colorScheme.primary else iconTint
 
     Row(

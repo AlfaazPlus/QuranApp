@@ -142,7 +142,14 @@ class ScriptFontsDownloadWorker() : TaskWorker {
             fontsDir.mkdirs()
         }
 
-        TarArchiveInputStream(GZIPInputStream(tempFile.inputStream().buffered())).use { tarIn ->
+        val profile = Platform.environment.deviceProfile
+
+        TarArchiveInputStream(
+            GZIPInputStream(
+                tempFile.inputStream().buffered(profile.ioBufferBytes),
+                profile.decompressBufferBytes,
+            ),
+        ).use { tarIn ->
             var entry = tarIn.nextEntry
             while (entry != null) {
                 if (context.isCancelled) throw CancellationException("Font extraction cancelled")
@@ -157,7 +164,7 @@ class ScriptFontsDownloadWorker() : TaskWorker {
                 if (ScriptDataImporter.isScriptTableEntry(baseName)) {
                     val externalDb = DatabaseProvider.getExternalQuranDatabase()
                     val nonClosingEntrySource = object : Source {
-                        private val scratch = ByteArray(DEFAULT_BUFFER_SIZE)
+                        private val scratch = ByteArray(profile.decompressBufferBytes)
 
                         override fun read(sink: Buffer, byteCount: Long): Long {
                             val toRead = minOf(byteCount, scratch.size.toLong()).toInt()
@@ -202,8 +209,8 @@ class ScriptFontsDownloadWorker() : TaskWorker {
 
                 val outFile = File(fontsDir, entry.name)
                 outFile.parentFile?.mkdirs()
-                outFile.outputStream().buffered().use { out ->
-                    tarIn.copyTo(out)
+                outFile.outputStream().buffered(profile.ioBufferBytes).use { out ->
+                    tarIn.copyTo(out, profile.ioBufferBytes)
                 }
 
                 entry = tarIn.nextEntry

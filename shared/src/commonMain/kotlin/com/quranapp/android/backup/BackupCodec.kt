@@ -34,7 +34,11 @@ object BackupFiles {
      * Reads a source fully, rejecting it as soon as [maxBytes] is exceeded.
      * The source remains owned by the caller and is not closed here.
      */
-    fun readLimited(input: Source, maxBytes: Int = MAX_PLAIN_BYTES): ByteArray {
+    fun readLimited(
+        input: Source,
+        maxBytes: Int = MAX_PLAIN_BYTES,
+        readBufferBytes: Long = 8192L,
+    ): ByteArray {
         if (maxBytes < 0) throw BackupReadException(BackupReadFailure.TOO_LARGE)
 
         val source = input.buffer()
@@ -45,7 +49,7 @@ object BackupFiles {
         while (true) {
             // Read at most one byte beyond the limit so oversized inputs are detected
             // without buffering the entire source.
-            val read = source.read(output, minOf(8192L, limit - total + 1L))
+            val read = source.read(output, minOf(readBufferBytes, limit - total + 1L))
             if (read == -1L) break
             if (read == 0L) continue
 
@@ -56,17 +60,22 @@ object BackupFiles {
         return output.readByteArray()
     }
 
-    fun decode(bytes: ByteArray): String {
+    fun decode(
+        bytes: ByteArray,
+        maxCompressedBytes: Int = MAX_COMPRESSED_BYTES,
+        maxPlainBytes: Int = MAX_PLAIN_BYTES,
+        readBufferBytes: Long = 8192L,
+    ): String {
         if (bytes.isEmpty()) throw BackupReadException(BackupReadFailure.UNREADABLE)
 
         val plain = if (bytes.isGzip()) {
-            if (bytes.size > MAX_COMPRESSED_BYTES) {
+            if (bytes.size > maxCompressedBytes) {
                 throw BackupReadException(BackupReadFailure.TOO_LARGE)
             }
 
-            gunzip(bytes)
+            gunzip(bytes, maxPlainBytes, readBufferBytes)
         } else {
-            if (bytes.size > MAX_PLAIN_BYTES) {
+            if (bytes.size > maxPlainBytes) {
                 throw BackupReadException(BackupReadFailure.TOO_LARGE)
             }
 
@@ -86,10 +95,14 @@ object BackupFiles {
         return output.readByteArray()
     }
 
-    private fun gunzip(bytes: ByteArray): ByteArray {
+    private fun gunzip(
+        bytes: ByteArray,
+        maxPlainBytes: Int = MAX_PLAIN_BYTES,
+        readBufferBytes: Long = 8192L,
+    ): ByteArray {
         return try {
             GzipSource(Buffer().write(bytes)).use { source ->
-                readLimited(source, MAX_PLAIN_BYTES)
+                readLimited(source, maxPlainBytes, readBufferBytes)
             }
         } catch (e: BackupReadException) {
             throw e

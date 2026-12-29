@@ -1,5 +1,7 @@
 package com.quranapp.android.utils.workers
 
+import com.alfaazplus.peacedesign.device.DeviceTier
+
 import com.quranapp.android.api.ApiClient
 import com.quranapp.android.api.JsonHelper
 import com.quranapp.android.api.models.tafsir.TafsirInfoModel
@@ -69,10 +71,15 @@ class TafsirDownloadWorker() : TaskWorker {
         context: TaskContext,
         bookInfo: TafsirInfoModel
     ) = withContext(Dispatchers.IO) {
-        // max=10 is supported by the server; use smaller batches on low-RAM devices.
-        val batchSize = if (Platform.environment.isLowRamDevice) 3 else 10
+        val profile = Platform.environment.deviceProfile
+        // max=10 is supported by the server; scale batch size with device tier.
+        val batchSize = when (profile.tier) {
+            DeviceTier.LOW -> 3
+            DeviceTier.MEDIUM -> 6
+            DeviceTier.HIGH -> 10
+        }
         val chapterRange = QuranMeta.chapterRange
-        var downloadedChapters = setOf<Int>()
+        val downloadedChapters = BooleanArray(chapterRange.last + 1)
 
         val dbHelper = QuranTafsirDBHelper()
 
@@ -84,7 +91,7 @@ class TafsirDownloadWorker() : TaskWorker {
 
                 val end = (start + batchSize - 1).coerceAtMost(chapterRange.last)
 
-                if (downloadedChapters.containsAll((start..end).toList())) {
+                if ((start..end).all { downloadedChapters[it] }) {
                     Logger.d("Tafsir ${bookInfo.key} chapters $start-$end already downloaded, skipping")
                     continue
                 }
@@ -101,7 +108,7 @@ class TafsirDownloadWorker() : TaskWorker {
                         path = tmpFile,
                     )
 
-                    tmpFile.toFile().inputStream().buffered().use { input ->
+                    tmpFile.toFile().inputStream().buffered(profile.ioBufferBytes).use { input ->
                         JsonHelper.json.decodeFromStream<TafsirResponseModel>(input)
                     }
                 } finally {
@@ -110,13 +117,10 @@ class TafsirDownloadWorker() : TaskWorker {
 
                 dbHelper.storeTafsirs(response.tafsirs, response.version, response.timestamp1)
 
-                // newly downloaded chapter range
-                val newChapters = response.surahs.sorted()
-                val newFrom = newChapters.firstOrNull() ?: -1
-                val newTo = newChapters.lastOrNull() ?: -1
-
-                if (newFrom != -1 && newTo != -1) {
-                    downloadedChapters = downloadedChapters + (newFrom..newTo).toList()
+                for (chapter in response.surahs) {
+                    if (chapter in chapterRange) {
+                        downloadedChapters[chapter] = true
+                    }
                 }
 
                 val progress = ((end * 100) / chapterRange.last)

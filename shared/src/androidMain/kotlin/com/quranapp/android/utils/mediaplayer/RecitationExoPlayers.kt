@@ -5,28 +5,33 @@ import androidx.media3.common.C
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.upstream.DefaultAllocator
+import com.alfaazplus.peacedesign.device.DeviceTier
+import com.quranapp.android.platform.Platform
 
 /**
- * Shared ExoPlayer helpers tuned for speech/recitation on low-RAM devices.
+ * Shared ExoPlayer helpers tuned for speech/recitation across device tiers.
  */
 @OptIn(UnstableApi::class)
 object RecitationExoPlayers {
-    private const val MIN_BUFFER_MS = 8_000
-    private const val MAX_BUFFER_MS = 16_000
     private const val BUFFER_FOR_PLAYBACK_MS = 1_000
     private const val BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS = 2_000
-    private const val TARGET_BUFFER_BYTES = 2 * 1024 * 1024
 
     fun createAudioLoadControl(): DefaultLoadControl {
+        val [minBufferMs, maxBufferMs, targetBufferBytes] = when (Platform.environment.deviceProfile.tier) {
+            DeviceTier.LOW -> Triple(8_000, 16_000, 2 * 1024 * 1024)
+            DeviceTier.MEDIUM -> Triple(12_000, 24_000, 4 * 1024 * 1024)
+            DeviceTier.HIGH -> Triple(15_000, 30_000, 8 * 1024 * 1024)
+        }
+
         return DefaultLoadControl.Builder()
             .setAllocator(DefaultAllocator(true, C.DEFAULT_BUFFER_SEGMENT_SIZE))
             .setBufferDurationsMs(
-                MIN_BUFFER_MS,
-                MAX_BUFFER_MS,
+                minBufferMs,
+                maxBufferMs,
                 BUFFER_FOR_PLAYBACK_MS,
                 BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS,
             )
-            .setTargetBufferBytes(TARGET_BUFFER_BYTES)
+            .setTargetBufferBytes(targetBufferBytes)
             .build()
     }
 

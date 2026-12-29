@@ -69,7 +69,17 @@ class BackupImportService() {
     }
 
     suspend fun import(bytes: ByteArray, scopes: Map<String, Boolean>): ImportResult {
-        val document = BackupCodec.read(BackupFiles.decode(bytes), getSchema())
+        val profile = Platform.environment.deviceProfile
+        val backupLimits = profile.backup
+        val document = BackupCodec.read(
+            BackupFiles.decode(
+                bytes = bytes,
+                maxCompressedBytes = backupLimits.maxCompressedBytes,
+                maxPlainBytes = backupLimits.maxPlainBytes,
+                readBufferBytes = profile.ioBufferBytes.toLong(),
+            ),
+            getSchema(),
+        )
         val bookmarks = if (scopes[ExportKeys.BOOKMARKS] == true) document.bookmarks else null
         val collections = if (scopes[ExportKeys.COLLECTIONS] == true) document.collections else null
 
