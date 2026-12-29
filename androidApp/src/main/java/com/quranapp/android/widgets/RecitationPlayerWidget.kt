@@ -67,6 +67,7 @@ import com.quranapp.android.generated.resources.strLabelSurah
 import com.quranapp.android.generated.resources.strTitleVerseRecitation
 import com.quranapp.android.generated.resources.textPreparingAudio
 import com.quranapp.android.models.ChapterVersePair
+import com.quranapp.android.preferences.DataStoreManager
 import com.quranapp.android.preferences.RecitationPreferences
 import com.quranapp.android.theme.ThemeUtils
 import com.quranapp.android.theme.alpha
@@ -140,6 +141,7 @@ private class RecitationPlayerGlanceWidget : GlanceAppWidget() {
     override val stateDefinition = PreferencesGlanceStateDefinition
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
+        DataStoreManager.awaitLoadedAsync()
         val appName = getString(Res.string.app_name)
 
         provideContent {

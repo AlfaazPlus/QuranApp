@@ -40,3 +40,8 @@ Play Store builds use the `play` build type (`bundlePlay` / `assemblePlay`) and 
 - **Do not replace the on-disk `quranapp` database before copying legacy script tables:** existing users still have `ayah_words` / `mushaf_map` there. `ScriptLegacyCopy` must run first; a failed copy must leave the old file in place. IndoPak with a blank variant used the 16-line map.
 
 - **`surah_search_aliases` needs the Room index name:** a table-level `UNIQUE (surah_no, lang_code, alias)` is not enough. The bundled DB must also contain `index_surah_search_aliases_surah_no_lang_code_alias`, or Room crashes on open with `Pre-packaged database has an invalid schema`.
+
+## Cold-start DataStore reads
+
+- **Non-Activity entry points must await `DataStoreManager`:** `QuranApp.onCreate()` calls `DataStoreManager.initAsync()`, and `DataStoreManager.read()` returns default values until the first load finishes. `BaseActivity` awaits it for UI, but background entry points (WorkManager workers, Glance widgets) bypass `BaseActivity` and will silently read defaults (e.g., `votd_reminder_enabled = false`, wrong theme/script, or regenerating VOTD).
+  - Handled by `DataStoreManager.awaitLoadedAsync()` in `AndroidTaskWorkerAdapter.doWork()`, `VotdGlanceWidget.provideGlance()`, and `RecitationPlayerGlanceWidget.provideGlance()`. Use `DataStoreManager.readFirst()` or call `awaitLoadedAsync()` in any new cold-start entry point.

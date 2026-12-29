@@ -141,6 +141,7 @@ private class VotdGlanceWidget : GlanceAppWidget() {
     override val stateDefinition = PreferencesGlanceStateDefinition
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
+        DataStoreManager.awaitLoadedAsync()
         val title = getString(Res.string.strTitleVOTD)
 
         provideContent {

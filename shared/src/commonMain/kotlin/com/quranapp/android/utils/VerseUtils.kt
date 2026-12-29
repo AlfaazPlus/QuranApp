@@ -20,6 +20,9 @@ object VerseUtils {
     @Volatile
     private var votdVerseNo: Int = -1
 
+    @Volatile
+    private var shortcutSyncedKey: Int = -1
+
     suspend fun getVOTD(
         repository: QuranRepository,
     ): VerseWithDetails? = withContext(Dispatchers.IO) {
@@ -38,6 +41,16 @@ object VerseUtils {
             if (existing != null) {
                 votdChapNo = existing.chapterNo
                 votdVerseNo = existing.verseNo
+
+                val key = existing.chapterNo * 1000 + existing.verseNo
+                if (shortcutSyncedKey != key) {
+                    Platform.system.shortcutManager.pushVotdShortcut(
+                        existing.chapterNo,
+                        existing.verseNo,
+                    )
+                    shortcutSyncedKey = key
+                }
+
                 return@withContext existing
             } else {
                 // Stored verse is corrupted/invalid -> clear it so we can regenerate
@@ -68,6 +81,7 @@ object VerseUtils {
 
                 votdChapNo = chapterNo
                 votdVerseNo = verseNo
+                shortcutSyncedKey = chapterNo * 1000 + verseNo
 
                 return@withContext vwd
             }

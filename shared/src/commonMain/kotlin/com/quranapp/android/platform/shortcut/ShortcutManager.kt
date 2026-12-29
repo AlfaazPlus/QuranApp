@@ -4,6 +4,8 @@ import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.continue_reading_2
 import com.quranapp.android.generated.resources.strTitleVOTD
 import com.quranapp.android.utils.quran.QuranMeta
+import com.quranapp.android.utils.reader.ReadType
+import com.quranapp.android.utils.reader.ReaderLaunchParams
 import org.jetbrains.compose.resources.getString
 
 /**
@@ -61,12 +63,10 @@ abstract class BaseShortcutManager : ShortcutManager {
                 destination = ShortcutConstants.DESTINATION_READER,
                 action = "android.intent.action.VIEW",
                 extras = mapOf(
-                    "chapterNo" to chapterNo,
-                    "verseNo" to verseNo,
-                    "read_type" to "chapter",
-                    "chapter_no" to chapterNo,
-                    "initial_verse_chapter" to chapterNo,
-                    "initial_verse_no" to verseNo,
+                    ReaderLaunchParams.KEY_READ_TYPE to ReadType.Chapter.value,
+                    ReaderLaunchParams.KEY_CHAPTER_NO to chapterNo,
+                    ReaderLaunchParams.KEY_INITIAL_VERSE_CHAPTER to chapterNo,
+                    ReaderLaunchParams.KEY_INITIAL_VERSE_NO to verseNo,
                 ),
             ),
         )
@@ -81,11 +81,11 @@ abstract class BaseShortcutManager : ShortcutManager {
         fromVerseNo: Int,
         divisionNo: Int?,
     ) {
-        val isValid = when (readType.lowercase()) {
-            "chapter" -> QuranMeta.isChapterValid(chapterNo)
-            "juz" -> QuranMeta.isJuzValid(divisionNo)
-            "hizb" -> QuranMeta.isHizbValid(divisionNo)
-            else -> QuranMeta.isChapterValid(chapterNo)
+        val resolvedReadType = ReadType.fromValue(readType.lowercase())
+        val isValid = when (resolvedReadType) {
+            ReadType.Chapter -> QuranMeta.isChapterValid(chapterNo)
+            ReadType.Juz -> QuranMeta.isJuzValid(divisionNo)
+            ReadType.Hizb -> QuranMeta.isHizbValid(divisionNo)
         }
 
         if (!isValid) {
@@ -100,23 +100,23 @@ abstract class BaseShortcutManager : ShortcutManager {
         }
 
         val extras = mutableMapOf<String, Any?>(
-            "chapterNo" to chapterNo,
-            "verseNo" to fromVerseNo,
-            "read_type" to readType,
-            "chapter_no" to chapterNo,
-            "initial_verse_chapter" to chapterNo,
-            "initial_verse_no" to fromVerseNo,
+            ReaderLaunchParams.KEY_READ_TYPE to resolvedReadType.value,
+            ReaderLaunchParams.KEY_INITIAL_VERSE_CHAPTER to chapterNo,
+            ReaderLaunchParams.KEY_INITIAL_VERSE_NO to fromVerseNo,
         )
 
         if (!readerMode.isNullOrEmpty()) {
-            extras["reader_mode"] = readerMode
+            extras[ReaderLaunchParams.KEY_READER_MODE] = readerMode
         }
 
-        if (divisionNo != null && divisionNo > 0) {
-            extras["division_no"] = divisionNo
-            when (readType.lowercase()) {
-                "juz" -> extras["juzNo"] = divisionNo
-                "hizb" -> extras["hizbNo"] = divisionNo
+        when (resolvedReadType) {
+            ReadType.Chapter -> extras[ReaderLaunchParams.KEY_CHAPTER_NO] = chapterNo
+            ReadType.Juz -> divisionNo?.takeIf { it > 0 }?.let {
+                extras[ReaderLaunchParams.KEY_JUZ_NO] = it
+            }
+
+            ReadType.Hizb -> divisionNo?.takeIf { it > 0 }?.let {
+                extras[ReaderLaunchParams.KEY_HIZB_NO] = it
             }
         }
 
