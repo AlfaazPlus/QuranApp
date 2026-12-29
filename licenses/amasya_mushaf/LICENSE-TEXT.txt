@@ -1,0 +1,46 @@
+#====================================================================
+# Project: Abay Quran Text
+# Title: The Holy Quran (Diyanet, Istanbul)
+# Reading: ʿĀṣim, Abū Bakr ʿĀṣim b. Bahdala al-Asadī (d.127/745)
+# Transmission: Ḥafṣ, Abū ʿUmar Ḥafṣ b. Sulaimān al-Asadī (d.180/796)
+# Script (Imla): Presidency of Religious Affairs, Türkiye (Diyanet)
+# Style (Dhabt): Istanbul
+# Version: 2026.4
+# Author: Muhammet Abay
+# Copyright: 2003-2026 Muhammet Abay
+# License: CC BY-SA 4.0
+# License URL: https://creativecommons.org/licenses/by-sa/4.0/
+# --------------------------------------------------------------------
+# This document, Abay Quran Text: The Holy Quran (Diyanet, Istanbul),
+# Version 2026.4, by Muhammet Abay, is licensed under the
+# Creative Commons Attribution-ShareAlike 4.0 International License
+# (CC BY-SA 4.0).
+#
+# You are free to share, copy, redistribute, adapt, and use this
+# material for any purpose, including commercial purposes, provided
+# that you give appropriate credit to the author, provide a link to
+# the license, indicate any changes made, and distribute adapted
+# material under the same or a compatible license, without applying
+# additional legal or technological restrictions.
+#
+# This document represents a verified digital transcription of the
+# Qur'an. Modified versions should be clearly identified as such
+# and must not be represented as the original, verified release.
+# For accurate source identification and version tracking, the
+# original document title and version number should be retained.
+#
+# The full license is available at:
+# https://creativecommons.org/licenses/by-sa/4.0/
+# --------------------------------------------------------------------
+# Suggested citation:
+#
+# Abay, Muhammet. Abay Quran Text: The Holy Quran (Diyanet, Istanbul),
+# Version 2026.4. © 2003-2026 Muhammet Abay.
+# Licensed under CC BY-SA 4.0.
+#
+# License information:
+# https://creativecommons.org/licenses/by-sa/4.0/
+#
+# For corrections, suggestions, and text updates, please contact:
+# muhammedabay@gmail.com
+#====================================================================

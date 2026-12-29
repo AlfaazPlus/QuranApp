@@ -333,6 +333,58 @@
         "zh-TW": "印巴體"
       },
       "tajweed": false
+    },
+    {
+      "id": "amasya_mushaf",
+      "name": "Amasya Mushaf (Diyanet)",
+      "type": "atlas",
+      "version": 1,
+      "prebuilt": false,
+      "variants": [],
+      "text_size_sp": {
+        "small": 23,
+        "medium": 28
+      },
+      "ruled_page": false,
+      "preview_light_url": "ghraw://AlfaazPlus/QuranAppInventory/master/atlas/images/preview_amasya_mushaf.webp",
+      "bundle": {
+        "url": "ghraw://AlfaazPlus/QuranAppInventory/master/atlas/amasya_mushaf/{scale:%d}x.zip",
+        "scales": [
+          6
+        ],
+        "download_size_kb": 1275,
+        "installed_size_kb": 13573
+      },
+      "translations": {
+        "en": "Amasya Mushaf (Diyanet)",
+        "ar": "مصحف أماسيا (ديانت)",
+        "bn": "আমাসিয়া মুসহাফ (দিয়ানেত)",
+        "ckb": "موسحەفی ئاماسیا (دیانەت)",
+        "de": "Amasya Mushaf (Diyanet)",
+        "es": "Amasya Mushaf (Diyanet)",
+        "fa": "مصحف آماسیا (دیانت)",
+        "fil": "Amasya Mushaf (Diyanet)",
+        "fr": "Mushaf Amasya (Diyanet)",
+        "gu": "અમાસ્યા મુસહફ (દિયાનેત)",
+        "ha": "Amasya Mushaf (Diyanet)",
+        "hi": "अमास्या मुसहफ़ (दियानेत)",
+        "id": "Mushaf Amasya (Diyanet)",
+        "it": "Mushaf Amasya (Diyanet)",
+        "ky": "Амасия Мусхафы (Диянет)",
+        "ml": "അമാസ്യ മുസ്‌ഹഫ് (ദിയാനെത്)",
+        "pl": "Mushaf Amasya (Diyanet)",
+        "pt": "Mushaf Amasya (Diyanet)",
+        "ru": "Мусхаф Амасья (Диянет)",
+        "sd": "اماسيا مصحف (ديانت)",
+        "sw": "Msahafu wa Amasya (Diyanet)",
+        "ta": "அமாஸ்யா முஸ்ஹஃப் (தியானெத்)",
+        "tr": "Amasya Mushafı (Diyanet)",
+        "ur": "اماسیہ مصحف (دیانت)",
+        "uz": "Amasya Mushafi (Diyanet)",
+        "zh-CN": "阿马西亚古兰经体 (Diyanet)",
+        "zh-TW": "阿馬西亞古蘭經體 (Diyanet)"
+      },
+      "tajweed": false
     }
   ]
 }

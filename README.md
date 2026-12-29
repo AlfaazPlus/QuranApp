@@ -57,7 +57,7 @@ height="80">](https://github.com/alfaazplus/quranapp/releases/latest)
     - [Contributors](/CONTRIBUTORS.md)
 - [AI usage](#ai-usage)
 - [Support the project](#support-the-project)
-- [License](/LICENSE)
+- [License](#license)
 </details>
 
 ## Screenshots
@@ -139,5 +139,7 @@ If you find QuranApp useful, there are several ways to support it:
 ## License
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](/LICENSE)
+
+QuranApp's source code is licensed under [GPLv3](/LICENSE). Third-party fonts, Quran texts, and other assets are licensed separately — see [licenses/](/licenses/README.md) for details and attributions.
 
 </div>
