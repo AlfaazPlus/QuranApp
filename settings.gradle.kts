@@ -19,3 +19,12 @@ dependencyResolutionManagement {
 
 include(":androidApp")
 include(":shared")
+
+val peaceDesignDir = providers.gradleProperty("peaceDesign.localPath")
+    .orNull
+    ?.let { file(it) }
+    ?.takeIf { it.exists() }
+    ?: file("peacedesign")
+
+include(":peacedesign")
+project(":peacedesign").projectDir = peaceDesignDir

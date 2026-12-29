@@ -1,0 +1,3 @@
+[submodule "peacedesign"]
+	path = peacedesign
+	url = https://github.com/AlfaazPlus/PeaceDesign.git

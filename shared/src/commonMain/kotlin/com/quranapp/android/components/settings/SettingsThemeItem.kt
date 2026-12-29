@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.ic_check
 import com.quranapp.android.theme.alpha
-import com.quranapp.android.theme.colors.BaseColors
+import com.alfaazplus.peacedesign.theme.colors.BaseColors
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource

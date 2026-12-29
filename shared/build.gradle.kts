@@ -85,6 +85,8 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            implementation(project(":peacedesign"))
+
             api(libs.compose.multiplatform.runtime)
             api(libs.compose.multiplatform.foundation)
             api(libs.compose.multiplatform.material3)
