@@ -59,6 +59,9 @@ sealed class FontResourceInfo {
     fun hasDarkTheme(): Boolean =
         this is PageTtf && "dark" in bundle.themes
 
+    fun hasDarkPreview(): Boolean =
+        !previewDarkUrl.isNullOrBlank()
+
     fun withPrebuilt(prebuilt: Boolean): FontResourceInfo = when (this) {
         is Atlas -> copy(prebuilt = prebuilt)
         is PageTtf -> copy(prebuilt = prebuilt)

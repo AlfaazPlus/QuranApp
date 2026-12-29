@@ -108,8 +108,23 @@ object FontsManifestManager {
     fun isPrebuilt(scriptId: String): Boolean =
         cachedById[scriptId]?.prebuilt ?: (scriptId == QuranScripts.UTHMANI)
 
-    fun wordScriptId(scriptId: String): String =
-        cachedById[scriptId]?.parent?.takeIf { it.isNotBlank() } ?: scriptId
+    fun wordScriptId(scriptId: String): String {
+        var current = scriptId
+        var visited: HashSet<String>? = null
+
+        while (true) {
+            val parent = cachedById[current]?.parent?.takeIf { it.isNotBlank() && it != current }
+                ?: return current
+
+            val seen = visited ?: HashSet<String>(4).also {
+                it += current
+                visited = it
+            }
+
+            if (!seen.add(parent)) return current
+            current = parent
+        }
+    }
 
     fun ruledPage(scriptId: String): Boolean =
         cachedById[scriptId]?.ruledPage == true
@@ -120,8 +135,18 @@ object FontsManifestManager {
     fun packSizeKb(scriptId: String): Pair<Int, Int> =
         cachedById[scriptId]?.packSizeKb() ?: (0 to 0)
 
+    fun hasDarkPreview(scriptId: String): Boolean =
+        cachedById[scriptId]?.hasDarkPreview() == true
+
     fun previewUrl(scriptId: String, isDark: Boolean): String? =
         cachedById[scriptId]?.previewUrl(isDark)
+
+    fun localPreviewPath(scriptId: String, isDark: Boolean): String =
+        if (isDark && hasDarkPreview(scriptId)) {
+            "files/fonts/previews/${scriptId}_dark.webp"
+        } else {
+            "files/fonts/previews/$scriptId.webp"
+        }
 
     fun localizedName(scriptId: String): String =
         cachedById[scriptId]?.localizedName() ?: scriptId

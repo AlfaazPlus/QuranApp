@@ -22,12 +22,19 @@ object ScriptDataImporter {
     fun isScriptTableEntry(baseName: String): Boolean =
         baseName == AYAH_WORDS_TSV || baseName == MUSHAF_MAP_TSV
 
-    fun archiveHasRequiredScriptTables(entryPaths: Iterable<String>, scriptId: String): Boolean {
+    fun archiveHasRequiredScriptTables(
+        entryPaths: Iterable<String>,
+        scriptId: String,
+        requireWords: Boolean = true,
+        requireMap: Boolean = true,
+    ): Boolean {
         val paths = entryPaths.map { it.trimStart('/').replace('\\', '/') }
 
-        if (paths.none { it == AYAH_WORDS_TSV || it.endsWith("/$AYAH_WORDS_TSV") }) {
+        if (requireWords && paths.none { it == AYAH_WORDS_TSV || it.endsWith("/$AYAH_WORDS_TSV") }) {
             return false
         }
+
+        if (!requireMap) return true
 
         val variants = FontsManifestManager.getCachedFontInfo(scriptId)?.variants.orEmpty()
         if (variants.isEmpty()) {

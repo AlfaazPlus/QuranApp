@@ -3,13 +3,11 @@ package com.quranapp.android.utils.reader
 import androidx.compose.runtime.Composable
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.generated.resources.Res
-import com.quranapp.android.generated.resources.preview_uthmani_hafs
 import com.quranapp.android.generated.resources.uthmanic_hafs
 import com.quranapp.android.utils.app.AppFiles
 import com.quranapp.android.utils.miscellenous.toFormatted
 import okio.FileSystem
 import okio.Path
-import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.FontResource
 
 object QuranScriptUtils {
@@ -112,11 +110,6 @@ fun String.getQuranScriptVerseTextSizeMediumSp(): Float =
 
 fun String.getQuranScriptFontRes(isDark: Boolean): FontResource {
     return Res.font.uthmanic_hafs
-}
-
-fun String.getQuranScriptPreview(isDark: Boolean): DrawableResource? = when (this) {
-    QuranScriptUtils.SCRIPT_UTHMANI -> Res.drawable.preview_uthmani_hafs
-    else -> null
 }
 
 /**

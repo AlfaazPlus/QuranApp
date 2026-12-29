@@ -86,8 +86,14 @@ class AtlasDownloadWorker() : TaskWorker {
                 }
             }
 
+            val registry = DatabaseProvider.getScriptRegistry()
+            val wordOwnerId = FontsManifestManager.wordScriptId(scriptKey)
+            val isChild = wordOwnerId != scriptKey
+            val requireWords = !isChild || !registry.hasWords(wordOwnerId)
+            val requireMap = !isChild || !registry.hasAnyMap(wordOwnerId)
+
             val validatePack: (Path) -> Unit = { path ->
-                if (!AtlasManager.zipHasRequiredScriptTables(path, scriptKey)) {
+                if (!AtlasManager.zipHasRequiredScriptTables(path, scriptKey, requireWords, requireMap)) {
                     throw ProxyTransportException(
                         IllegalStateException("Atlas pack missing word or map tables for $scriptKey"),
                     )

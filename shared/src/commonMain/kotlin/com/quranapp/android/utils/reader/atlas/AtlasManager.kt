@@ -109,9 +109,19 @@ object AtlasManager {
         }
     }
 
-    fun zipHasRequiredScriptTables(zipFile: Path, scriptId: String): Boolean {
+    fun zipHasRequiredScriptTables(
+        zipFile: Path,
+        scriptId: String,
+        requireWords: Boolean = true,
+        requireMap: Boolean = true,
+    ): Boolean {
         return Platform.files.zipReader.open(zipFile).use { zip ->
-            ScriptDataImporter.archiveHasRequiredScriptTables(zip.entries(), scriptId)
+            ScriptDataImporter.archiveHasRequiredScriptTables(
+                entryPaths = zip.entries(),
+                scriptId = scriptId,
+                requireWords = requireWords,
+                requireMap = requireMap,
+            )
         }
     }
 

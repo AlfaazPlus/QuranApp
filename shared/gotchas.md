@@ -31,7 +31,7 @@ Play Store builds use the `play` build type (`bundlePlay` / `assemblePlay`) and 
 
 - **`composeResources` strings are not Android-escaped:** Compose Multiplatform only unescapes `\n`, `\t`, `\uXXXX`, and `\\`; anything else (`\'`, `\"`, `\?`, `\@`) renders with a literal backslash, and quote-wrapping is kept verbatim. Write `'`, `"`, `?`, `@` plainly in `shared/src/commonMain/composeResources/**/strings.xml` (only XML escapes like `&amp;`/`&lt;` are needed). Native `shared/src/androidMain/res/` strings still need Android escaping, so don't copy strings between the two without converting.
 
-- **Packaged `available_fonts_info.json` is generated:** edit `inventory/fonts/available_fonts_info.json`. The APK copy is overwritten by `syncPackagedFontsCatalog`.
+- **Packaged `available_fonts_info.json` is generated:** edit `inventory/fonts/available_fonts_info.json`. The APK copy is overwritten by `syncPackagedFontsCatalog`, which also derives `prebuilt` from `composeResources/files/atlas/<id>/` and downloads/caches preview images from `preview_*_url` into `composeResources/files/fonts/previews/<id>[_dark].webp`.
 
 - **jsDelivr `@master` can serve a stale script pack:** atlas zips on `ghraw://.../master/...` may still be the previous file after the inventory repo is updated. A pack without `ayah_words.tsv` / `mushaf_map.tsv` must fail download so another mirror can be tried. Handled in `AtlasDownloadWorker` via `downloadTo(..., validate)`. Remove when inventory URLs are pinned to a commit or content hash.
 

@@ -339,7 +339,7 @@ private fun ModeTabs(
     Row(
         modifier = Modifier
             .clip(RoundedCornerShape(999.dp))
-            .background(colorScheme.background)
+            .background(colorScheme.surfaceContainerLow)
             .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
@@ -688,7 +688,6 @@ fun TranslationModeTranslationButton() {
 
     Row(
         Modifier
-            .background(colorScheme.background, shapes.extraLarge)
             .clip(shapes.extraLarge)
             .clickable(
                 onClick = {
@@ -859,7 +858,7 @@ private fun ReadingLayoutSwitch(modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(outerRadius))
-            .background(colorScheme.background)
+            .background(colorScheme.surfaceContainerLow)
             .padding(padding),
         horizontalArrangement = Arrangement.spacedBy(padding),
         verticalAlignment = Alignment.CenterVertically,

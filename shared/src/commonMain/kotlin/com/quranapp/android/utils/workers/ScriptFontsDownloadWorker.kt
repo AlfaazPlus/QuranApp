@@ -118,7 +118,7 @@ class ScriptFontsDownloadWorker() : TaskWorker {
 
             val fontsDir = QuranScriptUtils.kfqpcFontDir(scriptKey).toFile()
 
-            extractFonts(context, scriptKey, tempFile.toFile(), fontsDir)
+            extractFonts(context, scriptKey, fontInfo.version, tempFile.toFile(), fontsDir)
             
             if (!scriptKey.isScriptReady()) {
                 throw IllegalStateException("Font pack import incomplete for $scriptKey")
@@ -133,6 +133,7 @@ class ScriptFontsDownloadWorker() : TaskWorker {
     private suspend fun extractFonts(
         context: TaskContext,
         scriptKey: String,
+        scriptVersion: Int,
         tempFile: File,
         fontsDir: File
     ) {
@@ -181,12 +182,20 @@ class ScriptFontsDownloadWorker() : TaskWorker {
 
                     when (baseName) {
                         ScriptDataImporter.AYAH_WORDS_TSV -> {
-                            ScriptDataImporter.importWordsReplacing(
-                                input = nonClosingEntrySource,
-                                scriptId = FontsManifestManager.wordScriptId(scriptKey),
-                                db = externalDb,
-                                registry = DatabaseProvider.getScriptRegistry(),
-                            )
+                            val registry = DatabaseProvider.getScriptRegistry()
+                            val wordOwnerId = FontsManifestManager.wordScriptId(scriptKey)
+                            val preserveNewerParentWords = wordOwnerId != scriptKey &&
+                                registry.hasWords(wordOwnerId) &&
+                                FontVersionManager.getInstalledVersion(wordOwnerId) > scriptVersion
+
+                            if (!preserveNewerParentWords) {
+                                ScriptDataImporter.importWordsReplacing(
+                                    input = nonClosingEntrySource,
+                                    scriptId = wordOwnerId,
+                                    db = externalDb,
+                                    registry = registry,
+                                )
+                            }
                         }
 
                         ScriptDataImporter.MUSHAF_MAP_TSV -> {

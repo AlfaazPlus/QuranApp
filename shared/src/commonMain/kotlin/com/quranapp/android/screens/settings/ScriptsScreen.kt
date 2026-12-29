@@ -41,6 +41,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import coil3.compose.rememberAsyncImagePainter
 import com.quranapp.android.api.resolveInventoryUrl
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.quranapp.android.components.common.AppBar
@@ -76,7 +77,6 @@ import com.quranapp.android.utils.reader.FontsManifestManager
 import com.quranapp.android.utils.reader.QuranScriptUtils
 import com.quranapp.android.utils.reader.getQuranScriptFontPackSizeMb
 import com.quranapp.android.utils.reader.getQuranScriptName
-import com.quranapp.android.utils.reader.getQuranScriptPreview
 import com.quranapp.android.utils.reader.getQuranScriptVariantName
 import com.quranapp.android.utils.reader.isQuranAtlasScript
 import com.quranapp.android.utils.reader.isScriptReady
@@ -216,8 +216,8 @@ private fun ScriptItem(
     val downloadState = downloadStates[script]
     val isDownloading = downloadState?.isEnqueued == true || downloadState?.isRunning == true
     val showDownloadIcon = downloadedScripts != null && script !in downloadedScripts && !isDownloading
-    val applyTint = !FontsManifestManager.hasDarkTheme(script) &&
-        !FontsManifestManager.supportsTajweed(script)
+    val applyTint = !FontsManifestManager.hasDarkPreview(script)
+    val downloadSizeKb = remember(script) { script.getQuranScriptFontPackSizeMb().first }
 
     Surface(
         Modifier
@@ -237,7 +237,10 @@ private fun ScriptItem(
             val previewUrl = remember(script, isDark) {
                 FontsManifestManager.previewUrl(script, isDark)?.let(::resolveInventoryUrl)
             }
-            val fallbackPainter = script.getQuranScriptPreview(isDark)?.let { painterResource(it) }
+            val localPreviewUri = remember(script, isDark) {
+                Res.getUri(FontsManifestManager.localPreviewPath(script, isDark))
+            }
+            val fallbackPainter = rememberAsyncImagePainter(localPreviewUri)
             val previewModifier = Modifier
                 .fillMaxWidth()
                 .height(64.dp)
@@ -254,7 +257,7 @@ private fun ScriptItem(
                     contentScale = ContentScale.Fit,
                     colorFilter = previewTint,
                 )
-            } else if (fallbackPainter != null) {
+            } else {
                 Image(
                     painter = fallbackPainter,
                     contentDescription = script.getQuranScriptName(),
@@ -305,12 +308,25 @@ private fun ScriptItem(
                     )
 
                     if (showDownloadIcon) {
-                        Icon(
-                            painter = painterResource(Res.drawable.dr_icon_download),
-                            contentDescription = stringResource(Res.string.labelDownload),
-                            modifier = Modifier.size(20.dp),
-                            tint = colorScheme.onSurfaceVariant,
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            if (downloadSizeKb > 0) {
+                                Text(
+                                    text = formatFileSize(downloadSizeKb * 1024L),
+                                    style = typography.bodySmall,
+                                    color = colorScheme.onSurfaceVariant,
+                                )
+                            }
+
+                            Icon(
+                                painter = painterResource(Res.drawable.dr_icon_download),
+                                contentDescription = stringResource(Res.string.labelDownload),
+                                modifier = Modifier.size(20.dp),
+                                tint = colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                 }
 
@@ -417,8 +433,8 @@ private fun ScriptDownloadRequestAlert(
             msg.append("\n").append(
                 stringResource(
                     Res.string.msgDownloadFontsSize,
-                    downloadSize.first / 1000,
-                    downloadSize.second / 1000
+                    kotlin.math.round(downloadSize.first / 1024.0).toInt(),
+                    kotlin.math.round(downloadSize.second / 1024.0).toInt(),
                 )
             )
         }
@@ -460,7 +476,7 @@ private fun ScriptAtlasDownloadRequestAlert(
             scriptKey.getQuranScriptName() + "\n" +
                     stringResource(
                         Res.string.estimatedSize,
-                        formatFileSize(estimatedSizeBytes * 1000L)
+                        formatFileSize(estimatedSizeBytes * 1024L)
                     )
         )
     }
