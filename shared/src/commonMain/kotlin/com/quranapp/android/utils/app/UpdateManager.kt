@@ -139,7 +139,7 @@ class UpdateManager private constructor() {
         }
     }
 
-    fun openPlayStore() {
-        Platform.links.openStore()
+    fun openAppUpdateListing() {
+        Platform.links.openAppUpdateListing()
     }
 }

@@ -52,7 +52,7 @@ fun AppUpdateRequiredDialog() {
                 text = stringResource(Res.string.strLabelUpdate),
                 style = AlertDialogActionStyle.Danger,
                 dismissOnClick = false,
-                onClick = updateManager::openPlayStore,
+                onClick = updateManager::openAppUpdateListing,
             ),
         ),
     ) {

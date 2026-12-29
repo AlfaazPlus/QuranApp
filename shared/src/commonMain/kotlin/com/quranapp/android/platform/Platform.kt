@@ -57,6 +57,7 @@ interface AppFileSystem {
 interface AppLinks {
     fun browse(url: String)
     fun openStore(packageName: String? = null)
+    fun openAppUpdateListing()
     fun storeWebLink(packageName: String? = null): String
     fun shareText(text: String, chooserTitle: String? = null)
     fun shareImage(uri: String, chooserTitle: String? = null)

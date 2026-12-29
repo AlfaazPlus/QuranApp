@@ -180,7 +180,7 @@ fun HomeUpdatesBanner() {
                                 },
                                 onClick = {
                                     if (bannerDecision.hasNotes) showNotesSheet = true
-                                    else updateManager.openPlayStore()
+                                    else updateManager.openAppUpdateListing()
                                 },
                             )
                         }
@@ -242,7 +242,7 @@ fun HomeUpdatesBanner() {
             isOpen = true,
             updates = bannerDecision.availableUpdates,
             onDismiss = { showNotesSheet = false },
-            onUpdateClick = { updateManager.openPlayStore() },
+            onUpdateClick = { updateManager.openAppUpdateListing() },
         )
     }
 }

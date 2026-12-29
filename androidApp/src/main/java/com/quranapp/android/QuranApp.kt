@@ -47,7 +47,7 @@ class QuranApp : Application() {
         super.onCreate()
         AndroidAppContext.init(this)
 
-        installAndroidPlatform(this)
+        installAndroidPlatform(this, isPlayBuild = BuildConfig.IS_PLAY_BUILD)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             val process = getProcessName()

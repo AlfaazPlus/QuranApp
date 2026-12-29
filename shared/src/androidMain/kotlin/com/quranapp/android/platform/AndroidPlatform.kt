@@ -11,6 +11,7 @@ import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
 import androidx.core.net.toUri
+import com.quranapp.android.api.ApiConfig
 import com.quranapp.android.db.QURAN_DATABASE_NAME
 import com.quranapp.android.navigation.AndroidAppNavigator
 import com.quranapp.android.platform.clipboard.AndroidClipboardManager
@@ -54,7 +55,7 @@ fun installAndroidFileSystem(context: Context) {
     Platform.installFiles(AndroidAppFileSystem(context))
 }
 
-fun installAndroidPlatform(context: Context) {
+fun installAndroidPlatform(context: Context, isPlayBuild: Boolean = false) {
     val app = context.applicationContext ?: context
     ComposeResourceFiles.install(app)
 
@@ -66,7 +67,7 @@ fun installAndroidPlatform(context: Context) {
         externalFiles = AndroidExternalFiles(app),
         fonts = AndroidFontLoader(),
         audio = AndroidMediaPlayer(app),
-        links = AndroidAppLinks(app),
+        links = AndroidAppLinks(app, isPlayBuild),
         messages = AndroidAppMessages(app),
         networkMonitor = AndroidNetworkMonitor(app),
         system = AndroidSystemServices(app),
@@ -221,9 +222,18 @@ private class AndroidAppFileSystem(
     }
 }
 
+private class AppUpdateTarget(
+    val play: Boolean = false,
+    val storePackage: String? = null,
+)
+
 private class AndroidAppLinks(
     private val context: Context,
+    private val isPlayBuild: Boolean,
 ) : AppLinks {
+    @Volatile
+    private var cachedUpdateTarget: AppUpdateTarget? = null
+
     override fun browse(url: String) {
         val intent = Intent(Intent.ACTION_VIEW, url.toUri()).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -242,6 +252,118 @@ private class AndroidAppLinks(
         } catch (_: ActivityNotFoundException) {
             browse(storeLink(packageName, market = false))
         }
+    }
+
+    override fun openAppUpdateListing() {
+        val target = resolveAppUpdateTarget()
+
+        if (target.play) {
+            browse(storeLink(packageName = null, market = false))
+            return
+        }
+
+        val storePackage = target.storePackage
+        if (storePackage != null && openStoreListing(storePackage)) return
+
+        browse(ApiConfig.GITHUB_RELEASES_LATEST_URL)
+    }
+
+    private fun resolveAppUpdateTarget(): AppUpdateTarget {
+        cachedUpdateTarget?.let { return it }
+
+        val target = if (isPlayBuild) {
+            AppUpdateTarget(play = true)
+        } else {
+            resolveNonPlayUpdateTarget()
+        }
+
+        cachedUpdateTarget = target
+        return target
+    }
+
+    private fun resolveNonPlayUpdateTarget(): AppUpdateTarget {
+        val appPackage = context.packageName
+        val names = arrayOfNulls<String>(3)
+        var count = 0
+
+        try {
+            val pm = context.packageManager
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                val info = pm.getInstallSourceInfo(appPackage)
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                    names[count++] = info.updateOwnerPackageName
+                }
+
+                names[count++] = info.installingPackageName
+                names[count++] = info.initiatingPackageName
+            } else {
+                @Suppress("DEPRECATION")
+                names[count++] = pm.getInstallerPackageName(appPackage)
+            }
+        } catch (_: Exception) {
+            return AppUpdateTarget()
+        }
+
+        var fromPlay = false
+        var storePackage: String? = null
+
+        for (i in 0 until count) {
+            val raw = names[i] ?: continue
+            val name = normalizeStorePackage(raw)
+
+            if (name == PLAY_STORE_PACKAGE) {
+                fromPlay = true
+                break
+            }
+
+            if (storePackage == null && isStoreCandidate(name, appPackage)) {
+                storePackage = name
+            }
+        }
+
+        return if (fromPlay) {
+            AppUpdateTarget(play = true)
+        } else {
+            AppUpdateTarget(storePackage = storePackage)
+        }
+    }
+
+    private fun normalizeStorePackage(packageName: String): String {
+        return when (packageName) {
+            "org.fdroid.fdroid.privileged" -> "org.fdroid.fdroid"
+            "com.aurora.services" -> "com.aurora.store"
+            else -> packageName
+        }
+    }
+
+    private fun isStoreCandidate(packageName: String, appPackage: String): Boolean {
+        if (packageName.isBlank() || packageName == appPackage) return false
+        if (packageName == "com.android.shell") return false
+
+        return !packageName.endsWith(".packageinstaller")
+    }
+
+    private fun openStoreListing(storePackage: String): Boolean {
+        val intent = Intent(
+            Intent.ACTION_VIEW,
+            storeLink(packageName = null, market = true).toUri(),
+        ).apply {
+            setPackage(storePackage)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+
+        return try {
+            context.startActivity(intent)
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private companion object {
+        const val PLAY_STORE_PACKAGE = "com.android.vending"
     }
 
     override fun storeWebLink(packageName: String?): String {

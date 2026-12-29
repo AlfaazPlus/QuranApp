@@ -22,6 +22,7 @@ android {
         versionName = providers.gradleProperty("quranapp.versionName").get()
 
         resValue("string", "app_name", "QuranApp")
+        buildConfigField("boolean", "IS_PLAY_BUILD", "false")
 
         // Rasterizing vectors during the build is not reproducible.
         vectorDrawables.generatedDensities()
@@ -110,6 +111,7 @@ android {
             matchingFallbacks += "release"
             // initWith copies release ProGuard files, including -dontobfuscate.
             setProguardFiles(listOf(file("proguard-rules.pro")))
+            buildConfigField("boolean", "IS_PLAY_BUILD", "true")
         }
     }
 
