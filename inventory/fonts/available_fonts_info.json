@@ -49,7 +49,8 @@
         "ur": "عثمانی حفص",
         "uz": "Usmoniy Hafs",
         "zh-CN": "奥斯曼哈夫斯体",
-        "zh-TW": "奧斯曼哈夫斯體"
+        "zh-TW": "奧斯曼哈夫斯體",
+        "in": "Utsmani Hafs"
       },
       "tajweed": false
     },
@@ -102,7 +103,8 @@
         "ur": "کنگ فہد کمپلیکس V1",
         "uz": "Qirol Fahd majmuasi V1",
         "zh-CN": "King Fahd Complex V1",
-        "zh-TW": "King Fahd Complex V1"
+        "zh-TW": "King Fahd Complex V1",
+        "in": "King Fahd Complex V1"
       },
       "tajweed": false
     },
@@ -155,7 +157,8 @@
         "ur": "کنگ فہد کمپلیکس V2",
         "uz": "Qirol Fahd majmuasi V2",
         "zh-CN": "King Fahd Complex V2",
-        "zh-TW": "King Fahd Complex V2"
+        "zh-TW": "King Fahd Complex V2",
+        "in": "King Fahd Complex V2"
       },
       "tajweed": false
     },
@@ -210,7 +213,8 @@
         "ur": "کنگ فہد کمپلیکس V4 (Tajweed)",
         "uz": "Qirol Fahd majmuasi V4 (Tajvid)",
         "zh-CN": "King Fahd Complex V4 (Tajweed)",
-        "zh-TW": "King Fahd Complex V4 (Tajweed)"
+        "zh-TW": "King Fahd Complex V4 (Tajweed)",
+        "in": "King Fahd Complex V4 (Tajweed)"
       },
       "parent": "kfqpc_v2",
       "tajweed": true
@@ -252,7 +256,8 @@
             "ur": "انڈو پاک 15 سطریں",
             "uz": "Indopak 15 qator",
             "zh-CN": "印巴体 15 行",
-            "zh-TW": "印巴體 15 行"
+            "zh-TW": "印巴體 15 行",
+            "in": "Indopak 15 baris"
           }
         },
         {
@@ -285,7 +290,8 @@
             "ur": "انڈو پاک 16 سطریں",
             "uz": "Indopak 16 qator",
             "zh-CN": "印巴体 16 行",
-            "zh-TW": "印巴體 16 行"
+            "zh-TW": "印巴體 16 行",
+            "in": "Indopak 16 baris"
           }
         }
       ],
@@ -330,7 +336,8 @@
         "ur": "انڈو پاک",
         "uz": "IndoPak",
         "zh-CN": "印巴体",
-        "zh-TW": "印巴體"
+        "zh-TW": "印巴體",
+        "in": "IndoPak"
       },
       "tajweed": false
     }

@@ -10,7 +10,8 @@
       "timing_version": 2,
       "audio_version": 1,
       "translations": {
-        "bn": "বাংলা কোরআন অনুবাদের অডিও"
+        "bn": "বাংলা কোরআন অনুবাদের অডিও",
+        "en": "Bengali Quran translation audio"
       }
     },
     {
@@ -23,7 +24,8 @@
       "timing_version": 2,
       "audio_version": 1,
       "translations": {
-        "de": "Deutsche Koran Übersetzung Audio"
+        "de": "Deutsche Koran Übersetzung Audio",
+        "en": "German Quran translation audio"
       }
     },
     {
@@ -37,7 +39,9 @@
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/ibrahim_walk.json.gz",
       "timing_version": 2,
       "audio_version": 1,
-      "translations": {}
+      "translations": {
+        "en": "Ibrahim Walk"
+      }
     },
     {
       "id": "english_rwwad",
@@ -63,7 +67,8 @@
       "timing_version": 1,
       "audio_version": 1,
       "translations": {
-        "es": "Audio de la traducción del Corán al español"
+        "es": "Audio de la traducción del Corán al español",
+        "en": "Spanish Quran translation audio"
       }
     },
     {
@@ -76,7 +81,8 @@
       "timing_version": 2,
       "audio_version": 1,
       "translations": {
-        "fa": "فولادوند - هدایتفر"
+        "fa": "فولادوند - هدایتفر",
+        "en": "Fooladvand Hedayatfar"
       }
     },
     {
@@ -106,7 +112,8 @@
       "timing_version": 2,
       "audio_version": 1,
       "translations": {
-        "fa": "ترجمه صوتی قرآن به فارسی"
+        "fa": "ترجمه صوتی قرآن به فارسی",
+        "en": "Persian Quran translation audio"
       }
     },
     {
@@ -121,7 +128,8 @@
       "timing_version": 2,
       "audio_version": 2,
       "translations": {
-        "fil": "Audio ng pagsasalin ng Quran sa Filipino"
+        "fil": "Audio ng pagsasalin ng Quran sa Filipino",
+        "en": "Filipino Quran translation audio"
       }
     },
     {
@@ -135,7 +143,8 @@
       "timing_version": 2,
       "audio_version": 1,
       "translations": {
-        "fr": "Traduction audio du Coran en français"
+        "fr": "Traduction audio du Coran en français",
+        "en": "French Quran translation audio"
       }
     },
     {
@@ -150,7 +159,8 @@
       "timing_version": 2,
       "audio_version": 2,
       "translations": {
-        "fr": "Traduction audio du Coran en français"
+        "fr": "Traduction audio du Coran en français",
+        "en": "French Quran translation audio"
       }
     },
     {
@@ -162,7 +172,9 @@
       "timing_url": "ghraw://AlfaazPlus/QuranAppInventory/master/audio_timings/mohammed_ahmed.json.gz",
       "timing_version": 1,
       "audio_version": 1,
-      "translations": {}
+      "translations": {
+        "en": "Molvi Mohammed Ahmed"
+      }
     },
     {
       "id": "portuguese_nasr",
@@ -176,7 +188,8 @@
       "timing_version": 2,
       "audio_version": 2,
       "translations": {
-        "pt": "Áudio da tradução do Alcorão em português"
+        "pt": "Áudio da tradução do Alcorão em português",
+        "en": "Portuguese Quran translation audio"
       }
     },
     {
@@ -189,7 +202,8 @@
       "timing_version": 2,
       "audio_version": 1,
       "translations": {
-        "ru": "Аудиоперевод Корана на русский язык"
+        "ru": "Аудиоперевод Корана на русский язык",
+        "en": "Russian Quran translation audio"
       }
     },
     {
@@ -204,7 +218,8 @@
       "timing_version": 2,
       "audio_version": 2,
       "translations": {
-        "ta": "தமிழ் குர்ஆன் மொழிபெயர்ப்பு ஆடியோ"
+        "ta": "தமிழ் குர்ஆன் மொழிபெயர்ப்பு ஆடியோ",
+        "en": "Tamil Quran translation audio"
       }
     },
     {
@@ -217,7 +232,8 @@
       "timing_version": 1,
       "audio_version": 1,
       "translations": {
-        "tr": "Türkçe Kur'an çevirisi ses kaydı"
+        "tr": "Türkçe Kur'an çevirisi ses kaydı",
+        "en": "Turkish Quran translation audio"
       }
     },
     {
@@ -231,7 +247,8 @@
       "timing_version": 2,
       "audio_version": 1,
       "translations": {
-        "ur": "شمشاد علی خان"
+        "ur": "شمشاد علی خان",
+        "en": "Shamshad Ali Khan"
       }
     },
     {
@@ -244,7 +261,8 @@
       "timing_version": 2,
       "audio_version": 1,
       "translations": {
-        "zh": "中文《古兰经》译本音频"
+        "en": "Chinese Quran translation audio",
+        "zh-CN": "中文《古兰经》译本音频"
       }
     },
     {
@@ -259,7 +277,8 @@
       "timing_version": 2,
       "audio_version": 2,
       "translations": {
-        "zh": "中文《古兰经》译本音频"
+        "en": "Chinese Quran translation audio",
+        "zh-CN": "中文《古兰经》译本音频"
       }
     }
   ]
