@@ -20,10 +20,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.CircularProgressIndicator
+import com.alfaazplus.peacedesign.ui.components.PeaceCircularLoader
+import com.alfaazplus.peacedesign.ui.components.PeaceLinearLoader
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Text
@@ -96,7 +96,7 @@ fun MiniPlayer(
 
     val reciterNames = RecitationModelManager
         .rememberCurrentReciterNameForAudioOption()
-    val (positionMs, durationMs) = rememberTimestamp(isPlaying, controller)
+    val [positionMs, durationMs] = rememberTimestamp(isPlaying, controller)
 
     Column(
         modifier = Modifier
@@ -198,10 +198,12 @@ fun MiniPlayer(
                     ),
             ) {
                 if (isLoading) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(24.dp),
-                        strokeWidth = 3.dp,
+                    PeaceCircularLoader(
+                        size = 24.dp,
+                        strokeWidth = 2.5.dp,
+                        gapSize = 2.dp,
                         color = colorScheme.onPrimary,
+                        trackColor = colorScheme.onPrimary.copy(alpha = 0.25f),
                     )
                 } else {
                     Icon(
@@ -232,13 +234,13 @@ private fun MiniProgressBar(
 ) {
     val progress = if (durationMs > 0) positionMs.toFloat() / durationMs.toFloat() else 0f
 
-    LinearProgressIndicator(
+    PeaceLinearLoader(
         progress = { progress.coerceIn(0f, 1f) },
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(3.dp),
+        modifier = Modifier.fillMaxWidth(),
         color = colorScheme.primary,
         trackColor = colorScheme.primary.copy(alpha = 0.15f),
+        strokeWidth = 3.dp,
+        trackStrokeWidth = 3.dp,
     )
 }
 

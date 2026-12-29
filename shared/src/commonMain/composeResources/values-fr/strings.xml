@@ -232,6 +232,7 @@
     <string name="strPreviewTextTransl">Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux</string>
     <string name="inPlaces" formatted="false">en %1$s</string>
     <string name="inPlacesMore" formatted="false">dans %1$s et %2$d de plus</string>
+    <string name="onboarding_step_progress">Étape %1$d sur %2$d</string>
     <string name="onboardDescLanguage">Configure l'application dans ta langue. Tu peux modifier ça à tout moment.</string>
     <string name="strTitleSelectTafsir">Sélectionner le tafsir</string>
     <string name="onboardDescTheme">Tu peux modifier ça à tout moment.</string>

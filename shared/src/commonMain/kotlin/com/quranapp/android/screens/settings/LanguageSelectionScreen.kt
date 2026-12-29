@@ -7,34 +7,31 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.typography
-import androidx.compose.material3.Badge
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Badge
-import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.alfaazplus.peacedesign.ui.components.GroupedCardRow
+import com.alfaazplus.peacedesign.ui.components.GroupedRadioButton
+import com.alfaazplus.peacedesign.ui.components.GroupedRadioCard
+import com.alfaazplus.peacedesign.ui.components.groupedCardItems
 import com.quranapp.android.api.ApiConfig
 import com.quranapp.android.components.common.AlertCard
 import com.quranapp.android.components.common.AppBar
@@ -48,16 +45,14 @@ import com.quranapp.android.locale.LOCALE_DEFAULT
 import com.quranapp.android.locale.LocalAppLocale
 import com.quranapp.android.locale.NumeralSystem
 import com.quranapp.android.locale.appLanguageOptions
-import com.quranapp.android.utils.app.FeatureBadgeManager
-import com.quranapp.android.utils.app.FeatureNode
-import com.quranapp.android.utils.app.MarkFeatureSeen
 import com.quranapp.android.locale.appLocaleForLanguageChange
 import com.quranapp.android.locale.languageCodeOf
 import com.quranapp.android.locale.languageDisplayName
 import com.quranapp.android.locale.numeralSystemsForLanguage
 import com.quranapp.android.locale.setAppLocale
 import com.quranapp.android.platform.Platform
-import com.quranapp.android.theme.alpha
+import com.quranapp.android.utils.app.FeatureNode
+import com.quranapp.android.utils.app.MarkFeatureSeen
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
@@ -93,7 +88,7 @@ fun LanguageSelectionScreen() {
                 rawLanguageTag,
                 language,
                 localizedName,
-                nativeName
+                nativeName,
             )
         }
     }
@@ -119,6 +114,12 @@ fun LanguageSelectionScreen() {
         }
     }
 
+    val [systemDefaultItem, otherLanguages] = remember(filteredLanguages) {
+        val systemDefault = filteredLanguages.firstOrNull { it.rawLanguageTag == LOCALE_DEFAULT }
+        val others = filteredLanguages.filterNot { it.rawLanguageTag == LOCALE_DEFAULT }
+        systemDefault to others
+    }
+
     fun save(selectedTag: String, selectedNumeral: NumeralSystem?) {
         val applied = appLocaleForLanguageChange(selectedTag, selectedNumeral)
         committed = applied.storedTag to applied.numeralSystem
@@ -127,8 +128,6 @@ fun LanguageSelectionScreen() {
 
     val selectedTag = committed.first
     val selectedNumeral = committed.second
-
-    val badgeState by FeatureBadgeManager.state.collectAsState()
 
     MarkFeatureSeen(FeatureNode.NEW_APP_LANGUAGES)
 
@@ -143,26 +142,28 @@ fun LanguageSelectionScreen() {
                 onSearchQueryChange = { searchQuery = it },
             )
         },
-    ) {
+    ) { innerPadding ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(it),
+                .padding(innerPadding),
             contentPadding = PaddingValues(
-                bottom = 96.dp
+                start = 16.dp,
+                end = 16.dp,
+                top = 16.dp,
+                bottom = 96.dp,
             ),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            item {
+            item(key = "translation_help", contentType = "alert") {
                 AlertCard(
-                    modifier = Modifier.padding(16.dp),
+                    modifier = Modifier.padding(bottom = 12.dp),
                 ) {
                     Column(
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         Text(
                             text = stringResource(Res.string.translationHelp),
-                            style = typography.bodyMedium
+                            style = typography.bodyMedium,
                         )
 
                         Text(
@@ -171,100 +172,100 @@ fun LanguageSelectionScreen() {
                                 Platform.links.browse(ApiConfig.GITHUB_REPOSITORY_URL)
                             },
                             style = typography.bodyMedium.copy(
-                                fontWeight = FontWeight.Medium
+                                fontWeight = FontWeight.Medium,
                             ),
-                            color = colorScheme.primary
+                            color = colorScheme.primary,
                         )
                     }
                 }
             }
 
-            if (filteredLanguages.isNotEmpty()) {
-                items(filteredLanguages, key = { it.rawLanguageTag }) { model ->
-                    val isSelected = model.rawLanguageTag == selectedTag
-                    val numeralItems = numeralSystemsForLanguage(model.language)
+            if (systemDefaultItem != null) {
+                val isSelected = systemDefaultItem.rawLanguageTag == selectedTag
+                val numeralItems = numeralSystemsForLanguage("")
 
-                    Column(Modifier.fillMaxWidth()) {
-                        LanguageItem(
-                            language = model,
-                            isSelected = isSelected,
-                            onSelect = {
-                                save(model.rawLanguageTag, numeralItems.firstOrNull()?.first)
-                            },
+                item(key = "system_default", contentType = "auto_card") {
+                    GroupedRadioCard(
+                        title = systemDefaultItem.localizedName,
+                        selected = isSelected,
+                        onClick = {
+                            if (!isSelected) {
+                                save(
+                                    systemDefaultItem.rawLanguageTag,
+                                    numeralItems.firstOrNull()?.first
+                                )
+                            }
+                        },
+                        footer = if (isSelected && numeralItems.isNotEmpty()) {
+                            {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(start = 52.dp, end = 16.dp, bottom = 12.dp),
+                                ) {
+                                    NumeralSystemChipRow(
+                                        numeralItems = numeralItems,
+                                        selected = selectedNumeral,
+                                        onSelect = { save(selectedTag, it) },
+                                    )
+                                }
+                            }
+                        } else {
+                            null
+                        },
+                    )
+                }
+
+                if (otherLanguages.isNotEmpty()) {
+                    item(key = "spacer_languages", contentType = "spacer") {
+                        Spacer(modifier = Modifier.height(12.dp))
+                    }
+                }
+            }
+
+            groupedCardItems(
+                items = otherLanguages,
+                key = { _, model -> model.rawLanguageTag },
+                contentType = { _, _ -> "language_item" },
+            ) { _, model ->
+                val isSelected = model.rawLanguageTag == selectedTag
+                val numeralItems = numeralSystemsForLanguage(model.language)
+
+                GroupedCardRow(
+                    title = model.localizedName,
+                    subtitle = model.nativeName.takeIf { it != model.localizedName },
+                    selected = isSelected,
+                    role = Role.RadioButton,
+                    leading = {
+                        GroupedRadioButton(
+                            selected = isSelected,
+                            onClick = null,
                         )
-
-                        if (isSelected && numeralItems.isNotEmpty()) {
+                    },
+                    onClick = {
+                        if (!isSelected) {
+                            save(model.rawLanguageTag, numeralItems.firstOrNull()?.first)
+                        }
+                    },
+                    footer = if (isSelected && numeralItems.isNotEmpty()) {
+                        {
                             Box(
-                                Modifier
+                                modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(start = 60.dp, end = 24.dp, bottom = 12.dp),
+                                    .padding(start = 52.dp, end = 16.dp, bottom = 12.dp),
                             ) {
                                 NumeralSystemChipRow(
                                     numeralItems = numeralItems,
                                     selected = selectedNumeral,
-                                    onSelect = {
-                                        save(selectedTag, it)
-                                    },
+                                    onSelect = { save(selectedTag, it) },
                                 )
                             }
                         }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun LanguageItem(
-    language: LanguageModel,
-    isSelected: Boolean,
-    showNewBadge: Boolean = false,
-    onSelect: () -> Unit
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(
-                onClick = onSelect
-            )
-            .padding(horizontal = 24.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        RadioButton(
-            selected = isSelected,
-            onClick = onSelect,
-            colors = RadioButtonDefaults.colors(
-                selectedColor = colorScheme.primary,
-                unselectedColor = colorScheme.onSurfaceVariant.alpha(0.4f)
-            ),
-            modifier = Modifier.size(20.dp)
-        )
-
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
-        ) {
-            Text(
-                text = language.localizedName,
-                style = typography.labelLarge,
-                color = if (isSelected) colorScheme.primary else colorScheme.onSurface
-            )
-
-            if (language.nativeName != language.localizedName) {
-                Text(
-                    text = language.nativeName,
-                    style = typography.bodyMedium,
-                    color = (if (isSelected) colorScheme.primary else colorScheme.onSurface)
-                        .alpha(0.7f),
-                    fontWeight = FontWeight.Normal
+                    } else {
+                        null
+                    },
                 )
             }
-        }
-
-        if (showNewBadge) {
-            Badge(containerColor = colorScheme.primary)
         }
     }
 }

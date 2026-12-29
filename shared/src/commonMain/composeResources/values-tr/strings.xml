@@ -234,6 +234,7 @@
     <string name="inPlaces" formatted="false">%1$s içinde</string>
     <string name="inPlacesMore" formatted="false">%1$s ve %2$d daha fazla</string>
     <string name="onboardDescTheme">Bunu daha sonra istediğiniz zaman değiştirebilirsiniz.</string>
+    <string name="onboarding_step_progress">Adım %1$d / %2$d</string>
     <string name="onboardDescLanguage">Uygulamayı kendi dilinize göre ayarlayın. Bunu daha sonra istediğiniz zaman değiştirebilirsiniz.</string>
     <string name="noFootnotesForThisVerse">Bu ayetin dipnotu yok.</string>
     <string name="onboardDescTranslations">Bunu daha sonra istediğiniz zaman değiştirebilirsiniz. Ayarlardan daha fazla meal indirebilirsiniz.</string>

@@ -21,8 +21,8 @@ import androidx.core.graphics.withScale
 import coil3.BitmapImage
 import coil3.Image
 import com.quranapp.android.generated.resources.Res
-import com.quranapp.android.generated.resources.logo_dark
-import com.quranapp.android.generated.resources.logo_light
+import com.quranapp.android.generated.resources.logo_full_dark
+import com.quranapp.android.generated.resources.logo_full_light
 import com.quranapp.android.generated.resources.noto_nastaliq_urdu_regular
 import com.quranapp.android.resources.ComposeResourceFiles
 import com.quranapp.android.utils.reader.FontResolver
@@ -260,9 +260,9 @@ class AndroidVerseRenderer : VerseRenderer {
             }
 
             val resource = if (variant == LogoVariant.LIGHT) {
-                Res.drawable.logo_light
+                Res.drawable.logo_full_light
             } else {
-                Res.drawable.logo_dark
+                Res.drawable.logo_full_dark
             }
 
             val decoded = ComposeResourceFiles.drawableBitmap(resource) ?: return null

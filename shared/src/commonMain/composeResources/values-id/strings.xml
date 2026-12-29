@@ -233,6 +233,7 @@
     <string name="strTitleSelectTafsir">Pilih tafsir</string>
     <string name="onboardDescTranslations">Anda selalu dapat mengubahnya nanti. Anda dapat mengunduh banyak terjemahan lainnya dari pengaturan.</string>
     <string name="noFootnotesForThisVerse">Tidak ada catatan kaki untuk ayat ini.</string>
+    <string name="onboarding_step_progress">Langkah %1$d dari %2$d</string>
     <string name="onboardDescLanguage">Atur aplikasi dalam bahasa anda. Anda selalu bisa mengubahnya nanti.</string>
     <string name="noItems">Tidak ada item</string>
     <string name="titleRemoveFromFavourites">Hapus dari favorit</string>

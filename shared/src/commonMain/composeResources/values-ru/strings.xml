@@ -273,6 +273,7 @@
     <string name="verseSyncOn">Синхронизация аятов : ВКЛ</string>
     <string name="inPlaces" formatted="false">в %1$s</string>
     <string name="inPlacesMore" formatted="false">в %1$s и ещё в %2$d других</string>
+    <string name="onboarding_step_progress">Шаг %1$d из %2$d</string>
     <string name="onboardDescLanguage">Используйте приложение на вашем языке. Вы всегда сможете изменить его позже.</string>
     <string name="startAutoScroll">Запустить авто промотку</string>
     <string name="titleExportData">Экспорт &amp; Импорт</string>

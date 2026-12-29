@@ -230,6 +230,7 @@
     <string name="copiedToClipboard">تم النسخ.</string>
     <string name="github">GitHub</string>
     <string name="pasteCrashLogGithubIssue">تم نسخ تقرير العطل. الرجاء وضعها في GitHub.</string>
+    <string name="onboarding_step_progress">الخطوة %1$d من %2$d</string>
     <string name="onboardDescLanguage">غير التطبيق للغتك. يمكنك تغييرها فيما بعد.</string>
     <string name="onboardDescTranslations">يمكنك تغيرها فيما بعد. وأيضاً يمكنك تنزيل المزيد من الترجمات من الإعدادات.</string>
     <string name="labelFreeUpSpace">إخلاء مساحة تخزنية</string>

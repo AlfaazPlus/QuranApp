@@ -9,17 +9,19 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.alfaazplus.peacedesign.ui.components.GroupedCard
+import com.alfaazplus.peacedesign.ui.components.GroupedCardCategoryLabel
+import com.alfaazplus.peacedesign.ui.components.GroupedCardDivider
 import com.quranapp.android.components.common.RadioItem
 import com.quranapp.android.components.common.SwitchItem
-import com.quranapp.android.components.settings.ListItemCategoryLabel
 import com.quranapp.android.components.settings.SettingsThemeItem
-import com.quranapp.android.extensions.verticalFadingEdge
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dynamic_color
 import com.quranapp.android.generated.resources.dynamic_color_description
@@ -66,82 +68,90 @@ fun OnboardingThemePage() {
     val scrollState = rememberScrollState()
     val dynamicColorSupported = ThemeUtils.isDynamicColorSupported()
 
-    Box(
-        Modifier.verticalFadingEdge(scrollState)
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(scrollState)
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(scrollState)
-                .padding(8.dp),
-        ) {
-            themeModeItems.forEach { (mode, title, description) ->
-                RadioItem(
-                    title = title,
-                    subtitle = description,
-                    selected = theme.themeMode == mode,
-                    onClick = {
-                        scope.launch {
-                            ThemeUtils.setThemeMode(mode)
-                            ThemeUtils.applyNightMode(mode)
-                        }
-                    },
-                )
-            }
+        GroupedCard {
+            Column(modifier = Modifier.selectableGroup()) {
+                themeModeItems.forEachIndexed { index, [mode, title, description] ->
+                    RadioItem(
+                        title = title,
+                        subtitle = description,
+                        selected = theme.themeMode == mode,
+                        shape = null,
+                        onClick = {
+                            scope.launch {
+                                ThemeUtils.setThemeMode(mode)
+                                ThemeUtils.applyNightMode(mode)
+                            }
+                        },
+                    )
 
-            Column(
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                if (dynamicColorSupported) {
-                    SwitchItem(
-                        title = Res.string.dynamic_color,
-                        subtitle = Res.string.dynamic_color_description,
-                        checked = theme.isDynamicColor,
-                    ) {
-                        scope.launch {
-                            ThemeUtils.setDynamicColor(it)
-                        }
+                    if (index < themeModeItems.lastIndex) {
+                        GroupedCardDivider(startPadding = 16.dp)
                     }
                 }
+            }
+        }
 
+        GroupedCard {
+            if (dynamicColorSupported) {
                 SwitchItem(
-                    title = Res.string.theme_amoled,
-                    subtitle = Res.string.theme_amoled_description,
-                    checked = theme.isAmoled,
-                    enabled = theme.isDarkTheme,
+                    title = Res.string.dynamic_color,
+                    subtitle = Res.string.dynamic_color_description,
+                    checked = theme.isDynamicColor,
                 ) {
                     scope.launch {
-                        ThemeUtils.setAmoled(it)
+                        ThemeUtils.setDynamicColor(it)
                     }
                 }
 
-                if (!dynamicColorSupported || !theme.isDynamicColor) {
-                    ListItemCategoryLabel(title = stringResource(Res.string.theme_colors))
+                GroupedCardDivider(startPadding = 16.dp)
+            }
 
-                    themeItemRows.forEach { rowItems ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 10.dp),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        ) {
-                            rowItems.forEach { item ->
-                                Box(modifier = Modifier.weight(1f)) {
-                                    SettingsThemeItem(
-                                        themeItem = item,
-                                        isDarkTheme = theme.isDarkTheme,
-                                        currentThemeColor = theme.themeColor,
-                                    ) {
-                                        scope.launch {
-                                            ThemeUtils.setThemeColor(it)
-                                        }
+            SwitchItem(
+                title = Res.string.theme_amoled,
+                subtitle = Res.string.theme_amoled_description,
+                checked = theme.isAmoled,
+                enabled = theme.isDarkTheme,
+            ) {
+                scope.launch {
+                    ThemeUtils.setAmoled(it)
+                }
+            }
+        }
+
+        if (!dynamicColorSupported || !theme.isDynamicColor) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                GroupedCardCategoryLabel(title = stringResource(Res.string.theme_colors))
+
+                themeItemRows.forEach { rowItems ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        rowItems.forEach { item ->
+                            Box(modifier = Modifier.weight(1f)) {
+                                SettingsThemeItem(
+                                    themeItem = item,
+                                    isDarkTheme = theme.isDarkTheme,
+                                    currentThemeColor = theme.themeColor,
+                                ) {
+                                    scope.launch {
+                                        ThemeUtils.setThemeColor(it)
                                     }
                                 }
                             }
+                        }
 
-                            repeat(3 - rowItems.size) {
-                                Spacer(modifier = Modifier.weight(1f))
-                            }
+                        repeat(3 - rowItems.size) {
+                            Spacer(modifier = Modifier.weight(1f))
                         }
                     }
                 }

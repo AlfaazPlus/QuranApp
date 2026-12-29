@@ -243,6 +243,7 @@
     <string name="msgDownloadFontsSize" formatted="false">ডাউনলোড সাইজ: ~%1$dMB\nডাউনলোডের পর অ্যাপের মোট সাইজ হবে প্রায় %2$dMB।</string>
     <string name="github">GitHub</string>
     <string name="onboardDescTheme">আপনি চাইলে পরে এটি পরিবর্তন করতে পারবেন।</string>
+    <string name="onboarding_step_progress">ধাপ %1$d / %2$d</string>
     <string name="onboardDescLanguage">আপনার ভাষায় অ্যাপটিকে সাজিয়ে নিন। আপনি চাইলে পরে এটি পরিবর্তন করতে পারবেন।</string>
     <string name="onboardDescTranslations">আপনি চাইলে পরে এটি পরিবর্তন করতে পারবেন। আপনি সেটিংস থেকে আরও অনুবাদ ডাউনলোড করতে পারবেন।</string>
     <string name="strMsgShareApp" formatted="false">অনুবাদসহ মহিমান্বিত আল-কুরআন অধ্যয়ন ও তিলাওয়াতের জন্য 'QuranApp' একটি সম্পূর্ণ ফ্রি ও ওপেন সোর্স অ্যাপ্লিকেশন। অত্যন্ত দৃষ্টিনন্দন ও পরিচ্ছন্ন ইন্টারফেসের এই অ্যাপটিতে তাফসীর, অডিও তিলাওয়াত এবং রিমাইন্ডারসহ বহুবিধ প্রয়োজনীয় ফিচার যুক্ত রয়েছে।\n\nএখনই ডাউনলোড করুন:\n%1$s</string>

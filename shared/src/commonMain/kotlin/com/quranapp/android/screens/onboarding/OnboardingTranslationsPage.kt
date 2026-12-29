@@ -1,7 +1,5 @@
 package com.quranapp.android.screens.onboarding
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,20 +12,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -36,8 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.quranapp.android.components.common.ErrorMessageCard
@@ -46,11 +37,16 @@ import com.quranapp.android.components.common.Loader
 import com.quranapp.android.components.common.SearchTextField
 import com.quranapp.android.components.common.dialogs.BottomSheetBare
 import com.quranapp.android.components.common.dialogs.MessageDialog
+import com.alfaazplus.peacedesign.ui.components.GroupedCard
+import com.alfaazplus.peacedesign.ui.components.GroupedCardCategoryLabel
+import com.alfaazplus.peacedesign.ui.components.GroupedCardRow
+import com.alfaazplus.peacedesign.ui.components.GroupedCheckbox
+import com.alfaazplus.peacedesign.ui.components.groupedCardItems
 import com.quranapp.android.components.settings.TranslationDownloadList
 import com.quranapp.android.components.settings.TranslationSelectionMessages
 import com.quranapp.android.extensions.appViewModel
-import com.quranapp.android.extensions.verticalFadingEdge
 import com.quranapp.android.generated.resources.Res
+import com.quranapp.android.generated.resources.dr_icon_chevron_right
 import com.quranapp.android.generated.resources.dr_icon_download
 import com.quranapp.android.generated.resources.dr_icon_refresh
 import com.quranapp.android.generated.resources.strHintSearch
@@ -58,7 +54,6 @@ import com.quranapp.android.generated.resources.strLabelClose
 import com.quranapp.android.generated.resources.strLabelRetry
 import com.quranapp.android.generated.resources.strMsgSomethingWrong
 import com.quranapp.android.generated.resources.strTitleDownloadTranslations
-import com.quranapp.android.models.transls.TranslModel
 import com.quranapp.android.viewmodel.TranslationDownloadEvent
 import com.quranapp.android.viewmodel.TranslationDownloadUiEvent
 import com.quranapp.android.viewmodel.TranslationDownloadViewModel
@@ -114,80 +109,79 @@ fun OnboardingTranslationsPage(modifier: Modifier = Modifier) {
             val listState = rememberLazyListState()
 
             Box(modifier.fillMaxSize()) {
-                Column(Modifier.fillMaxSize()) {
-                    TextButton(
-                        onClick = { showDownloadSheet = true },
-                        modifier = Modifier
-                            .padding(horizontal = 8.dp, vertical = 4.dp),
-                    ) {
-                        Icon(
-                            painter = painterResource(Res.drawable.dr_icon_download),
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp),
-                            tint = colorScheme.primary,
-                        )
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(
+                        start = 16.dp,
+                        end = 16.dp,
+                        top = 8.dp,
+                        bottom = 24.dp,
+                    ),
+                ) {
+                        item(key = "download_translations", contentType = "action_card") {
+                            GroupedCard {
+                                GroupedCardRow(
+                                    title = stringResource(Res.string.strTitleDownloadTranslations),
+                                    titleColor = colorScheme.primary,
+                                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                                    leading = {
+                                        Icon(
+                                            painter = painterResource(Res.drawable.dr_icon_download),
+                                            contentDescription = null,
+                                            modifier = Modifier.size(20.dp),
+                                            tint = colorScheme.primary,
+                                        )
+                                    },
+                                    trailing = {
+                                        Icon(
+                                            painter = painterResource(Res.drawable.dr_icon_chevron_right),
+                                            contentDescription = null,
+                                            modifier = Modifier.size(18.dp),
+                                            tint = colorScheme.onSurfaceVariant,
+                                        )
+                                    },
+                                    onClick = { showDownloadSheet = true },
+                                )
+                            }
+                        }
 
-                        Spacer(modifier = Modifier.width(8.dp))
+                        for (group in uiState.translationGroups) {
+                            item(
+                                key = "h_${group.langCode}",
+                                contentType = "translation_header",
+                            ) {
+                                GroupedCardCategoryLabel(title = group.langName)
+                            }
 
-                        Text(stringResource(Res.string.strTitleDownloadTranslations))
-                    }
+                            groupedCardItems(
+                                items = group.translations,
+                                key = { _, transl -> transl.bookInfo.slug },
+                                contentType = { _, _ -> "translation_row" },
+                            ) { _, transl ->
+                                val isSelected = uiState.selectedSlugs.contains(transl.bookInfo.slug)
 
-                    Box(
-                        Modifier
-                            .weight(1f)
-                            .verticalFadingEdge(listState)
-                    ) {
-                        LazyColumn(
-                            state = listState,
-                            modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(
-                                start = 8.dp,
-                                end = 8.dp,
-                                top = 4.dp,
-                                bottom = 24.dp
-                            ),
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
-                            for (group in uiState.translationGroups) {
-                                item(
-                                    key = "h_${group.langCode}",
-                                    contentType = "translation_header",
-                                ) {
-                                    Text(
-                                        text = group.langName,
-                                        style = MaterialTheme.typography.titleSmall,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = colorScheme.primary,
-                                        modifier = Modifier.padding(
-                                            horizontal = 8.dp,
-                                            vertical = 8.dp
-                                        ),
-                                    )
-                                }
-                                items(
-                                    items = group.translations,
-                                    key = { it.bookInfo.slug },
-                                    contentType = { "translation_row" },
-                                ) { transl ->
-                                    OnboardingTranslationRow(
-                                        translation = transl,
-                                        isSelected = uiState.selectedSlugs.contains(transl.bookInfo.slug),
-                                        onToggle = { checked ->
-                                            viewModel.onEvent(
-                                                TranslationEvent.SelectionChanged(transl, checked),
-                                            )
-                                        },
-                                    )
-                                    HorizontalDivider(
-                                        modifier = Modifier.padding(start = 52.dp),
-                                        color = colorScheme.outlineVariant.copy(alpha = 0.35f),
-                                        thickness = 0.5.dp,
-                                    )
-                                }
+                                GroupedCardRow(
+                                    title = transl.bookInfo.bookName,
+                                    subtitle = transl.bookInfo.authorName,
+                                    selected = isSelected,
+                                    role = Role.Checkbox,
+                                    titleMaxLines = 2,
+                                    leading = {
+                                        GroupedCheckbox(
+                                            checked = isSelected,
+                                            onCheckedChange = null,
+                                        )
+                                    },
+                                    onClick = {
+                                        viewModel.onEvent(
+                                            TranslationEvent.SelectionChanged(transl, !isSelected),
+                                        )
+                                    },
+                                )
                             }
                         }
                     }
-                }
 
                 OnboardingTranslationDownloadSheet(
                     isOpen = showDownloadSheet,
@@ -288,58 +282,6 @@ private fun OnboardingTranslationDownloadSheet(
                     )
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun OnboardingTranslationRow(
-    translation: TranslModel,
-    isSelected: Boolean,
-    onToggle: (Boolean) -> Unit,
-) {
-    val bookInfo = translation.bookInfo
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = ripple(color = colorScheme.primary),
-                onClick = { onToggle(!isSelected) },
-            )
-            .padding(horizontal = 4.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Checkbox(
-            checked = isSelected,
-            onCheckedChange = onToggle,
-            colors = CheckboxDefaults.colors(
-                checkedColor = colorScheme.primary,
-                uncheckedColor = colorScheme.onSurfaceVariant,
-            ),
-        )
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(start = 4.dp, end = 8.dp),
-        ) {
-            Text(
-                text = bookInfo.bookName,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Spacer(modifier = Modifier.height(2.dp))
-            Text(
-                text = bookInfo.authorName,
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Light,
-                color = colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
         }
     }
 }
