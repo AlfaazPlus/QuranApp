@@ -219,7 +219,7 @@
       "id": "dk_indopak",
       "name": "IndoPak",
       "type": "atlas",
-      "version": 1,
+      "version": 2,
       "prebuilt": false,
       "variants": [
         {
@@ -301,7 +301,7 @@
           6
         ],
         "download_size_kb": 2129,
-        "installed_size_kb": 17089
+        "installed_size_kb": 17088
       },
       "translations": {
         "en": "IndoPak",
