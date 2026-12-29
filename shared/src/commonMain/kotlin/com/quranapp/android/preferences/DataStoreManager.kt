@@ -136,12 +136,16 @@ object DataStoreManager {
     }
 
     /**
-     * Returns the most recently loaded value without blocking the caller. Until DataStore has
-     * completed its first read, the supplied default is returned. Use [readFirst] when a
-     * background operation must wait for the persisted value.
+     * Returns the cached value immediately once loaded; waits for the initial DataStore read only
+     * while it is still in flight.
      */
     fun <T> read(prefKey: PrefKey<T>): T {
-        return cachedPreferences.value?.get(prefKey.key) ?: prefKey.default
+        val current = cachedPreferences.value ?: run {
+            awaitLoaded()
+            cachedPreferences.value
+        }
+
+        return current?.get(prefKey.key) ?: prefKey.default
     }
 
     suspend fun <T> readFirst(prefKey: PrefKey<T>): T {
@@ -206,7 +210,11 @@ object DataStoreManager {
     }
 
     fun readMultiple(vararg keys: PrefKey<*>): PrefResult {
-        val current = cachedPreferences.value
+        val current = cachedPreferences.value ?: run {
+            awaitLoaded()
+            cachedPreferences.value
+        }
+
         val map = keys.associateWith { prefKey ->
             current?.get(prefKey.key) ?: prefKey.default
         }

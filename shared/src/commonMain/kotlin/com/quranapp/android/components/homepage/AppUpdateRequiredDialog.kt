@@ -34,6 +34,8 @@ import org.jetbrains.compose.resources.stringResource
 fun AppUpdateRequiredDialog() {
     val updateManager = remember { UpdateManager.getInstance() }
     val bannerDecision by updateManager.bannerDecision.collectAsState()
+    if (!bannerDecision.showCriticalDialog) return
+
     val notedUpdates = remember(bannerDecision.availableUpdates) {
         bannerDecision.availableUpdates.filter { !it.updateNotes.isNullOrBlank() }
     }

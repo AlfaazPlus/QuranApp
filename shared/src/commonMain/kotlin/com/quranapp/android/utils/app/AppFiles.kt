@@ -75,6 +75,25 @@ object AppFiles {
         }
     }
 
+    fun writeTextAtomic(path: Path, text: String) {
+        val parent = path.parent
+        parent?.let { FileSystem.SYSTEM.createDirectories(it) }
+
+        val temp = if (parent != null) {
+            parent / "${path.name}.tmp"
+        } else {
+            path
+        }
+
+        FileSystem.SYSTEM.write(temp) {
+            writeUtf8(text)
+        }
+
+        if (temp != path) {
+            move(temp, path)
+        }
+    }
+
     fun deleteRecursively(path: Path) {
         if (metadata(path) == null) return
         FileSystem.SYSTEM.deleteRecursively(path, mustExist = false)

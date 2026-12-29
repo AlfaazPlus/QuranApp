@@ -9,15 +9,18 @@ import com.quranapp.android.api.ApiClient
 import com.quranapp.android.api.JsonHelper
 import com.quranapp.android.api.models.AppUpdate
 import com.quranapp.android.platform.Platform
+import com.quranapp.android.preferences.AppActionsPreferences
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
+import kotlin.concurrent.Volatile
 
 data class UpdateBannerDecision(
     val priority: Int,
@@ -40,6 +43,7 @@ class UpdateManager private constructor() {
         const val NONE = 0
 
         private const val DIR_NAME = "other"
+        private const val AUTO_REFRESH_COOLDOWN_MS = 15 * 60 * 1000L
 
         @Volatile
         private var INSTANCE: UpdateManager? = null
@@ -52,7 +56,7 @@ class UpdateManager private constructor() {
     }
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private var refreshJob: Job? = null
+    private val refreshMutex = Mutex()
 
     private fun updatesFile() = AppFiles.savedFile(DIR_NAME, "app_updates_v2.json")
     private fun legacyUpdatesFile() = AppFiles.savedFile(DIR_NAME, "app_updates.json")
@@ -60,45 +64,56 @@ class UpdateManager private constructor() {
     private val _bannerDecision = MutableStateFlow(getBannerDecision())
     val bannerDecision: StateFlow<UpdateBannerDecision> = _bannerDecision.asStateFlow()
 
-    init {
-        refreshAppUpdatesJson()
+    fun init() {
+        // Runs unconditionally on every process start, including onboarding and deep links.
+        ensureAppUpdatesRefreshed()
     }
 
-    fun refreshAppUpdatesJson() {
-        if (refreshJob?.isActive == true) return
-        refreshJob = scope.launch { fetchAndSaveUpdates() }
+    fun ensureAppUpdatesRefreshed(force: Boolean = false) {
+        scope.launch {
+            refreshAppUpdatesJson(force)
+        }
     }
 
-    private suspend fun fetchAndSaveUpdates() {
-        withContext(Dispatchers.IO) {
-            try {
-                val updates = ApiClient.getAppUpdates()
-                val updatesString = JsonHelper.json.encodeToString(updates)
-                Logger.print("updatesString: $updatesString")
+    private suspend fun refreshAppUpdatesJson(force: Boolean) = withContext(Dispatchers.IO) {
+        if (!refreshMutex.tryLock()) return@withContext
 
-                val updatesFile = updatesFile()
-                if (AppFiles.createFile(updatesFile)) {
-                    updatesFile.toFile().writeText(updatesString)
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
+        try {
+            val cachedDecision = getBannerDecision()
+            _bannerDecision.value = cachedDecision
+
+            val now = System.currentTimeMillis()
+            val lastChecked = AppActionsPreferences.getAppUpdatesLastCheckedAt()
+            val elapsed = now - lastChecked
+
+            // Never skip a network check via cooldown when a cached CRITICAL update would block the user,
+            // so a server-side rollback takes effect immediately on the next launch.
+            val bypassCooldown = force || cachedDecision.showCriticalDialog
+
+            if (!bypassCooldown && lastChecked > 0L && elapsed in 0L until AUTO_REFRESH_COOLDOWN_MS) {
+                return@withContext
             }
+
+            fetchAndSaveUpdates(now)
+        } finally {
+            refreshMutex.unlock()
+        }
+    }
+
+    private suspend fun fetchAndSaveUpdates(checkedAt: Long) {
+        try {
+            val updates = ApiClient.getAppUpdates()
+            val updatesString = JsonHelper.json.encodeToString(updates)
+            Logger.print("updatesString: $updatesString")
+
+            AppFiles.writeTextAtomic(updatesFile(), updatesString)
+            AppActionsPreferences.setAppUpdatesLastCheckedAt(checkedAt)
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            Logger.saveError(e, "UpdateManager.fetchAndSaveUpdates")
         }
 
         _bannerDecision.value = getBannerDecision()
-
-        ResourceUpdateManager.getInstance().checkAndPerformUpdates()
-    }
-
-    fun check4CriticalUpdate(): Boolean {
-        val decision = _bannerDecision.value
-
-        if (decision.showCriticalDialog) {
-            Logger.print("UpdateManager:", "Critical update available")
-            return true
-        }
-
-        return false
     }
 
     fun getBannerDecision(): UpdateBannerDecision {

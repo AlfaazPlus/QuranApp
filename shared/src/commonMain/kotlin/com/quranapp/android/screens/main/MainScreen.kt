@@ -36,11 +36,14 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.quranapp.android.components.MainBottomNavigationBar
 import com.quranapp.android.components.mainBottomNavigationOuterHeight
+import com.quranapp.android.components.homepage.AppUpdateRequiredDialog
 import com.quranapp.android.components.miscellenous.LastCrashReportDialog
 import com.quranapp.android.components.player.RecitationPlayerSheet
 import com.quranapp.android.navigation.HomeTab
 import com.quranapp.android.preferences.AppPreferences
 import com.quranapp.android.screens.reader.ReaderIndexScreen
+import com.quranapp.android.utils.app.ResourceUpdateManager
+import com.quranapp.android.utils.app.UpdateManager
 import kotlinx.coroutines.launch
 
 @Composable
@@ -59,6 +62,12 @@ fun MainScreen() {
 
     val bottomBarOffsetPx = remember { Animatable(0f) }
     val coroutineScope = rememberCoroutineScope()
+
+    LaunchedEffect(Unit) {
+        // Process-start refresh already ran in manager init; these are later cooldown-guarded re-checks.
+        UpdateManager.getInstance().ensureAppUpdatesRefreshed()
+        ResourceUpdateManager.getInstance().ensureUpdatesChecked()
+    }
 
     LaunchedEffect(bottomBarHeightPx) {
         bottomBarOffsetPx.updateBounds(lowerBound = -bottomBarHeightPx, upperBound = 0f)
@@ -134,6 +143,7 @@ fun MainScreen() {
     val visibleBottomBarHeight = (bottomBarHeight - collapseOffsetDp).coerceAtLeast(0.dp)
 
     LastCrashReportDialog()
+    AppUpdateRequiredDialog()
 
     Box(
         modifier = Modifier

@@ -18,7 +18,6 @@ import com.quranapp.android.navigation.toIntent
 import com.quranapp.android.platform.Platform
 import com.quranapp.android.platform.notification.AndroidNotificationManager
 import com.quranapp.android.platform.notification.NotificationChannels
-import com.quranapp.android.preferences.DataStoreManager
 import com.quranapp.android.shared.R
 import kotlinx.coroutines.CoroutineScope
 
@@ -42,8 +41,6 @@ internal class AndroidTaskWorkerAdapter(
         val userParams = inputData.toTaskParams()
         val scope = CoroutineScope(kotlinx.coroutines.currentCoroutineContext())
         val context = AndroidTaskContext(userParams, scope)
-
-        DataStoreManager.awaitLoadedAsync()
 
         return when (val result = worker.doWork(context)) {
             is TaskResult.Success -> Result.success(result.output.toWorkData())

@@ -67,7 +67,6 @@ import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.noto_nastaliq_urdu_regular
 import com.quranapp.android.generated.resources.strLabelVerseWithChapNameAndNo
 import com.quranapp.android.generated.resources.strTitleVOTD
-import com.quranapp.android.preferences.DataStoreManager
 import com.quranapp.android.preferences.ReaderPreferences
 import com.quranapp.android.preferences.VersePreferences
 import com.quranapp.android.resources.ComposeResourceFiles
@@ -134,7 +133,6 @@ internal class VotdGlanceWidget : GlanceAppWidget() {
     override val stateDefinition = PreferencesGlanceStateDefinition
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        DataStoreManager.awaitLoadedAsync()
         val title = getString(Res.string.strTitleVOTD)
 
         provideContent {

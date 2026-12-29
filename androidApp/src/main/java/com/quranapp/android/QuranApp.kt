@@ -19,6 +19,8 @@ import com.quranapp.android.search.SearchIndexScheduler
 import com.quranapp.android.theme.ThemeUtils
 import com.quranapp.android.utils.app.DownloadSourceUtils
 import com.quranapp.android.utils.app.FeatureBadgeManager
+import com.quranapp.android.utils.app.ResourceUpdateManager
+import com.quranapp.android.utils.app.UpdateManager
 import com.quranapp.android.utils.exceptions.CustomExceptionHandler
 import com.quranapp.android.utils.mediaplayer.RecitationModelManager
 import com.quranapp.android.utils.mediaplayer.WbwAudioRepository
@@ -69,6 +71,9 @@ class QuranApp : Application() {
             FeatureBadgeManager.init(isUpgradeInstall = isUpgradeInstall)
 
             DownloadSourceUtils.resetDownloadSourceBaseUrl()
+
+            ResourceUpdateManager.getInstance().init()
+            UpdateManager.getInstance().init()
 
             // Ensure notification channels exist without blocking main-thread startup.
             Platform.system.notificationManager

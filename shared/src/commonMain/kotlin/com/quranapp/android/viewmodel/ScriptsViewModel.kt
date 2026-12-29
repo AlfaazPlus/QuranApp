@@ -59,11 +59,8 @@ class ScriptsViewModel() : AppViewModel() {
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
                 syncCatalog(forceRefresh = false)
-
-                if (Platform.networkMonitor.isConnected) {
-                    ResourceUpdateManager.getInstance().checkAndPerformUpdates()
-                    syncCatalog(forceRefresh = false)
-                }
+                ResourceUpdateManager.getInstance().checkAndPerformUpdates()
+                syncCatalog(forceRefresh = false)
             }
         }
     }
