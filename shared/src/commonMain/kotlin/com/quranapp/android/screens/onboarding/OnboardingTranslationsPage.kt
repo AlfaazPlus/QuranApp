@@ -30,7 +30,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.quranapp.android.components.common.ErrorMessageCard
 import com.quranapp.android.components.common.IconButton
 import com.quranapp.android.components.common.Loader
@@ -70,7 +70,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun OnboardingTranslationsPage(modifier: Modifier = Modifier) {
     val viewModel = appViewModel<TranslationViewModel>()
-    val uiState by viewModel.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     TranslationSelectionMessages(viewModel)
 
@@ -212,7 +212,7 @@ private fun OnboardingTranslationDownloadSheet(
         header = null,
     ) {
         val downloadVm = appViewModel<TranslationDownloadViewModel>()
-        val downloadUi by downloadVm.uiState.collectAsState()
+        val downloadUi by downloadVm.uiState.collectAsStateWithLifecycle()
         var message by remember { mutableStateOf<TranslationDownloadUiEvent.ShowMessage?>(null) }
 
         LaunchedEffect(Unit) {

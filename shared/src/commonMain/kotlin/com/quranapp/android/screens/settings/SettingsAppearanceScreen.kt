@@ -38,6 +38,7 @@ import com.quranapp.android.generated.resources.dynamic_color
 import com.quranapp.android.generated.resources.dynamic_color_description
 import com.quranapp.android.generated.resources.startHomeTab
 import com.quranapp.android.generated.resources.theme_amoled
+import com.quranapp.android.generated.resources.theme_amoled_description
 import com.quranapp.android.generated.resources.theme_blue
 import com.quranapp.android.generated.resources.theme_colors
 import com.quranapp.android.generated.resources.theme_default
@@ -50,7 +51,6 @@ import com.quranapp.android.generated.resources.theme_yellow
 import com.quranapp.android.navigation.HomeTab
 import com.quranapp.android.preferences.AppPreferences
 import com.quranapp.android.theme.ThemeUtils
-import com.quranapp.android.theme.colors.ThemeAmoledColors
 import com.quranapp.android.theme.colors.ThemeBlueColors
 import com.quranapp.android.theme.colors.ThemeDefaultColors
 import com.quranapp.android.theme.colors.ThemeMonoColors
@@ -58,10 +58,7 @@ import com.quranapp.android.theme.colors.ThemePurpleColors
 import com.quranapp.android.theme.colors.ThemeRedColors
 import com.quranapp.android.theme.colors.ThemeVioletColors
 import com.quranapp.android.theme.colors.ThemeYellowColors
-import com.quranapp.android.theme.observeDarkTheme
-import com.quranapp.android.theme.observeIsDynamicColor
-import com.quranapp.android.theme.observeThemeColor
-import com.quranapp.android.theme.observeThemeMode
+import com.quranapp.android.theme.observeThemeState
 import com.quranapp.android.utils.app.FeatureBadgeManager
 import com.quranapp.android.utils.app.FeatureNode
 import kotlinx.coroutines.launch
@@ -70,7 +67,6 @@ import org.jetbrains.compose.resources.stringResource
 private val cachedThemeColorItems: List<ThemeItem> by lazy {
     listOf(
         ThemeItem(ThemeUtils.THEME_COLOR_DEFAULT, Res.string.theme_default, ThemeDefaultColors()),
-        ThemeItem(ThemeUtils.THEME_COLOR_AMOLED, Res.string.theme_amoled, ThemeAmoledColors()),
         ThemeItem(ThemeUtils.THEME_COLOR_BLUE, Res.string.theme_blue, ThemeBlueColors()),
         ThemeItem(ThemeUtils.THEME_COLOR_RED, Res.string.theme_red, ThemeRedColors()),
         ThemeItem(ThemeUtils.THEME_COLOR_PURPLE, Res.string.theme_purple, ThemePurpleColors()),
@@ -89,10 +85,7 @@ fun SettingsAppearanceScreen() {
     val themeRows = remember(themeItems) { themeItems.chunked(4) }
 
     val coroutineScope = rememberCoroutineScope()
-    val isDarkTheme = ThemeUtils.observeDarkTheme()
-    val themeMode = ThemeUtils.observeThemeMode()
-    val themeColor = ThemeUtils.observeThemeColor()
-    val isDynamicColor = ThemeUtils.observeIsDynamicColor()
+    val theme = ThemeUtils.observeThemeState()
     val startHomeTab = AppPreferences.observeStartHomeTab()
 
     var showThemeBottomSheet by rememberSaveable { mutableStateOf(false) }
@@ -112,14 +105,14 @@ fun SettingsAppearanceScreen() {
         ) {
             SettingsItem(
                 title = Res.string.theme_mode,
-                subtitle = ThemeUtils.resolveThemeModeLabel(themeMode),
+                subtitle = ThemeUtils.resolveThemeModeLabel(theme.themeMode),
             ) { showThemeBottomSheet = true }
 
             if (ThemeUtils.isDynamicColorSupported()) {
                 SwitchItem(
                     title = Res.string.dynamic_color,
                     subtitle = Res.string.dynamic_color_description,
-                    checked = isDynamicColor,
+                    checked = theme.isDynamicColor,
                 ) {
                     coroutineScope.launch {
                         ThemeUtils.setDynamicColor(it)
@@ -127,7 +120,18 @@ fun SettingsAppearanceScreen() {
                 }
             }
 
-            if (!ThemeUtils.isDynamicColorSupported() || !isDynamicColor) {
+            SwitchItem(
+                title = Res.string.theme_amoled,
+                subtitle = Res.string.theme_amoled_description,
+                checked = theme.isAmoled,
+                enabled = theme.isDarkTheme,
+            ) {
+                coroutineScope.launch {
+                    ThemeUtils.setAmoled(it)
+                }
+            }
+
+            if (!ThemeUtils.isDynamicColorSupported() || !theme.isDynamicColor) {
                 ListItemCategoryLabel(title = stringResource(Res.string.theme_colors))
 
                 Column(
@@ -142,8 +146,8 @@ fun SettingsAppearanceScreen() {
                                 Box(modifier = Modifier.weight(1f)) {
                                     SettingsThemeItem(
                                         themeItem = themeItem,
-                                        isDarkTheme = isDarkTheme,
-                                        currentThemeColor = themeColor,
+                                        isDarkTheme = theme.isDarkTheme,
+                                        currentThemeColor = theme.themeColor,
                                     ) {
                                         coroutineScope.launch {
                                             ThemeUtils.setThemeColor(it)

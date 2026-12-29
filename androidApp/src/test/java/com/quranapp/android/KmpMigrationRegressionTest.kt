@@ -290,7 +290,6 @@ class KmpMigrationRegressionTest {
             ThemeUtils.THEME_COLOR_RED,
             ThemeUtils.THEME_COLOR_PURPLE,
             ThemeUtils.THEME_COLOR_MONO,
-            ThemeUtils.THEME_COLOR_AMOLED,
             ThemeUtils.THEME_COLOR_VIOLET,
             ThemeUtils.THEME_COLOR_YELLOW,
         )
@@ -301,6 +300,7 @@ class KmpMigrationRegressionTest {
                     isDark = isDark,
                     themeColor = color,
                     isDynamicColor = false,
+                    isAmoled = false,
                 )
                 assertEquals(ThemeUtils.palette(isDark, color).toString(), resolved.toString())
             }
@@ -309,6 +309,7 @@ class KmpMigrationRegressionTest {
                 isDark = isDark,
                 themeColor = "nonexistent_theme",
                 isDynamicColor = false,
+                isAmoled = false,
             )
             assertEquals(
                 ThemeUtils.palette(isDark, ThemeUtils.THEME_COLOR_DEFAULT).toString(),
@@ -318,14 +319,28 @@ class KmpMigrationRegressionTest {
 
         val amoledDark = ThemeUtils.resolveColorScheme(
             isDark = true,
-            themeColor = ThemeUtils.THEME_COLOR_AMOLED,
+            themeColor = ThemeUtils.THEME_COLOR_BLUE,
             isDynamicColor = false,
+            isAmoled = true,
         )
         assertEquals(Color.Black, amoledDark.background)
         assertEquals(Color.Black, amoledDark.surface)
+        assertEquals(
+            ThemeUtils.palette(true, ThemeUtils.THEME_COLOR_BLUE).primary,
+            amoledDark.primary,
+        )
+        assertEquals(
+            ThemeUtils.palette(false, ThemeUtils.THEME_COLOR_BLUE).toString(),
+            ThemeUtils.resolveColorScheme(
+                isDark = false,
+                themeColor = ThemeUtils.THEME_COLOR_BLUE,
+                isDynamicColor = false,
+                isAmoled = true,
+            ).toString(),
+        )
         assertNotEquals(
-            ThemeUtils.resolveColorScheme(false, ThemeUtils.THEME_COLOR_BLUE, false).background,
-            ThemeUtils.resolveColorScheme(true, ThemeUtils.THEME_COLOR_BLUE, false).background,
+            ThemeUtils.resolveColorScheme(false, ThemeUtils.THEME_COLOR_BLUE, false, false).background,
+            ThemeUtils.resolveColorScheme(true, ThemeUtils.THEME_COLOR_BLUE, false, false).background,
         )
 
         assertThrows(UninitializedPropertyAccessException::class.java) {
@@ -333,6 +348,7 @@ class KmpMigrationRegressionTest {
                 isDark = true,
                 themeColor = ThemeUtils.THEME_COLOR_BLUE,
                 isDynamicColor = true,
+                isAmoled = false,
             )
         }
     }

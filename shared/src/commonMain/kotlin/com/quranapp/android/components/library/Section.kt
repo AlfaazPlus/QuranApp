@@ -100,7 +100,7 @@ private fun LibraryPreviewSurface(
         modifier = modifier
             .clip(shapes.medium)
             .border(1.dp, colorScheme.outlineVariant.alpha(0.3f), shapes.medium),
-        color = colorScheme.surfaceContainer.alpha(0.5f),
+        color = colorScheme.surfaceContainerLow,
         content = content,
     )
 }

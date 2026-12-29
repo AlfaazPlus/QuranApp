@@ -51,6 +51,7 @@ object SettingsContract {
     const val THEME = "appearance.themeId"
     const val THEME_COLOR = "appearance.colorId"
     const val DYNAMIC_COLOR = "appearance.dynamicColor"
+    const val AMOLED = "appearance.amoled"
     const val DOWNLOAD_SOURCE = "downloads.sourceId"
     const val DAILY_REMINDER = "reminders.dailyVerse.enabled"
     const val AUTO_SCROLL_SPEED = "reader.autoScroll.speed"
@@ -116,12 +117,13 @@ object SettingsContract {
                 ThemeUtils.THEME_COLOR_RED,
                 ThemeUtils.THEME_COLOR_PURPLE,
                 ThemeUtils.THEME_COLOR_MONO,
-                ThemeUtils.THEME_COLOR_AMOLED,
+                ThemeUtils.LEGACY_THEME_COLOR_AMOLED,
                 ThemeUtils.THEME_COLOR_VIOLET,
                 ThemeUtils.THEME_COLOR_YELLOW,
             ),
         ),
         SettingSpec(DYNAMIC_COLOR, SettingKind.BOOLEAN, true),
+        SettingSpec(AMOLED, SettingKind.BOOLEAN, true),
         SettingSpec(
             DOWNLOAD_SOURCE,
             SettingKind.TEXT,

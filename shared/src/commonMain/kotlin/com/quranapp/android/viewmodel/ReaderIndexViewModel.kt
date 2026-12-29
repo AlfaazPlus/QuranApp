@@ -8,6 +8,7 @@ import com.quranapp.android.generated.resources.msgChapterAddedToFavourites
 import com.quranapp.android.generated.resources.msgChapterRemovedFromFavourites
 import com.quranapp.android.platform.Platform
 import com.quranapp.android.preferences.DataStoreManager
+import com.quranapp.android.preferences.PrefKey
 import com.quranapp.android.utils.app.Logger
 import com.quranapp.android.utils.miscellenous.Keys
 import com.quranapp.android.utils.reader.ReaderChapterIndexFilters
@@ -30,12 +31,13 @@ class ReaderIndexViewModel() : AppViewModel() {
         encodeDefaults = true
     }
 
-    private val chapterFiltersKey = stringPreferencesKey("reader_index_chapter_filters")
-    private val chapterFiltersDefaultJson =
-        filtersJson.encodeToString(ReaderChapterIndexFilters.Default)
+    private val chapterFiltersKey = PrefKey(
+        stringPreferencesKey("reader_index_chapter_filters"),
+        filtersJson.encodeToString(ReaderChapterIndexFilters.Default),
+    )
 
     val chapterIndexFilters: StateFlow<ReaderChapterIndexFilters> = DataStoreManager
-        .flow(chapterFiltersKey, chapterFiltersDefaultJson)
+        .flow(chapterFiltersKey)
         .map { raw ->
             try {
                 filtersJson.decodeFromString<ReaderChapterIndexFilters>(raw)
@@ -94,7 +96,7 @@ class ReaderIndexViewModel() : AppViewModel() {
         )
 
     val favouriteChapters: StateFlow<List<Int>> = DataStoreManager
-        .flow(KEY, Json.encodeToString(emptyList<Int>()))
+        .flow(KEY)
         .map { raw ->
             try {
                 Json.decodeFromString<List<Int>>(raw)
@@ -128,6 +130,9 @@ class ReaderIndexViewModel() : AppViewModel() {
     }
 
     companion object {
-        private val KEY = stringPreferencesKey(Keys.FAVOURITE_CHAPTERS)
+        private val KEY = PrefKey(
+            stringPreferencesKey(Keys.FAVOURITE_CHAPTERS),
+            Json.encodeToString(emptyList<Int>()),
+        )
     }
 }

@@ -115,6 +115,7 @@ class BackupImportService() {
         values[SettingsContract.THEME] = JsonPrimitive(ThemeUtils.getThemeMode().storageKey)
         values[SettingsContract.THEME_COLOR] = JsonPrimitive(ThemeUtils.getThemeColor())
         values[SettingsContract.DYNAMIC_COLOR] = JsonPrimitive(ThemeUtils.getDynamicColor())
+        values[SettingsContract.AMOLED] = JsonPrimitive(ThemeUtils.getAmoled())
         values[SettingsContract.DAILY_REMINDER] =
             JsonPrimitive(VersePreferences.getVOTDReminderEnabled())
         values[SettingsContract.DOWNLOAD_SOURCE] =
@@ -219,11 +220,21 @@ class BackupImportService() {
             }
 
             SettingsContract.THEME_COLOR -> {
-                ThemeUtils.setThemeColor((setting.value as SettingValue.Text).value)
+                val value = (setting.value as SettingValue.Text).value
+                if (value == ThemeUtils.LEGACY_THEME_COLOR_AMOLED) {
+                    ThemeUtils.setAmoled(true)
+                    ThemeUtils.setThemeColor(ThemeUtils.THEME_COLOR_DEFAULT)
+                } else {
+                    ThemeUtils.setThemeColor(value)
+                }
             }
 
             SettingsContract.DYNAMIC_COLOR -> {
                 ThemeUtils.setDynamicColor((setting.value as SettingValue.Bool).value)
+            }
+
+            SettingsContract.AMOLED -> {
+                ThemeUtils.setAmoled((setting.value as SettingValue.Bool).value)
             }
 
             SettingsContract.DOWNLOAD_SOURCE -> {

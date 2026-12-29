@@ -59,9 +59,10 @@ suspend fun migrateLegacySharedPreferencesIfNeeded(context: Context) {
     }
 }
 
-suspend fun repairStoredReaderPreferencesIfNeeded() {
+suspend fun repairStoredPreferencesIfNeeded() {
     withContext(Dispatchers.IO) {
         ReaderPreferences.repairStoredPreferencesIfNeeded()
+        ThemeUtils.repairStoredPreferencesIfNeeded()
     }
 }
 

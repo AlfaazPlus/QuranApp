@@ -9,28 +9,35 @@ import com.quranapp.android.utils.mediaplayer.AudioEndBehaviour
 import com.quranapp.android.utils.mediaplayer.AudioOption
 
 object RecitationPreferences {
-    val KEY_RECITER = stringPreferencesKey("key.recitation.reciter")
-    val KEY_TRANSLATION_RECITER =
-        stringPreferencesKey("key.recitation_translation.reciter")
-    val KEY_SPEED = floatPreferencesKey("key.recitation.speed")
-    val KEY_REPEAT_COUNT =
-        intPreferencesKey("key.recitation.repeat_count")
-    val KEY_AUDIO_OPTION = stringPreferencesKey("key.recitation.option_audio")
-    val KEY_AUDIO_END_BEHAVIOUR = stringPreferencesKey("key.recitation.end_behaviour")
-    val KEY_VERSE_GROUP_SIZE =
-        intPreferencesKey("key.recitation.verse_group_size")
-
-    val KEY_LAST_PLAYED_CHAPTER = intPreferencesKey("recitation_last_played_chapter")
-    val KEY_LAST_PLAYED_VERSE = intPreferencesKey("recitation_last_played_verse")
-
     const val RECITATION_MIN_REPEAT_COUNT = 0
     const val RECITATION_DEFAULT_REPEAT_COUNT = 0
     const val RECITATION_DEFAULT_VERSE_GROUP_SIZE = 1
 
     const val RECITATION_DEFAULT_SPEED: Float = 1.0f
 
+    val KEY_RECITER = PrefKey(stringPreferencesKey("key.recitation.reciter"), "")
+    val KEY_TRANSLATION_RECITER =
+        PrefKey(stringPreferencesKey("key.recitation_translation.reciter"), "")
+    val KEY_SPEED = PrefKey(floatPreferencesKey("key.recitation.speed"), RECITATION_DEFAULT_SPEED)
+    val KEY_REPEAT_COUNT =
+        PrefKey(intPreferencesKey("key.recitation.repeat_count"), RECITATION_DEFAULT_REPEAT_COUNT)
+    val KEY_AUDIO_OPTION =
+        PrefKey(stringPreferencesKey("key.recitation.option_audio"), AudioOption.DEFAULT.value)
+    val KEY_AUDIO_END_BEHAVIOUR = PrefKey(
+        stringPreferencesKey("key.recitation.end_behaviour"),
+        AudioEndBehaviour.DEFAULT.value,
+    )
+    val KEY_VERSE_GROUP_SIZE = PrefKey(
+        intPreferencesKey("key.recitation.verse_group_size"),
+        RECITATION_DEFAULT_VERSE_GROUP_SIZE,
+    )
+
+    val KEY_LAST_PLAYED_CHAPTER = PrefKey(intPreferencesKey("recitation_last_played_chapter"), -1)
+    val KEY_LAST_PLAYED_VERSE = PrefKey(intPreferencesKey("recitation_last_played_verse"), -1)
+
     suspend fun getReciterId(): String? {
-        val raw = DataStoreManager.readFirst(KEY_RECITER, "")
+        val raw = DataStoreManager.readFirst(KEY_RECITER)
+
         return raw.ifEmpty { null }
     }
 
@@ -39,7 +46,8 @@ object RecitationPreferences {
     }
 
     suspend fun getTranslationReciterId(): String? {
-        val raw = DataStoreManager.readFirst(KEY_TRANSLATION_RECITER, "")
+        val raw = DataStoreManager.readFirst(KEY_TRANSLATION_RECITER)
+
         return raw.ifEmpty { null }
     }
 
@@ -48,7 +56,7 @@ object RecitationPreferences {
     }
 
     suspend fun getSpeed(): Float {
-        return DataStoreManager.readFirst(KEY_SPEED, RECITATION_DEFAULT_SPEED).coerceAtLeast(0.1f)
+        return DataStoreManager.readFirst(KEY_SPEED).coerceAtLeast(0.1f)
     }
 
     suspend fun setSpeed(speed: Float) {
@@ -56,10 +64,7 @@ object RecitationPreferences {
     }
 
     suspend fun getRepeatCount(): Int {
-        return DataStoreManager.readFirst(
-            KEY_REPEAT_COUNT,
-            RECITATION_DEFAULT_REPEAT_COUNT,
-        ).coerceAtLeast(0)
+        return DataStoreManager.readFirst(KEY_REPEAT_COUNT).coerceAtLeast(0)
     }
 
     suspend fun setRepeatCount(repeatCount: Int) {
@@ -67,9 +72,7 @@ object RecitationPreferences {
     }
 
     suspend fun getAudioOption(): AudioOption {
-        return AudioOption.fromValue(
-            DataStoreManager.readFirst(KEY_AUDIO_OPTION, AudioOption.DEFAULT.value),
-        )
+        return AudioOption.fromValue(DataStoreManager.readFirst(KEY_AUDIO_OPTION))
     }
 
     suspend fun setAudioOption(option: AudioOption) {
@@ -77,9 +80,7 @@ object RecitationPreferences {
     }
 
     suspend fun getAudioEndBehaviour(): AudioEndBehaviour {
-        return AudioEndBehaviour.fromValue(
-            DataStoreManager.readFirst(KEY_AUDIO_END_BEHAVIOUR, AudioEndBehaviour.DEFAULT.value),
-        )
+        return AudioEndBehaviour.fromValue(DataStoreManager.readFirst(KEY_AUDIO_END_BEHAVIOUR))
     }
 
     suspend fun setAudioEndBehaviour(option: AudioEndBehaviour) {
@@ -87,10 +88,7 @@ object RecitationPreferences {
     }
 
     suspend fun getVerseGroupSize(): Int {
-        return DataStoreManager.readFirst(
-            KEY_VERSE_GROUP_SIZE,
-            RECITATION_DEFAULT_VERSE_GROUP_SIZE,
-        ).coerceAtLeast(1)
+        return DataStoreManager.readFirst(KEY_VERSE_GROUP_SIZE).coerceAtLeast(1)
     }
 
     suspend fun setVerseGroupSize(size: Int) {
@@ -103,55 +101,50 @@ object RecitationPreferences {
     }
 
     suspend fun getLastPlayedVerse(): ChapterVersePair? {
-        val chapter = DataStoreManager.readFirst(KEY_LAST_PLAYED_CHAPTER, -1)
-        val verse = DataStoreManager.readFirst(KEY_LAST_PLAYED_VERSE, -1)
+        val chapter = DataStoreManager.readFirst(KEY_LAST_PLAYED_CHAPTER)
+        val verse = DataStoreManager.readFirst(KEY_LAST_PLAYED_VERSE)
+
         if (chapter == -1 || verse == -1) return null
+
         return ChapterVersePair(chapter, verse)
     }
 
     @Composable
     fun observeReciterId(): String? {
-        val raw = DataStoreManager.observe(KEY_RECITER, "")
+        val raw = DataStoreManager.observe(KEY_RECITER)
+
         return raw.ifEmpty { null }
     }
 
     @Composable
     fun observeTranslationReciterId(): String? {
-        val raw = DataStoreManager.observe(KEY_TRANSLATION_RECITER, "")
+        val raw = DataStoreManager.observe(KEY_TRANSLATION_RECITER)
+
         return raw.ifEmpty { null }
     }
 
     @Composable
     fun observeSpeed(): Float {
-        return DataStoreManager.observe(KEY_SPEED, RECITATION_DEFAULT_SPEED)
+        return DataStoreManager.observe(KEY_SPEED)
     }
 
     @Composable
     fun observeRepeatCount(): Int {
-        return DataStoreManager.observe(
-            KEY_REPEAT_COUNT,
-            RECITATION_DEFAULT_REPEAT_COUNT,
-        ).coerceAtLeast(0)
+        return DataStoreManager.observe(KEY_REPEAT_COUNT).coerceAtLeast(0)
     }
 
     @Composable
     fun observeAudioOption(): AudioOption {
-        return DataStoreManager.observe(KEY_AUDIO_OPTION, AudioOption.DEFAULT.value).let {
-            AudioOption.fromValue(it)
-        }
+        return AudioOption.fromValue(DataStoreManager.observe(KEY_AUDIO_OPTION))
     }
 
     @Composable
     fun observeAudioEndBehaviour(): AudioEndBehaviour {
-        return DataStoreManager.observe(KEY_AUDIO_END_BEHAVIOUR, AudioEndBehaviour.DEFAULT.value)
-            .let { AudioEndBehaviour.fromValue(it) }
+        return AudioEndBehaviour.fromValue(DataStoreManager.observe(KEY_AUDIO_END_BEHAVIOUR))
     }
 
     @Composable
     fun observeVerseGroupSize(): Int {
-        return DataStoreManager.observe(
-            KEY_VERSE_GROUP_SIZE,
-            RECITATION_DEFAULT_VERSE_GROUP_SIZE,
-        )
+        return DataStoreManager.observe(KEY_VERSE_GROUP_SIZE)
     }
 }

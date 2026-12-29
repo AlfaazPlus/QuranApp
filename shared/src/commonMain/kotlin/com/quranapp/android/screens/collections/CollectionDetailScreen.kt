@@ -619,7 +619,7 @@ private fun CollectionVerseView(
             modifier = Modifier
                 .background(
                     if (isVersePlaying) colorScheme.primary.alpha(0.2f)
-                    else Color.Transparent
+                    else colorScheme.surfaceContainerLow
                 )
                 .padding(horizontal = 12.dp, vertical = 16.dp)
         ) {

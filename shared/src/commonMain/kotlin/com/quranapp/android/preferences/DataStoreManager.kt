@@ -34,7 +34,7 @@ data class PrefKey<T>(
     val default: T,
 )
 
-class PrefResult(private val map: Map<PrefKey<*>, Any?>) {
+data class PrefResult(private val map: Map<PrefKey<*>, Any?>) {
     @Suppress("UNCHECKED_CAST")
     fun <T> get(key: PrefKey<T>): T {
         return map[key] as T
@@ -141,23 +141,13 @@ object DataStoreManager {
      * background operation must wait for the persisted value.
      */
     fun <T> read(prefKey: PrefKey<T>): T {
-        return read(prefKey.key, prefKey.default)
-    }
-
-    /**
-     * See [read]. This deliberately never performs disk I/O on the calling thread.
-     */
-    fun <T> read(key: Preferences.Key<T>, defaultValue: T): T {
-        return cachedPreferences.value?.get(key) ?: defaultValue
+        return cachedPreferences.value?.get(prefKey.key) ?: prefKey.default
     }
 
     suspend fun <T> readFirst(prefKey: PrefKey<T>): T {
-        return readFirst(prefKey.key, prefKey.default)
-    }
-
-    suspend fun <T> readFirst(key: Preferences.Key<T>, defaultValue: T): T {
         val preferences = preferences.data.first()
-        return preferences[key] ?: defaultValue
+
+        return preferences[prefKey.key] ?: prefKey.default
     }
 
     suspend fun <T> write(prefKey: PrefKey<T>, value: T) {
@@ -207,29 +197,35 @@ object DataStoreManager {
     }
 
     @Composable
-    fun <T> observe(prefKey: PrefKey<T>): T = observe(prefKey.key, prefKey.default)
+    fun <T> observe(prefKey: PrefKey<T>): T {
+        val flow = remember(prefKey.key) { flow(prefKey) }
+        val initialValue = remember(prefKey.key) { read(prefKey) }
+        val value by flow.collectAsStateWithLifecycle(initialValue = initialValue)
+
+        return value
+    }
+
+    fun readMultiple(vararg keys: PrefKey<*>): PrefResult {
+        val current = cachedPreferences.value
+        val map = keys.associateWith { prefKey ->
+            current?.get(prefKey.key) ?: prefKey.default
+        }
+
+        return PrefResult(map)
+    }
 
     @Composable
-    fun <T> observe(
-        key: Preferences.Key<T>,
-        defaultValue: T,
-    ): T {
-        val flow = remember(key) { flow(key, defaultValue) }
-        val initialValue = remember(key) { read(key, defaultValue) }
+    fun observeMultiple(vararg keys: PrefKey<*>): PrefResult {
+        val flow = remember(*keys) { flowMultiple(*keys) }
+        val initialValue = remember(*keys) { readMultiple(*keys) }
         val value by flow.collectAsStateWithLifecycle(initialValue = initialValue)
+
         return value
     }
 
     fun <T> flow(prefKey: PrefKey<T>): Flow<T> {
-        return flow(prefKey.key, prefKey.default)
-    }
-
-    fun <T> flow(
-        key: Preferences.Key<T>,
-        defaultValue: T,
-    ): Flow<T> {
         return dataFlow
-            .map { it[key] ?: defaultValue }
+            .map { it[prefKey.key] ?: prefKey.default }
             .distinctUntilChanged()
     }
 

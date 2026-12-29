@@ -8,6 +8,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
@@ -58,6 +59,7 @@ fun SwitchItem(
             titleStr = title,
             subtitleStr = subtitle,
             modifier = Modifier.weight(1f)
+                .alpha(if (enabled) 1f else 0.5f),
         )
 
         Switch(

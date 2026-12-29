@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -27,43 +28,40 @@ import com.quranapp.android.generated.resources.strLabelThemeDark
 import com.quranapp.android.generated.resources.strLabelThemeLight
 import com.quranapp.android.generated.resources.strMsgThemeDark
 import com.quranapp.android.generated.resources.strMsgThemeDefault
+import com.quranapp.android.generated.resources.theme_amoled
+import com.quranapp.android.generated.resources.theme_amoled_description
 import com.quranapp.android.generated.resources.theme_colors
 import com.quranapp.android.platform.AppThemeMode
 import com.quranapp.android.screens.settings.themeColorItems
 import com.quranapp.android.theme.ThemeUtils
-import com.quranapp.android.theme.observeDarkTheme
-import com.quranapp.android.theme.observeIsDynamicColor
-import com.quranapp.android.theme.observeThemeColor
-import com.quranapp.android.theme.observeThemeMode
+import com.quranapp.android.theme.observeThemeState
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
+private val themeModeItems = listOf(
+    Triple(
+        AppThemeMode.System,
+        Res.string.strLabelSystemDefault,
+        Res.string.strMsgThemeDefault,
+    ),
+    Triple(
+        AppThemeMode.Dark,
+        Res.string.strLabelThemeDark,
+        Res.string.strMsgThemeDark,
+    ),
+    Triple(
+        AppThemeMode.Light,
+        Res.string.strLabelThemeLight,
+        null,
+    ),
+)
+
 @Composable
 fun OnboardingThemePage() {
-    val themeMode = ThemeUtils.observeThemeMode()
-    val isDarkTheme = ThemeUtils.observeDarkTheme()
-    val themeColor = ThemeUtils.observeThemeColor()
-    val isDynamicColor = ThemeUtils.observeIsDynamicColor()
+    val theme = ThemeUtils.observeThemeState()
     val scope = rememberCoroutineScope()
-    val themeItems = themeColorItems()
-
-    val items = listOf(
-        Triple(
-            AppThemeMode.System,
-            Res.string.strLabelSystemDefault,
-            Res.string.strMsgThemeDefault,
-        ),
-        Triple(
-            AppThemeMode.Dark,
-            Res.string.strLabelThemeDark,
-            Res.string.strMsgThemeDark,
-        ),
-        Triple(
-            AppThemeMode.Light,
-            Res.string.strLabelThemeLight,
-            null,
-        ),
-    )
+    val themeItems = remember { themeColorItems() }
+    val themeItemRows = remember(themeItems) { themeItems.chunked(3) }
 
     val scrollState = rememberScrollState()
     val dynamicColorSupported = ThemeUtils.isDynamicColorSupported()
@@ -77,11 +75,11 @@ fun OnboardingThemePage() {
                 .verticalScroll(scrollState)
                 .padding(8.dp),
         ) {
-            items.forEach { [mode, title, description] ->
+            themeModeItems.forEach { (mode, title, description) ->
                 RadioItem(
                     title = title,
                     subtitle = description,
-                    selected = themeMode == mode,
+                    selected = theme.themeMode == mode,
                     onClick = {
                         scope.launch {
                             ThemeUtils.setThemeMode(mode)
@@ -98,7 +96,7 @@ fun OnboardingThemePage() {
                     SwitchItem(
                         title = Res.string.dynamic_color,
                         subtitle = Res.string.dynamic_color_description,
-                        checked = isDynamicColor,
+                        checked = theme.isDynamicColor,
                     ) {
                         scope.launch {
                             ThemeUtils.setDynamicColor(it)
@@ -106,10 +104,21 @@ fun OnboardingThemePage() {
                     }
                 }
 
-                if (!dynamicColorSupported || !isDynamicColor) {
+                SwitchItem(
+                    title = Res.string.theme_amoled,
+                    subtitle = Res.string.theme_amoled_description,
+                    checked = theme.isAmoled,
+                    enabled = theme.isDarkTheme,
+                ) {
+                    scope.launch {
+                        ThemeUtils.setAmoled(it)
+                    }
+                }
+
+                if (!dynamicColorSupported || !theme.isDynamicColor) {
                     ListItemCategoryLabel(title = stringResource(Res.string.theme_colors))
 
-                    themeItems.chunked(3).forEach { rowItems ->
+                    themeItemRows.forEach { rowItems ->
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -120,8 +129,8 @@ fun OnboardingThemePage() {
                                 Box(modifier = Modifier.weight(1f)) {
                                     SettingsThemeItem(
                                         themeItem = item,
-                                        isDarkTheme = isDarkTheme,
-                                        currentThemeColor = themeColor,
+                                        isDarkTheme = theme.isDarkTheme,
+                                        currentThemeColor = theme.themeColor,
                                     ) {
                                         scope.launch {
                                             ThemeUtils.setThemeColor(it)

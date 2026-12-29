@@ -14,7 +14,7 @@ import com.quranapp.android.platform.installAndroidFileSystem
 import com.quranapp.android.platform.installAndroidPlatform
 import com.quranapp.android.preferences.DataStoreManager
 import com.quranapp.android.preferences.migrateLegacySharedPreferencesIfNeeded
-import com.quranapp.android.preferences.repairStoredReaderPreferencesIfNeeded
+import com.quranapp.android.preferences.repairStoredPreferencesIfNeeded
 import com.quranapp.android.search.SearchIndexScheduler
 import com.quranapp.android.theme.ThemeUtils
 import com.quranapp.android.utils.app.DownloadSourceUtils
@@ -79,7 +79,7 @@ class QuranApp : Application() {
 
             DatabaseProvider.initialize(builders)
             migrateLegacySharedPreferencesIfNeeded(this@QuranApp)
-            repairStoredReaderPreferencesIfNeeded()
+            repairStoredPreferencesIfNeeded()
 
             // Migrations
             RecitationModelManager.migrateLegacyData()

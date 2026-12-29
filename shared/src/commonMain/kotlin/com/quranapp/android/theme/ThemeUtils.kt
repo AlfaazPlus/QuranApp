@@ -1,6 +1,7 @@
 package com.quranapp.android.theme
 
 import androidx.compose.material3.ColorScheme
+import androidx.compose.ui.graphics.Color
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.quranapp.android.generated.resources.Res
@@ -12,7 +13,6 @@ import com.quranapp.android.platform.Platform
 import com.quranapp.android.preferences.DataStoreManager
 import com.quranapp.android.preferences.PrefKey
 import com.quranapp.android.theme.colors.BaseColors
-import com.quranapp.android.theme.colors.ThemeAmoledColors
 import com.quranapp.android.theme.colors.ThemeBlueColors
 import com.quranapp.android.theme.colors.ThemeDefaultColors
 import com.quranapp.android.theme.colors.ThemeMonoColors
@@ -31,17 +31,20 @@ object ThemeUtils {
     val KEY_THEME_COLOR = PrefKey(stringPreferencesKey("v2.theme_color"), THEME_COLOR_DEFAULT)
     val KEY_THEME_DYNAMIC_COLOR =
         PrefKey(booleanPreferencesKey("v2.theme_dynamic_color"), DEFAULT_DYNAMIC_COLOR)
+    val KEY_THEME_AMOLED =
+        PrefKey(booleanPreferencesKey("v2.theme_amoled"), DEFAULT_AMOLED)
 
     const val THEME_COLOR_DEFAULT = "default"
     const val THEME_COLOR_BLUE = "blue"
     const val THEME_COLOR_RED = "red"
     const val THEME_COLOR_PURPLE = "purple"
     const val THEME_COLOR_MONO = "mono"
-    const val THEME_COLOR_AMOLED = "amoled"
     const val THEME_COLOR_VIOLET = "violet"
     const val THEME_COLOR_YELLOW = "yellow"
+    const val LEGACY_THEME_COLOR_AMOLED = "amoled"
 
     const val DEFAULT_DYNAMIC_COLOR = false
+    const val DEFAULT_AMOLED = false
 
     fun resolveThemeModeLabel(themeMode: AppThemeMode): StringResource {
         return when (themeMode) {
@@ -71,14 +74,21 @@ object ThemeUtils {
         return DataStoreManager.read(KEY_THEME_DYNAMIC_COLOR)
     }
 
+    fun getAmoled(): Boolean {
+        return DataStoreManager.read(KEY_THEME_AMOLED)
+    }
+
     fun isDynamicColorSupported(): Boolean =
         Platform.environment.isDynamicColorSupported
 
-    fun isDarkTheme(): Boolean {
-        return when (getThemeMode()) {
+    fun isDarkTheme(
+        themeMode: AppThemeMode = getThemeMode(),
+        systemDark: Boolean = Platform.environment.isDarkTheme,
+    ): Boolean {
+        return when (themeMode) {
             AppThemeMode.Light -> false
             AppThemeMode.Dark -> true
-            AppThemeMode.System -> Platform.environment.isDarkTheme
+            AppThemeMode.System -> systemDark
         }
     }
 
@@ -88,6 +98,19 @@ object ThemeUtils {
 
     suspend fun setDynamicColor(isDynamicColor: Boolean) {
         DataStoreManager.write(KEY_THEME_DYNAMIC_COLOR, isDynamicColor)
+    }
+
+    suspend fun setAmoled(isAmoled: Boolean) {
+        DataStoreManager.write(KEY_THEME_AMOLED, isAmoled)
+    }
+
+    suspend fun repairStoredPreferencesIfNeeded() {
+        if (getThemeColor() == LEGACY_THEME_COLOR_AMOLED) {
+            DataStoreManager.edit {
+                this[KEY_THEME_AMOLED.key] = true
+                this[KEY_THEME_COLOR.key] = THEME_COLOR_DEFAULT
+            }
+        }
     }
 
     fun widgetAppearancePreferencesFlow(): Flow<Triple<String, String, Boolean>> {
@@ -106,7 +129,6 @@ object ThemeUtils {
             THEME_COLOR_RED -> ThemeRedColors()
             THEME_COLOR_PURPLE -> ThemePurpleColors()
             THEME_COLOR_MONO -> ThemeMonoColors()
-            THEME_COLOR_AMOLED -> ThemeAmoledColors()
             THEME_COLOR_VIOLET -> ThemeVioletColors()
             THEME_COLOR_YELLOW -> ThemeYellowColors()
             else -> ThemeDefaultColors()
@@ -115,17 +137,45 @@ object ThemeUtils {
         return if (isDarkTheme) preferredColor.darkColors() else preferredColor.lightColors()
     }
 
+    private fun applyAmoled(
+        scheme: ColorScheme,
+        isDarkTheme: Boolean,
+        isAmoled: Boolean,
+    ): ColorScheme {
+        return if (isDarkTheme && isAmoled) {
+            scheme.copy(
+                background = Color.Black,
+                surface = Color.Black,
+                surfaceVariant = Color(0xFF141414),
+                surfaceDim = Color.Black,
+                surfaceBright = Color(0xFF1A1A1A),
+                surfaceTint = Color.Black,
+                surfaceContainerLowest = Color.Black,
+                surfaceContainerLow = Color.Black,
+                surfaceContainer = Color(0xFF0A0A0A),
+                surfaceContainerHigh = Color(0xFF121212),
+                surfaceContainerHighest = Color(0xFF1A1A1A),
+            )
+        } else {
+            scheme
+        }
+    }
+
     fun resolveColorScheme(
         isDark: Boolean? = null,
         themeColor: String = getThemeColor(),
         isDynamicColor: Boolean = getDynamicColor(),
+        isAmoled: Boolean = getAmoled(),
+        dynamicScheme: ColorScheme? = null,
     ): ColorScheme {
         val dark = isDark ?: isDarkTheme()
 
-        if (isDynamicColor && isDynamicColorSupported()) {
-            platformDynamicColorScheme(dark)?.let { return it }
+        val scheme = if (isDynamicColor && isDynamicColorSupported()) {
+            dynamicScheme ?: platformDynamicColorScheme(dark) ?: palette(dark, themeColor)
+        } else {
+            palette(dark, themeColor)
         }
 
-        return palette(dark, themeColor)
+        return applyAmoled(scheme, dark, isAmoled)
     }
 }
