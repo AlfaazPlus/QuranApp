@@ -96,7 +96,8 @@ fun ReaderLayoutPageMode(
 
     val sessionLayout = mushafSession.layout
     val pageCount = mushafSession.pageCount
-    val ruledPageDecoration = mushafSession.layout.scriptCode.mushafShowsRuledPageDecoration()
+    val hafizi = sessionLayout.scriptCode == "dk_indopak" && sessionLayout.variant == "indopak_15"
+    val ruledPageDecoration = !hafizi && sessionLayout.scriptCode.mushafShowsRuledPageDecoration()
 
     val pagerState = rememberPagerState(
         initialPage = mushafSession.currentPageNo?.let { it - 1 } ?: 0,
@@ -270,6 +271,7 @@ fun ReaderLayoutPageMode(
                         item = item,
                         contentWidth = contentWidth,
                         ruledPageDecoration = ruledPageDecoration,
+                        hafizi = hafizi,
                         nestedScrollConnection = nestedScrollConnection,
                         targetVerse = verseTarget?.takeIf { it.second == pageNo }?.first,
                         verseAnchor = verseAnchor,
@@ -296,6 +298,7 @@ private fun PageModePage(
     item: QuranPageItem?,
     contentWidth: Dp,
     ruledPageDecoration: Boolean,
+    hafizi: Boolean,
     nestedScrollConnection: NestedScrollConnection?,
     targetVerse: ChapterVersePair?,
     verseAnchor: VerseScrollAnchor,
@@ -428,6 +431,7 @@ private fun PageModePage(
                                         Box(
                                             modifier = Modifier
                                                 .fillMaxWidth()
+                                                .then(if (hafizi) Modifier.padding(vertical = 6.dp) else Modifier)
                                                 .then(
                                                     if (showLineRuleBelow) {
                                                         Modifier.mushafHorizontalRuleBelow(
