@@ -105,13 +105,58 @@ private fun Extra(label: String, onClick: () -> Unit) = OutlinedButton(onClick, 
 
 /** Topics open in place: the lessons sit inside their own topic card, numbered, with what is done and where to continue. */
 @Composable
-internal fun ExtrasPage(tools: @Composable RowScope.() -> Unit, open: (String) -> Unit) {
-    var selected by rememberSaveable { mutableStateOf<String?>(null) }
+internal fun ExtrasPage(progress: CourseProgress, tools: @Composable RowScope.() -> Unit, open: (String) -> Unit) {
+    var selected by rememberSaveable { mutableStateOf(QaidaPath.extras.firstOrNull { stage -> stage.lessons.any { it.id == progress.openLesson } }?.id) }
+    val bn = LocalBangla.current
     LearnList(say("Extra lessons", "বাড়তি পাঠ"), tools) {
-        for (stage in QaidaPath.extras) {
-            item(stage.id) { ActionCard(stage.title.now(), stage.summary.now()) { selected = if (selected == stage.id) null else stage.id } }
-            if (selected == stage.id) items(stage.lessons, key = { it.id }) { lesson ->
-                ActionCard(lesson.title.now(), lesson.goal.now()) { open("extra:${lesson.id}") }
+        item("intro") {
+            Text(say("Pick a topic to see its lessons. Open them in any order.", "একটি বিষয় বেছে তার পাঠগুলো দেখুন। যেকোনো ক্রমে খুলতে পারেন।"), style = typography.bodyLarge, color = colorScheme.onSurfaceVariant)
+        }
+        items(QaidaPath.extras, key = { it.id }) { stage ->
+            val expanded = selected == stage.id
+            val total = stage.lessons.size
+            val done = stage.lessons.count { it.id in progress.done }
+            val state = if (expanded) say("Open", "খোলা") else say("Closed", "বন্ধ")
+            // In a list the Arabic stays near the size of the words around it, whatever the reading size is.
+            CompositionLocalProvider(LocalArabicScale provides minOf(LocalArabicScale.current, 1f)) {
+                Panel(border = if (expanded) colorScheme.primary.copy(alpha = 0.6f) else null) {
+                    Surface({ selected = if (expanded) null else stage.id }, Modifier.semantics { stateDescription = state }, color = colorScheme.surface) {
+                        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Prose(stage.title.now(), style = typography.titleMedium)
+                                Prose(stage.summary.now(), style = typography.bodyMedium, color = colorScheme.onSurfaceVariant)
+                                Text(
+                                    when {
+                                        done == total -> say("All $total finished", "${number(total, true)}টিই শেষ")
+                                        done > 0 -> say("$done of $total finished", "${number(total, true)}টির মধ্যে ${number(done, true)}টি শেষ")
+                                        total == 1 -> say("1 lesson", "১টি পাঠ")
+                                        else -> say("$total lessons", "${number(total, true)}টি পাঠ")
+                                    },
+                                    style = typography.labelMedium, color = if (done > 0) colorScheme.primary else colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            Chevron(Modifier.rotate(if (expanded) 90f else 0f))
+                        }
+                    }
+                    AnimatedVisibility(expanded) {
+                        Column {
+                            stage.lessons.forEachIndexed { i, lesson ->
+                                val here = lesson.id == progress.openLesson
+                                HorizontalDivider(color = colorScheme.outlineVariant.copy(alpha = 0.45f))
+                                Surface({ open("extra:${lesson.id}") }, color = if (here) colorScheme.primary.copy(alpha = 0.10f) else colorScheme.surface) {
+                                    Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                        Badge(lesson.id in progress.done, number(i + 1, bn))
+                                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                            Prose(lesson.title.now(), style = typography.titleSmall)
+                                            Prose(lesson.goal.now(), style = typography.bodyMedium, color = colorScheme.onSurfaceVariant)
+                                        }
+                                        if (here) Text(say("Continue", "চালিয়ে যান"), style = typography.labelMedium, color = colorScheme.primary)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

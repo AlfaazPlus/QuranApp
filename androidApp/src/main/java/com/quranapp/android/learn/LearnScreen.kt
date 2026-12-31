@@ -85,7 +85,7 @@ fun LearnScreen(progress: CourseProgress, start: String = "home", bn: Boolean = 
                             }
                         }
                     }
-                    "extras" -> ExtrasPage(tools) { page = it }
+                    "extras" -> ExtrasPage(progress, tools) { page = it }
                     "review" -> {
                         val keys = remember { review.filter { it in Course.review } }
                         val steps = remember { keys.map(Course.review::getValue) }
