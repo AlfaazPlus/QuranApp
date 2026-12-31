@@ -1,5 +1,9 @@
 package com.quranapp.android.screens.settings
 
+import com.quranapp.android.navigation.AppRoute
+import com.quranapp.android.generated.resources.ic_ask_ai
+import com.quranapp.android.generated.resources.aiSettingsSubtitle
+import com.quranapp.android.generated.resources.aiSettings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -149,6 +153,19 @@ fun SettingsMainScreen(
                     icon = Res.drawable.dr_icon_theme,
                     showBadge = badgeState.shouldShow(FeatureNode.APPEARANCE),
                 ) { navController.navigate(SettingRoutes.APPEARANCE) }
+
+                SettingsItem(
+                    title = Res.string.aiSettings,
+                    subtitle = Res.string.aiSettingsSubtitle,
+                    icon = Res.drawable.ic_ask_ai,
+                ) {
+                    Platform.navigator.navigate(
+                        AppRoute.Screen(
+                            screen = "com.quranapp.android.activities.ActivityStudy",
+                            extras = mapOf("com.quranapp.android.study.SETTINGS" to true),
+                        ),
+                    )
+                }
 
                 SettingsItem(
                     title = Res.string.strTitleVOTD,

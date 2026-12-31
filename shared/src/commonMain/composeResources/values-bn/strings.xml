@@ -543,4 +543,5 @@
     <string name="startHomeTab">চালু করার সময় শুরুর ট্যাব</string>
     <string name="learn_to_read">কুরআন পড়তে শিখুন</string>
     <string name="learn_to_read_subtitle">আরবি হরফ, ঘুন্না ও প্রাথমিক ব্যাকরণ</string>
+    <string name="label_study_sources">আয়াত অধ্যয়ন</string>
 </resources>
