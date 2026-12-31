@@ -25,7 +25,8 @@ import com.quranapp.android.generated.resources.dr_icon_footnote
 import com.quranapp.android.generated.resources.dr_icon_report_problem
 import com.quranapp.android.generated.resources.dr_icon_share
 import com.quranapp.android.generated.resources.ic_book_copy
-import com.quranapp.android.generated.resources.ic_check
+import com.alfaazplus.peacedesign.resources.Res as PeaceRes
+import com.alfaazplus.peacedesign.resources.ic_check
 import com.quranapp.android.generated.resources.ic_image
 import com.quranapp.android.generated.resources.ic_library
 import com.quranapp.android.generated.resources.noFootnotesForThisVerse
@@ -191,7 +192,7 @@ private fun VerseOptionsMenuContent(
 
                         if (isInCollection) {
                             Icon(
-                                painter = painterResource(Res.drawable.ic_check),
+                                painter = painterResource(PeaceRes.drawable.ic_check),
                                 contentDescription = null,
                                 tint = itemColor,
                             )

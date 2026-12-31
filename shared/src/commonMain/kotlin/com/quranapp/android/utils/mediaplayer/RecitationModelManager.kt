@@ -184,7 +184,10 @@ object RecitationModelManager {
                 val model = JsonHelper.json.decodeFromString<AvailableRecitationsModel>(
                     AppFiles.readText(file)
                 )
-                AvailableRecitationsModel(reciters = model.reciters.sortedBy { it.reciter })
+                AvailableRecitationsModel(
+                    metaSchema = model.metaSchema,
+                    reciters = model.reciters.sortedBy { it.reciter },
+                )
             } catch (e: Exception) {
                 Logger.saveError(e, "RecitationManager.loadQuranFromLocal")
                 null

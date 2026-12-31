@@ -46,7 +46,8 @@ import com.quranapp.android.generated.resources.collection_name_hint
 import com.quranapp.android.generated.resources.create
 import com.quranapp.android.generated.resources.create_collection
 import com.quranapp.android.generated.resources.description
-import com.quranapp.android.generated.resources.ic_check
+import com.alfaazplus.peacedesign.resources.Res as PeaceRes
+import com.alfaazplus.peacedesign.resources.ic_check
 import com.quranapp.android.generated.resources.select_color
 import com.quranapp.android.generated.resources.select_icon
 import com.quranapp.android.generated.resources.strLabelCancel
@@ -333,7 +334,7 @@ private fun ColorSelector(
                         ) {
                             if (selectedColor == colorHex) {
                                 Icon(
-                                    painter = painterResource(Res.drawable.ic_check),
+                                    painter = painterResource(PeaceRes.drawable.ic_check),
                                     contentDescription = null,
                                     tint = Color.White,
                                 )

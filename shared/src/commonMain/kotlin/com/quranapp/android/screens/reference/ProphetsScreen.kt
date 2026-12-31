@@ -51,7 +51,8 @@ import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.alphabetically
 import com.quranapp.android.generated.resources.chronological
 import com.quranapp.android.generated.resources.dr_icon_sort
-import com.quranapp.android.generated.resources.ic_check
+import com.alfaazplus.peacedesign.resources.Res as PeaceRes
+import com.alfaazplus.peacedesign.resources.ic_check
 import com.quranapp.android.generated.resources.sortBy
 import com.quranapp.android.generated.resources.strHintSearchProphet
 import com.quranapp.android.generated.resources.strMsgReferenceFoundPlaces
@@ -182,7 +183,7 @@ fun ProphetsScreen() {
             1 to stringResource(Res.string.chronological),
         )
 
-        options.map { (mode, label) ->
+        options.map { [mode, label] ->
             val selected = sortMode == mode
 
             BottomSheetMenuItem(
@@ -197,7 +198,7 @@ fun ProphetsScreen() {
                     )
                     if (selected) {
                         Icon(
-                            painter = painterResource(Res.drawable.ic_check),
+                            painter = painterResource(PeaceRes.drawable.ic_check),
                             contentDescription = null,
                             tint = contentColor,
                         )

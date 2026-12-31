@@ -3,6 +3,7 @@ package com.quranapp.android.viewmodel
 import com.alfaazplus.peacedesign.device.localIoParallelism
 
 import androidx.lifecycle.viewModelScope
+import com.quranapp.android.api.models.recitation2.RecitationMetaSchema
 import com.quranapp.android.api.models.recitation2.RecitationModelBase
 import com.quranapp.android.api.models.recitation2.RecitationQuranModel
 import com.quranapp.android.api.models.recitation2.RecitationTranslationModel
@@ -138,6 +139,7 @@ data class RecitationChapterSheetData(
 data class RecitationDownloadUiState(
     val isLoading: Boolean = true,
     val quranReciters: List<RecitationQuranModel> = emptyList(),
+    val quranMetaSchema: Map<String, RecitationMetaSchema> = emptyMap(),
     val translationReciters: List<RecitationTranslationModel> = emptyList(),
     val error: DataLoadError? = null,
     val downloadStates: Map<String, RecitationBatchDownloadState> = emptyMap(),
@@ -302,6 +304,7 @@ class RecitationDownloadViewModel() : AppViewModel() {
                 it.copy(
                     isLoading = false,
                     quranReciters = qList,
+                    quranMetaSchema = quran?.metaSchema.orEmpty(),
                     translationReciters = tList,
                     error = if (qList.isEmpty() && tList.isEmpty()) DataLoadError.Failed else null,
                 )

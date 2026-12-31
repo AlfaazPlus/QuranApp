@@ -21,7 +21,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.generated.resources.Res
-import com.quranapp.android.generated.resources.ic_check
+import com.alfaazplus.peacedesign.resources.Res as PeaceRes
+import com.alfaazplus.peacedesign.resources.ic_check
 import com.quranapp.android.theme.alpha
 import com.alfaazplus.peacedesign.theme.colors.BaseColors
 import org.jetbrains.compose.resources.StringResource
@@ -76,7 +77,7 @@ fun SettingsThemeItem(
         ) {
             if (isSelected) {
                 Icon(
-                    painter = painterResource(Res.drawable.ic_check),
+                    painter = painterResource(PeaceRes.drawable.ic_check),
                     contentDescription = null,
                     tint = colorScheme.onPrimary,
                     modifier = Modifier.size(16.dp),

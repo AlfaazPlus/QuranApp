@@ -121,6 +121,8 @@ import com.quranapp.android.viewmodel.RecitationDownloadEvent
 import com.quranapp.android.viewmodel.RecitationDownloadUiEvent
 import com.quranapp.android.viewmodel.RecitationDownloadViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.painterResource
@@ -169,14 +171,47 @@ fun RecitationDownloadScreen() {
         }
     }
 
+    val appLocale = LocalAppLocale.current
     var searchQuery by remember { mutableStateOf("") }
 
-    val filteredQuranReciters = remember(uiState.quranReciters, searchQuery) {
+    val quranSubtitles = remember(uiState.quranReciters, uiState.quranMetaSchema, appLocale) {
+        HashMap<String, String?>(uiState.quranReciters.size).apply {
+            for (reciter in uiState.quranReciters) {
+                put(reciter.id, reciter.getSubtitle(uiState.quranMetaSchema))
+            }
+        }
+    }
+
+    val quranNames = remember(uiState.quranReciters, appLocale) {
+        HashMap<String, String>(uiState.quranReciters.size).apply {
+            for (reciter in uiState.quranReciters) {
+                put(reciter.id, reciter.getReciterName())
+            }
+        }
+    }
+
+    val translationNames = remember(uiState.translationReciters, appLocale) {
+        HashMap<String, String>(uiState.translationReciters.size).apply {
+            for (reciter in uiState.translationReciters) {
+                put(reciter.id, reciter.getReciterName())
+            }
+        }
+    }
+
+    val busyDownloadKey = remember(uiState.downloadStates) {
+        uiState.downloadStates.entries
+            .firstOrNull { it.value.hasActiveWork }
+            ?.key
+    }
+
+    val filteredQuranReciters = remember(uiState.quranReciters, uiState.quranMetaSchema, searchQuery) {
         val query = searchQuery.trim()
         if (query.isEmpty()) {
             uiState.quranReciters
         } else {
-            uiState.quranReciters.filter { reciter -> reciter.matchesSearch(query) }
+            uiState.quranReciters.filter { reciter ->
+                reciter.matchesSearch(query, uiState.quranMetaSchema)
+            }
         }
     }
 
@@ -225,12 +260,13 @@ fun RecitationDownloadScreen() {
 
                 else -> RecitationDownloadContent(
                     quranReciters = filteredQuranReciters,
+                    quranNames = quranNames,
+                    quranSubtitles = quranSubtitles,
                     translationReciters = filteredTranslationReciters,
+                    translationNames = translationNames,
                     isSearchActive = searchQuery.isNotBlank(),
                     downloadStates = uiState.downloadStates,
-                    busyDownloadKey = uiState.downloadStates.entries
-                        .firstOrNull { it.value.hasActiveWork }
-                        ?.key,
+                    busyDownloadKey = busyDownloadKey,
                     onDownloadRequested = { kind, id, name ->
                         pendingDialog = RecitationPendingDialog.ConfirmDownload(kind, id, name)
                     },
@@ -416,10 +452,25 @@ fun RecitationDownloadScreen() {
     }
 }
 
+private val EMPTY_DOWNLOAD_STATE = RecitationBatchDownloadState(
+    downloadedCount = 0,
+    inProgressCount = 0,
+)
+
+private val DOWNLOAD_TABS = listOf(
+    Res.string.strTitleQuran,
+    Res.string.labelTranslation,
+)
+
+private val ALL_CHAPTER_NOS = QuranMeta.chapterRange.toList()
+
 @Composable
 private fun RecitationDownloadContent(
     quranReciters: List<RecitationQuranModel>,
+    quranNames: Map<String, String>,
+    quranSubtitles: Map<String, String?>,
     translationReciters: List<RecitationTranslationModel>,
+    translationNames: Map<String, String>,
     isSearchActive: Boolean,
     downloadStates: Map<String, RecitationBatchDownloadState>,
     busyDownloadKey: String?,
@@ -428,13 +479,9 @@ private fun RecitationDownloadContent(
     onUpdateRequested: (RecitationAudioKind, String, String) -> Unit,
     onOpenChapterSheet: (RecitationAudioKind, String, String) -> Unit,
 ) {
-    val tabs = listOf(
-        Res.string.strTitleQuran,
-        Res.string.labelTranslation,
-    )
     val pagerState = rememberPagerState(
         initialPage = 0,
-        pageCount = { tabs.size },
+        pageCount = { DOWNLOAD_TABS.size },
     )
     val scope = rememberCoroutineScope()
 
@@ -443,7 +490,7 @@ private fun RecitationDownloadContent(
             selectedTabIndex = pagerState.currentPage,
             containerColor = colorScheme.surfaceContainer,
         ) {
-            tabs.forEachIndexed { index, titleRes ->
+            DOWNLOAD_TABS.forEachIndexed { index, titleRes ->
                 Tab(
                     selected = pagerState.currentPage == index,
                     onClick = {
@@ -466,8 +513,9 @@ private fun RecitationDownloadContent(
             when (page) {
                 0 -> ReciterList(
                     reciters = quranReciters,
+                    nameById = quranNames,
                     audioKind = RecitationAudioKind.QURAN,
-                    getSubtitle = { it.getSubtitle() },
+                    getSubtitle = { quranSubtitles[it.id] },
                     downloadStates = downloadStates,
                     busyDownloadKey = busyDownloadKey,
                     onDownload = { id, name ->
@@ -486,6 +534,7 @@ private fun RecitationDownloadContent(
 
                 else -> TranslationReciterDownloadList(
                     reciters = translationReciters,
+                    nameById = translationNames,
                     isSearchActive = isSearchActive,
                     downloadStates = downloadStates,
                     busyDownloadKey = busyDownloadKey,
@@ -510,6 +559,7 @@ private fun RecitationDownloadContent(
 @Composable
 private fun <T : RecitationModelBase> ReciterList(
     reciters: List<T>,
+    nameById: Map<String, String>,
     audioKind: RecitationAudioKind,
     getSubtitle: (T) -> String?,
     downloadStates: Map<String, RecitationBatchDownloadState>,
@@ -519,8 +569,6 @@ private fun <T : RecitationModelBase> ReciterList(
     onUpdate: (String, String) -> Unit,
     onOpenChapterSheet: (String, String) -> Unit,
 ) {
-    val appLocale = LocalAppLocale.current
-
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 48.dp),
@@ -537,32 +585,22 @@ private fun <T : RecitationModelBase> ReciterList(
 
         items(reciters, key = { it.id }, contentType = { "reciter" }) { reciter ->
             val key = RecitationDownloadViewModel.stateKey(audioKind, reciter.id)
-            val subtitle = remember(reciter, appLocale) { getSubtitle(reciter) }
-            val state = downloadStates[key] ?: RecitationBatchDownloadState(
-                downloadedCount = 0,
-                inProgressCount = 0,
-            )
+            val title = nameById[reciter.id] ?: reciter.reciter
+            val subtitle = getSubtitle(reciter)
+            val state = downloadStates[key] ?: EMPTY_DOWNLOAD_STATE
             val downloadBlockedByOther =
                 busyDownloadKey != null && busyDownloadKey != key
 
             ReciterDownloadCardContainer {
                 ReciterDownloadCard(
-                    title = reciter.getReciterName(),
+                    title = title,
                     subtitle = subtitle,
                     state = state,
                     downloadBlockedByOther = downloadBlockedByOther,
-                    onOpenChapters = {
-                        onOpenChapterSheet(reciter.id, reciter.getReciterName())
-                    },
-                    onDownload = {
-                        onDownload(reciter.id, reciter.getReciterName())
-                    },
-                    onCancel = {
-                        onCancel(reciter.id, reciter.getReciterName())
-                    },
-                    onUpdate = {
-                        onUpdate(reciter.id, reciter.getReciterName())
-                    },
+                    onOpenChapters = { onOpenChapterSheet(reciter.id, title) },
+                    onDownload = { onDownload(reciter.id, title) },
+                    onCancel = { onCancel(reciter.id, title) },
+                    onUpdate = { onUpdate(reciter.id, title) },
                 )
             }
         }
@@ -572,6 +610,7 @@ private fun <T : RecitationModelBase> ReciterList(
 @Composable
 private fun TranslationReciterDownloadList(
     reciters: List<RecitationTranslationModel>,
+    nameById: Map<String, String>,
     isSearchActive: Boolean,
     downloadStates: Map<String, RecitationBatchDownloadState>,
     busyDownloadKey: String?,
@@ -581,12 +620,6 @@ private fun TranslationReciterDownloadList(
     onOpenChapterSheet: (String, String) -> Unit,
 ) {
     var expandedLangCodes by remember { mutableStateOf<Set<String>>(emptySet()) }
-    val emptyDownloadState = remember {
-        RecitationBatchDownloadState(
-            downloadedCount = 0,
-            inProgressCount = 0,
-        )
-    }
     val groupedReciters = remember(reciters) {
         reciters.groupBy { it.langCode }.entries.toList()
     }
@@ -605,7 +638,11 @@ private fun TranslationReciterDownloadList(
             }
         }
 
-        items(groupedReciters, key = { it.key }) { (langCode, groupReciters) ->
+        items(
+            groupedReciters,
+            key = { it.key },
+            contentType = { "translation_lang_group" },
+        ) { (langCode, groupReciters) ->
             val isExpanded = isSearchActive || langCode in expandedLangCodes
             val langName = groupReciters.firstOrNull()?.langName ?: langCode
             val chevronRotation by animateFloatAsState(
@@ -692,27 +729,20 @@ private fun TranslationReciterDownloadList(
                                     RecitationAudioKind.TRANSLATION,
                                     reciter.id,
                                 )
-                                val state = downloadStates[key] ?: emptyDownloadState
+                                val state = downloadStates[key] ?: EMPTY_DOWNLOAD_STATE
+                                val title = nameById[reciter.id] ?: reciter.reciter
                                 val downloadBlockedByOther =
                                     busyDownloadKey != null && busyDownloadKey != key
 
                                 ReciterDownloadCard(
-                                    title = reciter.getReciterName(),
+                                    title = title,
                                     subtitle = reciter.book?.takeIf { it.isNotEmpty() },
                                     state = state,
                                     downloadBlockedByOther = downloadBlockedByOther,
-                                    onOpenChapters = {
-                                        onOpenChapterSheet(reciter.id, reciter.getReciterName())
-                                    },
-                                    onDownload = {
-                                        onDownload(reciter.id, reciter.getReciterName())
-                                    },
-                                    onCancel = {
-                                        onCancel(reciter.id, reciter.getReciterName())
-                                    },
-                                    onUpdate = {
-                                        onUpdate(reciter.id, reciter.getReciterName())
-                                    },
+                                    onOpenChapters = { onOpenChapterSheet(reciter.id, title) },
+                                    onDownload = { onDownload(reciter.id, title) },
+                                    onCancel = { onCancel(reciter.id, title) },
+                                    onUpdate = { onUpdate(reciter.id, title) },
                                 )
 
                                 if (index < groupReciters.lastIndex) {
@@ -925,6 +955,12 @@ private fun ReciterDownloadCard(
         }
 
         if (hasActive || (!isComplete && state.downloadedCount > 0)) {
+            val primaryColor = colorScheme.primary
+            val tertiaryColor = colorScheme.tertiary
+            val progressBrush = remember(primaryColor, tertiaryColor) {
+                Brush.horizontalGradient(colors = listOf(primaryColor, tertiaryColor))
+            }
+
             Spacer(modifier = Modifier.height(10.dp))
 
             Box(
@@ -939,14 +975,7 @@ private fun ReciterDownloadCard(
                         .fillMaxHeight()
                         .fillMaxWidth(progress)
                         .clip(CircleShape)
-                        .background(
-                            brush = Brush.horizontalGradient(
-                                colors = listOf(
-                                    colorScheme.primary,
-                                    colorScheme.tertiary
-                                )
-                            )
-                        )
+                        .background(brush = progressBrush)
                 )
             }
         }
@@ -969,11 +998,12 @@ private fun ChapterDownloadsSheet(
     val activeChapters = sheet.activeChapters
 
     val downloadStates = uiState.downloadStates
-    val busyDownloadKey = uiState.downloadStates.entries
-        .firstOrNull { it.value.hasActiveWork }
-        ?.key
+    val busyDownloadKey = remember(downloadStates) {
+        downloadStates.entries
+            .firstOrNull { it.value.hasActiveWork }
+            ?.key
+    }
 
-    val progressMap by RecitationDownloadProgressBus.state.collectAsState()
     val sheetKey = RecitationDownloadViewModel.stateKey(selected.kind, selected.id)
     val reciterState = downloadStates[sheetKey]
     val reciterWorkActive = reciterState?.hasActiveWork == true
@@ -981,21 +1011,19 @@ private fun ChapterDownloadsSheet(
 
     val chapterNames by produceState<Map<Int, String>?>(null, selected.id) {
         value = withContext(Dispatchers.IO) {
-            DatabaseProvider.getQuranRepository().getChapterNames(
-                QuranMeta.chapterRange.toList(),
-            )
+            DatabaseProvider.getQuranRepository().getChapterNames(ALL_CHAPTER_NOS)
         }
     }
 
     val repository = remember { DatabaseProvider.getQuranRepository() }
     var searchQuery by remember { mutableStateOf("") }
-    var filteredChapters by remember { mutableStateOf(QuranMeta.chapterRange.toList()) }
+    var filteredChapters by remember { mutableStateOf(ALL_CHAPTER_NOS) }
 
     LaunchedEffect(searchQuery, chapterNames) {
         val query = searchQuery.trim().lowercase()
 
         if (query.isBlank()) {
-            filteredChapters = QuranMeta.chapterRange.toList()
+            filteredChapters = ALL_CHAPTER_NOS
             return@LaunchedEffect
         }
 
@@ -1012,6 +1040,12 @@ private fun ChapterDownloadsSheet(
         }
 
         filteredChapters = finalSurahNos
+    }
+
+    val primaryColor = colorScheme.primary
+    val tertiaryColor = colorScheme.tertiary
+    val progressBrush = remember(primaryColor, tertiaryColor) {
+        Brush.horizontalGradient(colors = listOf(primaryColor, tertiaryColor))
     }
 
     BottomSheet(
@@ -1052,12 +1086,16 @@ private fun ChapterDownloadsSheet(
             items(
                 items = filteredChapters,
                 key = { it },
+                contentType = { "chapter_download_row" },
             ) { chapterNo ->
                 val busKey = RecitationDownloadProgressBus.key(selected.id, chapterNo)
-                val progress = progressMap[busKey]
+                val progressFlow = remember(busKey) {
+                    RecitationDownloadProgressBus.state.map { it[busKey] }.distinctUntilChanged()
+                }
+                val progressState by progressFlow.collectAsState(initial = RecitationDownloadProgressBus.state.value[busKey])
+                val progress = progressState
                 val isDownloaded = chapterNo in downloadedChapters
                 val name = chapterNames?.get(chapterNo).orEmpty()
-                val titleText = "$chapterNo. $name".trimEnd()
 
                 Row(
                     modifier = Modifier
@@ -1139,14 +1177,7 @@ private fun ChapterDownloadsSheet(
                                                 .fillMaxHeight()
                                                 .fillMaxWidth(animatedProgress)
                                                 .clip(CircleShape)
-                                                .background(
-                                                    brush = Brush.horizontalGradient(
-                                                        colors = listOf(
-                                                            colorScheme.primary,
-                                                            colorScheme.tertiary
-                                                        )
-                                                    )
-                                                )
+                                                .background(brush = progressBrush)
                                         )
                                     }
                                 }
@@ -1168,7 +1199,10 @@ private fun ChapterDownloadsSheet(
                                 painter = painterResource(Res.drawable.dr_icon_delete),
                                 contentDescription = stringResource(Res.string.strLabelDelete),
                                 onClick = {
-                                    onRequestDeleteChapter(chapterNo, titleText)
+                                    onRequestDeleteChapter(
+                                        chapterNo,
+                                        "$chapterNo. $name".trimEnd(),
+                                    )
                                 },
                                 enabled = !reciterWorkActive,
                             )

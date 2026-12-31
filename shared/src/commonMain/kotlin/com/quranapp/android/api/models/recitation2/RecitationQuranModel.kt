@@ -5,50 +5,26 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class RecitationMeta(
-    val id: String = "",
-    val label: Map<String, String> = emptyMap(),
-) {
-    fun getLabel(): String? {
-        if (label.isEmpty()) return null
-
-        return appFallbackLanguageCodes(default = "ar")
-            .firstNotNullOfOrNull { langCode -> label[langCode]?.takeIf { it.isNotBlank() } }
-            ?: label.values.firstOrNull { it.isNotBlank() }
-    }
-}
-
-@Serializable
 data class RecitationQuranModel(
     val style: String? = null,
     @SerialName("style_translations")
     val styleTranslations: Map<String, String> = mapOf(),
-    val meta: Map<String, RecitationMeta> = emptyMap(),
+    val meta: Map<String, String> = emptyMap(),
 ) : RecitationModelBase() {
     companion object {
-        const val META_STYLE = "style"
         private const val SUBTITLE_SEPARATOR = " • "
     }
 
-    fun getStyleName(): String? {
-        meta[META_STYLE]?.getLabel()?.let { return it }
+    fun getSubtitle(metaSchema: Map<String, RecitationMetaSchema> = emptyMap()): String? {
+        if (meta.isEmpty()) return legacyStyleName()
 
-        return appFallbackLanguageCodes(default = "")
-            .firstNotNullOfOrNull { langCode -> styleTranslations[langCode]?.takeIf { it.isNotBlank() } }
-            ?: style?.takeIf { it.isNotBlank() }
-    }
-
-    fun getSubtitle(): String? {
-        val styleName = getStyleName()
-        if (meta.isEmpty()) return styleName
-
-        var first: String? = styleName
+        var first: String? = null
         var builder: StringBuilder? = null
 
-        for ([key, item] in meta) {
-            if (key == META_STYLE) continue
+        for ([metaKey, valueId] in meta) {
+            if (valueId.isBlank()) continue
+            val label = metaSchema[metaKey]?.getValueLabel(valueId) ?: valueId
 
-            val label = item.getLabel() ?: continue
             if (first == null) {
                 first = label
             } else {
@@ -60,21 +36,28 @@ data class RecitationQuranModel(
         return builder?.toString() ?: first
     }
 
-    fun matchesSearch(query: String): Boolean {
+    fun matchesSearch(
+        query: String,
+        metaSchema: Map<String, RecitationMetaSchema> = emptyMap(),
+    ): Boolean {
         if (matchesQuery(query)) return true
 
-        if (meta[META_STYLE] == null &&
-            getStyleName()?.contains(query, ignoreCase = true) == true
-        ) {
-            return true
+        if (meta.isEmpty()) {
+            return legacyStyleName()?.contains(query, ignoreCase = true) == true
         }
 
-        if (meta.isEmpty()) return false
-
-        return meta.values.any { item ->
-            item.id.contains(query, ignoreCase = true) ||
-                    item.getLabel()?.contains(query, ignoreCase = true) == true
+        return meta.any { (metaKey, valueId) ->
+            valueId.contains(query, ignoreCase = true) ||
+                    metaSchema[metaKey]?.values?.get(valueId)?.values?.any {
+                        it.contains(query, ignoreCase = true)
+                    } == true
         }
+    }
+
+    private fun legacyStyleName(): String? {
+        return appFallbackLanguageCodes(default = "")
+            .firstNotNullOfOrNull { langCode -> styleTranslations[langCode]?.takeIf { it.isNotBlank() } }
+            ?: style?.takeIf { it.isNotBlank() }
     }
 
     override fun toString(): String {

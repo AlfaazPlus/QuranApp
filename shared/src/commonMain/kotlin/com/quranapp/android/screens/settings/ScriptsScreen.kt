@@ -327,6 +327,10 @@ private fun ScriptItem(
                                 tint = colorScheme.onSurfaceVariant,
                             )
                         }
+                    } else if (hasUpdate && !isDownloading) {
+                        TextButton(onClick = { onUpdate(script) }) {
+                            Text(stringResource(Res.string.strLabelUpdate))
+                        }
                     }
                 }
 
@@ -370,12 +374,6 @@ private fun ScriptItem(
                         TextButton(onClick = { onCancelDownload(script) }) {
                             Text(stringResource(Res.string.strLabelCancel))
                         }
-                    }
-                }
-
-                if (hasUpdate && !isDownloading) {
-                    TextButton(onClick = { onUpdate(script) }) {
-                        Text(stringResource(Res.string.strLabelUpdate))
                     }
                 }
 

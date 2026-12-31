@@ -1,7 +1,7 @@
 package com.quranapp.android.viewmodel
 
 import androidx.lifecycle.viewModelScope
-import com.quranapp.android.api.models.recitation2.RecitationQuranModel
+import com.quranapp.android.api.models.recitation2.AvailableRecitationsModel
 import com.quranapp.android.api.models.recitation2.RecitationTranslationModel
 import com.quranapp.android.utils.mediaplayer.RecitationModelManager
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -21,10 +21,10 @@ class ReciterSelectorViewModel() : AppViewModel() {
 
     private val refreshReciters = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
-    val quranReciters: StateFlow<List<RecitationQuranModel>?> = refreshReciters
+    val quranManifest: StateFlow<AvailableRecitationsModel?> = refreshReciters
         .onStart { emit(Unit) }
         .mapLatest {
-            modelManager.getAllQuranModel()?.reciters?.orEmpty()
+            modelManager.getAllQuranModel()
         }.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
