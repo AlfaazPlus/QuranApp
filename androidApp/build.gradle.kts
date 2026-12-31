@@ -28,6 +28,29 @@ android {
         vectorDrawables.generatedDensities()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // On-device LFM3 / OCC-RAG via llama.cpp. 32-bit devices still install; local models are just unavailable.
+        externalNativeBuild {
+            cmake {
+                abiFilters("arm64-v8a", "x86_64")
+                arguments += listOf(
+                    "-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=ON", "-DLLAMA_BUILD_COMMON=ON",
+                    "-DLLAMA_BUILD_APP=OFF", "-DLLAMA_BUILD_TESTS=OFF", "-DLLAMA_BUILD_EXAMPLES=OFF",
+                    "-DLLAMA_BUILD_TOOLS=OFF", "-DLLAMA_BUILD_SERVER=OFF", "-DLLAMA_OPENSSL=OFF", "-DLLAMA_CURL=OFF",
+                    "-DGGML_NATIVE=OFF", "-DGGML_BACKEND_DL=ON", "-DGGML_CPU_ALL_VARIANTS=ON", "-DGGML_LLAMAFILE=OFF",
+                )
+            }
+        }
+    }
+
+    ndkVersion = "30.0.14904198"
+    externalNativeBuild {
+        cmake {
+            path("src/main/cpp/CMakeLists.txt")
+            version = "3.31.6"
+        }
+    }
+    packaging {
+        jniLibs.useLegacyPackaging = true
     }
 
     buildFeatures {
@@ -156,6 +179,8 @@ kotlin {
 }
 
 dependencies {
+    implementation("com.google.mlkit:genai-prompt:1.0.0")
+    implementation("com.google.ai.edge.litertlm:litertlm-android:0.21.0")
     implementation(project(":shared"))
     implementation(libs.multiplatform.markdown.renderer.m3)
     testImplementation("org.json:json:20251224")

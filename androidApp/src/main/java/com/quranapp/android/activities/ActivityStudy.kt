@@ -34,6 +34,8 @@ class ActivityStudy : BaseActivity() {
     override fun getLayoutResource() = 0
 
     override fun onActivityInflated(activityView: View, savedInstanceState: Bundle?) {
+        com.quranapp.android.study.LocalLlm.attach(this)
+        com.quranapp.android.study.ZikrifyRuntime.attach(this)
         if (!applyIntent(intent)) {
             finish()
             return

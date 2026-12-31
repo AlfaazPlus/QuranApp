@@ -93,9 +93,17 @@ internal class StudyEngine(
         val system = systemPrompt(config, guide, chapter, verse)
         val walk = guide == StudyGuide.WALK
         val labels = if (compactQuestion) emptyList() else guide.labelsFor(chapter, verse)
-        val raw = generate(config, key, phrase, question, history, guide, input, system, labels, packet, walk)
         val result = try {
-            validatedAnswer(raw, aliases, guide, packet, "quran.ai MCP · $ref · $editions", labels)
+            val grounding = "quran.ai MCP · $ref · $editions"
+            if (config.provider == StudyProvider.FRECHAT) {
+                FreeChatBackend.firstAccepted(system, input.toString()) { reply ->
+                    try { validatedAnswer(reply, aliases, guide, packet, grounding, labels) }
+                    catch (_: JSONException) { throw StudyException("The answer was not valid JSON.") }
+                } ?: throw StudyException("None of the guest providers returned a usable answer.")
+            } else {
+                val raw = generate(config, key, phrase, question, history, guide, input, system, labels, packet, walk)
+                validatedAnswer(raw, aliases, guide, packet, grounding, labels)
+            }
         } catch (e: JSONException) {
             throw StudyException("The provider returned invalid JSON. Try again or choose another model.")
         }
@@ -109,6 +117,31 @@ internal class StudyEngine(
     }
 
     private suspend fun generate(config: StudyAiConfig, key: String, phrase: String, question: String, history: List<String>, guide: StudyGuide, input: JSONObject, system: String, labels: List<String>, packet: List<StudyEvidence>, walk: Boolean): String {
+
+        if (config.provider == StudyProvider.NANO) {
+            return NanoBackend.complete(system, input.toString()).ifBlank { throw StudyException("Gemini Nano is unavailable on this device.") }
+        }
+        if (config.provider == StudyProvider.ZIKRIFY) {
+            val (chapter, verse) = key.split(':').map(String::toInt)
+            return explainerGuide(ZikrifyModel.ZIKRIFY, chapter, verse, phrase, question, guide, labels, packet)
+        }
+        val gguf = when (config.provider) {
+            StudyProvider.LFM3 -> GgufModel.LFM3
+            StudyProvider.OCC_RAG -> GgufModel.OCC_RAG
+            else -> null
+        }
+        if (gguf != null) {
+            val english = packet.filter { it.kind == "translation" }
+            val localQuestion = AgentGraph.localQuestion(key, question, phrase, history)
+            if (gguf.rag) return ragGuide(gguf, key, localQuestion, guide, labels, english)
+            return JSONObject(structuredGuide(input, system, labels, english) { _, schema ->
+                val prompt = buildString {
+                    appendLine("Question: $localQuestion")
+                    english.forEach { appendLine("[${it.id}] ${it.text.take(2_500)}") }
+                }
+                LocalLlm.generate(gguf, "Answer in English using only the supplied verse translations. Use the exact source ID for each paragraph.", prompt, schema.toString(), if (walk) 450 + 150 * labels.size else 256)
+            }).put("limitations", LOCAL_NOTE).toString()
+        }
         if (config.provider == StudyProvider.LIQUID) return structuredGuide(input, system, labels, packet) { instruction, schema ->
             val format = JSONObject().put("type", "json_schema").put("json_schema", JSONObject().put("name", "verse").put("schema", schema))
             provider.callProvider(config, input.toString(), instruction, 4000, format)
@@ -143,6 +176,80 @@ internal class StudyEngine(
             val history = if (needsHistory(guide, guide.title)) priorQuestions.takeLast(StudyLimits.MAX_PRIOR_QUESTIONS) else emptyList()
             store.has(StudyCache.Kind.ANSWER, answerKey(chapter, verse, phrase, guide.title, config, history, guide))
         }.toSet()
+    }
+
+    private suspend fun explainerGuide(
+        model: ZikrifyModel, chapter: Int, verse: Int, phrase: String, question: String, guide: StudyGuide, labels: List<String>, packet: List<StudyEvidence>,
+    ): String {
+        val key = "$chapter:$verse"
+        fun source(v: Int) = packet.firstOrNull { it.kind == "translation" && it.edition == "en-abdel-haleem" && it.verseKey == "$chapter:$v" }
+        val own = source(verse) ?: throw StudyException("This model needs the English translation of this verse.")
+        suspend fun ask(query: String, from: StudyEvidence? = own, required: Boolean = false): String {
+            val evidence = from ?: return ""
+            val block = ZikrifyExplainer.abdelHaleem(listOf(evidence.verseKey to evidence.text.take(2_500).trim())) ?: return ""
+            val request = ZikrifyExplainer.question(listOf(block), query) ?: return ""
+            val raw = runCatching { ZikrifyRuntime.generate(model, request.system, request.user, null, 160, 0f, false) }
+                .getOrElse { if (it is StudyException && !required) return "" else throw it }
+            var answer = raw.replace(Regex("""\[[^\[\]\n]*]"""), "").replace("**", "").replace(Regex("\\s+"), " ").trim()
+            // A reply cut off at the length limit keeps its finished sentences.
+            if (answer.isNotEmpty() && answer.last() !in ".?!\"”") answer = answer.substring(0, answer.indexOfLast { it in ".?!" } + 1)
+            return if (answer.count(Char::isLetter) < 12) "" else "$answer [${evidence.id}]"
+        }
+        val custom = question.takeIf { it.isNotBlank() && it != guide.title }
+        val summary = ask(
+            when {
+                custom != null && phrase.isNotBlank() -> "About the words “${phrase.take(StudyLimits.MAX_PHRASE_CHARS)}”: $custom"
+                custom != null -> custom
+                guide == StudyGuide.PEOPLE -> "Who is speaking in verse $key, and who is being spoken to?"
+                guide == StudyGuide.WORDS && phrase.isNotBlank() -> "What do the words “${phrase.take(StudyLimits.MAX_PHRASE_CHARS)}” mean in verse $key?"
+                else -> "What is verse $key saying?"
+            },
+            required = true,
+        )
+        val steps = labels.map { label ->
+            when {
+                guide == StudyGuide.WALK && StudyGuide.plainTopic(label) != null -> ask("What does verse $key say about ${StudyGuide.plainTopic(label)}?")
+                guide == StudyGuide.WALK && label == "What the verse says" -> ask("What does verse $key tell the reader to know or do?")
+                guide == StudyGuide.WALK && label == "How the ideas connect" -> ask("In verse $key, how does the first statement lead to the next?")
+                guide == StudyGuide.CONTEXT && label == "Before" -> ask("What is verse $chapter:${verse - 1} saying?", source(verse - 1))
+                guide == StudyGuide.CONTEXT && label == "After" -> ask("What is verse $chapter:${verse + 1} saying?", source(verse + 1))
+                guide == StudyGuide.PEOPLE && label == "Who the words refer to" -> ask("In verse $key, who or what do words like he, they and it point to?")
+                // Reflections, invented examples and commentary comparisons need more than the translation.
+                else -> ""
+            }
+        }
+        return JSONObject().put("summary", summary).put("steps", JSONArray(steps)).put("limitations", EXPLAINER_NOTE).toString()
+    }
+
+    private suspend fun ragGuide(model: GgufModel, key: String, question: String, guide: StudyGuide, labels: List<String>, packet: List<StudyEvidence>): String {
+        val walk = guide == StudyGuide.WALK
+        val sources = packet.filterNot { it.edition.startsWith("ar-") }.ifEmpty { throw StudyException("This model needs an English source for this verse.") }
+        val context = sources.mapIndexed { index, e -> "<|source_start|><|source_id|>${index + 1} Quran verse ${e.verseKey}, English ${e.kindLabel.lowercase()}: ${e.text.take(2_500)}<|source_end|>\n" }.joinToString("")
+        val asked = "About Quran verse $key: $question"
+        suspend fun ask(query: String, required: Boolean = false): String {
+            val raw = runCatching { LocalLlm.generate(model, "", "<|query_start|>$query<|query_end|>\n$context", null, 500, 0f, true) }
+                .getOrElse { if (it is StudyException && !required) return "" else throw it }
+            val answer = Regex("<\\|answer_start\\|>(.*?)(?:<\\|answer_end\\|>|$)", RegexOption.DOT_MATCHES_ALL).find(raw)?.groupValues?.get(1)
+                ?.replace(Regex("<\\|[a-z_]+\\|>\\d*"), " ")?.replace(Regex("\\s+"), " ")?.trim().orEmpty()
+            val status = raw.substringAfter("<|status_start|>", "").substringBefore("<|status_end|>")
+            if (answer.length < 8 || "UNANSWERABLE" in status || answer.startsWith("Not enough information", ignoreCase = true)) return ""
+            val used = Regex("<\\|source_id\\|>(\\d+)").findAll(raw.substringAfter("<|reasoning_start|>", raw).substringBefore("<|answer_start|>"))
+                .mapNotNull { sources.getOrNull(it.groupValues[1].toInt() - 1) }.distinct().toList().ifEmpty { listOf(sources.first()) }
+            return answer.removePrefix("According to Quran verse $key, ").replaceFirstChar { it.uppercase() } + " " + used.joinToString(" ") { "[${it.id}]" }
+        }
+        val summary = ask(if (walk) "What is the main message of Quran verse $key?" else asked, required = true)
+        val steps = labels.map { label ->
+            when {
+                // It cannot reflect or invent examples; it would only make things up.
+                label.contains("reflection", ignoreCase = true) || label.contains("example", ignoreCase = true) -> ""
+                walk && label == "The whole picture" -> ""
+                walk && label == "What the verse says" -> ask("What does Quran verse $key tell the reader to know or do?")
+                walk && label == "How the ideas connect" -> ask("In Quran verse $key, how does the first statement lead to the next?")
+                walk -> ask("What does Quran verse $key say about ${StudyGuide.plainTopic(label) ?: label.replaceFirstChar { it.lowercase() }}?")
+                else -> ask("$asked Focus on this: ${label.replaceFirstChar { it.lowercase() }}.")
+            }
+        }
+        return JSONObject().put("summary", summary).put("steps", JSONArray(steps)).put("limitations", LOCAL_NOTE).toString()
     }
 
     private suspend fun structuredGuide(
@@ -203,3 +310,7 @@ internal class StudyEngine(
         const val TRANSLATION_EDITION = StudySources.TRANSLATION_EDITION
     }
 }
+
+private const val EXPLAINER_NOTE = "Zikrify wrote this on the phone from the English translation only. The app added the source marker; the wording itself is not checked, so compare it with the translation."
+
+private const val LOCAL_NOTE = "On-device models explain from the English translation only; they do not read the Arabic commentary."

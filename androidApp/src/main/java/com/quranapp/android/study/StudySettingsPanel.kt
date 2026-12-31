@@ -79,6 +79,11 @@ fun StudySettingsPanel(onDone: () -> Unit, modifier: Modifier = Modifier) {
             apiKey = ""
             status = ""
         }
+        if (provider == StudyProvider.NANO) Text("Requires a compatible device with Gemini Nano ready. Questions and source excerpts are processed on the device.")
+        if (provider == StudyProvider.ZIKRIFY) ZikrifyModelCard(ZikrifyModel.ZIKRIFY)
+        if (provider == StudyProvider.LFM3) GgufModelCard(GgufModel.LFM3)
+        if (provider == StudyProvider.OCC_RAG) GgufModelCard(GgufModel.OCC_RAG)
+        if (provider == StudyProvider.FRECHAT) Text("Experimental guest providers receive your question and source excerpts. They may fail or rate-limit requests.")
         if (provider.usesEndpoint) OutlinedTextField(endpoint, { endpoint = it }, label = { Text("Endpoint URL") }, singleLine = true)
         if (provider.needsKey) {
             OutlinedTextField(apiKey, { apiKey = it }, label = { Text(if (canUseStoredKey) "Replace saved key (optional)" else "API key") },
@@ -214,6 +219,101 @@ internal fun ModelPicker(enabled: Boolean, load: suspend () -> List<String>, sel
             }
         }
         if (models.isNotEmpty()) TextButton(enabled = enabled && !loading, onClick = { open(refresh = true) }) { Text("Refresh") }
+    }
+    error?.let { Text(it, color = colorScheme.error) }
+}
+
+
+@Composable
+private fun ZikrifyModelCard(model: ZikrifyModel) {
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var downloaded by remember(model) { mutableStateOf(ZikrifyRuntime.isDownloaded(model)) }
+    var progress by remember(model) { mutableStateOf<Float?>(null) }
+    var error by remember(model) { mutableStateOf<String?>(null) }
+    var job by remember(model) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    val unsupported = remember(model) { ZikrifyRuntime.unsupportedReason(model) }
+    Text(
+        "Runs entirely on this phone with ${model.runtime}. No key, no account and no internet after the one-time ${model.sizeLabel} download from Hugging Face.",
+        style = typography.bodyMedium, color = colorScheme.onSurfaceVariant,
+    )
+    if (unsupported != null) { Text(unsupported, color = colorScheme.error); return }
+    remember(model) { ZikrifyRuntime.lowMemoryWarning(model) }?.let { Text(it, color = colorScheme.error) }
+    val p = progress
+    when {
+        p != null -> {
+            androidx.compose.material3.LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth())
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Downloading… ${(p * 100).toInt()}%", Modifier.weight(1f))
+                TextButton(onClick = { job?.cancel(); progress = null }) { Text("Pause") }
+            }
+        }
+        downloaded -> Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Model ready on this phone.", Modifier.weight(1f))
+            TextButton(onClick = { ZikrifyRuntime.delete(model); downloaded = false }) { Text("Delete model", color = colorScheme.error) }
+        }
+        else -> Button(onClick = {
+            error = null
+            progress = 0f
+            job = scope.launch {
+                try {
+                    ZikrifyRuntime.download(model) { progress = it }
+                    downloaded = true
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    error = (e as? StudyException)?.message ?: "Download failed. Tap Download to resume."
+                } finally {
+                    progress = null
+                }
+            }
+        }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Download (${model.sizeLabel})") }
+    }
+    error?.let { Text(it, color = colorScheme.error) }
+}
+
+@Composable
+private fun GgufModelCard(model: GgufModel) {
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var downloaded by remember(model) { mutableStateOf(LocalLlm.isDownloaded(model)) }
+    var progress by remember(model) { mutableStateOf<Float?>(null) }
+    var error by remember(model) { mutableStateOf<String?>(null) }
+    var job by remember(model) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    val unsupported = remember(model) { LocalLlm.unsupportedReason(model) }
+    Text(
+        "Runs entirely on this phone with ${model.runtime}. No key, no account and no internet after the one-time ${model.sizeLabel} download from Hugging Face.",
+        style = typography.bodyMedium, color = colorScheme.onSurfaceVariant,
+    )
+    if (unsupported != null) { Text(unsupported, color = colorScheme.error); return }
+    remember(model) { LocalLlm.lowMemoryWarning(model) }?.let { Text(it, color = colorScheme.error) }
+    val p = progress
+    when {
+        p != null -> {
+            androidx.compose.material3.LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth())
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Downloading… ${(p * 100).toInt()}%", Modifier.weight(1f))
+                TextButton(onClick = { job?.cancel(); progress = null }) { Text("Pause") }
+            }
+        }
+        downloaded -> Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Model ready on this phone.", Modifier.weight(1f))
+            TextButton(onClick = { LocalLlm.delete(model); downloaded = false }) { Text("Delete model", color = colorScheme.error) }
+        }
+        else -> Button(onClick = {
+            error = null
+            progress = 0f
+            job = scope.launch {
+                try {
+                    LocalLlm.download(model) { progress = it }
+                    downloaded = true
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    error = (e as? StudyException)?.message ?: "Download failed. Tap Download to resume."
+                } finally {
+                    progress = null
+                }
+            }
+        }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Download (${model.sizeLabel})") }
     }
     error?.let { Text(it, color = colorScheme.error) }
 }

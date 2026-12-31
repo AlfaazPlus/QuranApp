@@ -13,10 +13,15 @@ enum class StudyProvider(val label: String, val host: String?, val defaultModel:
     FREELLMAPI("FreeLLMAPI · your own router", null, defaultModel = "auto"),
     OMNIROUTE("OmniRoute · your own router", null, defaultModel = "auto"),
     MLC("MLC LLM / llama.cpp server", null),
+    NANO("Gemini Nano · on this device", null, defaultModel = "gemini-nano"),
+    ZIKRIFY("Zikrify Gemma 4 E2B · on this phone", null, defaultModel = "zikrify-gemma-4-E2B-it"),
+    LFM3("LFM3 1.7B · on this phone", null, defaultModel = "LFM3-1.7B-Q4_K_M"),
+    OCC_RAG("OCC-RAG 0.6B · on this phone", null, defaultModel = "OCC-RAG-0.6B-Q4_K_M"),
+    FRECHAT("FreeChat · no key", "chatplus.com", keyless = true, defaultModel = "freechat-v1"),
     CUSTOM("Custom endpoint", null);
 
-    val allowModelPicker get() = true
-    val needsKey get() = this != MLC
+    val allowModelPicker get() = this != NANO && this != ZIKRIFY && this != LFM3 && this != OCC_RAG && this != FRECHAT
+    val needsKey get() = this != MLC && this != NANO && this != ZIKRIFY && this != LFM3 && this != OCC_RAG && this != FRECHAT
     val isRouter get() = this == FREELLMAPI || this == OMNIROUTE
     val usesEndpoint get() = this == CUSTOM || this == MLC || isRouter
 }
