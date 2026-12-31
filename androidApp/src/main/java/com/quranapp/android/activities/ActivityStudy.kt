@@ -34,6 +34,7 @@ class ActivityStudy : BaseActivity() {
     override fun getLayoutResource() = 0
 
     override fun onActivityInflated(activityView: View, savedInstanceState: Bundle?) {
+        LocalLlm.attach(this)
         if (!applyIntent(intent)) {
             finish()
             return

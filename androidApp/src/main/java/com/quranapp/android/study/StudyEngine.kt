@@ -109,6 +109,23 @@ internal class StudyEngine(
     }
 
     private suspend fun generate(config: StudyAiConfig, key: String, phrase: String, question: String, history: List<String>, guide: StudyGuide, input: JSONObject, system: String, labels: List<String>, packet: List<StudyEvidence>, walk: Boolean): String {
+        val gguf = when (config.provider) {
+            StudyProvider.LFM3 -> GgufModel.LFM3
+            StudyProvider.OCC_RAG -> GgufModel.OCC_RAG
+            else -> null
+        }
+        if (gguf != null) {
+            val english = packet.filter { it.kind == "translation" }
+            val localQuestion = AgentGraph.localQuestion(key, question, phrase, history)
+            if (gguf.rag) return ragGuide(gguf, key, localQuestion, guide, labels, english)
+            return JSONObject(structuredGuide(input, system, labels, english) { _, schema ->
+                val prompt = buildString {
+                    appendLine("Question: $localQuestion")
+                    english.forEach { appendLine("[${it.id}] ${it.text.take(2_500)}") }
+                }
+                LocalLlm.generate(gguf, "Answer in English using only the supplied verse translations. Use the exact source ID for each paragraph.", prompt, schema.toString(), if (walk) 450 + 150 * labels.size else 256)
+            }).put("limitations", LOCAL_NOTE).toString()
+        }
         if (config.provider == StudyProvider.LIQUID) return structuredGuide(input, system, labels, packet) { instruction, schema ->
             val format = JSONObject().put("type", "json_schema").put("json_schema", JSONObject().put("name", "verse").put("schema", schema))
             provider.callProvider(config, input.toString(), instruction, 4000, format)
@@ -143,6 +160,37 @@ internal class StudyEngine(
             val history = if (needsHistory(guide, guide.title)) priorQuestions.takeLast(StudyLimits.MAX_PRIOR_QUESTIONS) else emptyList()
             store.has(StudyCache.Kind.ANSWER, answerKey(chapter, verse, phrase, guide.title, config, history, guide))
         }.toSet()
+    }
+
+    private suspend fun ragGuide(model: GgufModel, key: String, question: String, guide: StudyGuide, labels: List<String>, packet: List<StudyEvidence>): String {
+        val walk = guide == StudyGuide.WALK
+        val sources = packet.filterNot { it.edition.startsWith("ar-") }.ifEmpty { throw StudyException("This model needs an English source for this verse.") }
+        val context = sources.mapIndexed { index, e -> "<|source_start|><|source_id|>${index + 1} Quran verse ${e.verseKey}, English ${e.kindLabel.lowercase()}: ${e.text.take(2_500)}<|source_end|>\n" }.joinToString("")
+        val asked = "About Quran verse $key: $question"
+        suspend fun ask(query: String, required: Boolean = false): String {
+            val raw = runCatching { LocalLlm.generate(model, "", "<|query_start|>$query<|query_end|>\n$context", null, 500, 0f, true) }
+                .getOrElse { if (it is StudyException && !required) return "" else throw it }
+            val answer = Regex("<\\|answer_start\\|>(.*?)(?:<\\|answer_end\\|>|$)", RegexOption.DOT_MATCHES_ALL).find(raw)?.groupValues?.get(1)
+                ?.replace(Regex("<\\|[a-z_]+\\|>\\d*"), " ")?.replace(Regex("\\s+"), " ")?.trim().orEmpty()
+            val status = raw.substringAfter("<|status_start|>", "").substringBefore("<|status_end|>")
+            if (answer.length < 8 || "UNANSWERABLE" in status || answer.startsWith("Not enough information", ignoreCase = true)) return ""
+            val used = Regex("<\\|source_id\\|>(\\d+)").findAll(raw.substringAfter("<|reasoning_start|>", raw).substringBefore("<|answer_start|>"))
+                .mapNotNull { sources.getOrNull(it.groupValues[1].toInt() - 1) }.distinct().toList().ifEmpty { listOf(sources.first()) }
+            return answer.removePrefix("According to Quran verse $key, ").replaceFirstChar { it.uppercase() } + " " + used.joinToString(" ") { "[${it.id}]" }
+        }
+        val summary = ask(if (walk) "What is the main message of Quran verse $key?" else asked, required = true)
+        val steps = labels.map { label ->
+            when {
+                // It cannot reflect or invent examples; it would only make things up.
+                label.contains("reflection", ignoreCase = true) || label.contains("example", ignoreCase = true) -> ""
+                walk && label == "The whole picture" -> ""
+                walk && label == "What the verse says" -> ask("What does Quran verse $key tell the reader to know or do?")
+                walk && label == "How the ideas connect" -> ask("In Quran verse $key, how does the first statement lead to the next?")
+                walk -> ask("What does Quran verse $key say about ${StudyGuide.plainTopic(label) ?: label.replaceFirstChar { it.lowercase() }}?")
+                else -> ask("$asked Focus on this: ${label.replaceFirstChar { it.lowercase() }}.")
+            }
+        }
+        return JSONObject().put("summary", summary).put("steps", JSONArray(steps)).put("limitations", LOCAL_NOTE).toString()
     }
 
     private suspend fun structuredGuide(
@@ -203,3 +251,5 @@ internal class StudyEngine(
         const val TRANSLATION_EDITION = StudySources.TRANSLATION_EDITION
     }
 }
+
+private const val LOCAL_NOTE = "On-device models explain from the English translation only; they do not read the Arabic commentary."

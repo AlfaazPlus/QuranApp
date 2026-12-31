@@ -1,3 +1,7 @@
 [submodule "peacedesign"]
 	path = peacedesign
 	url = https://github.com/AlfaazPlus/PeaceDesign.git
+
+[submodule "third_party/llama.cpp"]
+	path = third_party/llama.cpp
+	url = https://github.com/ggml-org/llama.cpp
