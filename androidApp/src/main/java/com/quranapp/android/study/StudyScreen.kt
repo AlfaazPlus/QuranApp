@@ -500,7 +500,6 @@ private fun SourceCard(number: Int, evidence: StudyEvidence, startExpanded: Bool
     val uriHandler = LocalUriHandler.current
     val shown = if (expanded) evidence.text.take(EXCERPT_DISPLAY_CHARS) else evidence.text
     val truncated = expanded && evidence.text.length > EXCERPT_DISPLAY_CHARS
-    val title = "${evidence.kindLabel} · ${evidence.editionLabel} · ${evidence.verseKey}"
 
     Surface(color = colorScheme.surfaceContainer, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
         Column(
@@ -510,11 +509,12 @@ private fun SourceCard(number: Int, evidence: StudyEvidence, startExpanded: Bool
                 .padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                Surface(color = colorScheme.primary, contentColor = colorScheme.onPrimary, shape = RoundedCornerShape(8.dp)) {
-                    Text("$number", style = typography.labelLarge, modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
+                Text("[$number]", style = typography.labelMedium.studyText(), color = colorScheme.primary)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(evidence.kindLabel, style = typography.labelLarge.studyText())
+                    Text("${evidence.editionLabel} · ${evidence.verseKey}", style = typography.labelMedium.studyText(), color = colorScheme.onSurfaceVariant)
                 }
-                Text(title, style = typography.labelLarge, modifier = Modifier.weight(1f))
             }
             Text(
                 shown,
@@ -558,46 +558,49 @@ private fun Composer(
     onSend: () -> Unit,
     onStop: () -> Unit,
 ) {
-    Surface(color = colorScheme.surfaceContainer) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = StudyGutter, vertical = 12.dp)) {
-            BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val compact = maxWidth < 320.dp || LocalDensity.current.fontScale > 1.3f
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    OutlinedTextField(
-                        value = value,
-                        onValueChange = onValueChange,
-                        modifier = Modifier.weight(1f).heightIn(min = 56.dp),
-                        textStyle = typography.bodyLarge.studyText(),
-                        placeholder = { Text(if (compact) "Ask a question" else "Ask about this verse", style = typography.bodyLarge.studyText()) },
-                        maxLines = 4,
-                        shape = RoundedCornerShape(18.dp),
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-                        keyboardActions = KeyboardActions(onSend = { if (!asking) onSend() }),
-                    )
-                    val action = if (value.isBlank()) "Explain" else "Ask"
-                    when {
-                        asking -> OutlinedButton(onClick = onStop, modifier = Modifier.heightIn(min = 56.dp), contentPadding = PaddingValues(12.dp)) {
-                            Text("Stop", style = typography.labelLarge.studyText())
-                        }
-                        compact -> FilledIconButton(onClick = onSend, modifier = Modifier.size(56.dp)) {
-                            Icon(painterResource(Res.drawable.ic_arrow_up), contentDescription = action)
-                        }
-                        else -> Button(onClick = onSend, modifier = Modifier.heightIn(min = 56.dp), contentPadding = PaddingValues(horizontal = 20.dp)) {
-                            Text(action, style = typography.labelLarge.studyText())
+    Surface(color = colorScheme.surfaceContainer, shadowElevation = 3.dp) {
+        Column(Modifier.fillMaxWidth()) {
+            androidx.compose.material3.HorizontalDivider(color = colorScheme.outlineVariant)
+            Column(Modifier.fillMaxWidth().padding(horizontal = StudyGutter, vertical = 8.dp)) {
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val compact = maxWidth < 320.dp || LocalDensity.current.fontScale > 1.3f
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        OutlinedTextField(
+                            value = value,
+                            onValueChange = onValueChange,
+                            modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+                            textStyle = typography.bodyLarge.studyText(),
+                            placeholder = { Text(if (compact) "Ask a question" else "Ask about this verse", style = typography.bodyLarge.studyText()) },
+                            maxLines = 4,
+                            shape = RoundedCornerShape(18.dp),
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                            keyboardActions = KeyboardActions(onSend = { if (!asking) onSend() }),
+                        )
+                        val action = if (value.isBlank()) "Explain" else "Ask"
+                        when {
+                            asking -> OutlinedButton(onClick = onStop, modifier = Modifier.heightIn(min = 52.dp), contentPadding = PaddingValues(12.dp)) {
+                                Text("Stop", style = typography.labelLarge.studyText())
+                            }
+                            compact -> FilledIconButton(onClick = onSend, modifier = Modifier.size(56.dp)) {
+                                Icon(painterResource(Res.drawable.ic_arrow_up), contentDescription = action)
+                            }
+                            else -> Button(onClick = onSend, modifier = Modifier.heightIn(min = 52.dp), contentPadding = PaddingValues(horizontal = 20.dp)) {
+                                Text(action, style = typography.labelLarge.studyText())
+                            }
                         }
                     }
                 }
-            }
-            if (value.length > StudyLimits.MAX_QUESTION_CHARS - 150) {
-                Text(
-                    "${value.length}/${StudyLimits.MAX_QUESTION_CHARS}",
-                    modifier = Modifier.align(Alignment.End).padding(top = 4.dp),
-                    style = typography.labelSmall.studyText(),
-                )
+                if (value.length > StudyLimits.MAX_QUESTION_CHARS - 150) {
+                    Text(
+                        "${value.length}/${StudyLimits.MAX_QUESTION_CHARS}",
+                        modifier = Modifier.align(Alignment.End).padding(top = 4.dp),
+                        style = typography.labelSmall.studyText(),
+                    )
+                }
             }
         }
     }
