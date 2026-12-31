@@ -17,7 +17,7 @@ enum class StudyProvider(val label: String, val host: String?, val defaultModel:
     ZIKRIFY("Zikrify Gemma 4 E2B · on this phone", null, defaultModel = "zikrify-gemma-4-E2B-it"),
     LFM3("LFM3 1.7B · on this phone", null, defaultModel = "LFM3-1.7B-Q4_K_M"),
     OCC_RAG("OCC-RAG 0.6B · on this phone", null, defaultModel = "OCC-RAG-0.6B-Q4_K_M"),
-    FRECHAT("FreeChat · no key", "chatplus.com", keyless = true, defaultModel = "freechat-v1"),
+    FRECHAT("FreeChat · no key", "chatplus.com", defaultModel = "freechat-v1"),
     CUSTOM("Custom endpoint", null);
 
     val allowModelPicker get() = this != NANO && this != ZIKRIFY && this != LFM3 && this != OCC_RAG && this != FRECHAT
