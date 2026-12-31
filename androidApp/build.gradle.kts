@@ -15,7 +15,7 @@ android {
 
     defaultConfig {
         applicationId = "com.quranapp.android"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 36
 
         versionCode = providers.gradleProperty("quranapp.versionCode").get().toInt()
