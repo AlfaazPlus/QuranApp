@@ -124,7 +124,6 @@ fun OnboardingTranslationsPage(modifier: Modifier = Modifier) {
                                 GroupedCardRow(
                                     title = stringResource(Res.string.strTitleDownloadTranslations),
                                     titleColor = colorScheme.primary,
-                                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
                                     leading = {
                                         Icon(
                                             painter = painterResource(Res.drawable.dr_icon_download),
@@ -166,7 +165,6 @@ fun OnboardingTranslationsPage(modifier: Modifier = Modifier) {
                                     subtitle = transl.bookInfo.authorName,
                                     selected = isSelected,
                                     role = Role.Checkbox,
-                                    titleMaxLines = 2,
                                     leading = {
                                         GroupedCheckbox(
                                             checked = isSelected,

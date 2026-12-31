@@ -82,7 +82,6 @@ fun OnboardingTafsirPage(modifier: Modifier = Modifier) {
                                 subtitle = tafsir.author,
                                 selected = isSelected,
                                 role = Role.RadioButton,
-                                titleMaxLines = 2,
                                 leading = {
                                     GroupedRadioButton(
                                         selected = isSelected,

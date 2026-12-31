@@ -29,6 +29,7 @@ data class WbwSettingsUiState(
     val selectedWbwId: String? = null,
     val rows: List<WbwUiModel> = emptyList(),
     val downloadStates: Map<String, TaskState> = emptyMap(),
+    val isAnyDownloading: Boolean = false,
     val hasAnyUpdates: Boolean = false,
 )
 
@@ -45,9 +46,6 @@ class WbwSettingsViewModel() : AppViewModel() {
         observeDownloads()
         observeVersionState()
         load(force = false)
-        viewModelScope.launch {
-            versionManager.refreshOutdatedState()
-        }
     }
 
     private fun observeSelection() {
@@ -60,7 +58,7 @@ class WbwSettingsViewModel() : AppViewModel() {
 
     private fun observeDownloads() {
         viewModelScope.launch {
-            WbwDownloadManager.observeDownloadsAsFlow().collect { (id, status) ->
+            WbwDownloadManager.observeDownloadsAsFlow().collect { [id, status] ->
                 _uiState.update { state ->
                     val next = state.downloadStates.toMutableMap()
                     when (status) {
@@ -69,7 +67,10 @@ class WbwSettingsViewModel() : AppViewModel() {
 
                         else -> next[id] = status
                     }
-                    state.copy(downloadStates = next)
+                    state.copy(
+                        downloadStates = next,
+                        isAnyDownloading = next.values.any { it.isEnqueued || it.isRunning },
+                    )
                 }
 
                 if (status is TaskState.Succeeded) {
@@ -124,11 +125,15 @@ class WbwSettingsViewModel() : AppViewModel() {
         val selected = resolveSelectedId(refreshed)
 
         _uiState.update {
-            it.copy(
-                rows = refreshed,
-                selectedWbwId = selected,
-                error = if (refreshed.isEmpty()) DataLoadError.NoData else null,
-            )
+            if (it.rows == refreshed && it.selectedWbwId == selected) {
+                it
+            } else {
+                it.copy(
+                    rows = refreshed,
+                    selectedWbwId = selected,
+                    error = if (refreshed.isEmpty()) DataLoadError.NoData else null,
+                )
+            }
         }
     }
 
@@ -194,14 +199,21 @@ class WbwSettingsViewModel() : AppViewModel() {
         val info = _uiState.value.rows.firstOrNull { it.info.id == id }?.info ?: return
         WbwDownloadManager.startDownload(info)
         _uiState.update {
-            it.copy(downloadStates = it.downloadStates + (id to TaskState.Enqueued))
+            it.copy(
+                downloadStates = it.downloadStates + (id to TaskState.Enqueued),
+                isAnyDownloading = true,
+            )
         }
     }
 
     fun cancelDownload(id: String) {
         WbwDownloadManager.stopDownload(id)
         _uiState.update {
-            it.copy(downloadStates = it.downloadStates - id)
+            val next = it.downloadStates - id
+            it.copy(
+                downloadStates = next,
+                isAnyDownloading = next.values.any { status -> status.isEnqueued || status.isRunning },
+            )
         }
     }
 

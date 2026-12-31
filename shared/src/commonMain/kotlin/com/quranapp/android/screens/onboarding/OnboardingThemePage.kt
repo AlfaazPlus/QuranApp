@@ -92,7 +92,7 @@ fun OnboardingThemePage() {
                     )
 
                     if (index < themeModeItems.lastIndex) {
-                        GroupedCardDivider(startPadding = 16.dp)
+                        GroupedCardDivider()
                     }
                 }
             }
@@ -110,7 +110,7 @@ fun OnboardingThemePage() {
                     }
                 }
 
-                GroupedCardDivider(startPadding = 16.dp)
+                GroupedCardDivider()
             }
 
             SwitchItem(

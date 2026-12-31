@@ -152,7 +152,7 @@ fun SettingsAppearanceScreen() {
                         )
 
                         if (index < themeModeItems.lastIndex) {
-                            GroupedCardDivider(startPadding = 16.dp)
+                            GroupedCardDivider()
                         }
                     }
                 }
@@ -170,7 +170,7 @@ fun SettingsAppearanceScreen() {
                         }
                     }
 
-                    GroupedCardDivider(startPadding = 16.dp)
+                    GroupedCardDivider()
                 }
 
                 SwitchItem(
