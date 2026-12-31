@@ -168,7 +168,7 @@ internal fun AlphabetPage(tools: @Composable RowScope.() -> Unit) {
     var index by rememberSaveable { mutableIntStateOf(0) }
     Scaffold(
         containerColor = colorScheme.background,
-        topBar = { AppBar(title = say("Arabic letters", "আরবি হরফ"), shadowElevation = 0.dp, actions = { tools() }) },
+        topBar = { AppBar(title = say("Arabic letters", "আরবি হরফ"), shadowElevation = 0.dp, actions = { key(index) { AskAi(letterTable[index].helpCard(LocalBangla.current)) }; tools() }) },
         bottomBar = { LetterDetail(letterTable[index]) },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {

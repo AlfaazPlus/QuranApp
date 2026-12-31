@@ -72,6 +72,10 @@ class StudyViewModel internal constructor(
     val state: StateFlow<StudyUiState> = _state.asStateFlow()
 
 
+    private val _lesson = MutableStateFlow(LessonHelpState())
+    val lesson: StateFlow<LessonHelpState> = _lesson.asStateFlow()
+    private var lessonJob: Job? = null
+
     private var job: Job? = null
     private var savedJob: Job? = null
     private var nextTurnId = 0
@@ -108,6 +112,24 @@ class StudyViewModel internal constructor(
         viewModelScope.launch {
             withContext(Dispatchers.IO) { cache.clear() }
             refreshSaved()
+        }
+    }
+
+    fun askLesson(ask: LessonAsk, fresh: Boolean = false) {
+        lessonJob?.cancel()
+        _lesson.value = LessonHelpState(ask, loading = true)
+        lessonJob = viewModelScope.launch {
+            val done = try {
+                val config = StudyAiConfig(settings.provider, settings.model, secrets.read(settings.provider).orEmpty(), settings.endpoint)
+                LessonHelpState(ask, answer = engine.explainLesson(ask, config, fresh))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: StudyException) {
+                LessonHelpState(ask, error = e.message)
+            } catch (e: Exception) {
+                LessonHelpState(ask, error = "Something went wrong while preparing the explanation.")
+            }
+            _lesson.value = done
         }
     }
 

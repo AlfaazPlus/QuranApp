@@ -13,10 +13,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
+import com.quranapp.android.activities.ActivityStudy
 import com.quranapp.android.components.common.AppBar
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.learn.content.PracticeSurah
@@ -39,6 +41,8 @@ internal fun SurahPractice(surah: PracticeSurah, tools: @Composable RowScope.() 
                     }
                 },
                 actions = {
+                    val context = LocalContext.current
+                    AskAiIcon(say("What does this verse mean? Ask AI", "এই আয়াতের অর্থ? AI-কে জিজ্ঞেস করুন")) { ActivityStudy.open(context, surah.chapter, verse) }
                     tools()
                 },
             )
