@@ -541,4 +541,5 @@
     <string name="byteProgress" formatted="false">%1$s / %2$s</string>
     <string name="appearance">চেহারা</string>
     <string name="startHomeTab">চালু করার সময় শুরুর ট্যাব</string>
+    <string name="label_study_sources">আয়াত অধ্যয়ন</string>
 </resources>

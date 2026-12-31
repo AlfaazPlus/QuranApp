@@ -68,6 +68,9 @@
         </receiver>
 
         <activity
+                android:name=".activities.ActivityStudy"
+                android:exported="false" />
+        <activity
                 android:name=".activities.MainActivity"
                 android:exported="true">
             <intent-filter>

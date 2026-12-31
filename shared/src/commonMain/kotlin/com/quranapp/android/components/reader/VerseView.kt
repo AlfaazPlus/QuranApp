@@ -38,6 +38,8 @@ import com.quranapp.android.components.common.dialogs.SimpleTooltipPosition
 import com.quranapp.android.db.entities.quran.AyahWordEntity
 import com.quranapp.android.db.relations.VerseWithDetails
 import com.quranapp.android.generated.resources.Res
+import com.quranapp.android.generated.resources.ic_ai_explain
+import com.quranapp.android.generated.resources.label_study_sources
 import com.quranapp.android.generated.resources.dr_icon_menu
 import com.quranapp.android.generated.resources.ic_book_open_text
 import com.quranapp.android.generated.resources.ic_bookmark
@@ -183,6 +185,24 @@ private fun VerseActionBar(
                         )
                     )
                 )
+            }
+
+            if (actionBarMode == VerseActionBarMode.Full) {
+                VerseActionIconButton(
+                    painter = painterResource(Res.drawable.ic_ai_explain),
+                    contentDescription = stringResource(Res.string.label_study_sources),
+                    tint = colorScheme.primary,
+                ) {
+                    Platform.navigator.navigate(
+                        AppRoute.Screen(
+                            screen = "com.quranapp.android.activities.ActivityStudy",
+                            extras = mapOf(
+                                "com.quranapp.android.study.CHAPTER" to verse.chapterNo,
+                                "com.quranapp.android.study.VERSE" to verse.verseNo,
+                            ),
+                        ),
+                    )
+                }
             }
 
             if (actionBarMode == VerseActionBarMode.Full) {
