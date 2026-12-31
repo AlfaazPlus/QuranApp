@@ -19,6 +19,7 @@ internal class StudyProviderClient(private val sources: StudySources) {
     internal fun callProvider(config: StudyAiConfig, input: String, system: String, outputTokens: Int, format: JSONObject? = null): String {
         val key = config.key.trim()
         val (url, headers, body) = when (config.provider) {
+                StudyProvider.FRECHAT -> throw StudyException("This provider uses a separate inference path.")
             StudyProvider.ANTHROPIC -> Triple(
                 "https://api.anthropic.com/v1/messages",
                 mapOf("x-api-key" to key, "anthropic-version" to "2023-06-01"),
@@ -51,6 +52,7 @@ internal class StudyProviderClient(private val sources: StudySources) {
             )
             StudyProvider.LIQUID, StudyProvider.G4F, StudyProvider.FREELLMAPI, StudyProvider.OMNIROUTE, StudyProvider.MLC, StudyProvider.CUSTOM -> {
                 val endpoint = when (config.provider) {
+                StudyProvider.FRECHAT -> throw StudyException("This provider uses a separate inference path.")
                     StudyProvider.LIQUID -> "https://api.liquid.ai/openai/v1/chat/completions"
                     StudyProvider.G4F -> "https://g4f.space/v1/chat/completions"
                     else -> chatUrl(config.provider, config.endpoint)

@@ -93,9 +93,17 @@ internal class StudyEngine(
         val system = systemPrompt(config, guide, chapter, verse)
         val walk = guide == StudyGuide.WALK
         val labels = if (compactQuestion) emptyList() else guide.labelsFor(chapter, verse)
-        val raw = generate(config, key, phrase, question, history, guide, input, system, labels, packet, walk)
         val result = try {
-            validatedAnswer(raw, aliases, guide, packet, "quran.ai MCP · $ref · $editions", labels)
+            val grounding = "quran.ai MCP · $ref · $editions"
+            if (config.provider == StudyProvider.FRECHAT) {
+                FreeChatBackend.firstAccepted(system, input.toString()) { reply ->
+                    try { validatedAnswer(reply, aliases, guide, packet, grounding, labels) }
+                    catch (_: JSONException) { throw StudyException("The answer was not valid JSON.") }
+                } ?: throw StudyException("None of the guest providers returned a usable answer.")
+            } else {
+                val raw = generate(config, key, phrase, question, history, guide, input, system, labels, packet, walk)
+                validatedAnswer(raw, aliases, guide, packet, grounding, labels)
+            }
         } catch (e: JSONException) {
             throw StudyException("The provider returned invalid JSON. Try again or choose another model.")
         }
@@ -109,6 +117,7 @@ internal class StudyEngine(
     }
 
     private suspend fun generate(config: StudyAiConfig, key: String, phrase: String, question: String, history: List<String>, guide: StudyGuide, input: JSONObject, system: String, labels: List<String>, packet: List<StudyEvidence>, walk: Boolean): String {
+
         if (config.provider == StudyProvider.LIQUID) return structuredGuide(input, system, labels, packet) { instruction, schema ->
             val format = JSONObject().put("type", "json_schema").put("json_schema", JSONObject().put("name", "verse").put("schema", schema))
             provider.callProvider(config, input.toString(), instruction, 4000, format)

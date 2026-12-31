@@ -79,6 +79,7 @@ fun StudySettingsPanel(onDone: () -> Unit, modifier: Modifier = Modifier) {
             apiKey = ""
             status = ""
         }
+        if (provider == StudyProvider.FRECHAT) Text("Experimental guest providers receive your question and source excerpts. They may fail or rate-limit requests.")
         if (provider.usesEndpoint) OutlinedTextField(endpoint, { endpoint = it }, label = { Text("Endpoint URL") }, singleLine = true)
         if (provider.needsKey) {
             OutlinedTextField(apiKey, { apiKey = it }, label = { Text(if (canUseStoredKey) "Replace saved key (optional)" else "API key") },
