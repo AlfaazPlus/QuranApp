@@ -157,6 +157,8 @@ kotlin {
 
 dependencies {
     implementation(project(":shared"))
+    implementation(libs.multiplatform.markdown.renderer.m3)
+    testImplementation("org.json:json:20251224")
 
     implementation(libs.glance)
     implementation(libs.glance.appwidget)

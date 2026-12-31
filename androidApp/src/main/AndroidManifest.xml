@@ -70,6 +70,9 @@
         </receiver>
 
         <activity
+                android:name=".activities.ActivityStudy"
+                android:exported="false" />
+        <activity
                 android:name=".activities.ActivityLearn"
                 android:exported="false" />
         <activity
