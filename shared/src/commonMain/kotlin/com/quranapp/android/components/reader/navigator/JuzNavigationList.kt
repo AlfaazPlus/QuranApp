@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceAtLeast
 import com.quranapp.android.components.common.Loader
 import com.quranapp.android.db.relations.NavigationUnit
-import com.quranapp.android.extensions.verticalFadingEdge
+import com.alfaazplus.peacedesign.ui.components.verticalFadingEdge
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.strHintSearch
 import com.quranapp.android.generated.resources.strHintSearchBy

@@ -2,10 +2,15 @@ package com.quranapp.android.screens.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Badge
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -16,18 +21,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.alfaazplus.peacedesign.ui.components.GroupedCard
+import com.alfaazplus.peacedesign.ui.components.GroupedCardCategoryLabel
+import com.alfaazplus.peacedesign.ui.components.GroupedCardDivider
+import com.alfaazplus.peacedesign.ui.components.GroupedCardRow
 import com.quranapp.android.components.common.AppBar
 import com.quranapp.android.components.common.SwitchItem
 import com.quranapp.android.components.settings.DailyReminderSheet
-import com.quranapp.android.components.settings.ListItemCategoryLabel
-import com.quranapp.android.components.settings.SettingsItem
 import com.quranapp.android.components.settings.TextSizeSheet
 import com.quranapp.android.components.settings.WidgetsSheet
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.advanced_settings
+import com.quranapp.android.generated.resources.appearance
 import com.quranapp.android.generated.resources.downloadRecitations
+import com.quranapp.android.generated.resources.dr_icon_chevron_right
 import com.quranapp.android.generated.resources.dr_icon_download
 import com.quranapp.android.generated.resources.dr_icon_language
 import com.quranapp.android.generated.resources.dr_icon_quran_script
@@ -50,7 +60,6 @@ import com.quranapp.android.generated.resources.strLabelSelectedCount
 import com.quranapp.android.generated.resources.strLabelSystemDefault
 import com.quranapp.android.generated.resources.strTitleAppLanguage
 import com.quranapp.android.generated.resources.strTitleAppSettings
-import com.quranapp.android.generated.resources.appearance
 import com.quranapp.android.generated.resources.strTitleReaderSettings
 import com.quranapp.android.generated.resources.strTitleScripts
 import com.quranapp.android.generated.resources.strTitleSettings
@@ -65,7 +74,6 @@ import com.quranapp.android.generated.resources.widgets
 import com.quranapp.android.generated.resources.wordByWord
 import com.quranapp.android.locale.LocalAppLocale
 import com.quranapp.android.locale.appLanguageOptions
-
 import com.quranapp.android.navigation.SettingRoutes
 import com.quranapp.android.platform.Platform
 import com.quranapp.android.preferences.ReaderPreferences
@@ -79,6 +87,8 @@ import com.quranapp.android.utils.reader.getQuranScriptName
 import com.quranapp.android.utils.reader.getQuranScriptVariantName
 import com.quranapp.android.utils.tafsir.TafsirManager
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -126,129 +136,157 @@ fun SettingsMainScreen(
         topBar = { AppBar(title = stringResource(Res.string.strTitleSettings)) }
     ) { paddingValues ->
         Column(
-            verticalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier
-                .fillMaxHeight()
+                .fillMaxSize()
                 .padding(paddingValues)
                 .verticalScroll(rememberScrollState())
-                .padding(start = 12.dp, end = 12.dp, top = 16.dp, bottom = 150.dp),
+                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 96.dp),
         ) {
             if (!showReaderSettingsOnly) {
-                ListItemCategoryLabel(title = stringResource(Res.string.strTitleAppSettings))
+                GroupedCardCategoryLabel(title = stringResource(Res.string.strTitleAppSettings))
 
-                SettingsItem(
-                    title = Res.string.strTitleAppLanguage,
-                    subtitleStr = selectedLanguage,
-                    icon = Res.drawable.dr_icon_language,
-                    showBadge = badgeState.shouldShow(FeatureNode.APP_LANGUAGE),
-                ) { navController.navigate(SettingRoutes.LANGUAGE) }
+                GroupedCard {
+                    SettingsNavRow(
+                        title = stringResource(Res.string.strTitleAppLanguage),
+                        subtitle = selectedLanguage,
+                        icon = Res.drawable.dr_icon_language,
+                        showBadge = badgeState.shouldShow(FeatureNode.APP_LANGUAGE),
+                    ) { navController.navigate(SettingRoutes.LANGUAGE) }
 
-                SettingsItem(
-                    title = Res.string.appearance,
-                    subtitle = ThemeUtils.resolveThemeModeLabel(ThemeUtils.observeThemeMode()),
-                    icon = Res.drawable.dr_icon_theme,
-                    showBadge = badgeState.shouldShow(FeatureNode.APPEARANCE),
-                ) { navController.navigate(SettingRoutes.APPEARANCE) }
+                    GroupedCardDivider()
 
-                SettingsItem(
-                    title = Res.string.strTitleVOTD,
-                    subtitle = if (votdEnabled) Res.string.strLabelOn else Res.string.strLabelOff,
-                    icon = if (votdEnabled) Res.drawable.ic_bell_ring else Res.drawable.ic_bell,
-                ) { showDailyReminderSheet = true }
+                    SettingsNavRow(
+                        title = stringResource(Res.string.appearance),
+                        subtitle = stringResource(
+                            ThemeUtils.resolveThemeModeLabel(ThemeUtils.observeThemeMode())
+                        ),
+                        icon = Res.drawable.dr_icon_theme,
+                        showBadge = badgeState.shouldShow(FeatureNode.APPEARANCE),
+                    ) { navController.navigate(SettingRoutes.APPEARANCE) }
 
-                SwitchItem(
-                    title = Res.string.titleArabicTextToggle,
-                    subtitle = Res.string.msgArabicTextToggle,
-                    checked = ReaderPreferences.observeArabicTextEnabled(),
-                ) {
-                    coroutineScope.launch {
-                        ReaderPreferences.setArabicTextEnabled(it)
+                    GroupedCardDivider()
+
+                    SettingsNavRow(
+                        title = stringResource(Res.string.strTitleVOTD),
+                        subtitle = stringResource(
+                            if (votdEnabled) Res.string.strLabelOn else Res.string.strLabelOff
+                        ),
+                        icon = if (votdEnabled) Res.drawable.ic_bell_ring else Res.drawable.ic_bell,
+                    ) { showDailyReminderSheet = true }
+
+                    GroupedCardDivider()
+
+                    SwitchItem(
+                        title = Res.string.titleArabicTextToggle,
+                        subtitle = Res.string.msgArabicTextToggle,
+                        checked = ReaderPreferences.observeArabicTextEnabled(),
+                    ) {
+                        coroutineScope.launch {
+                            ReaderPreferences.setArabicTextEnabled(it)
+                        }
                     }
                 }
             }
 
-            ListItemCategoryLabel(title = stringResource(Res.string.strTitleReaderSettings))
+            GroupedCardCategoryLabel(title = stringResource(Res.string.strTitleReaderSettings))
 
-            SettingsItem(
-                title = Res.string.textSizes,
-                icon = Res.drawable.icon_font_size,
-                subtitleStr = appLocale.format(
-                    $$"%1$s: %2$d%%, %3$s: %4$d%%",
-                    stringResource(Res.string.labelArabic),
-                    ReaderTextSizeUtils.calculateProgressText(arabicTextSizeMult),
-                    stringResource(Res.string.labelTranslation),
-                    ReaderTextSizeUtils.calculateProgressText(translationTextSizeMult)
-                )
-            ) { showTextSizesSheet = true }
+            GroupedCard {
+                SettingsNavRow(
+                    title = stringResource(Res.string.textSizes),
+                    icon = Res.drawable.icon_font_size,
+                    subtitle = appLocale.format(
+                        $$"%1$s: %2$d%%, %3$s: %4$d%%",
+                        stringResource(Res.string.labelArabic),
+                        ReaderTextSizeUtils.calculateProgressText(arabicTextSizeMult),
+                        stringResource(Res.string.labelTranslation),
+                        ReaderTextSizeUtils.calculateProgressText(translationTextSizeMult)
+                    ),
+                ) { showTextSizesSheet = true }
 
-            SettingsItem(
-                title = Res.string.strTitleTranslations,
-                icon = Res.drawable.dr_icon_translations,
-                subtitleStr = stringResource(Res.string.strLabelSelectedCount, slugs.size)
-            ) {
-                navController.navigate(SettingRoutes.TRANSLATIONS)
-            }
+                GroupedCardDivider()
 
-            SettingsItem(
-                title = Res.string.strTitleTafsir,
-                icon = Res.drawable.ic_book_open_text,
-                subtitleStr = selectedTafsirName,
-                showBadge = badgeState.shouldShow(FeatureNode.TAFSIRS),
-            ) {
-                navController.navigate(SettingRoutes.TAFSIR)
-            }
+                SettingsNavRow(
+                    title = stringResource(Res.string.strTitleTranslations),
+                    icon = Res.drawable.dr_icon_translations,
+                    subtitle = stringResource(Res.string.strLabelSelectedCount, slugs.size),
+                ) {
+                    navController.navigate(SettingRoutes.TRANSLATIONS)
+                }
 
-            SettingsItem(
-                title = Res.string.strTitleScripts,
-                icon = Res.drawable.dr_icon_quran_script,
-                subtitleStr = selectedScript.getQuranScriptName() +
+                GroupedCardDivider()
+
+                SettingsNavRow(
+                    title = stringResource(Res.string.strTitleTafsir),
+                    icon = Res.drawable.ic_book_open_text,
+                    subtitle = selectedTafsirName,
+                    showBadge = badgeState.shouldShow(FeatureNode.TAFSIRS),
+                ) {
+                    navController.navigate(SettingRoutes.TAFSIR)
+                }
+
+                GroupedCardDivider()
+
+                SettingsNavRow(
+                    title = stringResource(Res.string.strTitleScripts),
+                    icon = Res.drawable.dr_icon_quran_script,
+                    subtitle = selectedScript.getQuranScriptName() +
                         (selectedScriptVariant?.let { " | ${it.getQuranScriptVariantName()}" }
-                            ?: "")
+                            ?: ""),
+                ) {
+                    navController.navigate(SettingRoutes.SCRIPT)
+                }
 
-            ) {
-                navController.navigate(SettingRoutes.SCRIPT)
-            }
+                GroupedCardDivider()
 
-            SettingsItem(
-                title = Res.string.wordByWord,
-                icon = Res.drawable.ic_verse_end,
-            ) {
-                navController.navigate(SettingRoutes.WWB)
-            }
+                SettingsNavRow(
+                    title = stringResource(Res.string.wordByWord),
+                    icon = Res.drawable.ic_verse_end,
+                ) {
+                    navController.navigate(SettingRoutes.WWB)
+                }
 
-            SwitchItem(
-                title = Res.string.titleKeepScreenOnWhileReading,
-                subtitle = Res.string.msgKeepScreenOnWhileReading,
-                checked = ReaderPreferences.observeKeepScreenOn(),
-            ) {
-                coroutineScope.launch {
-                    ReaderPreferences.setKeepScreenOn(it)
+                GroupedCardDivider()
+
+                SwitchItem(
+                    title = Res.string.titleKeepScreenOnWhileReading,
+                    subtitle = Res.string.msgKeepScreenOnWhileReading,
+                    checked = ReaderPreferences.observeKeepScreenOn(),
+                ) {
+                    coroutineScope.launch {
+                        ReaderPreferences.setKeepScreenOn(it)
+                    }
                 }
             }
 
             if (!showReaderSettingsOnly) {
-                ListItemCategoryLabel(title = stringResource(Res.string.titleOtherSettings))
+                GroupedCardCategoryLabel(title = stringResource(Res.string.titleOtherSettings))
 
-                SettingsItem(
-                    title = Res.string.downloadRecitations,
-                    icon = Res.drawable.dr_icon_download,
-                ) {
-                    navController.navigate(SettingRoutes.RECITATION_DOWNLOAD)
-                }
-
-                SettingsItem(
-                    title = Res.string.advanced_settings,
-                    icon = Res.drawable.ic_wrench,
-                ) {
-                    navController.navigate(SettingRoutes.ADVANCED_SETTINGS)
-                }
-
-                if (availableWidgets.isNotEmpty()) {
-                    SettingsItem(
-                        title = Res.string.widgets,
-                        icon = Res.drawable.ic_layout_grid,
+                GroupedCard {
+                    SettingsNavRow(
+                        title = stringResource(Res.string.downloadRecitations),
+                        icon = Res.drawable.dr_icon_download,
                     ) {
-                        showWidgetsSheet = true
+                        navController.navigate(SettingRoutes.RECITATION_DOWNLOAD)
+                    }
+
+                    GroupedCardDivider()
+
+                    SettingsNavRow(
+                        title = stringResource(Res.string.advanced_settings),
+                        icon = Res.drawable.ic_wrench,
+                    ) {
+                        navController.navigate(SettingRoutes.ADVANCED_SETTINGS)
+                    }
+
+                    if (availableWidgets.isNotEmpty()) {
+                        GroupedCardDivider()
+
+                        SettingsNavRow(
+                            title = stringResource(Res.string.widgets),
+                            icon = Res.drawable.ic_layout_grid,
+                        ) {
+                            showWidgetsSheet = true
+                        }
                     }
                 }
             }
@@ -275,4 +313,41 @@ fun SettingsMainScreen(
             }
         }
     }
+}
+
+@Composable
+private fun SettingsNavRow(
+    title: String,
+    icon: DrawableResource,
+    subtitle: String? = null,
+    showBadge: Boolean = false,
+    onClick: () -> Unit,
+) {
+    GroupedCardRow(
+        title = title,
+        subtitle = subtitle,
+        leading = {
+            Icon(
+                modifier = Modifier.size(24.dp),
+                painter = painterResource(icon),
+                contentDescription = null,
+            )
+        },
+        trailing = {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (showBadge) {
+                    Badge(containerColor = colorScheme.primary)
+                }
+
+                Icon(
+                    painter = painterResource(Res.drawable.dr_icon_chevron_right),
+                    contentDescription = null,
+                )
+            }
+        },
+        onClick = onClick,
+    )
 }

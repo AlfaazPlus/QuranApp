@@ -31,9 +31,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.ImeAction
@@ -45,6 +47,7 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.quranapp.android.components.common.dialogs.SimpleTooltip
 import com.quranapp.android.platform.rememberBackInvoker
+import com.quranapp.android.theme.alpha
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_arrow_left
 import com.quranapp.android.generated.resources.dr_icon_close
@@ -90,7 +93,9 @@ fun AppBar(
     }
 
     TopAppBar(
-        modifier = Modifier.shadow(shadowElevation),
+        modifier = Modifier
+            .shadow(shadowElevation)
+            .amoledAppBarBottomBorder(),
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = bgColor,
             scrolledContainerColor = bgColor,
@@ -142,6 +147,30 @@ fun AppBar(
             }
         },
     )
+}
+
+// Shadow is invisible on AMOLED because the bar and page are both black.
+@Composable
+internal fun Modifier.amoledAppBarBottomBorder(): Modifier {
+    if (colorScheme.background != Color.Black) {
+        return this
+    }
+
+    val borderColor = colorScheme.outlineVariant.alpha(0.35f)
+
+    return drawWithContent {
+        drawContent()
+
+        val strokeWidth = 1.dp.toPx()
+        val y = size.height - strokeWidth / 2f
+
+        drawLine(
+            color = borderColor,
+            start = Offset(0f, y),
+            end = Offset(size.width, y),
+            strokeWidth = strokeWidth,
+        )
+    }
 }
 
 @Composable

@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.quranapp.android.models.ReferenceThumbnail
 import com.quranapp.android.models.ReferenceVerseModel
+import com.alfaazplus.peacedesign.ui.components.PeaceBottomSheetMenuDefaults
 import com.quranapp.android.components.common.AppBar
 import com.quranapp.android.components.common.BottomSheetMenu
 import com.quranapp.android.components.common.BottomSheetMenuItem
@@ -196,7 +197,7 @@ fun PropheticDuasScreen(title: String? = null) {
 
                     Text(
                         text = label,
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = PeaceBottomSheetMenuDefaults.labelStyle,
                         color = contentColor,
                         modifier = Modifier.weight(1f),
                     )
@@ -205,6 +206,7 @@ fun PropheticDuasScreen(title: String? = null) {
                             painter = painterResource(PeaceRes.drawable.ic_check),
                             contentDescription = null,
                             tint = contentColor,
+                            modifier = Modifier.size(PeaceBottomSheetMenuDefaults.iconSize),
                         )
                     }
                 },

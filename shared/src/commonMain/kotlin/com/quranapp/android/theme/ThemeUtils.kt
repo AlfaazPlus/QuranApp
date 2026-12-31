@@ -4,14 +4,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.quranapp.android.generated.resources.Res
-import com.quranapp.android.generated.resources.strLabelSystemDefault
-import com.quranapp.android.generated.resources.strLabelThemeDark
-import com.quranapp.android.generated.resources.strLabelThemeLight
-import com.quranapp.android.platform.AppThemeMode
-import com.quranapp.android.platform.Platform
-import com.quranapp.android.preferences.DataStoreManager
-import com.quranapp.android.preferences.PrefKey
+import com.alfaazplus.peacedesign.theme.applyAmoled
 import com.alfaazplus.peacedesign.theme.colors.BaseColors
 import com.alfaazplus.peacedesign.theme.colors.ThemeBlueColors
 import com.alfaazplus.peacedesign.theme.colors.ThemeDefaultColors
@@ -20,6 +13,14 @@ import com.alfaazplus.peacedesign.theme.colors.ThemePurpleColors
 import com.alfaazplus.peacedesign.theme.colors.ThemeRedColors
 import com.alfaazplus.peacedesign.theme.colors.ThemeVioletColors
 import com.alfaazplus.peacedesign.theme.colors.ThemeYellowColors
+import com.quranapp.android.generated.resources.Res
+import com.quranapp.android.generated.resources.strLabelSystemDefault
+import com.quranapp.android.generated.resources.strLabelThemeDark
+import com.quranapp.android.generated.resources.strLabelThemeLight
+import com.quranapp.android.platform.AppThemeMode
+import com.quranapp.android.platform.Platform
+import com.quranapp.android.preferences.DataStoreManager
+import com.quranapp.android.preferences.PrefKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -137,30 +138,6 @@ object ThemeUtils {
         return if (isDarkTheme) preferredColor.darkColors() else preferredColor.lightColors()
     }
 
-    private fun applyAmoled(
-        scheme: ColorScheme,
-        isDarkTheme: Boolean,
-        isAmoled: Boolean,
-    ): ColorScheme {
-        return if (isDarkTheme && isAmoled) {
-            scheme.copy(
-                background = Color.Black,
-                surface = Color.Black,
-                surfaceVariant = Color(0xFF141414),
-                surfaceDim = Color.Black,
-                surfaceBright = Color(0xFF1A1A1A),
-                surfaceTint = Color.Black,
-                surfaceContainerLowest = Color.Black,
-                surfaceContainerLow = Color.Black,
-                surfaceContainer = Color(0xFF0A0A0A),
-                surfaceContainerHigh = Color(0xFF121212),
-                surfaceContainerHighest = Color(0xFF1A1A1A),
-            )
-        } else {
-            scheme
-        }
-    }
-
     fun resolveColorScheme(
         isDark: Boolean? = null,
         themeColor: String = getThemeColor(),
@@ -176,6 +153,10 @@ object ThemeUtils {
             palette(dark, themeColor)
         }
 
-        return applyAmoled(scheme, dark, isAmoled)
+        return if (dark && isAmoled) {
+            scheme.applyAmoled()
+        } else {
+            scheme
+        }
     }
 }

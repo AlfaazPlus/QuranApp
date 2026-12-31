@@ -44,7 +44,6 @@ fun AppUpdateNotesSheet(
     }
 
     BottomSheet(
-        headerArrangement = Arrangement.Start,
         isOpen = isOpen,
         onDismiss = onDismiss,
     ) {

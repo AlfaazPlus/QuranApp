@@ -59,7 +59,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.quranapp.android.components.common.Loader
 import com.quranapp.android.components.reader.dialogs.WbwSheetData
 import com.quranapp.android.db.entities.quran.AyahWordEntity
-import com.quranapp.android.extensions.verticalFadingEdge
+import com.alfaazplus.peacedesign.ui.components.verticalFadingEdge
 import com.quranapp.android.models.ChapterVersePair
 import com.quranapp.android.theme.ThemeUtils
 import com.quranapp.android.theme.alpha

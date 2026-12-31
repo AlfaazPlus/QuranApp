@@ -30,7 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceAtLeast
-import com.quranapp.android.extensions.verticalFadingEdge
+import com.alfaazplus.peacedesign.ui.components.verticalFadingEdge
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.strHintSearchPage
 import com.quranapp.android.preferences.ReaderPreferences

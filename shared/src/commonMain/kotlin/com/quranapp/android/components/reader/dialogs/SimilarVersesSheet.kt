@@ -25,10 +25,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.material3.MaterialTheme.typography
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
+import com.quranapp.android.components.common.dialogs.BottomSheetBare
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -102,7 +101,6 @@ fun SimilarVersesSheet(
     sourceVerse: VerseWithDetails?,
     onDismiss: () -> Unit,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val density = LocalDensity.current
     val appLocale = LocalAppLocale.current
     val viewModel = LocalReaderViewModel.current
@@ -221,12 +219,9 @@ fun SimilarVersesSheet(
         )
     }
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        scrimColor = colorScheme.scrim.alpha(0.5f),
-        containerColor = colorScheme.surface,
-        contentColor = colorScheme.onSurface,
+    BottomSheetBare(
+        isOpen = true,
+        onDismiss = onDismiss,
         contentWindowInsets = { WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom) },
     ) {
         Column(

@@ -21,9 +21,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.typography
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import com.quranapp.android.components.common.dialogs.BottomSheetBare
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -184,15 +183,10 @@ fun QuickReference(
         return
     }
 
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-
     ReaderProvider {
-        ModalBottomSheet(
-            onDismissRequest = onClose,
-            sheetState = sheetState,
-            scrimColor = colorScheme.scrim.alpha(0.5f),
-            containerColor = colorScheme.surface,
-            contentColor = colorScheme.onSurface,
+        BottomSheetBare(
+            isOpen = true,
+            onDismiss = onClose,
             dragHandle = null,
             contentWindowInsets = { WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom) },
         ) {
@@ -321,7 +315,7 @@ private fun QuickReferenceContent(
                             onPlayClick = {
                                 val verse = ChapterVersePair(verseUi.verse)
 
-                                val (fromVerse, toVerse) = when (parsed) {
+                                val [fromVerse, toVerse] = when (parsed) {
                                     is QuickReferenceVerses.Range -> {
                                         parsed.range.first to parsed.range.last
                                     }

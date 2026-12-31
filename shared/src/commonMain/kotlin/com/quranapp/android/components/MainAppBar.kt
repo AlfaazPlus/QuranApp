@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import com.quranapp.android.components.common.amoledAppBarBottomBorder
 import com.quranapp.android.components.common.dialogs.SimpleTooltip
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.app_name
@@ -35,7 +36,9 @@ fun MainAppBar() {
     val isDark = ThemeUtils.observeDarkTheme()
 
     TopAppBar(
-        modifier = Modifier.shadow(4.dp),
+        modifier = Modifier
+            .shadow(4.dp)
+            .amoledAppBarBottomBorder(),
         title = {
             Image(
                 painter = painterResource(

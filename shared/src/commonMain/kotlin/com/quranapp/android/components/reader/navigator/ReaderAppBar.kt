@@ -34,13 +34,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.material3.MaterialTheme.typography
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
-import androidx.compose.material3.rememberModalBottomSheetState
+import com.quranapp.android.components.common.dialogs.BottomSheetBare
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -149,7 +148,6 @@ fun ReaderAppBar(
     val uiState by readerVm.uiState.collectAsStateWithLifecycle()
     val readerMode by readerVm.readerMode.collectAsState()
     var showNavigatorSheet by rememberSaveable { mutableStateOf(false) }
-    val sheetState = rememberModalBottomSheetState(true)
 
     val density = LocalDensity.current
     val statusBarPx = with(density) { appBarDims.statusBarHeight.roundToPx() }
@@ -283,12 +281,11 @@ fun ReaderAppBar(
     }
 
     if (showNavigatorSheet && !isWideScreen) {
-        ModalBottomSheet(
-            onDismissRequest = { showNavigatorSheet = false },
-            sheetState = sheetState,
-            scrimColor = colorScheme.scrim.alpha(0.5f),
+        BottomSheetBare(
+            isOpen = true,
+            onDismiss = { showNavigatorSheet = false },
             containerColor = colorScheme.background,
-            contentColor = colorScheme.onSurface,
+            shape = shapes.large,
             dragHandle = null,
             sheetGesturesEnabled = false,
             contentWindowInsets = { WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom) },

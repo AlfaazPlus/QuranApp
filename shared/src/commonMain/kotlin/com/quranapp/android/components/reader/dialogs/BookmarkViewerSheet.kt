@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -23,13 +25,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
-import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
+import com.quranapp.android.components.common.dialogs.BottomSheetBare
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -123,7 +125,6 @@ private fun BookmarkViewerSheetContent(
     data: BookmarkViewerData,
     onClose: () -> Unit,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val coroutineScope = rememberCoroutineScope()
     val viewModel = appViewModel<ReaderProviderViewModel>()
 
@@ -137,19 +138,27 @@ private fun BookmarkViewerSheetContent(
     val bookmark = repo.getBookmarkFlow(data.chapterNo, data.fromVerse, data.toVerse)
         .collectAsStateWithLifecycle(null).value ?: return
 
-    val chapterNo = bookmark.chapterNo ?: -1
-    val fromVerseNo = bookmark.fromVerseNo ?: -1
-    val toVerseNo = bookmark.toVerseNo ?: -1
+    val chapterNo = bookmark.chapterNo
+    val fromVerseNo = bookmark.fromVerseNo
+    val toVerseNo = bookmark.toVerseNo
+
     var note by remember(bookmark.id) { mutableStateOf(bookmark.note.orEmpty()) }
     var editing by remember(data) { mutableStateOf(data.startInEditMode) }
     var showDeleteConfirm by remember { mutableStateOf(false) }
     var chapterName by remember { mutableStateOf("") }
     var prepared by remember(bookmark.id) { mutableStateOf<ReaderPreparedData?>(null) }
     val focusRequester = remember { FocusRequester() }
+
     val keyboard = LocalSoftwareKeyboardController.current
-    var selectedTab by remember(data) {
-        mutableStateOf(if (note.isNotEmpty()) BookmarkTab.Note else BookmarkTab.Verses)
-    }
+
+    val pagerState = rememberPagerState(
+        initialPage = if (note.isNotEmpty() || data.startInEditMode) {
+            BookmarkTab.Note.ordinal
+        } else {
+            BookmarkTab.Verses.ordinal
+        },
+        pageCount = { BookmarkTab.entries.size },
+    )
 
     LaunchedEffect(chapterNo) {
         chapterName = withContext(Dispatchers.IO) {
@@ -180,8 +189,8 @@ private fun BookmarkViewerSheetContent(
         }
     }
 
-    LaunchedEffect(editing) {
-        if (editing) {
+    LaunchedEffect(editing, pagerState.currentPage) {
+        if (editing && pagerState.currentPage == BookmarkTab.Note.ordinal) {
             focusRequester.requestFocus()
             keyboard?.show()
         } else {
@@ -204,14 +213,12 @@ private fun BookmarkViewerSheetContent(
 
     val verses = prepared?.items.orEmpty().filterIsInstance<ReaderLayoutItem.VerseUI>()
 
-    ModalBottomSheet(
-        onDismissRequest = ::dismissAfterPersist,
-        sheetState = sheetState,
+    BottomSheetBare(
+        isOpen = true,
+        onDismiss = ::dismissAfterPersist,
         sheetGesturesEnabled = false,
-        scrimColor = colorScheme.scrim.alpha(0.5f),
-        containerColor = colorScheme.surface,
-        contentColor = colorScheme.onSurface,
         dragHandle = null,
+        shape = shapes.large,
         contentWindowInsets = { WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom) },
     ) {
         AlertDialog(
@@ -251,24 +258,38 @@ private fun BookmarkViewerSheetContent(
                 onDelete = { showDeleteConfirm = true },
             )
 
-            SecondaryTabRow(selectedTabIndex = selectedTab.ordinal) {
+            SecondaryTabRow(selectedTabIndex = pagerState.currentPage) {
                 Tab(
-                    selected = selectedTab == BookmarkTab.Note,
-                    onClick = { selectedTab = BookmarkTab.Note },
+                    selected = pagerState.currentPage == BookmarkTab.Note.ordinal,
+                    onClick = {
+                        coroutineScope.launch {
+                            pagerState.animateScrollToPage(BookmarkTab.Note.ordinal)
+                        }
+                    },
                     text = { Text(stringResource(Res.string.strTitleNote)) },
                 )
                 Tab(
-                    selected = selectedTab == BookmarkTab.Verses,
-                    onClick = { selectedTab = BookmarkTab.Verses },
+                    selected = pagerState.currentPage == BookmarkTab.Verses.ordinal,
+                    onClick = {
+                        coroutineScope.launch {
+                            pagerState.animateScrollToPage(BookmarkTab.Verses.ordinal)
+                        }
+                    },
                     text = { Text(stringResource(Res.string.verses)) },
                 )
             }
 
             HorizontalDivider()
 
-            when (selectedTab) {
-                BookmarkTab.Note -> Box(Modifier.weight(1f)) {
-                    BookmarkNoteTab(
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                userScrollEnabled = !editing,
+            ) { page ->
+                when (BookmarkTab.entries[page]) {
+                    BookmarkTab.Note -> BookmarkNoteTab(
                         note = note,
                         editing = editing,
                         focusRequester = focusRequester,
@@ -279,10 +300,8 @@ private fun BookmarkViewerSheetContent(
                             editing = false
                         },
                     )
-                }
 
-                BookmarkTab.Verses -> Box(Modifier.weight(1f)) {
-                    BookmarkVersesTab(
+                    BookmarkTab.Verses -> BookmarkVersesTab(
                         prepared = prepared,
                         verses = verses,
                     )

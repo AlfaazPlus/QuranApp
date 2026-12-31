@@ -82,7 +82,7 @@ import com.quranapp.android.components.reader.VerseView
 import com.quranapp.android.components.reader.dialogs.QuickReferenceVerses
 import com.quranapp.android.components.reader.dialogs.parseVerses
 import com.quranapp.android.db.entities.user.BookmarkKey
-import com.quranapp.android.extensions.horizontalFadingEdge
+import com.alfaazplus.peacedesign.ui.components.horizontalFadingEdge
 import com.quranapp.android.extensions.isExpandedTwoPane
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_arrow_left

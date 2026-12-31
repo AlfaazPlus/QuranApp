@@ -146,7 +146,6 @@ fun ContentImportSheet(
         onDismiss = onDismiss,
         icon = Res.drawable.ic_upload,
         title = title,
-        headerArrangement = Arrangement.Start,
         sheetGesturesEnabled = false,
         dismissible = false,
         actions = {

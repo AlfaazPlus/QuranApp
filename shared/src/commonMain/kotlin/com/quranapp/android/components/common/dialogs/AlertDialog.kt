@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.quranapp.android.extensions.rememberWindowDpSize
-import com.quranapp.android.extensions.verticalFadingEdge
+import com.alfaazplus.peacedesign.ui.components.verticalFadingEdge
 
 enum class AlertDialogActionStyle {
     Default,

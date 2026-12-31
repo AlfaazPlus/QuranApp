@@ -63,7 +63,7 @@ import com.quranapp.android.components.reader.QuranWordText
 import com.quranapp.android.components.reader.ReaderProvider
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.db.relations.VerseWithDetails
-import com.quranapp.android.extensions.verticalFadingEdge
+import com.alfaazplus.peacedesign.ui.components.verticalFadingEdge
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.ic_forward_5
 import com.quranapp.android.generated.resources.ic_pause

@@ -88,7 +88,7 @@ import com.quranapp.android.components.common.RadioItem
 import com.quranapp.android.components.common.SearchTextField
 import com.quranapp.android.components.common.dialogs.BottomSheetBare
 import com.quranapp.android.extensions.appViewModel
-import com.quranapp.android.extensions.horizontalFadingEdge
+import com.alfaazplus.peacedesign.ui.components.horizontalFadingEdge
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.clearFilters
 import com.quranapp.android.generated.resources.dr_icon_chevron_down

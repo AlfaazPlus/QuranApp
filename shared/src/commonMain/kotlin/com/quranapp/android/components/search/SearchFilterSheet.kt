@@ -29,7 +29,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.components.common.RadioItem
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.quranapp.android.components.common.dialogs.BottomSheetBare
+import com.quranapp.android.components.common.dialogs.BottomSheetHeader
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.clear
 import com.quranapp.android.generated.resources.dr_icon_filter
@@ -62,12 +63,16 @@ fun SearchFiltersSheet(
     quranTextEnabled: Boolean,
     onApplyFilters: (SearchFilters) -> Unit,
 ) {
-    BottomSheet(
+    BottomSheetBare(
         isOpen = isOpen,
         onDismiss = onDismiss,
-        icon = Res.drawable.dr_icon_filter,
-        title = stringResource(Res.string.strTitleFilters),
-        headerArrangement = Arrangement.Start,
+        header = {
+            BottomSheetHeader(
+                icon = Res.drawable.dr_icon_filter,
+                title = stringResource(Res.string.strTitleFilters),
+                headerArrangement = Arrangement.Start,
+            )
+        },
     ) {
         var draft by remember(currentFilters, isOpen) { mutableStateOf(currentFilters) }
 

@@ -47,7 +47,7 @@ import com.quranapp.android.components.common.Loader
 import com.quranapp.android.components.common.SearchTextField
 import com.quranapp.android.db.entities.quran.SurahEntity
 import com.quranapp.android.db.relations.SurahWithLocalizations
-import com.quranapp.android.extensions.verticalFadingEdge
+import com.alfaazplus.peacedesign.ui.components.verticalFadingEdge
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_search
 import com.quranapp.android.generated.resources.strHintSearch

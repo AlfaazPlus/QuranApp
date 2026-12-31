@@ -17,7 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.quranapp.android.extensions.horizontalFadingEdge
+import com.alfaazplus.peacedesign.ui.components.horizontalFadingEdge
 import com.quranapp.android.theme.alpha
 import com.quranapp.android.viewmodel.TopicNode
 
