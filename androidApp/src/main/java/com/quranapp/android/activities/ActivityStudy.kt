@@ -25,6 +25,10 @@ class ActivityStudy : BaseActivity() {
 
     @OptIn(ExperimentalMaterial3Api::class)
     override fun onActivityInflated(activityView: View, savedInstanceState: Bundle?) {
+        if (intent.getBooleanExtra("com.quranapp.android.study.SETTINGS", false)) {
+            setContent { QuranAppTheme { com.quranapp.android.study.StudySettingsPanel(onDone = ::finish, modifier = Modifier.padding(top = 48.dp)) } }
+            return
+        }
         val chapter = intent.getIntExtra("com.quranapp.android.study.CHAPTER", 0)
         val verse = intent.getIntExtra("com.quranapp.android.study.VERSE", 0)
         if (chapter !in 1..114 || verse < 1) { finish(); return }

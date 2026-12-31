@@ -547,4 +547,6 @@
     <string name="widgets">Widgets</string>
     <string name="widget_pin_unsupported">Your launcher doesn\'t support adding widgets automatically. Add them from your home screen.</string>
     <string name="label_study_sources">Study verse</string>
+    <string name="aiSettings">AI settings</string>
+    <string name="aiSettingsSubtitle">Choose which AI explains verses and lessons</string>
 </resources>
