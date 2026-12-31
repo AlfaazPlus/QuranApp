@@ -83,7 +83,8 @@ import com.quranapp.android.components.common.AppBar
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_settings
 import com.quranapp.android.generated.resources.ic_arrow_up
-import com.quranapp.android.learn.intsSaver
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.toMutableStateList
 import org.jetbrains.compose.resources.painterResource
 
 private val ContentMaxWidth = 720.dp
@@ -286,7 +287,7 @@ private fun SetupCard(state: StudyUiState, onOpenSettings: () -> Unit) {
         shape = RoundedCornerShape(20.dp),
     ) {
         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
- else {
+            run {
                 Text("Bring your own AI", style = typography.titleMedium, modifier = Modifier.semantics { heading() })
                 Text(
                     "Study uses an AI provider you choose. Add your own API key and model for Anthropic, OpenAI, " +
@@ -296,7 +297,7 @@ private fun SetupCard(state: StudyUiState, onOpenSettings: () -> Unit) {
                 )
                 val missing = buildList {
                     if (state.model.isBlank()) add("a model")
-                    if (!state.hasKey) add("an API key")
+                    if (state.provider.needsKey && !state.hasKey) add("an API key")
                 }.joinToString(" and ")
                 if (missing.isNotEmpty()) {
                     Text("Still needed: $missing for ${state.provider.label}.", style = typography.labelLarge, color = colorScheme.primary)
@@ -398,7 +399,7 @@ private fun AnswerCard(explanation: StudyExplanation, onSimplify: (String) -> Un
 
     // Closed at first: each citation number already opens its own source.
     var sourcesOpen by rememberSaveable(explanation.summary) { mutableStateOf(false) }
-    val opened = rememberSaveable(explanation.summary, saver = intsSaver) { mutableStateListOf(0) }
+    val opened = rememberSaveable(explanation.summary, saver = studyPanelSaver) { mutableStateListOf(0) }
     var cited by rememberSaveable(explanation.summary) { mutableStateOf<String?>(null) }
     explanation.citations.firstOrNull { it.id == cited }?.let { source ->
         CitationSheet(order.indexOf(source.id) + 1, source) { cited = null }
@@ -601,3 +602,5 @@ private fun Composer(
         }
     }
 }
+
+private val studyPanelSaver = listSaver<androidx.compose.runtime.snapshots.SnapshotStateList<Int>, Int>({ it.toList() }, { it.toMutableStateList() })
