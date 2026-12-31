@@ -156,6 +156,7 @@ kotlin {
 }
 
 dependencies {
+    implementation("com.google.mlkit:genai-prompt:1.0.0")
     implementation(project(":shared"))
     implementation(libs.multiplatform.markdown.renderer.m3)
     testImplementation("org.json:json:20251224")

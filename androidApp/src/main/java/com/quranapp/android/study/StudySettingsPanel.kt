@@ -79,6 +79,7 @@ fun StudySettingsPanel(onDone: () -> Unit, modifier: Modifier = Modifier) {
             apiKey = ""
             status = ""
         }
+        if (provider == StudyProvider.NANO) Text("Requires a compatible device with Gemini Nano ready. Questions and source excerpts are processed on the device.")
         if (provider.usesEndpoint) OutlinedTextField(endpoint, { endpoint = it }, label = { Text("Endpoint URL") }, singleLine = true)
         if (provider.needsKey) {
             OutlinedTextField(apiKey, { apiKey = it }, label = { Text(if (canUseStoredKey) "Replace saved key (optional)" else "API key") },

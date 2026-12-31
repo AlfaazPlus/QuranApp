@@ -13,10 +13,11 @@ enum class StudyProvider(val label: String, val host: String?, val defaultModel:
     FREELLMAPI("FreeLLMAPI · your own router", null, defaultModel = "auto"),
     OMNIROUTE("OmniRoute · your own router", null, defaultModel = "auto"),
     MLC("MLC LLM / llama.cpp server", null),
+    NANO("Gemini Nano · on this device", null, defaultModel = "gemini-nano"),
     CUSTOM("Custom endpoint", null);
 
-    val allowModelPicker get() = true
-    val needsKey get() = this != MLC
+    val allowModelPicker get() = this != NANO
+    val needsKey get() = this != MLC && this != NANO
     val isRouter get() = this == FREELLMAPI || this == OMNIROUTE
     val usesEndpoint get() = this == CUSTOM || this == MLC || isRouter
 }

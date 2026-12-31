@@ -109,6 +109,9 @@ internal class StudyEngine(
     }
 
     private suspend fun generate(config: StudyAiConfig, key: String, phrase: String, question: String, history: List<String>, guide: StudyGuide, input: JSONObject, system: String, labels: List<String>, packet: List<StudyEvidence>, walk: Boolean): String {
+        if (config.provider == StudyProvider.NANO) {
+            return NanoBackend.complete(system, input.toString()).ifBlank { throw StudyException("Gemini Nano is unavailable on this device.") }
+        }
         if (config.provider == StudyProvider.LIQUID) return structuredGuide(input, system, labels, packet) { instruction, schema ->
             val format = JSONObject().put("type", "json_schema").put("json_schema", JSONObject().put("name", "verse").put("schema", schema))
             provider.callProvider(config, input.toString(), instruction, 4000, format)
