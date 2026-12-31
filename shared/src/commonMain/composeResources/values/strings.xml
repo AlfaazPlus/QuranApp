@@ -546,4 +546,6 @@
     <string name="add">Add</string>
     <string name="widgets">Widgets</string>
     <string name="widget_pin_unsupported">Your launcher doesn\'t support adding widgets automatically. Add them from your home screen.</string>
+    <string name="learn_to_read">Learn to read</string>
+    <string name="learn_to_read_subtitle">Arabic letters, ghunnah, and basic grammar</string>
 </resources>

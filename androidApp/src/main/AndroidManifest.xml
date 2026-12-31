@@ -3,6 +3,8 @@
         xmlns:tools="http://schemas.android.com/tools"
         android:installLocation="auto">
 
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -67,6 +69,9 @@
                     android:resource="@xml/recitation_player_widget_info" />
         </receiver>
 
+        <activity
+                android:name=".activities.ActivityLearn"
+                android:exported="false" />
         <activity
                 android:name=".activities.MainActivity"
                 android:exported="true">

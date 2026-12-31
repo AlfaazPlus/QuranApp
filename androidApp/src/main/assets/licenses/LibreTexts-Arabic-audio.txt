@@ -1,0 +1,12 @@
+Arabic alphabet pronunciation recordings
+
+Letters with short vowels and sukoon are from “1.1: Introduction” in Introduction to Arabic II by Hanaa Alkassas, Layla Bahar Al-Aloom, and Samira Murtada (ASCCC OERI), published on Humanities LibreTexts.
+https://human.libretexts.org/Bookshelves/Languages/Arabic/Introduction_to_Arabic_II_(Hanaa_Alkassas_Layla_Bahar_Al-Aloom_and_Samira_Murtada)/01:_Myself_and_My_Family/1.01:_Introduction
+
+The hamzah clip is from “1: Letters” in Introduction to Arabic by Hana Kassas, Layla Bahar Al-Aloom, Sameera Murtada, Maysaa Toma, and Roula Aoneh (ASCCC OERI), published on Humanities LibreTexts.
+https://human.libretexts.org/Bookshelves/Languages/Arabic/Introduction_to_Arabic/02:_2-Welcome___Ahlan_Wa_Sahlan/01:_Letters
+
+Both sources publish the material under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+Audio files are bundled as published, with renamed filenames. The app optionally slows playback.
