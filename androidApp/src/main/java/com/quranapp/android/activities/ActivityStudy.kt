@@ -1,77 +1,91 @@
 package com.quranapp.android.activities
 
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.activity.viewModels
 import com.quranapp.android.activities.base.BaseActivity
-import com.quranapp.android.study.StudyCache
-import com.quranapp.android.study.StudyEvidence
-import com.quranapp.android.study.StudyException
-import com.quranapp.android.study.StudySources
+import com.quranapp.android.study.StudyScreen
+import com.quranapp.android.study.StudyViewModel
 import com.quranapp.android.theme.QuranAppTheme
 
+/**
+ * AI Study screen for a verse (optionally a selected phrase).
+ *
+ * Launch with [ActivityStudy.open] or build the Intent with [ActivityStudy.intent]:
+ *
+ * ```
+ * ActivityStudy.open(context, chapter = 2, verse = 255, phrase = "Ayat al-Kursi")
+ * ```
+ *
+ * Intent extras (explicit intent only, the activity is not exported):
+ * - [EXTRA_CHAPTER] Int, 1..114 (required)
+ * - [EXTRA_VERSE] Int, >= 1 (required)
+ * - [EXTRA_PHRASE] String, optional selected phrase (trimmed to 300 chars)
+ *
+ * Manifest entry required (owned by parent): `<activity android:name=".activities.ActivityStudy" />`
+ * and `android.permission.INTERNET` (already declared). Invalid extras finish the activity.
+ */
 class ActivityStudy : BaseActivity() {
+    private val viewModel: StudyViewModel by viewModels()
+
     override fun getLayoutResource() = 0
 
-    @OptIn(ExperimentalMaterial3Api::class)
     override fun onActivityInflated(activityView: View, savedInstanceState: Bundle?) {
-        if (intent.getBooleanExtra("com.quranapp.android.study.SETTINGS", false)) {
-            setContent { QuranAppTheme { com.quranapp.android.study.StudySettingsPanel(onDone = ::finish, modifier = Modifier.padding(top = 48.dp)) } }
+        if (!applyIntent(intent)) {
+            finish()
             return
         }
-        val chapter = intent.getIntExtra("com.quranapp.android.study.CHAPTER", 0)
-        val verse = intent.getIntExtra("com.quranapp.android.study.VERSE", 0)
-        if (chapter !in 1..114 || verse < 1) { finish(); return }
-        val repository = StudySources(StudyCache.open(this))
         setContent {
             QuranAppTheme {
-                var sources by remember { mutableStateOf<List<StudyEvidence>?>(null) }
-                var error by remember { mutableStateOf<String?>(null) }
-                var attempt by remember { mutableIntStateOf(0) }
-                LaunchedEffect(attempt) {
-                    error = null
-                    try {
-                        sources = repository.sources(chapter, verse)
-                    } catch (e: StudyException) {
-                        error = e.message ?: "Could not retrieve verse sources."
-                    }
-                }
-                Scaffold(topBar = {
-                    TopAppBar(title = { Text("Verse $chapter:$verse") }, navigationIcon = {
-                        TextButton(onClick = { finish() }) { Text("Back") }
-                    })
-                }) { padding ->
-                    Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        if (error != null) {
-                            Text(error.orEmpty())
-                            Button(onClick = { attempt++ }) { Text("Retry") }
-                        } else if (sources == null) {
-                            Text("Fetching verse sources…")
-                            LinearProgressIndicator()
-                        } else {
-                            sources.orEmpty().forEachIndexed { index, evidence ->
-                                Card {
-                                    Column(Modifier.padding(16.dp)) {
-                                        Text("${index + 1}. ${evidence.editionLabel} · ${evidence.verseKey}", style = MaterialTheme.typography.titleSmall)
-                                        Text(evidence.text)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                StudyScreen(viewModel, if (intent.getBooleanExtra(EXTRA_SETTINGS, false)) ({ finish() }) else null)
             }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (!applyIntent(intent)) finish()
+    }
+
+    private fun applyIntent(intent: Intent?): Boolean {
+        if (intent?.getBooleanExtra(EXTRA_SETTINGS, false) == true) return true
+        val chapter = intent?.getIntExtra(EXTRA_CHAPTER, 0) ?: 0
+        val verse = intent?.getIntExtra(EXTRA_VERSE, 0) ?: 0
+        if (chapter !in 1..114 || verse < 1) return false
+        viewModel.setTarget(chapter, verse, intent?.getStringExtra(EXTRA_PHRASE).orEmpty())
+        return true
+    }
+
+    companion object {
+        const val EXTRA_CHAPTER = "com.quranapp.android.study.CHAPTER"
+        const val EXTRA_VERSE = "com.quranapp.android.study.VERSE"
+        const val EXTRA_PHRASE = "com.quranapp.android.study.PHRASE"
+
+        private const val EXTRA_SETTINGS = "com.quranapp.android.study.SETTINGS"
+
+        /** Opens only the AI settings, which lessons and verse study share. */
+        fun settingsIntent(context: Context): Intent = Intent(context, ActivityStudy::class.java).putExtra(EXTRA_SETTINGS, true)
+
+        /** Builds an explicit Intent for the study screen. */
+        @JvmStatic
+        @JvmOverloads
+        fun intent(context: Context, chapter: Int, verse: Int, phrase: String? = null): Intent =
+            Intent(context, ActivityStudy::class.java)
+                .putExtra(EXTRA_CHAPTER, chapter)
+                .putExtra(EXTRA_VERSE, verse)
+                .apply { if (!phrase.isNullOrBlank()) putExtra(EXTRA_PHRASE, phrase) }
+
+        /** Opens the study screen. Adds NEW_TASK only when [context] is not an Activity. */
+        @JvmStatic
+        @JvmOverloads
+        fun open(context: Context, chapter: Int, verse: Int, phrase: String? = null) {
+            val intent = intent(context, chapter, verse, phrase)
+            if (context !is android.app.Activity) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
         }
     }
 }
