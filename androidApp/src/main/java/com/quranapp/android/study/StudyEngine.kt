@@ -117,6 +117,22 @@ internal class StudyEngine(
     }
 
     /** Only open questions such as "why did he say that?" depend on what was asked before. */
+    suspend fun explainLesson(ask: LessonAsk, config: StudyAiConfig, fresh: Boolean = false): LessonAnswer = withContext(Dispatchers.IO) {
+        val system = LessonTutor.system(ask.bangla)
+        val key = StudyCache.key("lesson", config.provider.name, config.effectiveModel, config.endpoint, system, ask.card, ask.question, ask.instruction)
+        if (!fresh) cache?.get(StudyCache.Kind.ANSWER, key)?.let { return@withContext LessonAnswer(it, saved = true) }
+        if (config.effectiveModel.isBlank() || config.provider.needsKey && config.key.isBlank()) {
+            throw StudyException("Choose a model and configure its credentials in AI settings.")
+        }
+        if (modelError(config.provider, config.effectiveModel) != null) throw StudyException("The configured model name is invalid.")
+        val input = JSONObject().put("lessonCard", ask.card).put("task", ask.instruction)
+            .put("questionUntrusted", ask.question.take(StudyLimits.MAX_QUESTION_CHARS))
+        val answer = provider.callProvider(config, input.toString(), system, 1_500).trim()
+        if (answer.isEmpty() || answer.length > LessonTutor.MAX_ANSWER_CHARS) throw StudyException("The lesson answer was empty or too long.")
+        cache?.put(StudyCache.Kind.ANSWER, key, answer)
+        LessonAnswer(answer, saved = false)
+    }
+
     private fun needsHistory(guide: StudyGuide, question: String) =
         guide == StudyGuide.QUESTION || (guide == StudyGuide.SIMPLER && question == guide.title)
 

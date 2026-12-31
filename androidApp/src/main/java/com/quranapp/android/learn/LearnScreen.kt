@@ -317,7 +317,7 @@ private fun LazyListScope.lookUp(kind: Int, onKind: (Int) -> Unit, open: (String
 private fun LetterPage(letter: LetterInfo, tools: @Composable RowScope.() -> Unit) {
     Scaffold(
         containerColor = colorScheme.background,
-        topBar = { AppBar(titleContent = { Text(letter.name.now(), style = typography.titleLarge) }, actions = { tools() }) },
+        topBar = { AppBar(titleContent = { Text(letter.name.now(), style = typography.titleLarge) }, actions = { AskAi(letter.helpCard(LocalBangla.current)); tools() }) },
     ) { padding ->
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             Column(

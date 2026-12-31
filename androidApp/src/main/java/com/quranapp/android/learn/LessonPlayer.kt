@@ -79,6 +79,7 @@ internal fun StepSession(
                     }
                 },
                 actions = {
+                    if (step != null) key(at) { AskAi(HelpCard("Lesson: $title\n" + step.describe(bn), if (step.isExercise) at in passed else null)) }
                     tools()
                 },
             )
