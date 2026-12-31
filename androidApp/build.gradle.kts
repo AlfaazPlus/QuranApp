@@ -156,6 +156,7 @@ kotlin {
 }
 
 dependencies {
+    implementation("com.google.ai.edge.litertlm:litertlm-android:0.21.0")
     implementation(project(":shared"))
     implementation(libs.multiplatform.markdown.renderer.m3)
     testImplementation("org.json:json:20251224")

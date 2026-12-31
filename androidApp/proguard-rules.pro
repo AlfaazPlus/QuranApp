@@ -24,3 +24,5 @@
 # is used.
 -keep,allowobfuscation,allowshrinking class kotlin.coroutines.Continuation
 -ignorewarnings
+
+-keep class com.google.ai.edge.litertlm.** { *; }

@@ -13,10 +13,11 @@ enum class StudyProvider(val label: String, val host: String?, val defaultModel:
     FREELLMAPI("FreeLLMAPI · your own router", null, defaultModel = "auto"),
     OMNIROUTE("OmniRoute · your own router", null, defaultModel = "auto"),
     MLC("MLC LLM / llama.cpp server", null),
+    ZIKRIFY("Zikrify Gemma 4 E2B · on this phone", null, defaultModel = "zikrify-gemma-4-E2B-it"),
     CUSTOM("Custom endpoint", null);
 
-    val allowModelPicker get() = true
-    val needsKey get() = this != MLC
+    val allowModelPicker get() = this != ZIKRIFY
+    val needsKey get() = this != MLC && this != ZIKRIFY
     val isRouter get() = this == FREELLMAPI || this == OMNIROUTE
     val usesEndpoint get() = this == CUSTOM || this == MLC || isRouter
 }
