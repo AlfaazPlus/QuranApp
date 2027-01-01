@@ -25,11 +25,11 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.IconButton
 import com.quranapp.android.components.common.Loader
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
 import com.quranapp.android.components.quranicTopics.EmptyContent
 import com.quranapp.android.components.quranicTopics.ListIntroCard
 import com.quranapp.android.components.quranicTopics.TopicListItem
@@ -219,7 +219,7 @@ internal fun QuranicTopicListRoute(
 
     AlertDialog(
         isOpen = infoDialogShown,
-        onClose = { infoDialogShown = false },
+        onDismiss = { infoDialogShown = false },
         title = stringResource(Res.string.about_this_page),
         actions = listOf(
             AlertDialogAction(

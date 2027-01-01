@@ -20,8 +20,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.components.IndexMenuButton
-import com.quranapp.android.components.common.AppBar
-import com.quranapp.android.components.common.dialogs.SimpleTooltip
+import com.alfaazplus.peacedesign.ui.components.AppBar
+import com.alfaazplus.peacedesign.ui.components.SimpleTooltip
 import com.quranapp.android.components.library.LibrarySectionBookmarks
 import com.quranapp.android.components.library.LibrarySectionCollections
 import com.quranapp.android.components.library.LibrarySectionReadHistory

@@ -1,6 +1,5 @@
 package com.quranapp.android.screens.settings
 
-import com.quranapp.android.utils.app.FeatureBadgeManager
 import com.quranapp.android.utils.app.FeatureNode
 import com.quranapp.android.utils.app.MarkFeatureSeen
 
@@ -14,7 +13,6 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,7 +42,6 @@ import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -59,15 +56,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.alfaazplus.peacedesign.theme.commonBorderColor
 import com.quranapp.android.api.DocPage
 import com.quranapp.android.api.models.tafsir.TafsirInfoModel
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.ErrorMessageCard
 import com.quranapp.android.components.common.IconButton
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
-import com.quranapp.android.components.common.dialogs.SimpleTooltip
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialogActionStyle
+import com.alfaazplus.peacedesign.ui.components.SimpleTooltip
 import com.quranapp.android.components.importing.ContentImportSheet
 import com.quranapp.android.components.importing.TafsirImportDetails
 import com.quranapp.android.components.importing.tafsirImportFields
@@ -283,7 +281,7 @@ private fun LanguageGroupCard(
             .fillMaxWidth()
             .border(
                 width = 1.dp,
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+                color = commonBorderColor(),
                 shape = RoundedCornerShape(12.dp)
             ),
         shape = RoundedCornerShape(12.dp),
@@ -357,10 +355,7 @@ private fun LanguageGroupCard(
                 exit = shrinkVertically(tween(200)) + fadeOut(tween(150))
             ) {
                 Column {
-                    HorizontalDivider(
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
-                        thickness = 0.5.dp
-                    )
+                    HorizontalDivider(color = commonBorderColor())
 
                     group.tafsirs.forEachIndexed { index, tafsir ->
                         val downloadState = downloadStates[tafsir.key]
@@ -385,8 +380,7 @@ private fun LanguageGroupCard(
                         if (index < group.tafsirs.lastIndex) {
                             HorizontalDivider(
                                 modifier = Modifier.padding(start = 52.dp, end = 16.dp),
-                                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
-                                thickness = 0.5.dp
+                                color = commonBorderColor(),
                             )
                         }
                     }
@@ -419,11 +413,7 @@ private fun TafsirRow(
     ) {
         Row(
             modifier = Modifier
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = ripple(color = MaterialTheme.colorScheme.primary),
-                    onClick = onSelect
-                )
+                .clickable(onClick = onSelect)
                 .padding(start = 4.dp, end = 8.dp, top = 6.dp, bottom = 6.dp)
                 .weight(1f),
             verticalAlignment = Alignment.CenterVertically
@@ -515,7 +505,7 @@ private fun TafsirRow(
             modifier = Modifier
                 .height(38.dp)
                 .width(1.dp),
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+            color = commonBorderColor(),
             thickness = 1.dp
         )
 
@@ -607,7 +597,7 @@ private fun TafsirRow(
     if (confirmCancel) {
         AlertDialog(
             isOpen = true,
-            onClose = { confirmCancel = false },
+            onDismiss = { confirmCancel = false },
             title = stringResource(Res.string.titleCancelDownload),
             actions = listOf(
                 AlertDialogAction(
@@ -629,7 +619,7 @@ private fun TafsirRow(
     if (confirmDelete) {
         AlertDialog(
             isOpen = true,
-            onClose = { confirmDelete = false },
+            onDismiss = { confirmDelete = false },
             title = stringResource(Res.string.strTitleDeleteTafsir),
             actions = listOf(
                 AlertDialogAction(

@@ -30,6 +30,7 @@ fragmentKtx = "1.9.2"
 room3 = "3.0.3"
 sqlite = "2.7.1"
 paging = "3.5.3"
+navigationevent = "1.2.0"
 
 navigation = "2.10.2"
 composeNavigation = "2.10.0"
@@ -116,6 +117,7 @@ datastore-core-okio = { module = "androidx.datastore:datastore-core-okio", versi
 pagingCompose = { module = "androidx.paging:paging-compose", version.ref = "paging" }
 
 compose-navigation = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "composeNavigation" }
+navigationevent-compose = { module = "androidx.navigationevent:navigationevent-compose", version.ref = "navigationevent" }
 navigation-fragment-ktx = { module = "androidx.navigation:navigation-fragment-ktx", version.ref = "navigation" }
 navigation-ui-ktx = { module = "androidx.navigation:navigation-ui-ktx", version.ref = "navigation" }
 

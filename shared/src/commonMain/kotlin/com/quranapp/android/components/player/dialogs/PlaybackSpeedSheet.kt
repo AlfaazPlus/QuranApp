@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.components.common.RadioItem
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.icon_playback_speed
 import com.quranapp.android.generated.resources.playbackSpeed
@@ -15,6 +15,7 @@ import com.quranapp.android.locale.LocalAppLocale
 import com.quranapp.android.preferences.RecitationPreferences
 import com.quranapp.android.utils.mediaplayer.RecitationController
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -31,7 +32,7 @@ fun PlaybackSpeedSheet(
     BottomSheet(
         isOpen = isOpen,
         onDismiss = onClose,
-        icon = Res.drawable.icon_playback_speed,
+        icon = painterResource(Res.drawable.icon_playback_speed),
         title = stringResource(Res.string.playbackSpeed),
     ) {
         LazyColumn(

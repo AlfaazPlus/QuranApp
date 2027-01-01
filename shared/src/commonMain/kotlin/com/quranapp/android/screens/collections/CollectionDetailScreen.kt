@@ -58,13 +58,13 @@ import com.quranapp.android.components.collections.CreateUpdateCollectionSheet
 import com.quranapp.android.components.collections.EditCollectionItemNoteSheet
 import com.quranapp.android.components.collections.collectionColor
 import com.quranapp.android.components.collections.collectionIcon
-import com.quranapp.android.components.common.AppBar
-import com.quranapp.android.components.common.BottomSheetMenu
-import com.quranapp.android.components.common.BottomSheetMenuItem
+import com.alfaazplus.peacedesign.ui.components.AppBar
+import com.alfaazplus.peacedesign.ui.components.BottomSheetMenu
+import com.alfaazplus.peacedesign.ui.components.BottomSheetMenuItem
 import com.quranapp.android.components.common.Loader
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialogActionStyle
 import com.quranapp.android.components.player.MiniPlayerVisibility
 import com.quranapp.android.components.player.RecitationPlayerSheet
 import com.quranapp.android.components.player.rememberMiniPlayerVisibilityState
@@ -111,7 +111,7 @@ import com.quranapp.android.models.ChapterVersePair
 import com.quranapp.android.navigation.AppRoute
 import com.quranapp.android.navigation.AppRoutes
 import com.quranapp.android.platform.Platform
-import com.quranapp.android.platform.rememberBackInvoker
+import com.alfaazplus.peacedesign.platform.rememberBackInvoker
 import com.quranapp.android.preferences.ReaderPreferences
 import com.quranapp.android.components.reader.ReaderLayoutItem
 import com.quranapp.android.components.reader.ReaderPreparedData
@@ -429,7 +429,7 @@ private fun CollectionDetailContent(
 
     AlertDialog(
         isOpen = showDeleteAlert,
-        onClose = { showDeleteAlert = false },
+        onDismiss = { showDeleteAlert = false },
         title = stringResource(Res.string.delete_collection),
         actions = listOf(
             AlertDialogAction(text = stringResource(Res.string.strLabelCancel)),
@@ -724,7 +724,7 @@ private fun CollectionVerseActionBar(
         listOf(
             BottomSheetMenuItem(
                 text = stringResource(Res.string.remove_from_collection),
-                icon = Res.drawable.dr_icon_delete,
+                icon = painterResource(Res.drawable.dr_icon_delete),
                 onClick = {
                     showDeleteAlert = true
                     moreMenuOpen = false
@@ -735,7 +735,7 @@ private fun CollectionVerseActionBar(
 
     AlertDialog(
         isOpen = showDeleteAlert,
-        onClose = { showDeleteAlert = false },
+        onDismiss = { showDeleteAlert = false },
         title = stringResource(Res.string.remove_from_collection),
         actions = listOf(
             AlertDialogAction(text = stringResource(Res.string.strLabelCancel)),

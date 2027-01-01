@@ -15,7 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.reader.dialogs.QuickReference
 import com.quranapp.android.components.reader.dialogs.QuickReferenceData
 import com.quranapp.android.components.reader.dialogs.QuickReferenceVerses

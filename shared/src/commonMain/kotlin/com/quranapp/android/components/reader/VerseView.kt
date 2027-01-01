@@ -33,8 +33,8 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.quranapp.android.components.common.dialogs.SimpleTooltip
-import com.quranapp.android.components.common.dialogs.SimpleTooltipPosition
+import com.alfaazplus.peacedesign.ui.components.SimpleTooltip
+import com.alfaazplus.peacedesign.ui.components.SimpleTooltipPosition
 import com.quranapp.android.db.entities.quran.AyahWordEntity
 import com.quranapp.android.db.relations.VerseWithDetails
 import com.quranapp.android.generated.resources.Res

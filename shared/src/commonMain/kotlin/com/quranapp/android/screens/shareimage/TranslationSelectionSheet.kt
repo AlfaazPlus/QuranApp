@@ -12,11 +12,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.api.models.translation.TranslationBookInfoModel
 import com.quranapp.android.components.common.RadioItem
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_translations
 import com.quranapp.android.generated.resources.noItems
 import com.quranapp.android.generated.resources.strTitleTranslations
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -30,7 +31,7 @@ fun TranslationSelectionSheet(
     BottomSheet(
         isOpen = isOpen,
         onDismiss = onClose,
-        icon = Res.drawable.dr_icon_translations,
+        icon = painterResource(Res.drawable.dr_icon_translations),
         title = stringResource(Res.string.strTitleTranslations),
     ) {
         Column(

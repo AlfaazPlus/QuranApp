@@ -18,12 +18,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.icon_font_size
 import com.quranapp.android.generated.resources.titleReaderTextSizeTafsir
 import com.quranapp.android.locale.LocalAppLocale
 import com.quranapp.android.utils.reader.ReaderTextSizeUtils
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -45,7 +46,7 @@ fun TafsirTextSizeSheet(
     BottomSheet(
         isOpen = isOpen,
         onDismiss = onDismiss,
-        icon = Res.drawable.icon_font_size,
+        icon = painterResource(Res.drawable.icon_font_size),
         title = stringResource(Res.string.titleReaderTextSizeTafsir),
     ) {
         Row(

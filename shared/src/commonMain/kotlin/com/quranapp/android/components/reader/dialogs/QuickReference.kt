@@ -22,7 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Text
-import com.quranapp.android.components.common.dialogs.BottomSheetBare
+import com.alfaazplus.peacedesign.ui.components.BottomSheetBare
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -39,9 +39,9 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialogActionStyle
 import com.quranapp.android.components.reader.LocalRecitation
 import com.quranapp.android.components.reader.ReaderProvider
 import com.quranapp.android.components.reader.TextStyleProvider
@@ -445,7 +445,7 @@ private fun ChapterOnlyDialog(
 
     AlertDialog(
         isOpen = true,
-        onClose = onClose,
+        onDismiss = onClose,
         title = stringResource(Res.string.strLabelOpen),
         actions = listOf(
             AlertDialogAction(

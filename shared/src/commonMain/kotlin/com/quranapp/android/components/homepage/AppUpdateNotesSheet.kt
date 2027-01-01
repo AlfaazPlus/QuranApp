@@ -22,7 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.api.models.AppUpdate
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.components.common.markdown.MarkdownText
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_close

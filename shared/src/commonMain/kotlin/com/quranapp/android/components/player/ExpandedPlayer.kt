@@ -60,7 +60,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceIn
-import com.quranapp.android.components.common.dialogs.SimpleTooltip
+import com.alfaazplus.peacedesign.ui.components.SimpleTooltip
 import com.quranapp.android.components.player.dialogs.AudioEndBehaviourSheet
 import com.quranapp.android.components.player.dialogs.AudioOptionsSheet
 import com.quranapp.android.components.player.dialogs.PlaybackSpeedSheet

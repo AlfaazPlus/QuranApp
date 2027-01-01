@@ -39,10 +39,10 @@ import com.alfaazplus.peacedesign.ui.components.GroupedCard
 import com.alfaazplus.peacedesign.ui.components.GroupedCardCategoryLabel
 import com.alfaazplus.peacedesign.ui.components.GroupedCardDivider
 import com.alfaazplus.peacedesign.ui.components.GroupedCardRow
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.RadioItem
 import com.quranapp.android.components.common.SwitchItem
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.components.settings.SettingsThemeItem
 import com.quranapp.android.components.settings.ThemeItem
 import com.quranapp.android.generated.resources.Res
@@ -273,7 +273,7 @@ internal fun StartHomeTabSheet(
     BottomSheet(
         isOpen = isOpen,
         onDismiss = onDismiss,
-        icon = Res.drawable.dr_icon_home,
+        icon = painterResource(Res.drawable.dr_icon_home),
         title = stringResource(Res.string.startHomeTab),
     ) {
         Column(

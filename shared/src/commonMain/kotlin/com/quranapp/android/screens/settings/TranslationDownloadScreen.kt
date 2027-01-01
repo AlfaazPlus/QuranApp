@@ -14,11 +14,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModelProvider
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.ErrorMessageCard
 import com.quranapp.android.components.common.IconButton
 import com.quranapp.android.components.common.Loader
-import com.quranapp.android.components.common.dialogs.MessageDialog
+import com.alfaazplus.peacedesign.ui.components.MessageDialog
 import com.quranapp.android.components.settings.TranslationDownloadList
 import com.quranapp.android.extensions.AppViewModelFactory
 import com.quranapp.android.extensions.appViewModel
@@ -108,7 +108,7 @@ fun TranslationDownloadScreen() {
             title = pending.title,
             message = pending.message,
             confirmText = stringResource(Res.string.strLabelClose),
-            onClose = { message = null },
+            onDismiss = { message = null },
         )
     }
 }

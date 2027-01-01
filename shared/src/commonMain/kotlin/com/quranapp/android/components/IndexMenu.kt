@@ -17,7 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.alfaazplus.peacedesign.ui.components.IndexMenu
 import com.alfaazplus.peacedesign.ui.components.IndexMenuItem
-import com.quranapp.android.components.common.dialogs.SimpleTooltip
+import com.alfaazplus.peacedesign.ui.components.SimpleTooltip
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.donate
 import com.quranapp.android.generated.resources.dr_icon_close

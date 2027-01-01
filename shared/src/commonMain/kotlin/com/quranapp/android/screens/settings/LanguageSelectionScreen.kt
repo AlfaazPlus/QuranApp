@@ -34,7 +34,7 @@ import com.alfaazplus.peacedesign.ui.components.GroupedRadioCard
 import com.alfaazplus.peacedesign.ui.components.groupedCardItems
 import com.quranapp.android.api.ApiConfig
 import com.quranapp.android.components.common.AlertCard
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.Chip
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.learnMore

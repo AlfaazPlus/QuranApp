@@ -30,9 +30,9 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.Loader
-import com.quranapp.android.components.common.SearchTextField
+import com.alfaazplus.peacedesign.ui.components.SearchTextField
 import com.quranapp.android.components.quranicTopics.EmptyContent
 import com.quranapp.android.db.entities.topics.RelationshipType
 import com.quranapp.android.generated.resources.Res

@@ -39,7 +39,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
-import com.quranapp.android.components.common.dialogs.BottomSheetBare
+import com.alfaazplus.peacedesign.ui.components.BottomSheetBare
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -65,7 +65,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.quranapp.android.components.ChapterIcon
 import com.quranapp.android.components.JuzIcon
-import com.quranapp.android.components.common.dialogs.SimpleTooltip
+import com.alfaazplus.peacedesign.ui.components.SimpleTooltip
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_chevron_down
@@ -91,7 +91,7 @@ import com.quranapp.android.generated.resources.strTitleReaderHizb
 import com.quranapp.android.generated.resources.strTitleSettings
 import com.quranapp.android.navigation.SettingRoutes
 import com.quranapp.android.platform.Platform
-import com.quranapp.android.platform.rememberBackInvoker
+import com.alfaazplus.peacedesign.platform.rememberBackInvoker
 import com.quranapp.android.preferences.ReaderPreferences
 import com.quranapp.android.reader.ReaderMode
 import com.quranapp.android.reader.ReadingLayout

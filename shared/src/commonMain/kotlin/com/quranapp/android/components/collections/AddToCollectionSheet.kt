@@ -35,8 +35,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.quranapp.android.components.common.Loader
-import com.quranapp.android.components.common.SearchTextField
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.SearchTextField
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.db.entities.user.CollectionWithCount
 import com.quranapp.android.extensions.appViewModel

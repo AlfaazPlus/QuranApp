@@ -41,10 +41,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.quranapp.android.components.common.IconButton
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialogActionStyle
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.components.reader.navigator.FilterField
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.generated.resources.Res
@@ -351,7 +351,7 @@ fun WbwAudioDownloadSheet(
     if (confirmBulkOpen) {
         AlertDialog(
             isOpen = true,
-            onClose = { confirmBulkOpen = false },
+            onDismiss = { confirmBulkOpen = false },
             title = stringResource(Res.string.wbwAudioDownloadAll),
             actions = listOf(
                 AlertDialogAction(text = stringResource(Res.string.strLabelCancel)),
@@ -376,7 +376,7 @@ fun WbwAudioDownloadSheet(
 
         AlertDialog(
             isOpen = true,
-            onClose = { pendingDelete = null },
+            onDismiss = { pendingDelete = null },
             title = stringResource(Res.string.deleteData),
             actions = listOf(
                 AlertDialogAction(text = stringResource(Res.string.strLabelCancel)),

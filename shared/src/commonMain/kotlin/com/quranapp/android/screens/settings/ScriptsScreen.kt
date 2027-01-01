@@ -44,13 +44,13 @@ import coil3.compose.AsyncImage
 import coil3.compose.rememberAsyncImagePainter
 import com.quranapp.android.api.resolveInventoryUrl
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.Chip
 import com.quranapp.android.components.common.IconButton
 import com.quranapp.android.components.common.Loader
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialogActionStyle
 import com.quranapp.android.extensions.appViewModel
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_download
@@ -407,7 +407,7 @@ private fun ScriptDownloadRequestAlert(
 ) {
     AlertDialog(
         isOpen = info != null,
-        onClose = onDismiss,
+        onDismiss = onDismiss,
         title = stringResource(Res.string.titleDownloadScriptResources),
         actions = listOf(
             AlertDialogAction(
@@ -451,7 +451,7 @@ private fun ScriptAtlasDownloadRequestAlert(
 
     AlertDialog(
         isOpen = scriptKey != null,
-        onClose = onDismiss,
+        onDismiss = onDismiss,
         title = stringResource(Res.string.titleDownloadScriptResources),
         actions = listOf(
             AlertDialogAction(

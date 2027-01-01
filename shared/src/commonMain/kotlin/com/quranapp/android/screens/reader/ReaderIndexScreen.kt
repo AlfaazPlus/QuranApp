@@ -102,10 +102,10 @@ import com.quranapp.android.components.mainBottomNavigationOuterHeight
 import com.quranapp.android.components.common.CenteredSecondaryScrollableTabRow
 import com.quranapp.android.components.common.Chip
 import com.quranapp.android.components.common.Loader
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialogActionStyle
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.components.player.MINI_PLAYER_HEIGHT
 import com.quranapp.android.components.player.rememberMiniPlayerVisibilityState
 import com.quranapp.android.components.reader.navigator.ChapterCard
@@ -914,7 +914,7 @@ private fun ReaderIndexFavChaptersList(
                         if (confirmRemove) {
                             AlertDialog(
                                 isOpen = true,
-                                onClose = { confirmRemove = false },
+                                onDismiss = { confirmRemove = false },
                                 title = stringResource(Res.string.titleRemoveFromFavourites),
                                 actions = listOf(
                                     AlertDialogAction(
@@ -958,7 +958,7 @@ private fun ReaderIndexChapterFiltersSheet(
     BottomSheet(
         isOpen = isOpen,
         onDismiss = onDismiss,
-        icon = Res.drawable.dr_icon_filter,
+        icon = painterResource(Res.drawable.dr_icon_filter),
         title = stringResource(Res.string.strTitleFilters),
     ) {
         Column(

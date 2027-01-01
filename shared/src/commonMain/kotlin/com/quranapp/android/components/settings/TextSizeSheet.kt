@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.quranapp.android.components.common.AlertCard
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.components.reader.QuranWordText
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.db.entities.quran.AyahWordEntity
@@ -60,6 +60,7 @@ import com.quranapp.android.utils.reader.layoutScriptId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 private const val PREVIEW_SURAH = 1
@@ -76,7 +77,7 @@ fun TextSizeSheet(isOpen: Boolean, onDismiss: () -> Unit) {
     BottomSheet(
         isOpen = isOpen,
         onDismiss = onDismiss,
-        icon = Res.drawable.icon_font_size,
+        icon = painterResource(Res.drawable.icon_font_size),
         title = stringResource(Res.string.textSizes),
     ) {
         AlertCard(

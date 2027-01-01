@@ -30,9 +30,9 @@ import com.quranapp.android.backup.importBackup
 import com.quranapp.android.backup.readImportFileName
 import com.quranapp.android.components.common.AlertCard
 import com.quranapp.android.components.common.AlertType
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialogActionStyle
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.col_folder_open
 import com.quranapp.android.generated.resources.dr_icon_download
@@ -130,7 +130,7 @@ fun ImportPage() {
     if (confirmImport) {
         AlertDialog(
             isOpen = true,
-            onClose = { confirmImport = false },
+            onDismiss = { confirmImport = false },
             title = stringResource(Res.string.titleConfirmImport),
             actions = listOf(
                 AlertDialogAction(text = stringResource(Res.string.strLabelCancel)),

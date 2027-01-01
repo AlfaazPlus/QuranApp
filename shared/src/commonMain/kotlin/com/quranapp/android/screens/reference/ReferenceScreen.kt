@@ -69,7 +69,7 @@ import com.quranapp.android.models.ReferenceVerseModel
 import com.quranapp.android.components.common.Chip
 import com.quranapp.android.components.common.IconButton
 import com.quranapp.android.components.common.Loader
-import com.quranapp.android.components.common.dialogs.SimpleTooltip
+import com.alfaazplus.peacedesign.ui.components.SimpleTooltip
 import com.quranapp.android.components.player.MINI_PLAYER_HEIGHT
 import com.quranapp.android.components.player.MiniPlayerVisibility
 import com.quranapp.android.components.player.RecitationPlayerSheet
@@ -98,7 +98,7 @@ import com.quranapp.android.locale.appLocale
 import com.quranapp.android.models.ChapterVersePair
 import com.quranapp.android.navigation.AppRoute
 import com.quranapp.android.platform.Platform
-import com.quranapp.android.platform.rememberBackInvoker
+import com.alfaazplus.peacedesign.platform.rememberBackInvoker
 import com.quranapp.android.preferences.AppPreferences
 import com.quranapp.android.preferences.ReaderPreferences
 import com.quranapp.android.components.reader.ReaderLayoutItem

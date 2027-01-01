@@ -25,9 +25,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialogActionStyle
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_delete
 import com.quranapp.android.generated.resources.item_count
@@ -176,7 +176,7 @@ fun StorageCleanupScriptsScreen(
     val toDelete = pendingDelete
     AlertDialog(
         isOpen = toDelete != null,
-        onClose = { pendingDelete = null },
+        onDismiss = { pendingDelete = null },
         title = stringResource(Res.string.titleScriptCleanup),
         actions = listOf(
             AlertDialogAction(text = stringResource(Res.string.strLabelCancel)),

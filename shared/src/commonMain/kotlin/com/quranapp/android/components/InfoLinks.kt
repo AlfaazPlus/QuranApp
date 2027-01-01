@@ -7,15 +7,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.WaitingDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.WaitingDialog
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.strLabelCancel
 import com.quranapp.android.generated.resources.strLabelClose
 import com.quranapp.android.generated.resources.strMsgCouldNotOpenPage
 import com.quranapp.android.generated.resources.strMsgSomethingWrong
 import com.quranapp.android.generated.resources.strMsgTryLater
+import com.quranapp.android.generated.resources.strTextPleaseWait
 import com.quranapp.android.platform.Platform
 import com.quranapp.android.utils.app.Logger
 import com.quranapp.android.utils.app.UrlsManager
@@ -32,7 +33,8 @@ fun rememberInfoLinks(): (urlKey: String) -> Unit {
 
     WaitingDialog(
         isOpen = job != null,
-        onClose = {
+        title = stringResource(Res.string.strTextPleaseWait),
+        onDismiss = {
             job?.cancel()
             job = null
         },
@@ -41,7 +43,7 @@ fun rememberInfoLinks(): (urlKey: String) -> Unit {
 
     AlertDialog(
         isOpen = showError,
-        onClose = { showError = false },
+        onDismiss = { showError = false },
         title = stringResource(Res.string.strMsgSomethingWrong),
         actions = listOf(AlertDialogAction(stringResource(Res.string.strLabelClose))),
     ) {

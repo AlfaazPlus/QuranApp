@@ -31,7 +31,7 @@ import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import com.quranapp.android.components.common.dialogs.BottomSheetBare
+import com.alfaazplus.peacedesign.ui.components.BottomSheetBare
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -52,9 +52,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialogActionStyle
 import com.quranapp.android.components.reader.ReaderProvider
 import com.quranapp.android.components.reader.TextStyleProvider
 import com.quranapp.android.components.reader.VerseActionBarMode
@@ -223,7 +223,7 @@ private fun BookmarkViewerSheetContent(
     ) {
         AlertDialog(
             isOpen = showDeleteConfirm,
-            onClose = { showDeleteConfirm = false },
+            onDismiss = { showDeleteConfirm = false },
             title = stringResource(Res.string.strTitleBookmarkDeleteThis),
             actions = listOf(
                 AlertDialogAction(stringResource(Res.string.strLabelCancel)) {

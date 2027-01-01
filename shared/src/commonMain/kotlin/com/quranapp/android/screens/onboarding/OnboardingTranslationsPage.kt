@@ -34,9 +34,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.quranapp.android.components.common.ErrorMessageCard
 import com.quranapp.android.components.common.IconButton
 import com.quranapp.android.components.common.Loader
-import com.quranapp.android.components.common.SearchTextField
-import com.quranapp.android.components.common.dialogs.BottomSheetBare
-import com.quranapp.android.components.common.dialogs.MessageDialog
+import com.alfaazplus.peacedesign.ui.components.SearchTextField
+import com.alfaazplus.peacedesign.ui.components.BottomSheetBare
+import com.alfaazplus.peacedesign.ui.components.MessageDialog
 import com.alfaazplus.peacedesign.ui.components.GroupedCard
 import com.alfaazplus.peacedesign.ui.components.GroupedCardCategoryLabel
 import com.alfaazplus.peacedesign.ui.components.GroupedCardRow
@@ -221,7 +221,7 @@ private fun OnboardingTranslationDownloadSheet(
                 title = pending.title,
                 message = pending.message,
                 confirmText = stringResource(Res.string.strLabelClose),
-                onClose = { message = null },
+                onDismiss = { message = null },
             )
         }
 

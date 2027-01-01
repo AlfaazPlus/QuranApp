@@ -59,19 +59,20 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.alfaazplus.peacedesign.theme.commonBorderColor
 import com.quranapp.android.api.models.recitation2.RecitationModelBase
 import com.quranapp.android.api.models.recitation2.RecitationQuranModel
 import com.quranapp.android.api.models.recitation2.RecitationTranslationModel
 import com.quranapp.android.components.common.AlertCard
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.ErrorMessageCard
 import com.quranapp.android.components.common.IconButton
 import com.quranapp.android.components.common.Loader
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
-import com.quranapp.android.components.common.dialogs.BottomSheet
-import com.quranapp.android.components.common.dialogs.MessageDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialogActionStyle
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.MessageDialog
 import com.quranapp.android.components.reader.navigator.FilterField
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.extensions.appViewModel
@@ -308,7 +309,7 @@ fun RecitationDownloadScreen() {
             title = pendingMessage.title,
             message = pendingMessage.message,
             confirmText = stringResource(Res.string.strLabelClose),
-            onClose = { message = null },
+            onDismiss = { message = null },
         )
     }
 
@@ -316,7 +317,7 @@ fun RecitationDownloadScreen() {
         is RecitationPendingDialog.ConfirmDownload -> {
             AlertDialog(
                 isOpen = true,
-                onClose = { pendingDialog = null },
+                onDismiss = { pendingDialog = null },
                 title = stringResource(Res.string.recitationDownloadConfirmTitle),
                 actions = listOf(
                     AlertDialogAction(
@@ -350,7 +351,7 @@ fun RecitationDownloadScreen() {
         is RecitationPendingDialog.ConfirmCancelDownload -> {
             AlertDialog(
                 isOpen = true,
-                onClose = { pendingDialog = null },
+                onDismiss = { pendingDialog = null },
                 title = stringResource(Res.string.titleCancelDownload),
                 actions = listOf(
                     AlertDialogAction(
@@ -383,7 +384,7 @@ fun RecitationDownloadScreen() {
         is RecitationPendingDialog.ConfirmUpdateDownload -> {
             AlertDialog(
                 isOpen = true,
-                onClose = { pendingDialog = null },
+                onDismiss = { pendingDialog = null },
                 title = stringResource(Res.string.recitationDownloadUpdateConfirmTitle),
                 actions = listOf(
                     AlertDialogAction(
@@ -417,7 +418,7 @@ fun RecitationDownloadScreen() {
         is RecitationPendingDialog.ConfirmDeleteChapter -> {
             AlertDialog(
                 isOpen = true,
-                onClose = { pendingDialog = null },
+                onDismiss = { pendingDialog = null },
                 title = stringResource(Res.string.titleRecitationCleanup),
                 actions = listOf(
                     AlertDialogAction(
@@ -656,7 +657,7 @@ private fun TranslationReciterDownloadList(
                     .fillMaxWidth()
                     .border(
                         width = 1.dp,
-                        color = colorScheme.outlineVariant.copy(alpha = 0.4f),
+                        color = commonBorderColor(),
                         shape = RoundedCornerShape(12.dp),
                     ),
                 shape = RoundedCornerShape(12.dp),
@@ -719,10 +720,7 @@ private fun TranslationReciterDownloadList(
                         exit = shrinkVertically(tween(200)) + fadeOut(tween(150)),
                     ) {
                         Column {
-                            HorizontalDivider(
-                                color = colorScheme.outlineVariant.copy(alpha = 0.4f),
-                                thickness = 0.5.dp,
-                            )
+                            HorizontalDivider(color = commonBorderColor())
 
                             groupReciters.forEachIndexed { index, reciter ->
                                 val key = RecitationDownloadViewModel.stateKey(
@@ -746,10 +744,7 @@ private fun TranslationReciterDownloadList(
                                 )
 
                                 if (index < groupReciters.lastIndex) {
-                                    HorizontalDivider(
-                                        color = colorScheme.outlineVariant.copy(alpha = 0.4f),
-                                        thickness = 0.5.dp,
-                                    )
+                                    HorizontalDivider(color = commonBorderColor())
                                 }
                             }
                         }
@@ -772,7 +767,7 @@ private fun ReciterDownloadCardContainer(
             .background(colorScheme.surfaceContainerLow)
             .border(
                 width = 1.dp,
-                color = colorScheme.outlineVariant.copy(alpha = 0.5f),
+                color = commonBorderColor(),
                 shape = shapes.medium,
             ),
     ) { content() }

@@ -6,7 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.quranapp.android.components.common.dialogs.MessageDialog
+import com.alfaazplus.peacedesign.ui.components.MessageDialog
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.strLabelGotIt
 import com.quranapp.android.generated.resources.strMsgTranslSelectionLimit
@@ -36,7 +36,7 @@ fun TranslationSelectionMessages(viewModel: TranslationViewModel) {
                 TranslUtils.TRANSL_MAX_SELECTION_LIMIT,
             ),
             confirmText = stringResource(Res.string.strLabelGotIt),
-            onClose = { selectionLimitOpen = false },
+            onDismiss = { selectionLimitOpen = false },
         )
     }
 }

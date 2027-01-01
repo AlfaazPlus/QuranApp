@@ -28,7 +28,7 @@ import com.alfaazplus.peacedesign.ui.components.GroupedCard
 import com.alfaazplus.peacedesign.ui.components.GroupedCardCategoryLabel
 import com.alfaazplus.peacedesign.ui.components.GroupedCardDivider
 import com.alfaazplus.peacedesign.ui.components.GroupedCardRow
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.SwitchItem
 import com.quranapp.android.components.settings.DailyReminderSheet
 import com.quranapp.android.components.settings.TextSizeSheet

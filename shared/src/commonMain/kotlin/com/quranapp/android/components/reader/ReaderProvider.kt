@@ -13,7 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.quranapp.android.components.collections.AddToCollectionSheet
-import com.quranapp.android.components.common.dialogs.WaitingDialog
+import com.alfaazplus.peacedesign.ui.components.WaitingDialog
 import com.quranapp.android.components.reader.dialogs.BookmarkViewerData
 import com.quranapp.android.components.reader.dialogs.BookmarkViewerSheet
 import com.quranapp.android.components.reader.dialogs.FootnotePresenter
@@ -29,6 +29,7 @@ import com.quranapp.android.extensions.appViewModel
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.msgPreparingPrebuiltAtlas
 import com.quranapp.android.generated.resources.strMsgNoInternetLong
+import com.quranapp.android.generated.resources.strTextPleaseWait
 import com.quranapp.android.generated.resources.wbwAudioCouldNotPlay
 import com.quranapp.android.generated.resources.wbwAudioTimingsCouldNotLoad
 import com.quranapp.android.models.ChapterVersePair
@@ -257,6 +258,7 @@ fun ReaderProvider(
 
         WaitingDialog(
             isOpen = isAtlasImporting,
+            title = stringResource(Res.string.strTextPleaseWait),
             text = stringResource(Res.string.msgPreparingPrebuiltAtlas)
         )
 

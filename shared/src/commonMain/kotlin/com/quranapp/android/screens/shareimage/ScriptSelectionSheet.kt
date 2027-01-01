@@ -11,12 +11,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.components.common.RadioItem
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_quran_script
 import com.quranapp.android.generated.resources.noItems
 import com.quranapp.android.generated.resources.strTitleScripts
 import com.quranapp.android.utils.reader.getQuranScriptName
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -30,7 +31,7 @@ fun ScriptSelectionSheet(
     BottomSheet(
         isOpen = isOpen,
         onDismiss = onClose,
-        icon = Res.drawable.dr_icon_quran_script,
+        icon = painterResource(Res.drawable.dr_icon_quran_script),
         title = stringResource(Res.string.strTitleScripts),
     ) {
         Column(

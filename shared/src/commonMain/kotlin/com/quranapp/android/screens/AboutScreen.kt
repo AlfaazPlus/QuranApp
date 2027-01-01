@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.api.ApiConfig
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.ListItem
 import com.quranapp.android.components.rememberInfoLinks
 import com.quranapp.android.generated.resources.Res

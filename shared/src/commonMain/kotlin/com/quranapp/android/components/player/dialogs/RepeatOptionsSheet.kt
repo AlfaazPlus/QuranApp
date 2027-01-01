@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.components.common.AlertCard
 import com.quranapp.android.components.common.RadioItem
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.ic_repeat
 import com.quranapp.android.generated.resources.msgRepeat
@@ -25,6 +25,7 @@ import com.quranapp.android.preferences.RecitationPreferences
 import com.quranapp.android.utils.mediaplayer.AudioOption
 import com.quranapp.android.utils.mediaplayer.RecitationController
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -43,7 +44,7 @@ fun RepeatOptionsSheet(
     BottomSheet(
         isOpen = isOpen,
         onDismiss = onClose,
-        icon = Res.drawable.ic_repeat,
+        icon = painterResource(Res.drawable.ic_repeat),
         title = stringResource(Res.string.playbackCount),
     ) {
         LazyColumn(

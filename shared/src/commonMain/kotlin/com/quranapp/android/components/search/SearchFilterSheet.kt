@@ -29,8 +29,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.components.common.RadioItem
-import com.quranapp.android.components.common.dialogs.BottomSheetBare
-import com.quranapp.android.components.common.dialogs.BottomSheetHeader
+import com.alfaazplus.peacedesign.ui.components.BottomSheetBare
+import com.alfaazplus.peacedesign.ui.components.BottomSheetHeader
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.clear
 import com.quranapp.android.generated.resources.dr_icon_filter
@@ -52,6 +52,7 @@ import com.quranapp.android.search.SearchFilters
 import com.quranapp.android.search.SearchMatchingStrategy
 import com.quranapp.android.search.TranslationOption
 import com.quranapp.android.theme.alpha
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -68,7 +69,7 @@ fun SearchFiltersSheet(
         onDismiss = onDismiss,
         header = {
             BottomSheetHeader(
-                icon = Res.drawable.dr_icon_filter,
+                icon = painterResource(Res.drawable.dr_icon_filter),
                 title = stringResource(Res.string.strTitleFilters),
                 headerArrangement = Arrangement.Start,
             )

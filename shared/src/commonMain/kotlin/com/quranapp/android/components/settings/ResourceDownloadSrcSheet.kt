@@ -37,7 +37,7 @@ import com.quranapp.android.api.ProxyProbeResult
 import com.quranapp.android.api.SmartProxySwitcher
 import com.quranapp.android.components.common.AlertCard
 import com.quranapp.android.components.common.AlertType
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_download
 import com.quranapp.android.generated.resources.msgResourceDownloadSource
@@ -48,6 +48,7 @@ import com.quranapp.android.utils.app.ResourceDownloadProxy
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -77,7 +78,7 @@ fun ResourceDownloadSrcSheet(isOpen: Boolean, onDismiss: () -> Unit) {
     BottomSheet(
         isOpen = isOpen,
         onDismiss = onDismiss,
-        icon = Res.drawable.dr_icon_download,
+        icon = painterResource(Res.drawable.dr_icon_download),
         title = stringResource(Res.string.titleResourceDownloadSource),
     ) {
         Column(

@@ -10,7 +10,6 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,7 +39,6 @@ import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -55,14 +53,15 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.alfaazplus.peacedesign.theme.commonBorderColor
 import com.quranapp.android.api.DocPage
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.ErrorMessageCard
 import com.quranapp.android.components.common.IconButton
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
-import com.quranapp.android.components.common.dialogs.SimpleTooltip
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialogActionStyle
+import com.alfaazplus.peacedesign.ui.components.SimpleTooltip
 import com.quranapp.android.components.importing.ContentImportSheet
 import com.quranapp.android.components.importing.TranslationImportDetails
 import com.quranapp.android.components.importing.translationImportFields
@@ -274,7 +273,7 @@ private fun LanguageGroupCard(
             .fillMaxWidth()
             .border(
                 width = 1.dp,
-                color = colorScheme.outlineVariant.copy(alpha = 0.4f),
+                color = commonBorderColor(),
                 shape = RoundedCornerShape(12.dp)
             ),
         shape = RoundedCornerShape(12.dp),
@@ -347,9 +346,7 @@ private fun LanguageGroupCard(
                 exit = shrinkVertically(tween(200)) + fadeOut(tween(150))
             ) {
                 Column {
-                    HorizontalDivider(
-                        color = colorScheme.outlineVariant.copy(alpha = 0.4f), thickness = 0.5.dp
-                    )
+                    HorizontalDivider(color = commonBorderColor())
 
                     group.translations.forEachIndexed { index, translation ->
                         TranslationRow(
@@ -382,8 +379,7 @@ private fun LanguageGroupCard(
                         if (index < group.translations.lastIndex) {
                             HorizontalDivider(
                                 modifier = Modifier.padding(start = 52.dp, end = 16.dp),
-                                color = colorScheme.outlineVariant.copy(alpha = 0.3f),
-                                thickness = 0.5.dp
+                                color = commonBorderColor(),
                             )
                         }
                     }
@@ -409,7 +405,7 @@ private fun TranslationRow(
     if (confirmDelete) {
         AlertDialog(
             isOpen = true,
-            onClose = { confirmDelete = false },
+            onDismiss = { confirmDelete = false },
             title = stringResource(Res.string.strTitleTranslDelete),
             actions = listOf(
                 AlertDialogAction(text = stringResource(Res.string.strLabelCancel)),
@@ -435,10 +431,7 @@ private fun TranslationRow(
     ) {
         Row(
             modifier = Modifier
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = ripple(color = colorScheme.primary),
-                    onClick = { onCheckChanged(!isSelected) })
+                .clickable(onClick = { onCheckChanged(!isSelected) })
                 .padding(start = 4.dp, end = 8.dp, top = 6.dp, bottom = 6.dp)
                 .weight(1f),
             verticalAlignment = Alignment.CenterVertically
@@ -497,7 +490,7 @@ private fun TranslationRow(
                 modifier = Modifier
                     .height(38.dp)
                     .width(1.dp),
-                color = colorScheme.outlineVariant.copy(alpha = 0.4f),
+                color = commonBorderColor(),
                 thickness = 1.dp
             )
 

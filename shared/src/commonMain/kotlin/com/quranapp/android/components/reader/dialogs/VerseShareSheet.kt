@@ -23,8 +23,8 @@ import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import com.quranapp.android.components.common.dialogs.BottomSheetBare
-import com.quranapp.android.components.common.dialogs.BottomSheetHeader
+import com.alfaazplus.peacedesign.ui.components.BottomSheetBare
+import com.alfaazplus.peacedesign.ui.components.BottomSheetHeader
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue

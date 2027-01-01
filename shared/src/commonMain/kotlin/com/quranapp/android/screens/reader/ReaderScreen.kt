@@ -66,8 +66,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
-import com.quranapp.android.components.common.dialogs.SimpleTooltip
-import com.quranapp.android.components.common.dialogs.SimpleTooltipPosition
+import com.alfaazplus.peacedesign.ui.components.SimpleTooltip
+import com.alfaazplus.peacedesign.ui.components.SimpleTooltipPosition
 import com.quranapp.android.components.player.MINI_PLAYER_HEIGHT
 import com.quranapp.android.components.player.MiniPlayerVisibility
 import com.quranapp.android.components.player.RecitationPlayerSheet

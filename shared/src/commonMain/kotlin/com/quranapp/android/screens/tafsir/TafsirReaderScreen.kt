@@ -52,7 +52,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.quranapp.android.api.models.tafsir.TafsirModel
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.reader.dialogs.QuickReference
 import com.quranapp.android.components.reader.dialogs.QuickReferenceData
 import com.quranapp.android.components.reader.navigator.ChapterVerseNavigator

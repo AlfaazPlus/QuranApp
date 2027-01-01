@@ -46,12 +46,12 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import androidx.paging.compose.collectAsLazyPagingItems
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.MessageCard
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
-import com.quranapp.android.components.common.dialogs.SimpleTooltip
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialogActionStyle
+import com.alfaazplus.peacedesign.ui.components.SimpleTooltip
 import com.quranapp.android.components.reader.dialogs.BookmarkViewerData
 import com.quranapp.android.components.reader.dialogs.BookmarkViewerSheet
 import com.quranapp.android.db.entities.user.BookmarkEntity
@@ -237,7 +237,7 @@ private fun BookmarkDeleteDialog(
     onConfirm: (BookmarkDeleteTarget) -> Unit,
 ) {
     AlertDialog(
-        isOpen = target != null, onClose = onDismiss, title = when (target) {
+        isOpen = target != null, onDismiss = onDismiss, title = when (target) {
             BookmarkDeleteTarget.All -> stringResource(Res.string.strTitleBookmarkDeleteAll)
             is BookmarkDeleteTarget.Selected -> stringResource(
                 Res.string.strTitleBookmarkDeleteCount,

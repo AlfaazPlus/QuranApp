@@ -35,9 +35,9 @@ import androidx.navigation.navArgument
 import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.quranapp.android.components.collections.CreateUpdateCollectionSheet
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.Loader
-import com.quranapp.android.components.common.SearchTextField
+import com.alfaazplus.peacedesign.ui.components.SearchTextField
 import com.quranapp.android.components.library.CollectionsEmptyState
 import com.quranapp.android.extensions.appViewModel
 import com.quranapp.android.extensions.predictivePopEnterTransition

@@ -74,6 +74,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
+import com.alfaazplus.peacedesign.theme.commonBorderColor
 import com.alfaazplus.peacedesign.ui.components.GroupedCardRow
 import com.alfaazplus.peacedesign.ui.components.GroupedRadioButton
 import com.alfaazplus.peacedesign.ui.components.PeaceDropdownMenu
@@ -85,8 +86,8 @@ import com.quranapp.android.components.common.Chip
 import com.quranapp.android.components.common.IconButton
 import com.quranapp.android.components.common.Loader
 import com.quranapp.android.components.common.RadioItem
-import com.quranapp.android.components.common.SearchTextField
-import com.quranapp.android.components.common.dialogs.BottomSheetBare
+import com.alfaazplus.peacedesign.ui.components.SearchTextField
+import com.alfaazplus.peacedesign.ui.components.BottomSheetBare
 import com.quranapp.android.extensions.appViewModel
 import com.alfaazplus.peacedesign.ui.components.horizontalFadingEdge
 import com.quranapp.android.generated.resources.Res
@@ -600,7 +601,7 @@ private fun TranslationLanguageGroupCard(
             .fillMaxWidth()
             .border(
                 width = 1.dp,
-                color = colorScheme.outlineVariant.copy(alpha = 0.4f),
+                color = commonBorderColor(),
                 shape = RoundedCornerShape(12.dp),
             ),
         shape = RoundedCornerShape(12.dp),
@@ -657,10 +658,7 @@ private fun TranslationLanguageGroupCard(
                 exit = shrinkVertically(tween(200)) + fadeOut(tween(150)),
             ) {
                 Column {
-                    HorizontalDivider(
-                        color = colorScheme.outlineVariant.copy(alpha = 0.4f),
-                        thickness = 0.5.dp,
-                    )
+                    HorizontalDivider(color = commonBorderColor())
 
                     reciters.forEachIndexed { index, reciter ->
                         RadioItem(
@@ -671,10 +669,7 @@ private fun TranslationLanguageGroupCard(
                         )
 
                         if (index < reciters.lastIndex) {
-                            HorizontalDivider(
-                                color = colorScheme.outlineVariant.copy(alpha = 0.4f),
-                                thickness = 0.5.dp,
-                            )
+                            HorizontalDivider(color = commonBorderColor())
                         }
                     }
                 }

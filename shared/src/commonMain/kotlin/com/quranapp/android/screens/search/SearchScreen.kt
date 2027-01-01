@@ -58,11 +58,11 @@ import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.Loader
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.SimpleTooltip
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.SimpleTooltip
 import com.quranapp.android.components.search.ExclusiveSearchResults
 import com.quranapp.android.components.search.QuickLinks
 import com.quranapp.android.components.search.SearchEmptyScrollContent
@@ -226,7 +226,7 @@ fun SearchScreen(
 
     AlertDialog(
         isOpen = showIndexingMsg,
-        onClose = { showIndexingMsg = false },
+        onDismiss = { showIndexingMsg = false },
         title = stringResource(Res.string.strTitleInfo),
         actions = listOf(
             AlertDialogAction(

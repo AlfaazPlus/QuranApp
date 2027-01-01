@@ -13,10 +13,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.alfaazplus.peacedesign.ui.components.PeaceBottomSheetMenuDefaults
+import com.alfaazplus.peacedesign.ui.components.BottomSheetMenuDefaults
 import com.quranapp.android.api.ApiConfig
-import com.quranapp.android.components.common.BottomSheetMenu
-import com.quranapp.android.components.common.BottomSheetMenuItem
+import com.alfaazplus.peacedesign.ui.components.BottomSheetMenu
+import com.alfaazplus.peacedesign.ui.components.BottomSheetMenuItem
 import com.quranapp.android.components.reader.LocalReaderViewModel
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.db.relations.VerseWithDetails
@@ -42,7 +42,6 @@ import com.quranapp.android.locale.LocalAppLocale
 import com.quranapp.android.navigation.AppRoute
 import com.quranapp.android.navigation.AppRoutes
 import com.quranapp.android.platform.Platform
-import com.quranapp.android.utils.app.Logger
 import com.quranapp.android.utils.miscellenous.Keys
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -136,7 +135,7 @@ private fun VerseOptionsMenuContent(
             listOf(
                 BottomSheetMenuItem(
                     text = stringResource(Res.string.strTitleFootnotes),
-                    icon = Res.drawable.dr_icon_footnote,
+                    icon = painterResource(Res.drawable.dr_icon_footnote),
                     enabled = hasFootnotes,
                     onDisabledClick = {
                         scope.launch {
@@ -153,7 +152,7 @@ private fun VerseOptionsMenuContent(
                 ),
                 BottomSheetMenuItem(
                     text = stringResource(Res.string.similarVerses),
-                    icon = Res.drawable.ic_book_copy,
+                    icon = painterResource(Res.drawable.ic_book_copy),
                     enabled = hasSimilarVerses,
                     onDisabledClick = {
                         scope.launch {
@@ -182,13 +181,13 @@ private fun VerseOptionsMenuContent(
                             painter = painterResource(Res.drawable.ic_library),
                             contentDescription = label,
                             tint = itemColor,
-                            modifier = Modifier.size(PeaceBottomSheetMenuDefaults.iconSize),
+                            modifier = Modifier.size(BottomSheetMenuDefaults.iconSize),
                         )
 
                         Text(
                             text = label,
                             color = itemColor,
-                            style = PeaceBottomSheetMenuDefaults.labelStyle,
+                            style = BottomSheetMenuDefaults.labelStyle,
                             modifier = Modifier.weight(1f),
                         )
 
@@ -197,7 +196,7 @@ private fun VerseOptionsMenuContent(
                                 painter = painterResource(PeaceRes.drawable.ic_check),
                                 contentDescription = null,
                                 tint = itemColor,
-                                modifier = Modifier.size(PeaceBottomSheetMenuDefaults.iconSize),
+                                modifier = Modifier.size(BottomSheetMenuDefaults.iconSize),
                             )
                         }
                     },
@@ -205,7 +204,7 @@ private fun VerseOptionsMenuContent(
                 ),
                 BottomSheetMenuItem(
                     text = stringResource(Res.string.shareAsImage),
-                    icon = Res.drawable.ic_image,
+                    icon = painterResource(Res.drawable.ic_image),
                     onClick = {
                         onDismiss()
                         Platform.navigator.navigate(
@@ -221,12 +220,12 @@ private fun VerseOptionsMenuContent(
                 ),
                 BottomSheetMenuItem(
                     text = stringResource(Res.string.strLabelShare),
-                    icon = Res.drawable.dr_icon_share,
+                    icon = painterResource(Res.drawable.dr_icon_share),
                     onClick = onShare,
                 ),
                 BottomSheetMenuItem(
                     text = stringResource(Res.string.strLabelReport),
-                    icon = Res.drawable.dr_icon_report_problem,
+                    icon = painterResource(Res.drawable.dr_icon_report_problem),
                     onClick = {
                         onDismiss()
                         Platform.links.browse(ApiConfig.GITHUB_ISSUES_VERSE_REPORT_URL)

@@ -50,12 +50,12 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.compose.collectAsLazyPagingItems
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.MessageCard
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
-import com.quranapp.android.components.common.dialogs.SimpleTooltip
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialogActionStyle
+import com.alfaazplus.peacedesign.ui.components.SimpleTooltip
 import com.quranapp.android.components.library.accentColor
 import com.quranapp.android.components.library.iconRes
 import com.quranapp.android.components.library.subtitleLabel
@@ -66,23 +66,14 @@ import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.continue_reading_2
 import com.quranapp.android.generated.resources.dr_icon_delete
 import com.quranapp.android.generated.resources.dr_icon_history
-import com.quranapp.android.generated.resources.ic_mode_mushaf
-import com.quranapp.android.generated.resources.ic_mode_translation
-import com.quranapp.android.generated.resources.ic_mode_verse
 import com.quranapp.android.generated.resources.icon_star_filled
 import com.quranapp.android.generated.resources.icon_star_outlined
-import com.quranapp.android.generated.resources.labelHizbNo
 import com.quranapp.android.generated.resources.msgClearReadHistory
 import com.quranapp.android.generated.resources.recent_history
 import com.quranapp.android.generated.resources.set_as_active
 import com.quranapp.android.generated.resources.strLabelCancel
-import com.quranapp.android.generated.resources.strLabelJuzNo
-import com.quranapp.android.generated.resources.strLabelPageNo
 import com.quranapp.android.generated.resources.strLabelRemove
 import com.quranapp.android.generated.resources.strLabelRemoveAll
-import com.quranapp.android.generated.resources.strLabelSurah
-import com.quranapp.android.generated.resources.strLabelVerseNo
-import com.quranapp.android.generated.resources.strLabelVerses
 import com.quranapp.android.generated.resources.strMsgReadHistoryDeleteAll
 import com.quranapp.android.generated.resources.strMsgReadHistoryNoItems
 import com.quranapp.android.generated.resources.strTitleReadHistory
@@ -90,9 +81,7 @@ import com.quranapp.android.navigation.AppRoute
 import com.quranapp.android.platform.Platform
 import com.quranapp.android.reader.ReaderMode
 import com.quranapp.android.theme.alpha
-import com.quranapp.android.utils.reader.ReadType
 import com.quranapp.android.utils.reader.factory.ReaderFactory
-import com.quranapp.android.utils.reader.getQuranScriptName
 import com.quranapp.android.viewmodel.ReadHistoryViewModel
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
@@ -500,7 +489,7 @@ private fun ClearAllHistoryDialog(
 ) {
     AlertDialog(
         isOpen = isOpen,
-        onClose = onDismiss,
+        onDismiss = onDismiss,
         title = stringResource(Res.string.msgClearReadHistory),
         actions = listOf(
             AlertDialogAction(

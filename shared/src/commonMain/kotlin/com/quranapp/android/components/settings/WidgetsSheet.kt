@@ -22,7 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.add
 import com.quranapp.android.generated.resources.ic_layout_grid
@@ -46,7 +46,7 @@ fun WidgetsSheet(
     BottomSheet(
         isOpen = isOpen,
         onDismiss = onClose,
-        icon = Res.drawable.ic_layout_grid,
+        icon = painterResource(Res.drawable.ic_layout_grid),
         title = stringResource(Res.string.widgets),
     ) {
         Column(

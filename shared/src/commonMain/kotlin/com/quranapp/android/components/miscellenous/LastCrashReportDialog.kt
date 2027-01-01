@@ -12,9 +12,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.font.FontFamily
 import com.quranapp.android.api.ApiConfig
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialogActionStyle
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.copiedToClipboard
 import com.quranapp.android.generated.resources.createIssue
@@ -56,7 +56,7 @@ fun LastCrashReportDialog() {
 
     AlertDialog(
         isOpen = crashLog != null,
-        onClose = { dismiss() },
+        onDismiss = { dismiss() },
         title = stringResource(Res.string.lastCrashLog),
         actions = listOf(
             AlertDialogAction(

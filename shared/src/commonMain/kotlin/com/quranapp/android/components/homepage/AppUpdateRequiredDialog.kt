@@ -19,9 +19,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialogActionStyle
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dr_icon_update_app
 import com.quranapp.android.generated.resources.strLabelUpdate
@@ -42,7 +42,7 @@ fun AppUpdateRequiredDialog() {
 
     AlertDialog(
         isOpen = true,
-        onClose = {},
+        onDismiss = {},
         title = "",
         properties = DialogProperties(
             dismissOnBackPress = false,

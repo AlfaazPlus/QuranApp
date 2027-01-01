@@ -14,10 +14,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.components.common.RadioItem
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialogActionStyle
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.dailyReminderMsg
 import com.quranapp.android.generated.resources.dr_icon_heart_filled
@@ -34,6 +34,7 @@ import com.quranapp.android.preferences.VersePreferences
 import com.quranapp.android.utils.scheduling.RecommendedReminderScheduler
 import com.quranapp.android.utils.scheduling.VerseOfTheDayScheduler
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -83,7 +84,7 @@ fun DailyReminderSheet(
     BottomSheet(
         isOpen = isOpen,
         onDismiss = onClose,
-        icon = Res.drawable.dr_icon_heart_filled,
+        icon = painterResource(Res.drawable.dr_icon_heart_filled),
         title = stringResource(Res.string.strTitleVOTD),
     ) {
         Column(
@@ -118,7 +119,7 @@ fun DailyReminderSheet(
 
     AlertDialog(
         isOpen = showPermissionDialog.first,
-        onClose = { showPermissionDialog = showPermissionDialog.copy(false) },
+        onDismiss = { showPermissionDialog = showPermissionDialog.copy(false) },
         title = stringResource(Res.string.notification_permission),
         actions = listOf(
             AlertDialogAction(

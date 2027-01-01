@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.components.common.RadioItem
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.arabic_and_translation
 import com.quranapp.android.generated.resources.arabic_only
@@ -15,6 +15,7 @@ import com.quranapp.android.generated.resources.content
 import com.quranapp.android.generated.resources.dr_icon_read_quran
 import com.quranapp.android.generated.resources.translation_only
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 enum class ShareContentOption(val value: String, val labelRes: StringResource) {
@@ -47,7 +48,7 @@ fun ShareContentOptionSheet(
     BottomSheet(
         isOpen = isOpen,
         onDismiss = onClose,
-        icon = Res.drawable.dr_icon_read_quran,
+        icon = painterResource(Res.drawable.dr_icon_read_quran),
         title = stringResource(Res.string.content),
     ) {
         Column(

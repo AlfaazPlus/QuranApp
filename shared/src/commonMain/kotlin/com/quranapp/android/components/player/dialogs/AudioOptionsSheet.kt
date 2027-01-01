@@ -20,7 +20,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.components.common.AlertCard
 import com.quranapp.android.components.common.RadioItem
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.audioBothArabicTranslation
 import com.quranapp.android.generated.resources.audioOnlyArabic
@@ -33,6 +33,7 @@ import com.quranapp.android.preferences.RecitationPreferences
 import com.quranapp.android.utils.mediaplayer.AudioOption
 import com.quranapp.android.utils.mediaplayer.RecitationController
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -59,7 +60,7 @@ fun AudioOptionsSheet(
     BottomSheet(
         isOpen = isOpen,
         onDismiss = onClose,
-        icon = Res.drawable.dr_icon_settings,
+        icon = painterResource(Res.drawable.dr_icon_settings),
         title = stringResource(Res.string.audioOption),
     ) {
         Column(

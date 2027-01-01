@@ -33,7 +33,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.place_count
 import com.quranapp.android.generated.resources.strHintSearch

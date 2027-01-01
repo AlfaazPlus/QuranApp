@@ -31,7 +31,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.components.common.TextInput
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.db.entities.user.CollectionItemEntity
 import com.quranapp.android.extensions.appViewModel
 import com.quranapp.android.generated.resources.Res

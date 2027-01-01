@@ -40,13 +40,13 @@ import com.alfaazplus.peacedesign.ui.components.GroupedRadioButton
 import com.alfaazplus.peacedesign.ui.components.PeaceCircularLoader
 import com.alfaazplus.peacedesign.ui.components.groupedCardItems
 import com.quranapp.android.components.common.AlertCard
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.ErrorMessageCard
 import com.quranapp.android.components.common.Loader
 import com.quranapp.android.components.common.SwitchItem
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
-import com.quranapp.android.components.common.dialogs.AlertDialogActionStyle
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialogActionStyle
 import com.quranapp.android.components.settings.WbwAudioDownloadSheet
 import com.quranapp.android.extensions.appViewModel
 import com.quranapp.android.generated.resources.Res
@@ -273,7 +273,7 @@ private fun DeleteWbwDialog(
 
     AlertDialog(
         isOpen = row != null,
-        onClose = onClose,
+        onDismiss = onClose,
         title = stringResource(Res.string.deleteData),
         actions = listOf(
             AlertDialogAction(text = cancelLabel),

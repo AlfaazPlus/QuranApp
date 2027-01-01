@@ -38,10 +38,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.IconButton
-import com.quranapp.android.components.common.dialogs.AlertDialog
-import com.quranapp.android.components.common.dialogs.AlertDialogAction
+import com.alfaazplus.peacedesign.ui.components.AlertDialog
+import com.alfaazplus.peacedesign.ui.components.AlertDialogAction
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.about_quran_science_msg
 import com.quranapp.android.generated.resources.about_this_page
@@ -114,7 +114,7 @@ fun ScienceScreen() {
 
     AlertDialog(
         isOpen = infoDialogShown,
-        onClose = { infoDialogShown = false },
+        onDismiss = { infoDialogShown = false },
         title = stringResource(Res.string.about_this_page),
         actions = listOf(
             AlertDialogAction(

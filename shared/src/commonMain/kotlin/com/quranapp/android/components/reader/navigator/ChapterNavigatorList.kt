@@ -44,7 +44,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceAtLeast
 import com.quranapp.android.components.common.Loader
-import com.quranapp.android.components.common.SearchTextField
+import com.alfaazplus.peacedesign.ui.components.SearchTextField
 import com.quranapp.android.db.entities.quran.SurahEntity
 import com.quranapp.android.db.relations.SurahWithLocalizations
 import com.alfaazplus.peacedesign.ui.components.verticalFadingEdge

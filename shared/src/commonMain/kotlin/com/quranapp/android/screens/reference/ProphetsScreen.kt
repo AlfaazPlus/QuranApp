@@ -43,11 +43,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.quranapp.android.models.ReferenceThumbnail
 import com.quranapp.android.models.ReferenceVerseModel
-import com.alfaazplus.peacedesign.ui.components.PeaceBottomSheetMenuDefaults
-import com.quranapp.android.components.common.AppBar
-import com.quranapp.android.components.common.BottomSheetMenu
-import com.quranapp.android.components.common.BottomSheetMenuItem
-import com.quranapp.android.components.common.dialogs.SimpleTooltip
+import com.alfaazplus.peacedesign.ui.components.BottomSheetMenuDefaults
+import com.alfaazplus.peacedesign.ui.components.AppBar
+import com.alfaazplus.peacedesign.ui.components.BottomSheetMenu
+import com.alfaazplus.peacedesign.ui.components.BottomSheetMenuItem
+import com.alfaazplus.peacedesign.ui.components.SimpleTooltip
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.alphabetically
 import com.quranapp.android.generated.resources.chronological
@@ -176,7 +176,7 @@ fun ProphetsScreen() {
     BottomSheetMenu(
         isOpen = sortMenuOpen,
         onDismiss = { sortMenuOpen = false },
-        icon = Res.drawable.dr_icon_sort,
+        icon = painterResource(Res.drawable.dr_icon_sort),
         title = stringResource(Res.string.sortBy),
     ) {
         val options = listOf(
@@ -193,7 +193,7 @@ fun ProphetsScreen() {
 
                     Text(
                         text = label,
-                        style = PeaceBottomSheetMenuDefaults.labelStyle,
+                        style = BottomSheetMenuDefaults.labelStyle,
                         color = contentColor,
                         modifier = Modifier.weight(1f),
                     )
@@ -202,7 +202,7 @@ fun ProphetsScreen() {
                             painter = painterResource(PeaceRes.drawable.ic_check),
                             contentDescription = null,
                             tint = contentColor,
-                            modifier = Modifier.size(PeaceBottomSheetMenuDefaults.iconSize),
+                            modifier = Modifier.size(BottomSheetMenuDefaults.iconSize),
                         )
                     }
                 },

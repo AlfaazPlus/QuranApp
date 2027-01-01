@@ -49,11 +49,11 @@ import com.quranapp.android.backup.ExportKeys
 import com.quranapp.android.backup.disableAutoBackup
 import com.quranapp.android.backup.enableAutoBackup
 import com.quranapp.android.components.common.AlertCard
-import com.quranapp.android.components.common.AppBar
+import com.alfaazplus.peacedesign.ui.components.AppBar
 import com.quranapp.android.components.common.ListItem
 import com.quranapp.android.components.common.SwitchItem
-import com.quranapp.android.components.common.dialogs.BottomSheet
-import com.quranapp.android.components.common.dialogs.SimpleTooltip
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.SimpleTooltip
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.autoBackup
 import com.quranapp.android.generated.resources.autoBackupDetails
@@ -266,7 +266,7 @@ private fun AutoBackupSheet(
     BottomSheet(
         isOpen = isOpen,
         onDismiss = onDismiss,
-        icon = Res.drawable.ic_auto_backup,
+        icon = painterResource(Res.drawable.ic_auto_backup),
         title = stringResource(Res.string.autoBackup),
     ) {
         Column(

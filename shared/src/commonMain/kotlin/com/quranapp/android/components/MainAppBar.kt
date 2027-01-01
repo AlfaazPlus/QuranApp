@@ -14,8 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
-import com.quranapp.android.components.common.amoledAppBarBottomBorder
-import com.quranapp.android.components.common.dialogs.SimpleTooltip
+import com.alfaazplus.peacedesign.ui.components.amoledAppBarBottomBorder
+import com.alfaazplus.peacedesign.ui.components.SimpleTooltip
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.app_name
 import com.quranapp.android.generated.resources.dr_icon_search

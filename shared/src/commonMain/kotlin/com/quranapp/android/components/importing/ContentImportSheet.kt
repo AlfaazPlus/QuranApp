@@ -53,9 +53,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.api.DocPage
-import com.quranapp.android.components.common.SearchTextField
+import com.alfaazplus.peacedesign.ui.components.SearchTextField
 import com.quranapp.android.components.common.TextInput
-import com.quranapp.android.components.common.dialogs.BottomSheet
+import com.alfaazplus.peacedesign.ui.components.BottomSheet
 import com.quranapp.android.generated.resources.Res
 import com.quranapp.android.generated.resources.col_folder_open
 import com.quranapp.android.generated.resources.dr_icon_check
@@ -144,7 +144,7 @@ fun ContentImportSheet(
     BottomSheet(
         isOpen = isOpen,
         onDismiss = onDismiss,
-        icon = Res.drawable.ic_upload,
+        icon = painterResource(Res.drawable.ic_upload),
         title = title,
         sheetGesturesEnabled = false,
         dismissible = false,
